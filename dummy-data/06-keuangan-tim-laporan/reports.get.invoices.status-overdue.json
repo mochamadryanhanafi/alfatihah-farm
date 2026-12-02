@@ -1,0 +1,270 @@
+{
+  "data": {
+    "id": "invoices",
+    "title": "Laporan Invoice",
+    "group": "sales_finance",
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "kpis": [
+      {
+        "key": "invoice_count",
+        "label": "Jumlah Invoice",
+        "type": "integer",
+        "value": 1,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "total_amount",
+        "label": "Total Tagihan",
+        "type": "money",
+        "value": 4200000,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "paid_amount",
+        "label": "Terbayar",
+        "type": "money",
+        "value": 0,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "outstanding_amount",
+        "label": "Sisa Piutang",
+        "type": "money",
+        "value": 4200000,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "overdue_amount",
+        "label": "Jatuh Tempo",
+        "type": "money",
+        "value": 4200000,
+        "sub": "1 invoice",
+        "tone": "danger"
+      }
+    ],
+    "columns": [
+      {
+        "key": "number",
+        "label": "No. Invoice",
+        "type": "text",
+        "width": 142
+      },
+      {
+        "key": "date",
+        "label": "Tanggal",
+        "type": "date",
+        "width": 100
+      },
+      {
+        "key": "due_date",
+        "label": "Jatuh Tempo",
+        "type": "date",
+        "width": 100
+      },
+      {
+        "key": "customer",
+        "label": "Customer",
+        "type": "text",
+        "width": 172
+      },
+      {
+        "key": "po_number",
+        "label": "PO Customer",
+        "type": "text",
+        "width": 112
+      },
+      {
+        "key": "subtotal",
+        "label": "Subtotal",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "discount",
+        "label": "Diskon",
+        "type": "money",
+        "width": 84
+      },
+      {
+        "key": "tax",
+        "label": "Pajak",
+        "type": "money",
+        "width": 84
+      },
+      {
+        "key": "total",
+        "label": "Total",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "paid",
+        "label": "Terbayar",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "outstanding",
+        "label": "Sisa",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "status",
+        "width": 136,
+        "options": [
+          {
+            "value": "draft",
+            "label": "Draft",
+            "tone": "neutral"
+          },
+          {
+            "value": "issued",
+            "label": "Belum Lunas",
+            "tone": "info"
+          },
+          {
+            "value": "partial",
+            "label": "Dibayar Sebagian",
+            "tone": "warning"
+          },
+          {
+            "value": "paid",
+            "label": "Lunas",
+            "tone": "success"
+          },
+          {
+            "value": "overdue",
+            "label": "Jatuh Tempo",
+            "tone": "danger"
+          },
+          {
+            "value": "cancelled",
+            "label": "Dibatalkan",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "cells": [
+          "INV-2026-11-0004",
+          "2026-11-04",
+          "2026-11-10",
+          "RM Sate Barokah",
+          null,
+          4200000,
+          0,
+          0,
+          4200000,
+          0,
+          4200000,
+          "overdue"
+        ],
+        "tones": {
+          "due_date": "danger"
+        }
+      }
+    ],
+    "totals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      4200000,
+      0,
+      0,
+      4200000,
+      0,
+      4200000,
+      null
+    ],
+    "row_count": 1,
+    "total_row_count": 1,
+    "is_truncated": false,
+    "filters": [
+      {
+        "key": "customer_id",
+        "label": "Customer",
+        "type": "lookup",
+        "lookup": "customers",
+        "options": [],
+        "default": null,
+        "depends_on": null,
+        "help": null
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "select",
+        "lookup": null,
+        "default": null,
+        "depends_on": null,
+        "options": [
+          {
+            "value": "all",
+            "label": "Semua (termasuk draft & batal)"
+          },
+          {
+            "value": "draft",
+            "label": "Draft"
+          },
+          {
+            "value": "issued",
+            "label": "Belum Lunas"
+          },
+          {
+            "value": "partial",
+            "label": "Dibayar Sebagian"
+          },
+          {
+            "value": "paid",
+            "label": "Lunas"
+          },
+          {
+            "value": "overdue",
+            "label": "Jatuh Tempo"
+          },
+          {
+            "value": "cancelled",
+            "label": "Dibatalkan"
+          }
+        ],
+        "help": "Bawaan: hanya invoice terbit. Draft dan batal muncul lewat pilihan status."
+      }
+    ],
+    "active_filters": [
+      {
+        "key": "status",
+        "label": "Status",
+        "value": "overdue",
+        "value_label": "Jatuh Tempo"
+      }
+    ],
+    "export": {
+      "formats": [
+        {
+          "format": "pdf",
+          "max_rows": 3000
+        },
+        {
+          "format": "xlsx",
+          "max_rows": null
+        },
+        {
+          "format": "csv",
+          "max_rows": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "active_batch_count": 0,
+    "scheduled_today_count": 0,
+    "slaughtered_this_month_count": 0
+  }
+}

@@ -1,0 +1,70 @@
+// Command api menjalankan server HTTP AFMS.
+package main
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
+
+	"afms-api/internal/app"
+	"afms-api/internal/platform/config"
+)
+
+func main() {
+	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo})))
+
+	cfg := config.Load()
+	if len(os.Args) > 1 && os.Args[1] == "migrate" {
+		cfg.AutoMigrate = true
+	}
+	for _, w := range productionWarnings(cfg, os.Getenv) {
+		slog.Warn("konfigurasi produksi berisiko", "peringatan", w)
+	}
+	a, err := app.New(context.Background(), cfg, os.Getenv("AFMS_DEV_PASSWORD"))
+	if err != nil {
+		slog.Error("gagal menyiapkan aplikasi", "err", err)
+		os.Exit(1)
+	}
+	defer a.Close()
+	if len(os.Args) > 1 && os.Args[1] == "migrate" {
+		slog.Info("migrasi selesai")
+		return
+	}
+
+	srv := &http.Server{
+		Addr:              cfg.Addr,
+		Handler:           a.Handler(),
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      30 * time.Second,
+		IdleTimeout:       60 * time.Second,
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	// Pekerja latar belakang admintools (ekspor/job besar, pembersihan berkas kedaluwarsa).
+	stopWorker := app.StartAdminToolsWorker(ctx)
+	defer stopWorker()
+
+	go func() {
+		slog.Info("AFMS API berjalan", "addr", cfg.Addr, "env", cfg.Env,
+			"endpoint_didesain", a.Designed, "endpoint_diimplementasikan", a.Implemented)
+		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+			slog.Error("server berhenti", "err", err)
+			stop()
+		}
+	}()
+
+	<-ctx.Done()
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(shutdownCtx); err != nil {
+		slog.Error("shutdown tidak bersih", "err", err)
+	}
+}

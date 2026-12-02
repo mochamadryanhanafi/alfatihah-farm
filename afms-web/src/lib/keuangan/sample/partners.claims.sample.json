@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "sample-claim-1", "number": "KLM-2026-0003", "kind": "mortality", "status": "open", "direction": "increase",
+      "amount": 1500000, "date": "2026-11-08", "description": "Klaim satu ekor mati pada masa titip.",
+      "livestock": { "id": "01930000-0000-7000-8000-000000001001", "eartag": "DMB-0090" }, "contract": { "id": "01930000-0000-7000-8000-000000050353", "number": "KTR-2026-0007" },
+      "decided_by": null, "decided_at": null, "decision_note": null, "version": 1, "allowed_actions": ["edit", "resolve"]
+    },
+    {
+      "id": "sample-claim-2", "number": "KLM-2026-0002", "kind": "cost", "status": "approved", "direction": "decrease",
+      "amount": 600000, "date": "2026-10-20", "description": "Penggantian biaya obat yang ditanggung mitra.",
+      "livestock": null, "contract": { "id": "01930000-0000-7000-8000-000000050353", "number": "KTR-2026-0007" },
+      "decided_by": { "id": "sample-user-1", "name": "Sarah Wulandari" }, "decided_at": "2026-10-21T10:00:00+07:00", "decision_note": null, "version": 2, "allowed_actions": []
+    }
+  ],
+  "page": { "next_cursor": null, "has_more": false, "total": 2 },
+  "summary": { "open_count": 1, "open_amount": 1500000 }
+}

@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "invoice",
+    "id": "01930000-0000-7000-8000-000000007101",
+    "status": "ready",
+    "number": "INV-2026-10-0019",
+    "file_name": "Invoice-INV-2026-10-0019.pdf",
+    "page_count": 1,
+    "content_type": "application/pdf",
+    "size": 84211,
+    "url": "https://files.afms.test/signed/invoice/01930000-0000-7000-8000-000000007101.pdf?sig=dummy-signature",
+    "url_expires_at": "2026-11-25T14:35:00+07:00"
+  }
+}

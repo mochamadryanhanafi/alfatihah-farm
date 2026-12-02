@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000033103",
+      "label": "R2-A",
+      "sublabel": "Cold Storage Utama",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "zone_name": "Rak 2",
+        "stock_weight_g": 40000,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033104",
+      "label": "R2-B",
+      "sublabel": "Cold Storage Utama",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "zone_name": "Rak 2",
+        "stock_weight_g": 0,
+        "capacity_weight_g": 125000
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

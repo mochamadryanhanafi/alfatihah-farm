@@ -1,0 +1,1858 @@
+{
+ "data": [
+  {
+   "id": "01930000-0000-7000-8000-000000040501",
+   "number": "INV-2026-11-0010",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-12",
+   "due_date": "2026-11-19",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 600000,
+   "paid_amount": 600000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040502",
+   "number": "INV-2026-11-0009",
+   "status": "unpaid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-12",
+   "due_date": "2026-11-19",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 3200000,
+   "paid_amount": 0,
+   "outstanding_amount": 3200000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040503",
+   "number": "INV-2026-11-0008",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-10",
+   "due_date": "2026-11-17",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 450000,
+   "paid_amount": 450000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040504",
+   "number": "INV-2026-11-0007",
+   "status": "partially_paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-08",
+   "due_date": "2026-12-08",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 14000000,
+   "paid_amount": 8300000,
+   "outstanding_amount": 5700000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040505",
+   "number": "INV-2026-11-0006",
+   "status": "unpaid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-07",
+   "due_date": "2026-11-21",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 2800000,
+   "paid_amount": 0,
+   "outstanding_amount": 2800000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040506",
+   "number": "INV-2026-11-0005",
+   "status": "cancelled",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002004",
+    "name": "Pak Hadi Wijaya",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-05",
+   "due_date": "2026-11-05",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 2750000,
+   "paid_amount": 0,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040507",
+   "number": "INV-2026-11-0004",
+   "status": "overdue",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-04",
+   "due_date": "2026-11-10",
+   "is_overdue": true,
+   "customer_po": null,
+   "total_amount": 4200000,
+   "paid_amount": 0,
+   "outstanding_amount": 4200000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040509",
+   "number": "INV-2026-11-0002",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-04",
+   "due_date": "2026-11-18",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 12500000,
+   "paid_amount": 12500000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040508",
+   "number": "INV-2026-11-0003",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-03",
+   "due_date": "2026-11-10",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 1500000,
+   "paid_amount": 1500000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040510",
+   "number": "INV-2026-11-0001",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002003",
+    "name": "Bu Tini",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-02",
+   "due_date": "2026-11-09",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 1850000,
+   "paid_amount": 1850000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040511",
+   "number": "INV-2026-10-0027",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-31",
+   "due_date": "2026-11-14",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 6400000,
+   "paid_amount": 6400000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040512",
+   "number": "INV-2026-10-0024",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-30",
+   "due_date": "2026-11-06",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 1500000,
+   "paid_amount": 1500000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040513",
+   "number": "INV-2026-10-0022",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-29",
+   "due_date": "2026-11-05",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 1200000,
+   "paid_amount": 1200000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040514",
+   "number": "INV-2026-10-0021",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-28",
+   "due_date": "2026-11-04",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 3000000,
+   "paid_amount": 3000000,
+   "outstanding_amount": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040515",
+   "number": "INV-2026-10-0019",
+   "status": "overdue",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-23",
+   "due_date": "2026-11-06",
+   "is_overdue": true,
+   "customer_po": null,
+   "total_amount": 8600000,
+   "paid_amount": 3000000,
+   "outstanding_amount": 5600000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040516",
+   "number": "INV-2026-10-0014",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-16",
+   "due_date": "2026-10-23",
+   "is_overdue": false,
+   "customer_po": null,
+   "total_amount": 2800000,
+   "paid_amount": 2800000,
+   "outstanding_amount": 0
+  }
+ ],
+ "details": {
+  "01930000-0000-7000-8000-000000040516": {
+   "id": "01930000-0000-7000-8000-000000040516",
+   "number": "INV-2026-10-0014",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-16",
+   "due_date": "2026-10-23",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Daging Paha",
+     "subtitle": "No. 00006 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 17500,
+     "price_unit": "kg",
+     "unit_price": 160000,
+     "subtotal_amount": 2800000
+    }
+   ],
+   "subtotal_amount": 2800000,
+   "extra_costs": [],
+   "total_amount": 2800000,
+   "paid_amount": 2800000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "dua juta delapan ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041113",
+     "number": "BAYAR-2026-10-0027",
+     "payment_date": "2026-10-20",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 2800000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040616",
+      "number": "KW-2026-10-0014",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-10-17",
+   "ship_address": "Jl. Contoh No. 11, Boyolali",
+   "sale_type": "meat_cut",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040120",
+    "number": "SO-2026-10-0014",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040417",
+    "number": "NT-2026-10-0014",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040616",
+    "number": "KW-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040710",
+    "number": "SJ-2026-10-0009",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040909",
+    "number": "KIRIM-2026-10-0006",
+    "status": "completed",
+    "can_open": true
+   },
+   "issued_at": "2026-10-16T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040515": {
+   "id": "01930000-0000-7000-8000-000000040515",
+   "number": "INV-2026-10-0019",
+   "status": "overdue",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-23",
+   "due_date": "2026-11-06",
+   "term_days": 14,
+   "is_overdue": true,
+   "overdue_days": 7,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jantan Muda · DMB-0094",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 42000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2100000
+    },
+    {
+     "seq": 2,
+     "title": "Jantan Muda · DMB-0095",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 43500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2175000
+    },
+    {
+     "seq": 3,
+     "title": "Jantan Muda · DMB-0097",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 41500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2075000
+    },
+    {
+     "seq": 4,
+     "title": "Jantan Muda · DMB-0104",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 43000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2150000
+    }
+   ],
+   "subtotal_amount": 8500000,
+   "extra_costs": [
+    {
+     "kind": "shipping",
+     "amount": 100000,
+     "note": "antar ke lokasi"
+    }
+   ],
+   "total_amount": 8600000,
+   "paid_amount": 3000000,
+   "outstanding_amount": 5600000,
+   "overpaid_amount": 0,
+   "amount_in_words": "delapan juta enam ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041112",
+     "number": "BAYAR-2026-10-0031",
+     "payment_date": "2026-10-23",
+     "method": "transfer",
+     "reference_number": "TRF-231026",
+     "amount": 3000000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040615",
+      "number": "KW-2026-10-0019",
+      "status": "down_payment",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-10-24",
+   "ship_address": "Jl. Contoh No. 10, Solo",
+   "sale_type": "live_animal",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040118",
+    "number": "SO-2026-10-0019",
+    "status": "shipped",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040415",
+    "number": "NT-2026-10-0019",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040615",
+    "number": "KW-2026-10-0019",
+    "status": "down_payment",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040709",
+    "number": "SJ-2026-10-0015",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040908",
+    "number": "KIRIM-2026-10-0012",
+    "status": "received",
+    "can_open": true
+   },
+   "issued_at": "2026-10-23T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040514": {
+   "id": "01930000-0000-7000-8000-000000040514",
+   "number": "INV-2026-10-0021",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-28",
+   "due_date": "2026-11-04",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Daging Paha",
+     "subtitle": "No. 00010 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 18750,
+     "price_unit": "kg",
+     "unit_price": 160000,
+     "subtotal_amount": 3000000
+    }
+   ],
+   "subtotal_amount": 3000000,
+   "extra_costs": [],
+   "total_amount": 3000000,
+   "paid_amount": 3000000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "tiga juta rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041104",
+     "number": "BAYAR-2026-11-0007",
+     "payment_date": "2026-11-11",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 3000000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040614",
+      "number": "KW-2026-10-0021",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-10-28",
+   "ship_address": "Jl. Contoh No. 11, Boyolali",
+   "sale_type": "meat_cut",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040117",
+    "number": "SO-2026-10-0021",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040414",
+    "number": "NT-2026-10-0021",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040614",
+    "number": "KW-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040708",
+    "number": "SJ-2026-10-0017",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040907",
+    "number": "KIRIM-2026-10-0014",
+    "status": "completed",
+    "can_open": true
+   },
+   "issued_at": "2026-10-28T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040513": {
+   "id": "01930000-0000-7000-8000-000000040513",
+   "number": "INV-2026-10-0022",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-29",
+   "due_date": "2026-11-05",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Pupuk Kandang (Kohe)",
+     "subtitle": null,
+     "qty": "80",
+     "unit": "karung",
+     "weight_g": null,
+     "price_unit": "karung",
+     "unit_price": 15000,
+     "subtotal_amount": 1200000
+    }
+   ],
+   "subtotal_amount": 1200000,
+   "extra_costs": [],
+   "total_amount": 1200000,
+   "paid_amount": 1200000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "satu juta dua ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041111",
+     "number": "BAYAR-2026-10-0033",
+     "payment_date": "2026-10-29",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 1200000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040613",
+      "number": "KW-2026-10-0022",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "fertilizer",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040116",
+    "number": "SO-2026-10-0022",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040413",
+    "number": "NT-2026-10-0022",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040613",
+    "number": "KW-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-10-29T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040512": {
+   "id": "01930000-0000-7000-8000-000000040512",
+   "number": "INV-2026-10-0024",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-30",
+   "due_date": "2026-11-06",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jasa Potong Aqiqah",
+     "subtitle": null,
+     "qty": "10",
+     "unit": "ekor",
+     "weight_g": null,
+     "price_unit": "ekor",
+     "unit_price": 150000,
+     "subtotal_amount": 1500000
+    }
+   ],
+   "subtotal_amount": 1500000,
+   "extra_costs": [],
+   "total_amount": 1500000,
+   "paid_amount": 1500000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041110",
+     "number": "BAYAR-2026-10-0035",
+     "payment_date": "2026-10-30",
+     "method": "transfer",
+     "reference_number": "TRF-301026",
+     "amount": 1500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040612",
+      "number": "KW-2026-10-0024",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "aqiqah_service",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040115",
+    "number": "SO-2026-10-0024",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040412",
+    "number": "NT-2026-10-0024",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040612",
+    "number": "KW-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-10-30T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040511": {
+   "id": "01930000-0000-7000-8000-000000040511",
+   "number": "INV-2026-10-0027",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "invoice_date": "2026-10-31",
+   "due_date": "2026-11-14",
+   "term_days": 14,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Daging Paha",
+     "subtitle": "No. 00008 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 20000,
+     "price_unit": "kg",
+     "unit_price": 160000,
+     "subtotal_amount": 3200000
+    },
+    {
+     "seq": 2,
+     "title": "Daging Paha",
+     "subtitle": "No. 00009 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 20000,
+     "price_unit": "kg",
+     "unit_price": 160000,
+     "subtotal_amount": 3200000
+    }
+   ],
+   "subtotal_amount": 6400000,
+   "extra_costs": [],
+   "total_amount": 6400000,
+   "paid_amount": 6400000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "enam juta empat ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041108",
+     "number": "BAYAR-2026-11-0003",
+     "payment_date": "2026-11-05",
+     "method": "giro",
+     "reference_number": "GR-051126",
+     "amount": 6400000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040611",
+      "number": "KW-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-10-31",
+   "ship_address": "Jl. Contoh No. 14, Yogyakarta",
+   "sale_type": "meat_cut",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040114",
+    "number": "SO-2026-10-0027",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040411",
+    "number": "NT-2026-10-0027",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040611",
+    "number": "KW-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040707",
+    "number": "SJ-2026-10-0020",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040906",
+    "number": "KIRIM-2026-10-0016",
+    "status": "completed",
+    "can_open": true
+   },
+   "issued_at": "2026-10-31T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040510": {
+   "id": "01930000-0000-7000-8000-000000040510",
+   "number": "INV-2026-11-0001",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002003",
+    "name": "Bu Tini",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-02",
+   "due_date": "2026-11-09",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Betina Muda · DMB-0120",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 37000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 1850000
+    }
+   ],
+   "subtotal_amount": 1850000,
+   "extra_costs": [],
+   "total_amount": 1850000,
+   "paid_amount": 1850000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "satu juta delapan ratus lima puluh ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041106",
+     "number": "BAYAR-2026-11-0005",
+     "payment_date": "2026-11-09",
+     "method": "transfer",
+     "reference_number": "TRF-091126",
+     "amount": 1850000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040610",
+      "number": "KW-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "live_animal",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040113",
+    "number": "SO-2026-11-0001",
+    "status": "processing",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040410",
+    "number": "NT-2026-11-0001",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040610",
+    "number": "KW-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-11-02T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040509": {
+   "id": "01930000-0000-7000-8000-000000040509",
+   "number": "INV-2026-11-0002",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-04",
+   "due_date": "2026-11-18",
+   "term_days": 14,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Betina Muda · DMB-0114",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 42000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2100000
+    },
+    {
+     "seq": 2,
+     "title": "Jantan Muda · DMB-0115",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 41000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2050000
+    },
+    {
+     "seq": 3,
+     "title": "Jantan Muda · DMB-0116",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 42500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2125000
+    },
+    {
+     "seq": 4,
+     "title": "Betina Muda · DMB-0117",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 40500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2025000
+    },
+    {
+     "seq": 5,
+     "title": "Jantan Muda · DMB-0118",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 43000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2150000
+    },
+    {
+     "seq": 6,
+     "title": "Jantan Muda · DMB-0119",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 41000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2050000
+    }
+   ],
+   "subtotal_amount": 12500000,
+   "extra_costs": [],
+   "total_amount": 12500000,
+   "paid_amount": 12500000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "dua belas juta lima ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041103",
+     "number": "BAYAR-2026-11-0008",
+     "payment_date": "2026-11-12",
+     "method": "transfer",
+     "reference_number": "TRF-121126",
+     "amount": 12500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040609",
+      "number": "KW-2026-11-0002",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-11-05",
+   "ship_address": "Jl. Contoh No. 16, Boyolali",
+   "sale_type": "live_animal",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040112",
+    "number": "SO-2026-11-0002",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040409",
+    "number": "NT-2026-11-0002",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040609",
+    "number": "KW-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040705",
+    "number": "SJ-2026-11-0002",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040905",
+    "number": "KIRIM-2026-11-0004",
+    "status": "received",
+    "can_open": true
+   },
+   "issued_at": "2026-11-04T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040508": {
+   "id": "01930000-0000-7000-8000-000000040508",
+   "number": "INV-2026-11-0003",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-03",
+   "due_date": "2026-11-10",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Pupuk Kandang (Kohe)",
+     "subtitle": null,
+     "qty": "100",
+     "unit": "karung",
+     "weight_g": null,
+     "price_unit": "karung",
+     "unit_price": 15000,
+     "subtotal_amount": 1500000
+    }
+   ],
+   "subtotal_amount": 1500000,
+   "extra_costs": [],
+   "total_amount": 1500000,
+   "paid_amount": 1500000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041109",
+     "number": "BAYAR-2026-11-0001",
+     "payment_date": "2026-11-03",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 1500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040608",
+      "number": "KW-2026-11-0003",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "fertilizer",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040111",
+    "number": "SO-2026-11-0003",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040408",
+    "number": "NT-2026-11-0003",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040608",
+    "number": "KW-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-11-03T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040507": {
+   "id": "01930000-0000-7000-8000-000000040507",
+   "number": "INV-2026-11-0004",
+   "status": "overdue",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-04",
+   "due_date": "2026-11-10",
+   "term_days": 6,
+   "is_overdue": true,
+   "overdue_days": 3,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jantan Muda · DMB-0091",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 42000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2100000
+    },
+    {
+     "seq": 2,
+     "title": "Betina Muda · DMB-0093",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 42000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2100000
+    }
+   ],
+   "subtotal_amount": 4200000,
+   "extra_costs": [],
+   "total_amount": 4200000,
+   "paid_amount": 0,
+   "outstanding_amount": 4200000,
+   "overpaid_amount": 0,
+   "amount_in_words": "empat juta dua ratus ribu rupiah",
+   "payments": [],
+   "ship_date": "2026-11-05",
+   "ship_address": "Jl. Contoh No. 11, Boyolali",
+   "sale_type": "live_animal",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040110",
+    "number": "SO-2026-11-0004",
+    "status": "shipped",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040407",
+    "number": "NT-2026-11-0004",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040607",
+    "number": "KW-2026-11-0004",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040704",
+    "number": "SJ-2026-11-0003",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040904",
+    "number": "KIRIM-2026-11-0005",
+    "status": "completed",
+    "can_open": true
+   },
+   "issued_at": "2026-11-04T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040506": {
+   "id": "01930000-0000-7000-8000-000000040506",
+   "number": "INV-2026-11-0005",
+   "status": "cancelled",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002004",
+    "name": "Pak Hadi Wijaya",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-05",
+   "due_date": "2026-11-05",
+   "term_days": 0,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Daging Sandung",
+     "subtitle": "No. 00024 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 22000,
+     "price_unit": "kg",
+     "unit_price": 125000,
+     "subtotal_amount": 2750000
+    }
+   ],
+   "subtotal_amount": 2750000,
+   "extra_costs": [],
+   "total_amount": 2750000,
+   "paid_amount": 0,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "dua juta tujuh ratus lima puluh ribu rupiah",
+   "payments": [],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "meat_cut",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040109",
+    "number": "SO-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040406",
+    "number": "NT-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040606",
+    "number": "KW-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-11-05T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": {
+    "by": {
+     "id": "01930000-0000-7000-8000-000000000013",
+     "name": "Sarah Wulandari"
+    },
+    "at": "2026-11-06T15:10:00+07:00",
+    "reason": "Order dibatalkan oleh customer sebelum pengiriman"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040505": {
+   "id": "01930000-0000-7000-8000-000000040505",
+   "number": "INV-2026-11-0006",
+   "status": "unpaid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-07",
+   "due_date": "2026-11-21",
+   "term_days": 14,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "KARKAS-2026-11-0009",
+     "subtitle": "Karkas · DMB-0092",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 20000,
+     "price_unit": "kg",
+     "unit_price": 140000,
+     "subtotal_amount": 2800000
+    }
+   ],
+   "subtotal_amount": 2800000,
+   "extra_costs": [],
+   "total_amount": 2800000,
+   "paid_amount": 0,
+   "outstanding_amount": 2800000,
+   "overpaid_amount": 0,
+   "amount_in_words": "dua juta delapan ratus ribu rupiah",
+   "payments": [],
+   "ship_date": "2026-11-08",
+   "ship_address": "Jl. Contoh No. 14, Yogyakarta",
+   "sale_type": "carcass",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040108",
+    "number": "SO-2026-11-0006",
+    "status": "shipped",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040405",
+    "number": "NT-2026-11-0006",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040605",
+    "number": "KW-2026-11-0006",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040703",
+    "number": "SJ-2026-11-0004",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040903",
+    "number": "KIRIM-2026-11-0009",
+    "status": "received",
+    "can_open": true
+   },
+   "issued_at": "2026-11-07T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040504": {
+   "id": "01930000-0000-7000-8000-000000040504",
+   "number": "INV-2026-11-0007",
+   "status": "partially_paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-08",
+   "due_date": "2026-12-08",
+   "term_days": 30,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jantan Muda · DMB-0101",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 41000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2050000
+    },
+    {
+     "seq": 2,
+     "title": "Jantan Muda · DMB-0103",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 39500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 1975000
+    },
+    {
+     "seq": 3,
+     "title": "Betina Muda · DMB-0105",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 40000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2000000
+    },
+    {
+     "seq": 4,
+     "title": "Jantan Muda · DMB-0107",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 40500,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2025000
+    },
+    {
+     "seq": 5,
+     "title": "Jantan Muda · DMB-0109",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 39000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 1950000
+    },
+    {
+     "seq": 6,
+     "title": "Betina Muda · DMB-0111",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 40000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2000000
+    },
+    {
+     "seq": 7,
+     "title": "Jantan Muda · DMB-0113",
+     "subtitle": null,
+     "qty": "1",
+     "unit": "ekor",
+     "weight_g": 40000,
+     "price_unit": "kg",
+     "unit_price": 50000,
+     "subtotal_amount": 2000000
+    }
+   ],
+   "subtotal_amount": 14000000,
+   "extra_costs": [],
+   "total_amount": 14000000,
+   "paid_amount": 8300000,
+   "outstanding_amount": 5700000,
+   "overpaid_amount": 0,
+   "amount_in_words": "empat belas juta rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041105",
+     "number": "BAYAR-2026-11-0006",
+     "payment_date": "2026-11-10",
+     "method": "transfer",
+     "reference_number": "TRF-101126",
+     "amount": 8300000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040604",
+      "number": "KW-2026-11-0007",
+      "status": "down_payment",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": "2026-11-09",
+   "ship_address": "Jl. Contoh No. 12, Semarang",
+   "sale_type": "live_animal",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040107",
+    "number": "SO-2026-11-0007",
+    "status": "shipped",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040404",
+    "number": "NT-2026-11-0007",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040604",
+    "number": "KW-2026-11-0007",
+    "status": "down_payment",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040702",
+    "number": "SJ-2026-11-0005",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040902",
+    "number": "KIRIM-2026-11-0010",
+    "status": "in_transit",
+    "can_open": true
+   },
+   "issued_at": "2026-11-08T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040503": {
+   "id": "01930000-0000-7000-8000-000000040503",
+   "number": "INV-2026-11-0008",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-10",
+   "due_date": "2026-11-17",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jasa Potong Aqiqah",
+     "subtitle": null,
+     "qty": "3",
+     "unit": "ekor",
+     "weight_g": null,
+     "price_unit": "ekor",
+     "unit_price": 150000,
+     "subtotal_amount": 450000
+    }
+   ],
+   "subtotal_amount": 450000,
+   "extra_costs": [],
+   "total_amount": 450000,
+   "paid_amount": 450000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "empat ratus lima puluh ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041102",
+     "number": "BAYAR-2026-11-0010",
+     "payment_date": "2026-11-10",
+     "method": "transfer",
+     "reference_number": "TRF-101126",
+     "amount": 450000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "aqiqah_service",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040106",
+    "number": "SO-2026-11-0008",
+    "status": "completed",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040403",
+    "number": "NT-2026-11-0008",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040603",
+    "number": "KW-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-11-10T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040502": {
+   "id": "01930000-0000-7000-8000-000000040502",
+   "number": "INV-2026-11-0009",
+   "status": "unpaid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-12",
+   "due_date": "2026-11-19",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Daging Paha",
+     "subtitle": "No. 00012 · Cold Storage Utama",
+     "qty": "1",
+     "unit": "pcs",
+     "weight_g": 20000,
+     "price_unit": "kg",
+     "unit_price": 160000,
+     "subtotal_amount": 3200000
+    }
+   ],
+   "subtotal_amount": 3200000,
+   "extra_costs": [],
+   "total_amount": 3200000,
+   "paid_amount": 0,
+   "outstanding_amount": 3200000,
+   "overpaid_amount": 0,
+   "amount_in_words": "tiga juta dua ratus ribu rupiah",
+   "payments": [],
+   "ship_date": "2026-11-13",
+   "ship_address": "Jl. Contoh No. 11, Boyolali",
+   "sale_type": "meat_cut",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040105",
+    "number": "SO-2026-11-0009",
+    "status": "processing",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040402",
+    "number": "NT-2026-11-0009",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040602",
+    "number": "KW-2026-11-0009",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "delivery_note": {
+    "id": "01930000-0000-7000-8000-000000040701",
+    "number": "SJ-2026-11-0006",
+    "status": "issued",
+    "can_open": true
+   },
+   "shipment": {
+    "id": "01930000-0000-7000-8000-000000040901",
+    "number": null,
+    "status": "not_departed",
+    "can_open": true
+   },
+   "issued_at": "2026-11-12T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040501": {
+   "id": "01930000-0000-7000-8000-000000040501",
+   "number": "INV-2026-11-0010",
+   "status": "paid",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "invoice_date": "2026-11-12",
+   "due_date": "2026-11-19",
+   "term_days": 7,
+   "is_overdue": false,
+   "overdue_days": 0,
+   "items": [
+    {
+     "seq": 1,
+     "title": "Jasa Potong Aqiqah",
+     "subtitle": null,
+     "qty": "4",
+     "unit": "ekor",
+     "weight_g": null,
+     "price_unit": "ekor",
+     "unit_price": 150000,
+     "subtotal_amount": 600000
+    }
+   ],
+   "subtotal_amount": 600000,
+   "extra_costs": [],
+   "total_amount": 600000,
+   "paid_amount": 600000,
+   "outstanding_amount": 0,
+   "overpaid_amount": 0,
+   "amount_in_words": "enam ratus ribu rupiah",
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041101",
+     "number": "BAYAR-2026-11-0011",
+     "payment_date": "2026-11-12",
+     "method": "qris",
+     "reference_number": "QR-121126",
+     "amount": 600000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040601",
+      "number": "KW-2026-11-0010",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "ship_date": null,
+   "ship_address": null,
+   "sale_type": "aqiqah_service",
+   "customer_po": null,
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040104",
+    "number": "SO-2026-11-0010",
+    "status": "processing",
+    "can_open": true
+   },
+   "weigh_note": {
+    "id": "01930000-0000-7000-8000-000000040401",
+    "number": "NT-2026-11-0010",
+    "status": "completed",
+    "can_open": true
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040601",
+    "number": "KW-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "delivery_note": null,
+   "shipment": null,
+   "issued_at": "2026-11-12T10:15:00+07:00",
+   "created_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "cancellation": null,
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "label": "INV-2026-11-0004",
+      "sublabel": "RM Sate Barokah",
+      "disabled": false,
+      "customer_name": "RM Sate Barokah",
+      "due_date": "2026-11-10",
+      "is_overdue": true,
+      "status": "overdue",
+      "total_amount": 4200000,
+      "paid_amount": 0,
+      "outstanding_amount": 4200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040502",
+      "label": "INV-2026-11-0009",
+      "sublabel": "RM Sate Barokah",
+      "disabled": false,
+      "customer_name": "RM Sate Barokah",
+      "due_date": "2026-11-19",
+      "is_overdue": false,
+      "status": "unpaid",
+      "total_amount": 3200000,
+      "paid_amount": 0,
+      "outstanding_amount": 3200000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

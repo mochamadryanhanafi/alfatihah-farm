@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Produk Daging Potong AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Produk Daging Potong</h1>
+</div>
+<div style="position: relative; margin: 0 16px 8px 10px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari produk atau nomor stok" placeholder="Cari produk atau nomor stok…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div role="group" aria-label="Kondisi stok" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ kondisiChip }}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="Ringkasan sesuai saringan" style="display: {{dIsi}}; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Stok produk</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nStok}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jumlah total</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nJumlah}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total berat</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">{{nBerat}} kg</span></div>
+</section>
+
+<section aria-label="Umur stok" style="display: {{dUmur}}; box-sizing: border-box; padding: 10px 6px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; flex-direction: column; gap: 6px">
+<span style="padding: 0 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: #4B5563">Umur stok</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{ umur }}" as="u" hint-placeholder-count="4">
+<div style="padding: 0 4px; display: flex; flex-direction: column; align-items: center; text-align: center; border-right: {{ u.garis }}"><span style="font-size: 11px; line-height: 14px; color: #4B5563">{{ u.label }}</span><span style="font-size: 14px; line-height: 20px; font-weight: 700; color: {{ u.warna }}; font-variant-numeric: tabular-nums; white-space: nowrap">{{ u.berat }}</span><span style="font-size: 11px; line-height: 14px; color: #6B7280; font-variant-numeric: tabular-nums">{{ u.stok }}</span></div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: {{dUrutan}}; flex-direction: column; gap: 6px">
+<span id="urutan-label" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Urutan pengambilan</span>
+<div role="radiogroup" aria-labelledby="urutan-label" style="display: flex; padding: 3px; border-radius: 12px; background: #EEF0F3">
+<sc-for list="{{ urutanPilihan }}" as="o" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ o.pilih }}" onClick="{{ o.ganti }}" style="flex: 1 1 0; height: 38px; padding: 0 4px; border: 0; border-radius: 10px; background: {{ o.latar }}; color: {{ o.warna }}; font: {{ o.tebal }} 14px/20px Inter, system-ui, sans-serif; box-shadow: {{ o.bayang }}; cursor: pointer">{{ o.nama }}</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ketUrutan}}</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ stok }}" as="s" hint-placeholder-count="6">
+<button type="button" style="display: flex; flex-direction: column; gap: 4px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="min-width: 0; font-size: 16px; line-height: 22px; font-weight: 700">{{ s.produk }}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ s.bStatus }}; color: {{ s.wStatus }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ s.wStatus }}"></span>{{ s.status }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ s.nomor }} · <span style="color: {{ s.wLokasi }}; font-weight: {{ s.tLokasi }}">{{ s.lokasi }}</span></span>
+<span style="margin-top: 2px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-variant-numeric: tabular-nums"><span style="font-size: 18px; line-height: 24px; font-weight: 700">{{ s.berat }}</span> <span style="font-size: 13px; line-height: 18px; color: #4B5563">kg · {{ s.jumlah }}</span></span><span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">umur {{ s.umur }} hari</span></span>
+<span style="font-size: 13px; line-height: 18px; color: {{ s.wExp }}; font-weight: {{ s.tExp }}; font-variant-numeric: tabular-nums">{{ s.exp }}</span>
+</button>
+</sc-for>
+</div>
+
+<p style="display: {{dHitung}}; margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{hitung}}</p>
+
+<div style="display: {{dNihil}}; margin-top: 24px; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<p style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">{{nihilJudul}}</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">{{nihilKet}}</p>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="display: {{dFab}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Penerimaan Manual
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kondisi":{"editor":"enum","default":"ada","options":["ada","hampir","kedaluwarsa","habis","semua"]},"peran":{"editor":"enum","default":"cold-storage","options":["cold-storage","farm-manager","super-admin"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"tinggi":{"editor":null,"default":1940},"$preview":{"width":390,"height":1940}}'>
+class Component extends DCLogic {
+  state = { kondisi: null, urutan: null, q: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const kondisi = s.kondisi ?? this.props.kondisi ?? 'ada';
+    const urutan = s.urutan ?? 'fefo';
+    const q = s.q ?? '';
+    const kelola = (this.props.peran ?? 'cold-storage') !== 'farm-manager';
+    const kosong = (this.props.keadaan ?? 'normal') === 'kosong';
+    const WARNA = {
+      tersedia: ['Tersedia', '#ECFDF5', '#047857'],
+      dipesan: ['Dipesan', '#F0F9FF', '#0369A1'],
+      hampir: ['Hampir Kedaluwarsa', '#FFFBEB', '#B45309'],
+      kedaluwarsa: ['Kedaluwarsa', '#FEF2F2', '#B91C1C'],
+      habis: ['Habis', '#F3F4F6', '#374151']
+    };
+    const DATA = kosong ? [] : [
+      [21, 'Karkas Domba', 'Chiller 1 · R1-A', '1', 21.9, 20261109, 20261114, 'Kedaluwarsa 14 Nov 2026 · 1 hari lagi', 4, 'hampir'],
+      [22, 'Karkas Domba', 'Chiller 1 · R1-A', '1', 20.8, 20261109, 20261114, 'Kedaluwarsa 14 Nov 2026 · 1 hari lagi', 4, 'hampir'],
+      [23, 'Jeroan', 'Chiller 1 · R1-A', '1', 22.5, 20261109, 20261123, 'Kedaluwarsa 23 Nov 2026 · 10 hari lagi', 4, 'tersedia'],
+      [20, 'Jeroan', 'Chiller 1 · R1-B', '1', 18.0, 20261111, 20261125, 'Kedaluwarsa 25 Nov 2026 · 12 hari lagi', 2, 'tersedia'],
+      [18, 'Kepala Domba', 'Chiller 1 · R1-B', '6 pcs', 13.0, 20261109, 20261209, 'Kedaluwarsa 9 Des 2026 · 26 hari lagi', 4, 'tersedia'],
+      [19, 'Kaki Domba', 'Chiller 1 · R1-B', '6 set', 12.4, 20261109, 20261209, 'Kedaluwarsa 9 Des 2026 · 26 hari lagi', 4, 'tersedia'],
+      [24, 'Kulit', '', '6 pcs', 9.0, 20261111, 20261211, 'Kedaluwarsa 11 Des 2026 · 28 hari lagi', 2, 'tersedia'],
+      [12, 'Daging Domba Potong', 'Freezer 1 · F1-A', '1', 48.0, 20261022, 20270120, 'Kedaluwarsa 20 Jan 2027 · 68 hari lagi', 22, 'tersedia'],
+      [16, 'Daging Domba Potong', 'Chiller 1 · R2-A', '1', 40.0, 20261109, 20270207, 'Kedaluwarsa 7 Feb 2027 · 86 hari lagi', 4, 'dipesan'],
+      [9, 'Karkas Domba', 'Chiller 1 · R1-A', '0', 0, 20261025, 20261030, 'Stok habis · kedaluwarsa 30 Okt 2026', 19, 'habis']
+    ];
+    const cocok = (r) => {
+      if (kondisi === 'ada') { return r[4] > 0; }
+      if (kondisi === 'hampir') { return r[9] === 'hampir'; }
+      if (kondisi === 'kedaluwarsa') { return r[9] === 'kedaluwarsa'; }
+      if (kondisi === 'habis') { return r[9] === 'habis'; }
+      return true;
+    };
+    const nomor = (id) => 'No. ' + ('0000' + id).slice(-5);
+    const kata = q.trim().toLowerCase();
+    const tampil = DATA.filter(cocok).filter((r) => kata === '' || r[1].toLowerCase().indexOf(kata) !== -1 || nomor(r[0]).toLowerCase().indexOf(kata) !== -1 || ('' + r[0]).indexOf(kata) !== -1);
+    const urut = tampil.slice().sort((a, b) => (urutan === 'fefo' ? a[6] - b[6] || a[5] - b[5] || a[0] - b[0] : (urutan === 'fifo' ? a[5] - b[5] || a[0] - b[0] : b[0] - a[0])));
+    const stok = urut.map((r) => {
+      const w = WARNA[r[9]];
+      return {
+        produk: r[1], nomor: nomor(r[0]),
+        lokasi: r[2] || 'Belum ditempatkan', wLokasi: r[2] ? '#4B5563' : '#B45309', tLokasi: r[2] ? 400 : 600,
+        berat: r[4].toFixed(1).replace('.', ','), jumlah: 'jumlah ' + r[3], umur: r[8],
+        exp: r[7], wExp: r[9] === 'hampir' ? '#B45309' : (r[9] === 'kedaluwarsa' ? '#B91C1C' : '#4B5563'), tExp: r[9] === 'hampir' || r[9] === 'kedaluwarsa' ? 600 : 400,
+        status: w[0], bStatus: w[1], wStatus: w[2]
+      };
+    });
+    const RINGKAS = { ada: [15, 67, '321,4'], hampir: [2, 2, '42,7'], kedaluwarsa: [0, 0, '0'], habis: [1, 0, '0'], semua: [16, 67, '321,4'] };
+    const ringkas = kosong ? [0, 0, '0'] : RINGKAS[kondisi];
+    const kondisiChip = [['ada', 'Ada stok'], ['hampir', 'Hampir kedaluwarsa'], ['kedaluwarsa', 'Kedaluwarsa'], ['habis', 'Habis'], ['semua', 'Semua']].map((c) => {
+      const a = kondisi === c[0];
+      return { nama: c[1], pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ kondisi: c[0] }) };
+    });
+    const urutanPilihan = [['fefo', 'FEFO'], ['fifo', 'FIFO'], ['baru', 'Terbaru']].map((o) => {
+      const a = urutan === o[0];
+      return { nama: o[1], pilih: a, latar: a ? '#FFFFFF' : 'transparent', warna: a ? '#99394E' : '#4B5563', tebal: a ? 600 : 500, bayang: a ? '0 1px 2px rgba(31, 41, 55, 0.16)' : 'none', ganti: () => this.setState({ urutan: o[0] }) };
+    });
+    const umur = [['0–7 hari', '157,6 kg', '8 stok', '#1F2937'], ['8–30 hari', '115,8 kg', '5 stok', '#1F2937'], ['31–90 hari', '48,0 kg', '2 stok', '#B45309'], ['> 90 hari', '0 kg', '0 stok', '#1F2937']].map((u, i) => ({ label: u[0], berat: u[1], stok: u[2], warna: u[3], garis: i < 3 ? '1px solid #EEF0F3' : '0' }));
+    const adaIsi = stok.length > 0;
+    return {
+      q: q,
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      kondisiChip: kondisiChip,
+      nStok: ringkas[0], nJumlah: ringkas[1], nBerat: ringkas[2],
+      dIsi: kosong ? 'none' : 'grid',
+      dUmur: !kosong && (kondisi === 'ada' || kondisi === 'semua') ? 'flex' : 'none',
+      umur: umur,
+      dUrutan: adaIsi ? 'flex' : 'none',
+      urutanPilihan: urutanPilihan,
+      ketUrutan: urutan === 'fefo' ? 'First Expired First Out: keluarkan yang kedaluwarsanya paling dekat lebih dulu.' : (urutan === 'fifo' ? 'First In First Out: keluarkan yang diterima paling lama lebih dulu.' : 'Stok yang paling baru dicatat tampil di atas.'),
+      stok: stok,
+      dHitung: adaIsi ? 'block' : 'none',
+      hitung: 'Menampilkan ' + stok.length + ' dari ' + ringkas[0] + ' stok produk',
+      dNihil: adaIsi ? 'none' : 'flex',
+      nihilJudul: kosong ? 'Belum ada stok produk' : (kondisi === 'kedaluwarsa' && kata === '' ? 'Tidak ada stok kedaluwarsa' : 'Tidak ada stok yang cocok'),
+      nihilKet: kosong ? 'Stok muncul setelah karkas diterima ke cold storage atau lewat Penerimaan Manual.' : (kondisi === 'kedaluwarsa' && kata === '' ? 'Semua stok produk masih dalam masa simpan.' : 'Ubah kata pencarian atau pilih kondisi stok lain.'),
+      dFab: kelola ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 1940) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

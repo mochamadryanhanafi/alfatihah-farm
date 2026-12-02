@@ -1,0 +1,34 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "pen_id",
+        "code": "required",
+        "message": "Kandang tujuan wajib dipilih."
+      },
+      {
+        "field": "block_id",
+        "code": "required",
+        "message": "Blok tujuan wajib dipilih."
+      },
+      {
+        "field": "shift",
+        "code": "required",
+        "message": "Shift tujuan wajib dipilih."
+      },
+      {
+        "field": "effective_date",
+        "code": "required",
+        "message": "Tanggal efektif wajib diisi."
+      },
+      {
+        "field": "reason",
+        "code": "required",
+        "message": "Alasan wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059059"
+  }
+}

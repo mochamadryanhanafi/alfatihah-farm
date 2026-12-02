@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "company": {
+    "name": "Alfatihah Farm Boyolali",
+    "tagline": "Peternakan domba amanah",
+    "address": "Jl. Contoh No. 1, Boyolali, Jawa Tengah",
+    "phone": "+62 271 000 000",
+    "email": "admin@contoh.test",
+    "payment_info": "Bank Contoh 000-000-0000 a.n. Alfatihah Farm",
+    "logo": null
+  },
+  "operations": {
+    "animal_id_prefix": "AFB",
+    "weight_change_threshold_percent": 30,
+    "max_weight_g": 250000,
+    "pen_utilization_warning_percent": 90,
+    "default_block_capacity": 30,
+    "enforce_block_capacity": true,
+    "near_expiry_days": 7
+  },
+  "updated_at": "2026-11-20T09:00:00+07:00"
+}

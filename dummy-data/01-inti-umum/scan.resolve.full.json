@@ -1,0 +1,28 @@
+{
+  "data": {
+    "allowed_actions": [
+      "view_block"
+    ],
+    "id": "01930000-0000-7000-8000-000000000221",
+    "code": "K3-A1",
+    "name": "A1",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3"
+    },
+    "capacity": 8,
+    "occupied_count": 8,
+    "remaining_count": 0,
+    "is_full": true,
+    "total_weight_g": 246400,
+    "weighed_count": 7,
+    "avg_weight_g": 35200,
+    "max_weight_g": 41500,
+    "min_weight_g": 24900,
+    "last_weighed_on": "2026-11-22",
+    "male_count": 5,
+    "female_count": 3,
+    "sick_count": 0,
+    "quarantined_count": 0
+  }
+}

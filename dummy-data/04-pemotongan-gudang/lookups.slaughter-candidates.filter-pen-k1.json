@@ -1,0 +1,78 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000001037",
+      "label": "DMB-0142",
+      "sublabel": "Betina · Garut · Kandang 1 · A1",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 30000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000201"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001038",
+      "label": "DMB-0167",
+      "sublabel": "Jantan · Merino · Kandang 1 · A2",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 35000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000202"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001015",
+      "label": "DMB-0104",
+      "sublabel": "Jantan · Texel · Kandang 1 · B1",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 30000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000203"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001039",
+      "label": "DMB-0168",
+      "sublabel": "Jantan · Texel · Kandang 1 · B1",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 40000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000203"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001016",
+      "label": "DMB-0105",
+      "sublabel": "Betina · Garut · Kandang 1 · B2",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 35000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000204"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001040",
+      "label": "DMB-0169",
+      "sublabel": "Betina · Garut · Kandang 1 · B2",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 45000,
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "block_id": "01930000-0000-7000-8000-000000000204"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 6
+  },
+  "summary": {
+    "available_total": 21
+  }
+}

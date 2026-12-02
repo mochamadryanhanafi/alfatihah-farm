@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000007203",
+      "type": "weight_anomaly",
+      "severity": "warning",
+      "title": "Bobot tidak wajar: DMB-0142",
+      "message": "Bobot berubah dari 38,5 kg menjadi 30,0 kg. Mohon verifikasi.",
+      "is_read": false,
+      "created_at": "2026-11-25T10:25:00+07:00",
+      "target": {
+        "screen": "AFMS-102",
+        "id": "01930000-0000-7000-8000-000000001037",
+        "params": {
+          "tab": "weight"
+        }
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007204",
+      "type": "livestock_sick",
+      "severity": "warning",
+      "title": "Ternak sakit: DMB-0167",
+      "message": "Gejala: nafsu makan turun.",
+      "is_read": false,
+      "created_at": "2026-11-25T09:12:00+07:00",
+      "target": {
+        "screen": "AFMS-111",
+        "id": "01930000-0000-7000-8000-000000007601",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007205",
+      "type": "feed_stock_low",
+      "severity": "warning",
+      "title": "Stok pakan menipis: CF",
+      "message": "Stok 300 kg di bawah minimum 500 kg.",
+      "is_read": false,
+      "created_at": "2026-11-25T06:00:00+07:00",
+      "target": {
+        "screen": "AFMS-302",
+        "id": "01930000-0000-7000-8000-000000007411",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007206",
+      "type": "handover_variance",
+      "severity": "warning",
+      "title": "Variance Serah Terima Shift: Kandang 2",
+      "message": "Expected vs actual berbeda 1 ekor.",
+      "is_read": true,
+      "created_at": "2026-11-24T14:05:00+07:00",
+      "target": {
+        "screen": "AFMS-209",
+        "id": "01930000-0000-7000-8000-000000007401",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007207",
+      "type": "livestock_death",
+      "severity": "important",
+      "title": "Kematian ternak: DMB-0075",
+      "message": "Penyebab: kembung.",
+      "is_read": true,
+      "created_at": "2026-11-23T10:00:00+07:00",
+      "target": {
+        "screen": "AFMS-119",
+        "id": "01930000-0000-7000-8000-000000007611",
+        "params": {}
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  },
+  "summary": {
+    "unread_count": 3
+  }
+}

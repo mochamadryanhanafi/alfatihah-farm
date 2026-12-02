@@ -1,0 +1,31 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000006001",
+    "code": "CS-1",
+    "name": "Cold Storage Utama",
+    "type": "cold_storage",
+    "location_count": 4,
+    "capacity_weight_g": 500000,
+    "stock_weight_g": 144700,
+    "utilization_percent": 28.9,
+    "stock_count": 7,
+    "near_expiry_count": 2,
+    "expired_count": 1,
+    "zones": [
+      {
+        "name": "Rak 2",
+        "location_count": 1,
+        "stock_weight_g": 0,
+        "locations": [
+          {
+            "id": "01930000-0000-7000-8000-000000033104",
+            "code": "R2-B",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 0,
+            "stocks": []
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000004001",
+    "name": "Pak Yusuf",
+    "status": "active",
+    "scheme": "custody",
+    "pic_name": "Yusuf",
+    "active_livestock_count": 10,
+    "pen_names": [
+      "Kandang 2"
+    ],
+    "liability_amount": 18750000,
+    "position": {
+      "in_stock_count": 10,
+      "dead_count": 1,
+      "total_weight_g": 367000,
+      "liability_amount": 18750000
+    },
+    "allowed_actions": [
+      "view_ledger"
+    ]
+  }
+}

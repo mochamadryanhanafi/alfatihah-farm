@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "balance_amount": 0,
+    "entry_count": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010604",
+    "number": "KELUAR-2026-11-0002",
+    "category": "slaughtered",
+    "date": "2026-11-03",
+    "exit_weight_g": 43800,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010218",
+      "eartag": "DMB-0160",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "slaughtered",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000213",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "origin_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000102",
+      "pen_name": "Kandang 2",
+      "block_id": "01930000-0000-7000-8000-000000000213",
+      "block_code": "B1",
+      "is_quarantine_block": false
+    },
+    "source": {
+      "type": "slaughter",
+      "id": "01930000-0000-7000-8000-000000011011",
+      "number": "POTONG-2026-11-0001",
+      "customer_name": null,
+      "can_open": true
+    },
+    "last_weight_g": 43500,
+    "customer": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000014",
+      "name": "Yusuf Maulana"
+    },
+    "cause": null,
+    "destination": null,
+    "notes": null,
+    "recorded_at": "2026-11-03T11:05:00+07:00",
+    "allowed_actions": []
+  }
+}

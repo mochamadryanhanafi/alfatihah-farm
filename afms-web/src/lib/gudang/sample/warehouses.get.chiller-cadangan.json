@@ -1,0 +1,58 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000006002",
+    "code": "CS-2",
+    "name": "Chiller Cadangan",
+    "type": "chiller",
+    "location_count": 2,
+    "capacity_weight_g": 200000,
+    "stock_weight_g": 28300,
+    "utilization_percent": 14.2,
+    "stock_count": 2,
+    "near_expiry_count": 0,
+    "expired_count": 1,
+    "zones": [
+      {
+        "name": "Rak 1",
+        "location_count": 2,
+        "stock_weight_g": 28300,
+        "locations": [
+          {
+            "id": "01930000-0000-7000-8000-000000033111",
+            "code": "C1-A",
+            "capacity_weight_g": 100000,
+            "stock_weight_g": 19700,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030012",
+                "number": "00010",
+                "product_name": "Karkas Domba",
+                "weight_g": 19700,
+                "expires_on": "2026-11-07",
+                "days_to_expiry": -6,
+                "status": "expired"
+              }
+            ]
+          },
+          {
+            "id": "01930000-0000-7000-8000-000000033112",
+            "code": "C1-B",
+            "capacity_weight_g": 100000,
+            "stock_weight_g": 8600,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030013",
+                "number": "00026",
+                "product_name": "Kepala Domba",
+                "weight_g": 8600,
+                "expires_on": "2026-12-12",
+                "days_to_expiry": 29,
+                "status": "available"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

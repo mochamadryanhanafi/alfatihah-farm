@@ -1,0 +1,20 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "scope": "team",
+    "month": "2026-09",
+    "available_months": [
+      "2026-10",
+      "2026-11"
+    ],
+    "total_task_count": 0,
+    "completion_percent": 0,
+    "on_time_percent": 0,
+    "average_score": 0
+  }
+}

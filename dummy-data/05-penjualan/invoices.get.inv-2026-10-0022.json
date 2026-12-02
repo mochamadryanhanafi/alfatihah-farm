@@ -1,0 +1,87 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040513",
+    "number": "INV-2026-10-0022",
+    "status": "paid",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040004",
+      "name": "Toko Pupuk Subur",
+      "can_open": true
+    },
+    "invoice_date": "2026-10-29",
+    "due_date": "2026-11-05",
+    "term_days": 7,
+    "is_overdue": false,
+    "overdue_days": 0,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Pupuk Kandang (Kohe)",
+        "subtitle": null,
+        "qty": "80",
+        "unit": "karung",
+        "weight_g": null,
+        "price_unit": "karung",
+        "unit_price": 15000,
+        "subtotal_amount": 1200000
+      }
+    ],
+    "subtotal_amount": 1200000,
+    "extra_costs": [],
+    "total_amount": 1200000,
+    "paid_amount": 1200000,
+    "outstanding_amount": 0,
+    "overpaid_amount": 0,
+    "amount_in_words": "satu juta dua ratus ribu rupiah",
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041111",
+        "number": "BAYAR-2026-10-0033",
+        "payment_date": "2026-10-29",
+        "method": "cash",
+        "reference_number": null,
+        "amount": 1200000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040613",
+          "number": "KW-2026-10-0022",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "ship_date": null,
+    "ship_address": null,
+    "sale_type": "fertilizer",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040116",
+      "number": "SO-2026-10-0022",
+      "status": "completed",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040413",
+      "number": "NT-2026-10-0022",
+      "status": "completed",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040613",
+      "number": "KW-2026-10-0022",
+      "status": "paid",
+      "can_open": true
+    },
+    "delivery_note": null,
+    "shipment": null,
+    "issued_at": "2026-10-29T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

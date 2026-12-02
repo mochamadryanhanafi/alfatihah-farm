@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "bad_request",
+    "message": "Permintaan tidak valid: field \"email\" tidak dikenal.",
+    "request_id": "01930000-0000-7000-8000-000000007912"
+  }
+}

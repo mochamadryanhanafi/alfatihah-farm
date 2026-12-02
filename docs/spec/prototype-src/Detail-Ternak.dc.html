@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Ternak AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 10px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Detail Ternak</h1>
+<button type="button" onClick="{{ bukaMenu }}" aria-label="Tindakan lain" style="display: {{dTitikTiga}}; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<div role="status" style="display: {{dKeluar}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FECACA; border-radius: 14px; background: #FEF2F2; color: #B91C1C; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; line-height: 20px; font-weight: 600">Sudah keluar: Mati</strong><span style="color: #7F1D1D">10 Nov 2026 · Penyebab: kembung</span></div>
+</div>
+
+<section style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span role="img" aria-label="Belum ada foto" style="flex-shrink: 0; width: 64px; height: 64px; border-radius: 14px; background: #F3F4F6; color: #6B7280; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">{{eartag}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563">Jantan · Garut</p>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{bStatus}}; color: {{wStatus}}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wStatus}}"></span>{{status}}</span>
+</div>
+</section>
+
+<section aria-label="Ringkasan angka" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Bobot Terakhir</span>
+<span style="font-size: 22px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{bobotTerakhir}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ketBobot}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Kenaikan Bobot</span>
+<span style="font-size: 22px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{kenaikan}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ketKenaikan}}</span>
+</div>
+<div style="grid-column: {{lebarKandang}}; display: flex; flex-direction: column; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Kandang</span>
+<span style="font-size: 22px; line-height: 32px; font-weight: 700">{{kandang}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ketKandang}}</span>
+</div>
+<div style="display: {{dBiaya}}; flex-direction: column; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Akumulasi Biaya</span>
+<span style="font-size: 20px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">Rp 2.310.000</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">termasuk harga beli</span>
+</div>
+</section>
+
+<div role="tablist" aria-label="Bagian detail" style="margin-top: 4px; display: flex; border-bottom: 1px solid #E5E7EB">
+<button type="button" role="tab" aria-selected="{{sRingkasan}}" onClick="{{ keRingkasan }}" style="flex: 1 1 0; min-width: 0; height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gRingkasan}}; background: transparent; color: {{wRingkasan}}; font: {{tRingkasan}} 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Ringkasan</button>
+<button type="button" role="tab" aria-selected="{{sBobot}}" onClick="{{ keBobot }}" style="flex: 1 1 0; min-width: 0; height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gBobot}}; background: transparent; color: {{wBobot}}; font: {{tBobot}} 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Bobot</button>
+<button type="button" role="tab" aria-selected="{{sKesehatan}}" onClick="{{ keKesehatan }}" style="flex: 1 1 0; min-width: 0; height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gKesehatan}}; background: transparent; color: {{wKesehatan}}; font: {{tKesehatan}} 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Kesehatan</button>
+<button type="button" role="tab" aria-selected="{{sMutasi}}" onClick="{{ keMutasi }}" style="flex: 1 1 0; min-width: 0; height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gMutasi}}; background: transparent; color: {{wMutasi}}; font: {{tMutasi}} 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Mutasi</button>
+<button type="button" role="tab" aria-selected="{{sDokumen}}" onClick="{{ keDokumen }}" style="flex: 1 1 0; min-width: 0; height: 44px; margin-bottom: -1px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gDokumen}}; background: transparent; color: {{wDokumen}}; font: {{tDokumen}} 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Dokumen</button>
+</div>
+
+<div role="tabpanel" style="display: {{dRingkasan}}">
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ identitas }}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+</div>
+
+<div role="tabpanel" style="display: {{dBobot}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="box-sizing: border-box; padding: 14px 14px 10px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<p style="margin: 0 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #374151">Pertumbuhan bobot (kg)</p>
+<svg role="img" aria-label="Grafik bobot naik dari 28,2 kg pada 3 September menjadi 38,5 kg pada 10 November 2026" width="328" height="150" viewBox="0 0 328 150" style="display: block; width: 100%; height: auto">
+<path d="M30 20H322M30 48.6H322M30 77.1H322M30 105.7H322" stroke="#EEF0F3" stroke-width="1"></path>
+<text x="0" y="24" font-size="11" fill="#6B7280">40</text>
+<text x="0" y="52.6" font-size="11" fill="#6B7280">36</text>
+<text x="0" y="81.1" font-size="11" fill="#6B7280">32</text>
+<text x="0" y="109.7" font-size="11" fill="#6B7280">28</text>
+<path d="M30 104.3 88.9 90.7 147.8 74.3 206.6 58.6 265.5 42.9 316 30.7V126H30Z" fill="#FDF5F7"></path>
+<path d="M30 104.3 88.9 90.7 147.8 74.3 206.6 58.6 265.5 42.9 316 30.7" fill="none" stroke="#B84A62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="30" cy="104.3" r="3.5" fill="#FFFFFF" stroke="#B84A62" stroke-width="2"></circle>
+<circle cx="88.9" cy="90.7" r="3.5" fill="#FFFFFF" stroke="#B84A62" stroke-width="2"></circle>
+<circle cx="147.8" cy="74.3" r="3.5" fill="#FFFFFF" stroke="#B84A62" stroke-width="2"></circle>
+<circle cx="206.6" cy="58.6" r="3.5" fill="#FFFFFF" stroke="#B84A62" stroke-width="2"></circle>
+<circle cx="265.5" cy="42.9" r="3.5" fill="#FFFFFF" stroke="#B84A62" stroke-width="2"></circle>
+<circle cx="316" cy="30.7" r="4.5" fill="#B84A62" stroke="#B84A62" stroke-width="2"></circle>
+<text x="322" y="18" font-size="12" font-weight="600" fill="#1F2937" text-anchor="end">38,5</text>
+<text x="30" y="144" font-size="11" fill="#6B7280">3 Sep</text>
+<text x="176" y="144" font-size="11" fill="#6B7280" text-anchor="middle">Okt</text>
+<text x="322" y="144" font-size="11" fill="#6B7280" text-anchor="end">10 Nov</text>
+</svg>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #EEF0F3; border-bottom: 1px solid #EEF0F3"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Bobot awal</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">28,2 kg</span></div>
+<div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #EEF0F3"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Bobot terakhir</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">38,5 kg</span></div>
+<div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #EEF0F3"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Total kenaikan</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">+10,3 kg</span></div>
+<div style="padding: 10px 14px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Rata-rata</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">151 g/hari</span></div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Riwayat Bobot</h2>
+<div style="margin-top: -2px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ riwayatBobot }}" as="r" hint-placeholder-count="5">
+<button type="button" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.tanggal }}</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">{{ r.ket }}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.bobot }}</span><span style="font-size: 13px; line-height: 18px; color: {{ r.warna }}; font-variant-numeric: tabular-nums">{{ r.selisih }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div role="tabpanel" style="display: {{dKesehatan}}">
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ riwayatSehat }}" as="r" hint-placeholder-count="3">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; box-sizing: border-box; padding: 10px 10px 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ r.judul }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ r.isi }}</span><span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ r.ket }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4B5563">Ternak ini belum pernah dikarantina.</p>
+</div>
+
+<div role="tabpanel" style="display: {{dMutasi}}">
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ riwayatMutasi }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-bottom: 1px solid #EEF0F3; justify-content: center"><span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ r.judul }}</span><span style="flex-shrink: 0; font-size: 13px; line-height: 20px; color: #6B7280; font-variant-numeric: tabular-nums">{{ r.tanggal }}</span></span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ r.isi }}</span></div>
+</sc-for>
+</div>
+</div>
+
+<div role="tabpanel" style="display: {{dDokumen}}">
+<div style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7V3Z"></path><path d="M14 3v4h4"></path><path d="M10 12h5"></path><path d="M10 16h5"></path></svg>
+<p style="margin: 6px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada dokumen</p>
+<p style="margin: 0; max-width: 260px; font-size: 14px; line-height: 20px; color: #4B5563">Dokumen yang terkait ternak ini akan muncul di sini.</p>
+</div>
+</div>
+
+</main>
+</div>
+
+<div style="display: {{dAksi}}; flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="flex: 1.2 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Timbang</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Kesehatan</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Mutasi</button>
+</div>
+
+<div aria-hidden="true" style="display: {{dMenu}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="judul-menu" style="display: {{dMenuSheet}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 50px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-menu" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Tindakan Lain</h2>
+<button type="button" onClick="{{ tutupMenu }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+<button type="button" style="display: {{dUbah}}; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"></path><path d="m13 7 4 4"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Ubah Data</span>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; background: #FFFFFF; text-align: left; font-family: inherit; color: #B91C1C; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #FEF2F2; color: #B91C1C; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12h7"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Catat Kematian</span>
+</button>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","default":"ringkasan","options":["ringkasan","bobot","kesehatan","mutasi","dokumen"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"keadaan":{"editor":"enum","default":"aktif","options":["aktif","keluar"]},"lapisan":{"editor":"enum","default":"none","options":["none","menu"]},"tinggi":{"editor":null,"default":1100},"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  state = { tab: null, lapisan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab ?? this.props.tab ?? 'ringkasan';
+    const peran = this.props.peran ?? 'farm-manager';
+    const keluar = (this.props.keadaan ?? 'aktif') === 'keluar';
+    const lapisan = s.lapisan ?? this.props.lapisan ?? 'none';
+    const uang = peran === 'finance' || peran === 'super-admin';
+    const bolehAksi = !keluar && peran !== 'finance';
+    const bolehUbah = peran === 'farm-manager' || peran === 'super-admin';
+
+    const identitas = [
+      { label: 'Ras', nilai: 'Garut' },
+      { label: 'Kelamin', nilai: 'Jantan' },
+      { label: 'Tanggal lahir', nilai: '14 Mar 2026 · 8 bulan' },
+      { label: 'Warna eartag', nilai: 'Kuning' },
+      { label: 'Asal', nilai: 'Pembelian · UD Berkah Ternak' },
+      { label: 'Tanggal masuk', nilai: keluar ? '3 Sep 2026' : '3 Sep 2026 · 71 hari' },
+      { label: 'Bobot awal', nilai: keluar ? '25,2 kg' : '28,2 kg' },
+      { label: 'Kondisi', nilai: keluar ? 'Sakit' : 'Sehat' },
+      { label: 'Dikarantina', nilai: 'Tidak' }
+    ];
+    if (uang) { identitas.push({ label: 'Harga beli', nilai: 'Rp 1.850.000' }); }
+    if (keluar) {
+      identitas.push({ label: 'Tanggal keluar', nilai: '10 Nov 2026' });
+      identitas.push({ label: 'Alasan keluar', nilai: 'Mati · kembung' });
+      identitas.push({ label: 'Bobot keluar', nilai: '26,4 kg' });
+    }
+
+    const naik = '#047857';
+    const riwayatBobot = [
+      { tanggal: '10 Nov 2026', ket: 'Rutin · Agus', bobot: '38,5 kg', selisih: '+1,7 kg · +4,6%', warna: naik },
+      { tanggal: '29 Okt 2026', ket: 'Rutin · Agus', bobot: '36,8 kg', selisih: '+2,2 kg · +6,4%', warna: naik },
+      { tanggal: '15 Okt 2026', ket: 'Rutin · Slamet', bobot: '34,6 kg', selisih: '+2,2 kg · +6,8%', warna: naik },
+      { tanggal: '1 Okt 2026', ket: 'Rutin · Agus', bobot: '32,4 kg', selisih: '+2,3 kg · +7,6%', warna: naik },
+      { tanggal: '17 Sep 2026', ket: 'Rutin · Agus', bobot: '30,1 kg', selisih: '+1,9 kg · +6,7%', warna: naik },
+      { tanggal: '3 Sep 2026', ket: 'Bobot saat masuk', bobot: '28,2 kg', selisih: 'Bobot awal', warna: '#6B7280' }
+    ];
+    const riwayatSehat = [
+      { judul: 'Vitamin', isi: 'B-Kompleks 2 ml', ket: '20 Okt 2026 · Agus' },
+      { judul: 'Obat Cacing', isi: 'Albendazole 3 ml', ket: '5 Sep 2026 · Slamet' },
+      { judul: 'Health Clearance', isi: 'Hasil: Cleared', ket: '4 Sep 2026 · Slamet' }
+    ];
+    const riwayatMutasi = [
+      { judul: 'Mutasi Masuk', isi: 'dari Kandang 1 ke Kandang 2 · Blok A1', tanggal: '10 Sep 2026' },
+      { judul: 'Mutasi Keluar', isi: 'dari Kandang 1 ke Kandang 2', tanggal: '10 Sep 2026' },
+      { judul: 'Masuk', isi: 'ke Kandang 1 · Blok K1', tanggal: '3 Sep 2026' }
+    ];
+
+    const t = (k) => {
+      const a = tab === k;
+      return [a ? '#B84A62' : 'transparent', a ? '#99394E' : '#4B5563', a ? 600 : 500, a, a ? 'block' : 'none'];
+    };
+    const tR = t('ringkasan'), tB = t('bobot'), tK = t('kesehatan'), tM = t('mutasi'), tD = t('dokumen');
+    return {
+      eartag: keluar ? 'DMB-0098' : 'DMB-0142',
+      status: keluar ? 'Mati' : 'Aktif',
+      bStatus: keluar ? '#FEF2F2' : '#ECFDF5',
+      wStatus: keluar ? '#B91C1C' : '#047857',
+      bobotTerakhir: keluar ? '26,4 kg' : '38,5 kg',
+      ketBobot: keluar ? 'ditimbang 29 Okt 2026' : 'ditimbang 10 Nov 2026',
+      kenaikan: keluar ? '+1,2 kg' : '+10,3 kg',
+      ketKenaikan: keluar ? '21 g/hari' : '151 g/hari',
+      kandang: keluar ? 'Kandang 1 · A2' : 'Kandang 2 · A1',
+      ketKandang: keluar ? 'lokasi terakhir' : 'sejak 10 Sep 2026',
+      lebarKandang: uang ? 'auto' : 'span 2',
+      dBiaya: uang ? 'flex' : 'none',
+      dKeluar: keluar ? 'flex' : 'none',
+      dAksi: bolehAksi ? 'flex' : 'none',
+      dTitikTiga: !keluar && peran !== 'finance' ? 'flex' : 'none',
+      dUbah: bolehUbah ? 'flex' : 'none',
+      dMenu: lapisan === 'menu' ? 'block' : 'none',
+      dMenuSheet: lapisan === 'menu' ? 'flex' : 'none',
+      identitas: identitas,
+      riwayatBobot: riwayatBobot,
+      riwayatSehat: riwayatSehat,
+      riwayatMutasi: riwayatMutasi,
+      gRingkasan: tR[0], wRingkasan: tR[1], tRingkasan: tR[2], sRingkasan: tR[3], dRingkasan: tR[4],
+      gBobot: tB[0], wBobot: tB[1], tBobot: tB[2], sBobot: tB[3], dBobot: tB[4],
+      gKesehatan: tK[0], wKesehatan: tK[1], tKesehatan: tK[2], sKesehatan: tK[3], dKesehatan: tK[4],
+      gMutasi: tM[0], wMutasi: tM[1], tMutasi: tM[2], sMutasi: tM[3], dMutasi: tM[4],
+      gDokumen: tD[0], wDokumen: tD[1], tDokumen: tD[2], sDokumen: tD[3], dDokumen: tD[4],
+      keRingkasan: () => this.setState({ tab: 'ringkasan' }),
+      keBobot: () => this.setState({ tab: 'bobot' }),
+      keKesehatan: () => this.setState({ tab: 'kesehatan' }),
+      keMutasi: () => this.setState({ tab: 'mutasi' }),
+      keDokumen: () => this.setState({ tab: 'dokumen' }),
+      bukaMenu: () => this.setState({ lapisan: 'menu' }),
+      tutupMenu: () => this.setState({ lapisan: 'none' }),
+      tinggiAkar: (this.props.tinggi ?? 1100) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Batch Potong AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Batch Potong</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{kode}}</span>
+</div>
+<button type="button" aria-label="Tindakan lain: batalkan batch" style="display: {{dMenu}}; flex-shrink: 0; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #374151; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.800"></circle><circle cx="12" cy="12" r="1.800"></circle><circle cx="12" cy="19" r="1.800"></circle></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<div role="status" style="display: {{dPesan}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #A7F3D0; border-radius: 14px; background: #ECFDF5; color: #065F46; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+<span>{{pesan}}</span>
+</div>
+
+<section style="box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Tanggal potong {{tanggal}} · Dijual</span>
+<span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{bStatus}}; color: {{wStatus}}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wStatus}}"></span>{{status}}</span>
+</div>
+<ol aria-label="Tahapan batch" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ tahap }}" as="t" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 14px; background: {{ t.latar }}; color: {{ t.warna }}; display: flex; align-items: center; justify-content: center; font-size: 13px; line-height: 16px; font-weight: 700">{{ t.tanda }}</span><span style="font-size: 11px; line-height: 14px; font-weight: {{ t.tebal }}; color: {{ t.wLabel }}">{{ t.nama }}</span></li>
+</sc-for>
+</ol>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jumlah</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nJumlah}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Dipotong</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums">{{nPotong}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Karkas tercatat</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums">{{nPotong}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total karkas</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{totalKarkas}}</span></div>
+</div>
+
+<div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Daftar Ternak</h2>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{nJumlah}} ekor dalam batch</span>
+</div>
+<p style="display: {{dPetunjuk}}; margin: -6px 2px 0; font-size: 12px; line-height: 16px; color: #6B7280">Ketuk Isi pada ternak yang sudah dipotong, periksa bobot hidup, lalu isi bobot karkas.</p>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; min-height: 68px; box-sizing: border-box; padding: 10px 10px 10px 14px; border-bottom: 1px solid #EEF0F3">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ t.eartag }}</span><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ t.bStatus }}; color: {{ t.wStatus }}; font-size: 11px; line-height: 14px; font-weight: 600">{{ t.status }}</span></span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ t.ket }}</span></div>
+<button type="button" onClick="{{ t.buka }}" style="display: {{ t.dTombol }}; flex-shrink: 0; height: 44px; min-width: 64px; padding: 0 14px; border: {{ t.gTombol }}; border-radius: 12px; background: {{ t.bTombol }}; color: {{ t.wTombol }}; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{ t.tombol }}</button>
+</div>
+</sc-for>
+</div>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Ringkasan Hasil Potong</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ringkasan }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+
+</main>
+</div>
+
+<div style="display: {{dBar}}; flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; flex-direction: column; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<span style="display: {{dSisa}}; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{sisa}}</span>
+<button type="button" onClick="{{ bukaSelesai }}" style="display: {{dTombolSelesai}}; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Selesaikan Batch</button>
+<button type="button" style="display: {{dTerima}}; width: 100%; height: 48px; padding: 0 16px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">Terima ke Cold Storage ({{nPotong}})</button>
+</div>
+
+<div aria-hidden="true" onClick="{{ tutup }}" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-bobot" style="display: {{dSheetBobot}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column">
+<h2 id="judul-bobot" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Input Bobot Potong</h2>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{targetEartag}} · {{targetKet}}</span>
+</div>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-hidup" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Bobot hidup (kg)</label>
+<input id="p-hidup" type="text" inputmode="decimal" value="{{hidup}}" onChange="{{ ubahHidup }}" aria-invalid="{{hidupSalah}}" style="width: 100%; height: 60px; box-sizing: border-box; padding: 0 14px; border: {{gHidup}}; border-radius: 12px; background: #FFFFFF; font: 700 24px/32px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">sebelum potong</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-karkas" style="font-size: 13px; line-height: 18px; font-weight: 600; color: #374151">Bobot karkas (kg)</label>
+<input id="p-karkas" type="text" inputmode="decimal" placeholder="0,0" value="{{karkas}}" onChange="{{ ubahKarkas }}" aria-invalid="{{karkasSalah}}" style="width: 100%; height: 60px; box-sizing: border-box; padding: 0 14px; border: {{gKarkas}}; border-radius: 12px; background: #FFFFFF; font: 700 24px/32px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">setelah potong</span>
+</div>
+</div>
+<p role="alert" style="display: {{dBobotSalah}}; margin: -6px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C">Bobot hidup dan bobot karkas wajib diisi, lebih dari 0.</p>
+<p style="margin: -6px 0 0; font-size: 12px; line-height: 16px; color: #6B7280">Bobot hidup terisi dari bobot terakhir ternak. Koreksi bila hasil timbang sebelum potong berbeda. Karkas langsung tercatat di menu Karkas.</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{ simpanBobot }}" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan</button>
+<button type="button" onClick="{{ simpanLanjut }}" style="flex: 1.5 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan &amp; Berikutnya</button>
+</div>
+</div>
+</section>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-selesai-batch" style="display: {{dSheetSelesai}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-selesai-batch" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Selesaikan Batch Potong</h2>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 14px">
+<div role="status" style="display: {{dLepas}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FDE68A; border-radius: 14px; background: #FFFBEB; color: #78350F; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4 3 19h18L12 4Z"></path><path d="M12 10v4"></path><path d="M12 16.500v.01"></path></svg>
+<span>{{lepas}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-jasa" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jasa potong per ekor <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<div style="position: relative">
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">Rp</span>
+<input id="p-jasa" type="text" inputmode="numeric" placeholder="0" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Dicatat ke Biaya (kelompok Pemotongan) = jasa × {{nPotong}} ekor.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="p-catatan-selesai" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="p-catatan-selesai" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div style="display: flex; gap: 12px">
+<button type="button" onClick="{{ tutup }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" onClick="{{ selesaikan }}" style="flex: 1.4 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Selesaikan Batch</button>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"proses","options":["terjadwal","proses","selesai"]},"lapisan":{"editor":"enum","default":"none","options":["none","bobot","bobot-salah","selesaikan"]},"baru":{"editor":"enum","default":"tidak","options":["tidak","ya"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { isi: null, target: null, hidup: null, karkas: null, periksa: null, sheet: null, selesai: null, pesan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const keadaanAwal = this.props.keadaan ?? 'proses';
+    const lapisanAwal = this.props.lapisan ?? 'none';
+    const DATA = [
+      ['DMB-0021', 'Kandang 1 · A1', '42,0'], ['DMB-0024', 'Kandang 1 · A1', '43,5'], ['DMB-0027', 'Kandang 1 · A1', '41,2'],
+      ['DMB-0030', 'Kandang 1 · A1', '40,6'], ['DMB-0033', 'Kandang 1 · A1', '39,8'], ['DMB-0036', 'Kandang 1 · A1', '44,1']
+    ];
+    const AWAL = {
+      terjadwal: {},
+      proses: { 'DMB-0021': ['42,0', '21,6'], 'DMB-0024': ['43,5', '21,8'] },
+      selesai: { 'DMB-0021': ['42,0', '21,6'], 'DMB-0024': ['43,5', '21,8'], 'DMB-0027': ['41,2', '20,9'], 'DMB-0030': ['40,6', '20,4'], 'DMB-0033': ['39,8', '19,7'], 'DMB-0036': ['44,1', '22,5'] }
+    }[keadaanAwal] || {};
+    const isi = s.isi ?? AWAL;
+    const selesai = s.selesai ?? (keadaanAwal === 'selesai');
+    const angka = (t) => { const n = parseFloat(String(t ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
+    const tulis = (n) => (Math.round(n * 10) / 10).toFixed(1).replace('.', ',');
+    const belum = DATA.filter((r) => !isi[r[0]]);
+    const sudah = DATA.filter((r) => !!isi[r[0]]);
+    const targetAwal = (lapisanAwal === 'bobot' || lapisanAwal === 'bobot-salah') && belum.length ? belum[0][0] : '';
+    const target = s.target === undefined || s.target === null ? targetAwal : s.target;
+    const sheet = s.sheet ?? (lapisanAwal === 'selesaikan' ? 'selesaikan' : '');
+    const baris = DATA.filter((r) => r[0] === target)[0];
+    const hidup = s.hidup ?? (baris ? (isi[target] ? isi[target][0] : baris[2]) : '');
+    const karkas = s.karkas ?? (baris && isi[target] ? isi[target][1] : '');
+    const periksa = s.periksa ?? (lapisanAwal === 'bobot-salah');
+    const hidupSalah = periksa && !(angka(hidup) > 0);
+    const karkasSalah = periksa && !(angka(karkas) > 0);
+    const urut = belum.concat(sudah);
+    const ternak = (selesai ? sudah : urut).map((r) => {
+      const d = isi[r[0]];
+      return {
+        eartag: r[0],
+        status: d ? 'Dipotong' : 'Terjadwal', bStatus: d ? '#ECFDF5' : '#F0F9FF', wStatus: d ? '#047857' : '#0369A1',
+        ket: d ? r[1] + ' · hidup ' + d[0] + ' kg · karkas ' + d[1] + ' kg' : r[1] + ' · bobot terakhir ' + r[2] + ' kg',
+        tombol: d ? 'Edit' : 'Isi',
+        dTombol: selesai ? 'none' : 'block',
+        gTombol: d ? '1px solid #8A92A0' : '0', bTombol: d ? '#FFFFFF' : '#B84A62', wTombol: d ? '#1F2937' : '#FFFFFF',
+        buka: () => this.setState({ target: r[0], hidup: null, karkas: null, periksa: false, sheet: '' })
+      };
+    });
+    const totalKarkas = sudah.reduce((a, r) => a + angka(isi[r[0]][1]), 0);
+    const totalHidup = sudah.reduce((a, r) => a + angka(isi[r[0]][0]), 0);
+    const langkah = selesai ? 3 : (sudah.length > 0 ? 1 : 0);
+    const tahap = ['Dijadwalkan', 'Dipotong', 'Karkas Tercatat', 'Selesai'].map((n, i) => {
+      const lewat = i < langkah || selesai;
+      const kini = i === langkah && !selesai;
+      return { nama: n, tanda: lewat ? '✓' : String(i + 1), latar: lewat ? '#047857' : (kini ? '#B84A62' : '#F3F4F6'), warna: lewat || kini ? '#FFFFFF' : '#6B7280', tebal: kini ? 700 : 500, wLabel: lewat || kini ? '#1F2937' : '#6B7280' };
+    });
+    const status = selesai ? ['Selesai', '#ECFDF5', '#047857'] : (sudah.length > 0 ? ['Dipotong', '#FFFBEB', '#B45309'] : ['Terjadwal', '#F0F9FF', '#0369A1']);
+    const simpan = (lanjut) => {
+      if (!(angka(hidup) > 0) || !(angka(karkas) > 0)) { this.setState({ periksa: true }); return; }
+      const baru = Object.assign({}, isi, { [target]: [hidup, karkas] });
+      const sisa = DATA.filter((r) => !baru[r[0]]);
+      this.setState({
+        isi: baru, periksa: false, hidup: null, karkas: null,
+        target: lanjut && sisa.length ? sisa[0][0] : '',
+        pesan: target + ' sudah dipotong — karkas ' + karkas + ' kg tercatat di Karkas.'
+      });
+    };
+    const pesan = s.pesan ?? (this.props.baru === 'ya' ? 'Batch potong POTONG-2026-11-0004 dijadwalkan untuk 6 ekor.' : '');
+    const adaBar = selesai ? true : sudah.length > 0;
+    return {
+      kode: 'POTONG-2026-11-0004',
+      tanggal: '13 Nov 2026',
+      dMenu: !selesai && sudah.length === 0 ? 'flex' : 'none',
+      status: status[0], bStatus: status[1], wStatus: status[2],
+      tahap: tahap,
+      nJumlah: DATA.length, nPotong: sudah.length,
+      totalKarkas: tulis(totalKarkas) + ' kg',
+      dPetunjuk: selesai ? 'none' : 'block',
+      ternak: ternak,
+      ringkasan: [
+        { label: 'Total bobot hidup', nilai: sudah.length ? tulis(totalHidup) + ' kg' : '-' },
+        { label: 'Total karkas', nilai: sudah.length ? tulis(totalKarkas) + ' kg' : '-' },
+        { label: 'Rata-rata karkas', nilai: sudah.length ? tulis(totalKarkas / sudah.length) + ' kg' : '-' },
+        { label: 'Dibuat oleh', nilai: 'Dian Prasetyo' },
+        { label: 'Selesai', nilai: selesai ? '13 Nov 2026 11.20' : '-' }
+      ],
+      dPesan: pesan ? 'flex' : 'none', pesan: pesan,
+      dBar: adaBar ? 'flex' : 'none',
+      dSisa: !selesai && belum.length > 0 ? 'block' : 'none',
+      sisa: belum.length + ' ekor belum diisi',
+      dTombolSelesai: selesai ? 'none' : 'block',
+      dTerima: selesai ? 'block' : 'none',
+      dTirai: target || sheet ? 'block' : 'none',
+      dSheetBobot: target ? 'flex' : 'none',
+      dSheetSelesai: sheet === 'selesaikan' && !target ? 'flex' : 'none',
+      targetEartag: target, targetKet: baris ? baris[1] + ' · bobot terakhir ' + baris[2] + ' kg' : '',
+      hidup: hidup, karkas: karkas, hidupSalah: hidupSalah, karkasSalah: karkasSalah,
+      gHidup: hidupSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      gKarkas: karkasSalah ? '2px solid #B91C1C' : '2px solid #B84A62',
+      dBobotSalah: hidupSalah || karkasSalah ? 'block' : 'none',
+      ubahHidup: (e) => this.setState({ hidup: e.target.value, periksa: false }),
+      ubahKarkas: (e) => this.setState({ karkas: e.target.value, periksa: false }),
+      simpanBobot: () => simpan(false),
+      simpanLanjut: () => simpan(true),
+      bukaSelesai: () => this.setState({ sheet: 'selesaikan', target: '' }),
+      dLepas: belum.length > 0 ? 'flex' : 'none',
+      lepas: belum.length + ' ekor belum dipotong — dilepas dari batch dan tetap tersedia di kandang.',
+      selesaikan: () => this.setState({ selesai: true, sheet: '', target: '', pesan: 'Batch potong POTONG-2026-11-0004 selesai: ' + sudah.length + ' ekor dipotong.' }),
+      tutup: () => this.setState({ target: '', sheet: '', periksa: false, hidup: null, karkas: null }),
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Catat Kesehatan AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Catat Kesehatan</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="k-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Hari ini, 13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-eartag" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Ternak</label>
+<div style="display: flex; gap: 8px">
+<div style="position: relative; flex: 1 1 0; min-width: 0">
+<input id="k-eartag" type="text" placeholder="Ketik atau scan eartag" value="{{ketik}}" onChange="{{ ubahKetik }}" aria-invalid="{{ternakSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 52px 0 14px; border: {{gTernak}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-transform: uppercase">
+<button type="button" aria-label="Scan QR eartag" style="position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3"></path><path d="M16 4h3a1 1 0 0 1 1 1v3"></path><path d="M20 16v3a1 1 0 0 1-1 1h-3"></path><path d="M8 20H5a1 1 0 0 1-1-1v-3"></path><path d="M8 12h8"></path></svg>
+</button>
+</div>
+<button type="button" onClick="{{ tambah }}" style="flex-shrink: 0; height: 48px; padding: 0 16px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Tambah</button>
+</div>
+<div style="display: {{dChip}}; flex-wrap: wrap; gap: 8px; margin-top: 2px">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="2">
+<span style="display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 2px 0 12px; border: 1px solid #F9E5EA; border-radius: 18px; background: #FDF5F7; color: #99394E; font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums">{{ t.eartag }}<button type="button" onClick="{{ t.hapus }}" aria-label="{{ t.aria }}" style="width: 32px; height: 32px; padding: 0; border: 0; border-radius: 16px; background: transparent; color: #99394E; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg></button></span>
+</sc-for>
+</div>
+<p role="alert" style="display: {{dTernakSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Tambahkan minimal satu ternak.</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563">Bisa lebih dari satu ternak untuk penanganan yang sama.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-jenis" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jenis penanganan</span>
+<button type="button" aria-labelledby="k-jenis" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: {{gJenis}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wJenis}}; text-align: left; cursor: pointer">{{jenis}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p role="alert" style="display: {{dJenisSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Jenis penanganan wajib dipilih.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-penyakit" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Penyakit / keluhan <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="k-penyakit" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wPenyakit}}; text-align: left; cursor: pointer">{{penyakit}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-tindakan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tindakan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="k-tindakan" type="text" value="{{tindakan}}" onChange="{{ ubahTindakan }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-obat" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Obat <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="k-obat" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wObat}}; text-align: left; white-space: nowrap; overflow: hidden; cursor: pointer">{{obat}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-dosis" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Dosis</label>
+<input id="k-dosis" type="text" value="{{dosis}}" onChange="{{ ubahDosis }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-petugas" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas</span>
+<button type="button" aria-labelledby="k-petugas" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Slamet<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div role="radiogroup" aria-labelledby="k-status" style="display: flex; flex-direction: column; gap: 8px">
+<span id="k-status" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status sesudah penanganan</span>
+<button type="button" role="radio" aria-checked="{{cAktif}}" onClick="{{ pilihAktif }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gAktif}}; border-radius: 14px; background: {{bAktif}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; box-sizing: border-box; width: 22px; height: 22px; border: {{rAktif}}; border-radius: 11px; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Aktif</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Ternak tetap di kandangnya.</span></span>
+</button>
+<button type="button" role="radio" aria-checked="{{cKarantina}}" onClick="{{ pilihKarantina }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gKarantina}}; border-radius: 14px; background: {{bKarantina}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; box-sizing: border-box; width: 22px; height: 22px; border: {{rKarantina}}; border-radius: 11px; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Karantina</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Ternak dipindah ke blok karantina.</span></span>
+</button>
+<button type="button" role="radio" aria-checked="{{cMati}}" onClick="{{ pilihMati }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gMati}}; border-radius: 14px; background: {{bMati}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; box-sizing: border-box; width: 22px; height: 22px; border: {{rMati}}; border-radius: 11px; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Mati</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Dicatat lewat form Catat Kematian.</span></span>
+</button>
+</div>
+
+<div style="display: {{dKarantina}}; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-kandang" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang karantina</span>
+<button type="button" aria-labelledby="k-kandang" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Kandang 1<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-blok" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Blok karantina</span>
+<button type="button" aria-labelledby="k-blok" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">K2<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<div role="status" style="display: {{dMati}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #BAE6FD; border-radius: 14px; background: #F0F9FF; color: #0369A1; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+<span style="color: #0C4A6E">Status Mati tidak disimpan di catatan kesehatan. Anda akan diarahkan ke form Catat Kematian, dengan ternak yang sudah dipilih.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-hasil" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Hasil / catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="k-hasil" rows="3" value="{{hasilCatatan}}" onChange="{{ ubahHasil }}" style="width: 100%; height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSimpan}}</button>
+</div>
+</form>
+
+<div role="status" style="display: {{dToast}}; position: absolute; left: 16px; right: 16px; bottom: 122px; box-sizing: border-box; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1px solid #A7F3D0; border-radius: 12px; background: #ECFDF5; color: #047857; font-size: 14px; line-height: 20px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+Catatan kesehatan tersimpan.
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","karantina","mati","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { ketik: null, daftar: null, status: null, tindakan: null, dosis: null, hasil: null, periksa: null, tersimpan: false };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const terisi = keadaan === 'terisi' || keadaan === 'karantina' || keadaan === 'mati';
+    const daftar = s.daftar ?? (terisi ? ['DMB-0143', 'DMB-0117'] : []);
+    const status = s.status ?? (keadaan === 'karantina' ? 'karantina' : (keadaan === 'mati' ? 'mati' : 'aktif'));
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const ketik = (s.ketik ?? '').toUpperCase();
+    const ternakSalah = periksa && daftar.length === 0;
+    const jenisSalah = periksa && !terisi;
+    const kosong = '#6B7280', isi = '#1F2937';
+    const opsi = (k) => {
+      const a = status === k;
+      return [a, a ? '2px solid #B84A62' : '1px solid #D1D5DB', a ? '#FDF5F7' : '#FFFFFF', a ? '7px solid #B84A62' : '2px solid #8A92A0'];
+    };
+    const oA = opsi('aktif'), oK = opsi('karantina'), oM = opsi('mati');
+    return {
+      ketik: ketik,
+      ternak: daftar.map((e) => ({ eartag: e, aria: 'Hapus ' + e, hapus: () => this.setState({ daftar: daftar.filter((x) => x !== e) }) })),
+      dChip: daftar.length > 0 ? 'flex' : 'none',
+      ternakSalah: ternakSalah,
+      gTernak: ternakSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dTernakSalah: ternakSalah ? 'block' : 'none',
+      jenis: terisi ? 'Pengobatan' : 'Pilih jenis',
+      wJenis: terisi ? isi : kosong,
+      gJenis: jenisSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dJenisSalah: jenisSalah ? 'block' : 'none',
+      penyakit: terisi ? 'Nafsu makan turun' : 'Pilih atau ketik baru',
+      wPenyakit: terisi ? isi : kosong,
+      tindakan: s.tindakan ?? (terisi ? 'Suntik vitamin' : ''),
+      obat: terisi ? 'B-Kompleks' : 'Pilih obat',
+      wObat: terisi ? isi : kosong,
+      dosis: s.dosis ?? (terisi ? '2 ml' : ''),
+      hasilCatatan: s.hasil ?? (terisi ? 'Dipantau ulang besok pagi.' : ''),
+      cAktif: oA[0], gAktif: oA[1], bAktif: oA[2], rAktif: oA[3],
+      cKarantina: oK[0], gKarantina: oK[1], bKarantina: oK[2], rKarantina: oK[3],
+      cMati: oM[0], gMati: oM[1], bMati: oM[2], rMati: oM[3],
+      dKarantina: status === 'karantina' ? 'grid' : 'none',
+      dMati: status === 'mati' ? 'flex' : 'none',
+      labelSimpan: status === 'mati' ? 'Lanjut ke Catat Kematian' : 'Simpan',
+      dToast: s.tersimpan ? 'flex' : 'none',
+      ubahKetik: (e) => this.setState({ ketik: e.target.value }),
+      tambah: () => { if (ketik && daftar.indexOf(ketik) === -1) { this.setState({ daftar: daftar.concat([ketik]), ketik: '' }); } },
+      ubahTindakan: (e) => this.setState({ tindakan: e.target.value }),
+      ubahDosis: (e) => this.setState({ dosis: e.target.value }),
+      ubahHasil: (e) => this.setState({ hasil: e.target.value }),
+      pilihAktif: () => this.setState({ status: 'aktif' }),
+      pilihKarantina: () => this.setState({ status: 'karantina' }),
+      pilihMati: () => this.setState({ status: 'mati' }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        if (daftar.length === 0 || !terisi) { this.setState({ periksa: true, tersimpan: false }); return; }
+        this.setState({ periksa: false, tersimpan: status !== 'mati' });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

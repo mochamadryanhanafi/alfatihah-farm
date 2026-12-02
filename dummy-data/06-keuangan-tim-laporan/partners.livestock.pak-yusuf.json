@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001005",
+      "eartag": "DMB-0094",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-02",
+      "last_weight_g": 46000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001006",
+      "eartag": "DMB-0095",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-02",
+      "last_weight_g": 29000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001007",
+      "eartag": "DMB-0096",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-09",
+      "last_weight_g": 34000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001008",
+      "eartag": "DMB-0097",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-09",
+      "last_weight_g": 39000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001017",
+      "eartag": "DMB-0106",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-16",
+      "last_weight_g": 40000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001018",
+      "eartag": "DMB-0107",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-16",
+      "last_weight_g": 45000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001019",
+      "eartag": "DMB-0108",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-23",
+      "last_weight_g": 28000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001020",
+      "eartag": "DMB-0109",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-09-23",
+      "last_weight_g": 33000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001029",
+      "eartag": "DMB-0118",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-10-01",
+      "last_weight_g": 34000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001030",
+      "eartag": "DMB-0119",
+      "pen_name": "Kandang 2",
+      "entry_date": "2026-10-01",
+      "last_weight_g": 39000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  }
+}

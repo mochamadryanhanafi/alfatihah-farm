@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "label": "POTONG-2026-11-0003",
+      "sublabel": "2 karkas · potong 9 Nov 2026",
+      "disabled": false,
+      "meta": {
+        "slaughter_date": "2026-11-09",
+        "carcass_count": 2,
+        "total_weight_g": 37900
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

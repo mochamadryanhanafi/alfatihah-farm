@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000031005",
+      "number": "KARKAS-2026-11-0004",
+      "eartag": "DMB-0118",
+      "status": "processed",
+      "slaughter_date": "2026-11-05",
+      "live_weight_g": 34000,
+      "carcass_weight_g": 17700,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031008",
+      "number": "KARKAS-2026-11-0003",
+      "eartag": "DMB-0121",
+      "status": "rejected",
+      "slaughter_date": "2026-11-02",
+      "live_weight_g": 27000,
+      "carcass_weight_g": 13900,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031007",
+      "number": "KARKAS-2026-11-0002",
+      "eartag": "DMB-0120",
+      "status": "shipped",
+      "slaughter_date": "2026-11-02",
+      "live_weight_g": 44000,
+      "carcass_weight_g": 22400,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031006",
+      "number": "KARKAS-2026-11-0001",
+      "eartag": "DMB-0119",
+      "status": "stored",
+      "slaughter_date": "2026-11-02",
+      "live_weight_g": 39000,
+      "carcass_weight_g": 19700,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033111",
+        "code": "C1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006002",
+        "warehouse_name": "Chiller Cadangan"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031014",
+      "number": "KARKAS-2026-10-0022",
+      "eartag": "DMB-0103",
+      "status": "shipped",
+      "slaughter_date": "2026-10-28",
+      "live_weight_g": 47000,
+      "carcass_weight_g": 23700,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031013",
+      "number": "KARKAS-2026-10-0021",
+      "eartag": "DMB-0102",
+      "status": "shipped",
+      "slaughter_date": "2026-10-28",
+      "live_weight_g": 42000,
+      "carcass_weight_g": 21300,
+      "location": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 14
+  },
+  "summary": {
+    "in_stock_count": 9,
+    "in_stock_weight_g": 176600,
+    "not_stored_count": 6
+  }
+}

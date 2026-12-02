@@ -1,0 +1,102 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000002006",
+      "name": "Bu Sarah",
+      "type": "retail",
+      "company": null,
+      "phone": "0821-3333-0011",
+      "whatsapp": "0821-3333-0011",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "type": "retail",
+      "company": null,
+      "phone": "0821-3333-0007",
+      "whatsapp": "0821-3333-0007",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "name": "Catering Amanah",
+      "type": "reseller",
+      "company": null,
+      "phone": "0821-3333-0006",
+      "whatsapp": "0821-3333-0006",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "type": "reseller",
+      "company": "CV Daging Segar Jogja",
+      "phone": "0821-3333-0005",
+      "whatsapp": "0821-3333-0005",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002005",
+      "name": "Pak Dian",
+      "type": "retail",
+      "company": null,
+      "phone": "0821-3333-0010",
+      "whatsapp": "0821-3333-0010",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "type": "retail",
+      "company": null,
+      "phone": "0821-3333-0004",
+      "whatsapp": null,
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "type": "corporate",
+      "company": "PT Aqiqah Berkah Nusantara",
+      "phone": "0821-3333-0001",
+      "whatsapp": "0821-3333-0001",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "type": "reseller",
+      "company": null,
+      "phone": "0821-3333-0002",
+      "whatsapp": null,
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040004",
+      "name": "Toko Pupuk Subur",
+      "type": "other",
+      "company": null,
+      "phone": "0821-3333-0008",
+      "whatsapp": null,
+      "is_active": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040002",
+      "name": "Yayasan Dompet Peduli",
+      "type": "institution",
+      "company": "Yayasan Dompet Peduli",
+      "phone": "0821-3333-0003",
+      "whatsapp": "0821-3333-0003",
+      "is_active": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  },
+  "summary": {
+    "customer_count": 10
+  }
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Penimbangan AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Penimbangan</h1>
+<button type="button" aria-label="Filter" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+</button>
+</div>
+
+<div style="padding: 0 0 12px 10px; display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="Hari sebelumnya" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 1px solid #D1D5DB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg>
+</button>
+<button type="button" aria-label="Pilih tanggal, sekarang hari ini 13 November 2026" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg>
+Hari ini, 13 Nov 2026
+</button>
+<button type="button" aria-label="Hari berikutnya" disabled="disabled" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #F3F4F6; color: #6B7280; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</div>
+
+<div role="tablist" aria-label="Jenis daftar" style="padding-left: 10px; display: flex">
+<button type="button" role="tab" aria-selected="{{sHasil}}" onClick="{{ keHasil }}" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gHasil}}; background: transparent; color: {{wHasil}}; font: {{tHasil}} 14px/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">Hasil Timbang · {{jumlahHasil}}</button>
+<button type="button" role="tab" aria-selected="{{sBelum}}" onClick="{{ keBelum }}" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid {{gBelum}}; background: transparent; color: {{wBelum}}; font: {{tBelum}} 14px/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">Belum Ditimbang · 15</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<div role="tabpanel" style="display: {{dHasil}}">
+<section aria-label="Ringkasan" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Ditimbang</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">12 ekor</span></div>
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Rata-rata Bobot</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">34,8 kg</span></div>
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Belum Pernah</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">3 ekor</span></div>
+</section>
+
+<sc-for list="{{ hasil }}" as="it" hint-placeholder-count="5">
+<div style="position: relative; margin-top: 8px; border-radius: 14px; overflow: hidden; background: {{ it.latar }}">
+<span aria-hidden="true" style="position: absolute; right: 0; top: 0; bottom: 0; width: 96px; display: {{ it.dKoreksi }}; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #FFFFFF; font-size: 13px; line-height: 18px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"></path><path d="m13 7 4 4"></path></svg>Koreksi</span>
+<button type="button" style="position: relative; display: flex; flex-direction: column; gap: 4px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; transform: {{ it.geser }}; cursor: pointer">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.eartag }}</span><span style="flex-shrink: 0; font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.bobot }}</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ it.lokasi }}</span><span style="flex-shrink: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: {{ it.warna }}; font-variant-numeric: tabular-nums">{{ it.selisih }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{ it.ket }}</span>
+<span style="display: {{ it.dTanda }}; align-self: flex-start; margin-top: 4px; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ it.bTanda }}; color: {{ it.wTanda }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ it.wTanda }}"></span>{{ it.tanda }}</span>
+</button>
+</div>
+</sc-for>
+<p style="margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Menampilkan 6 dari 12 hasil timbang</p>
+</div>
+
+<div role="tabpanel" style="display: {{dBelum}}">
+<p style="margin: 0 0 4px; font-size: 13px; line-height: 18px; color: #4B5563">Ternak yang melewati jadwal timbang. Ketuk untuk langsung menimbang.</p>
+<sc-for list="{{ belum }}" as="it" hint-placeholder-count="5">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; box-sizing: border-box; padding: 12px 10px 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.eartag }}</span><span style="flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ it.bobot }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ it.lokasi }}</span>
+<span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{ it.warna }}; font-variant-numeric: tabular-nums">{{ it.ket }}</span>
+</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+<p style="margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Menampilkan 6 dari 15 ternak</p>
+</div>
+
+<div style="display: {{dKosong}}">
+<div style="margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7.5 11a4.5 4.5 0 0 1 9 0Z"></path><path d="m12 11 1.5-2.5"></path><path d="M8 16h8"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada penimbangan hari ini</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">Hasil timbang tanggal ini akan muncul di sini.</p>
+<button type="button" style="margin-top: 12px; height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Input Timbang</button>
+</div>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="display: {{dTombol}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Input Timbang
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","default":"hasil","options":["hasil","belum"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"geser":{"editor":"boolean","default":false},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"tinggi":{"editor":null,"default":1220},"$preview":{"width":390,"height":1220}}'>
+class Component extends DCLogic {
+  state = { tab: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab ?? this.props.tab ?? 'hasil';
+    const kosong = (this.props.keadaan ?? 'normal') === 'kosong';
+    const geser = this.props.geser === true || this.props.geser === 'true' || this.props.geser === 'ya';
+    const peran = this.props.peran ?? 'farm-manager';
+    const naik = '#047857', turun = '#B91C1C';
+    const baris = [
+      ['DMB-0142', '39,4 kg', 'Kandang 2 · A1', '+0,9 kg · +2,3%', naik, 'Sebelumnya 38,5 kg · Agus', null],
+      ['DMB-0150', '42,1 kg', 'Kandang 2 · A2', '+0,9 kg · +2,2%', naik, 'Sebelumnya 41,2 kg · Agus', null],
+      ['DMB-0134', '45,5 kg', 'Kandang 2 · A1', '+0,9 kg · +2,0%', naik, 'Sebelumnya 44,6 kg · Agus', null],
+      ['DMB-0143', '18,0 kg', 'Kandang 1 · K2', '−9,0 kg · −33,3%', turun, 'Sebelumnya 27,0 kg · Slamet', 'wajar'],
+      ['DMB-0161', '32,6 kg', 'Kandang 3 · B2', '+0,6 kg · +1,9%', naik, 'Sebelumnya 32,0 kg · Slamet', null],
+      ['DMB-0156', '30,2 kg', 'Kandang 1 · A3', '+0,8 kg · +2,7%', naik, 'Sebelumnya 29,4 kg · Slamet', 'koreksi']
+    ];
+    const hasil = kosong ? [] : baris.map((r, i) => ({
+      eartag: r[0], bobot: r[1], lokasi: r[2], selisih: r[3], warna: r[4], ket: r[5],
+      dTanda: r[6] ? 'inline-flex' : 'none',
+      tanda: r[6] === 'wajar' ? 'Tidak wajar' : 'Dikoreksi',
+      bTanda: r[6] === 'wajar' ? '#FFFBEB' : '#F3F4F6',
+      wTanda: r[6] === 'wajar' ? '#B45309' : '#374151',
+      geser: geser && i === 0 ? 'translateX(-96px)' : 'none',
+      latar: geser && i === 0 ? '#B84A62' : 'transparent',
+      dKoreksi: geser && i === 0 ? 'flex' : 'none'
+    }));
+    const telat = '#B45309';
+    const belum = [
+      ['DMB-0117', '30,1 kg', 'Kandang 1 · K1', 'Terakhir 5 Okt 2026 · 39 hari lalu', telat],
+      ['DMB-0131', '35,8 kg', 'Kandang 3 · B1', 'Terakhir 8 Okt 2026 · 36 hari lalu', telat],
+      ['DMB-0166', '31,4 kg', 'Kandang 3 · B2', 'Terakhir 10 Okt 2026 · 34 hari lalu', telat],
+      ['DMB-0171', '27,5 kg', 'Kandang 1 · A3', 'Belum pernah ditimbang sejak masuk', turun],
+      ['DMB-0172', '26,9 kg', 'Kandang 1 · A3', 'Belum pernah ditimbang sejak masuk', turun],
+      ['DMB-0173', '28,3 kg', 'Kandang 1 · A3', 'Belum pernah ditimbang sejak masuk', turun]
+    ].map((r) => ({ eartag: r[0], bobot: r[1], lokasi: r[2], ket: r[3], warna: r[4] }));
+
+    const t = (k) => {
+      const a = tab === k;
+      return [a ? '#B84A62' : 'transparent', a ? '#99394E' : '#4B5563', a ? 600 : 500, a];
+    };
+    const tH = t('hasil'), tB = t('belum');
+    return {
+      hasil: hasil,
+      belum: belum,
+      jumlahHasil: kosong ? 0 : 12,
+      dHasil: tab === 'hasil' && !kosong ? 'block' : 'none',
+      dBelum: tab === 'belum' ? 'block' : 'none',
+      dKosong: tab === 'hasil' && kosong ? 'block' : 'none',
+      dTombol: tab === 'hasil' && kosong ? 'none' : 'flex',
+      gHasil: tH[0], wHasil: tH[1], tHasil: tH[2], sHasil: tH[3],
+      gBelum: tB[0], wBelum: tB[1], tBelum: tB[2], sBelum: tB[3],
+      keHasil: () => this.setState({ tab: 'hasil' }),
+      keBelum: () => this.setState({ tab: 'belum' }),
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      tinggiAkar: (this.props.tinggi ?? 1220) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Menu Modul AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 56px 16px 12px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Modul</h1>
+<div style="position: relative; margin-top: 12px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari menu" placeholder="Cari menu…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 44px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<button type="button" aria-label="Hapus pencarian" onClick="{{ hapusCari }}" style="display: {{dHapus}}; position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 0 16px 44px">
+
+<div style="display: {{dNormal}}">
+<section style="margin-top: 16px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Sering Dipakai</h2>
+<div style="margin-top: 10px; box-sizing: border-box; padding: 8px; border: 1px solid #EDE4D8; border-radius: 14px; background: #FBF7F2; font-size: 0">
+<sc-for list="{{ sering }}" as="it" hint-placeholder-count="4">
+<button type="button" style="display: inline-flex; vertical-align: top; flex-direction: column; align-items: center; gap: 6px; width: 25%; box-sizing: border-box; padding: 8px 2px; border: 0; border-radius: 12px; background: transparent; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 14px; background: #B84A62; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.ikon }}"></path></svg></span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: -0.2px; text-align: center">{{ it.nama }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<sc-for list="{{ grup }}" as="g" hint-placeholder-count="4">
+<section style="margin-top: 24px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">{{ g.nama }}</h2>
+<div style="margin-top: 10px; box-sizing: border-box; padding: 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-size: 0">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+<button type="button" style="display: inline-flex; vertical-align: top; flex-direction: column; align-items: center; gap: 6px; width: 25%; box-sizing: border-box; padding: 8px 2px; border: 0; border-radius: 12px; background: transparent; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 14px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.ikon }}"></path></svg></span>
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: -0.2px; text-align: center">{{ it.nama }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<div style="display: {{dHasil}}">
+<section style="margin-top: 16px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">{{ jumlahHasil }} menu ditemukan</h2>
+<div style="margin-top: 10px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ hasil }}" as="it" hint-placeholder-count="3">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 10px 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.ikon }}"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ it.nama }}</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">{{ it.grup }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</section>
+</div>
+
+<div style="display: {{dKosong}}">
+<div style="margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path><path d="M8.5 11h5"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Menu tidak ditemukan</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada menu yang cocok dengan “{{q}}”. Coba kata lain, misalnya “timbang”.</p>
+<button type="button" onClick="{{ hapusCari }}" style="margin-top: 12px; height: 48px; padding: 0 20px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Hapus pencarian</button>
+</div>
+</div>
+
+</main>
+</div>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"cari":{"editor":null,"default":""},"tinggi":{"editor":null,"default":1900},"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+  state = { q: null };
+
+  renderVals() {
+    const peran = this.props.peran ?? 'farm-manager';
+    const izin = {
+      'super-admin': ['*'],
+      'farm-manager': ['dashboard.view', 'livestock.*', 'weighing.*', 'health.*', 'mortality.*', 'farm.*', 'transfer.*', 'handover.*', 'feed.*', 'batch.*', 'slaughter.*', 'carcass.view', 'inventory.view', 'variance.*', 'report.*', 'scan.use', 'exit.*', 'master.view', 'master.manage', 'partner.view', 'customer.view', 'employee.*', 'task.*', 'performance.*', 'payroll.view'],
+      'abk': ['dashboard.view', 'livestock.view', 'weighing.*', 'health.view', 'health.manage', 'mortality.view', 'mortality.manage', 'farm.view', 'transfer.view', 'transfer.manage', 'transfer.receive', 'handover.*', 'feed.*', 'scan.use', 'exit.view', 'exit.manage', 'employee.view', 'task.view', 'task.manage', 'performance.view'],
+      'finance': ['dashboard.view', 'livestock.view', 'customer.*', 'sales.*', 'invoice.*', 'payment.*', 'shipment.*', 'partner.*', 'settlement.*', 'finance.*', 'period.manage', 'report.*', 'variance.view', 'variance.manage', 'master.view', 'batch.view', 'inventory.view', 'scan.use', 'employee.view', 'performance.view', 'payroll.*']
+    };
+    const punya = izin[peran] || izin['farm-manager'];
+    const boleh = (p) => punya.some((x) => x === '*' || x === p || (x.slice(-2) === '.*' && p.indexOf(x.slice(0, -1)) === 0));
+
+    const I = {
+      daftar: 'M4 6h16M4 12h16M4 18h10',
+      masuk: 'M12 4v10M8 10l4 4 4-4M5 16v3h14v-3',
+      timbang: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM7.5 11a4.5 4.5 0 0 1 9 0ZM12 11l1.5-2.5M8 16h8',
+      sehat: 'M8 4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4ZM12 8.5v7M8.5 12h7',
+      perisai: 'M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z',
+      keluar: 'M12 14V4M8 8l4-4 4 4M5 16v3h14v-3',
+      minus: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M8.5 12h7',
+      kandang: 'M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5',
+      mutasi: 'M5 8h13l-3-3M19 16H6l3 3',
+      serah: 'M8 5H6v16h12V5h-2M9 3h6v4H9zM9.5 14l2 2 3.5-4',
+      kotak: 'M3 8l9-5 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8',
+      pakan: 'M4 12h16a8 8 0 0 1-16 0ZM9 8V6M12 8V5M15 8V6',
+      orang2: 'M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7ZM3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 6.5M17.5 14.5a6 6 0 0 1 3.5 5.5',
+      tugas: 'M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3ZM8.5 12l2.5 2.5 4.5-5',
+      pindah: 'M10 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7ZM4 20a6 6 0 0 1 9-5.2M15 17h6M18.5 14.5L21 17l-2.5 2.5',
+      performa: 'M4 19h16M6 15l4-4 3 3 5-6M15 8h3v3',
+      uang: 'M5 7h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',
+      jadwal: 'M5 6h14v14H5zM5 10h14M9 4v4M15 4v4M9.5 15l2 2 3.5-4',
+      lapis: 'M12 4l8 4-8 4-8-4 8-4ZM4 12l8 4 8-4M4 16l8 4 8-4',
+      salju: 'M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9',
+      label: 'M4 4h7l9 9-7 7-9-9V4ZM8 8h.01',
+      orang: 'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',
+      order: 'M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21V3ZM10 8h4M10 12h4',
+      daun: 'M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7',
+      nota: 'M7 3h7l4 4v14H7V3ZM14 3v4h4M10 12h5M10 16h5',
+      invoice: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',
+      kwitansi: 'M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 10l2 2 4-4',
+      suratjalan: 'M7 3h7l4 4v14H7V3ZM14 3v4h4M10 14h5M13 12l2 2-2 2',
+      kartu: 'M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM3 10h18M7 14.5h3',
+      truk: 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM6 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M16 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0',
+      mitra: 'M9 12a3 3 0 1 0 0-6a3 3 0 0 0 0 6ZM15 12a3 3 0 1 0 0-6M3 19a6 6 0 0 1 12 0M17 14a6 6 0 0 1 4 5',
+      biaya: 'M5 7h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 12h6',
+      pendapatan: 'M5 7h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM12 9.5v5M9.5 12h5',
+      batang: 'M4 19h16M7 16v-4M12 16V7M17 16v-6'
+    };
+
+    const katalog = [
+      { nama: 'Ternak', items: [
+        ['Master Data', 'livestock.view', I.daftar], ['Ternak Masuk', 'livestock.view', I.masuk], ['Penimbangan', 'weighing.view', I.timbang],
+        ['Kesehatan & Treatment', 'health.view', I.sehat], ['Karantina', 'health.view', I.perisai], ['Ternak Keluar', 'exit.view', I.keluar], ['Kematian', 'mortality.view', I.minus]
+      ] },
+      { nama: 'Kandang', items: [
+        ['Data Kandang', 'farm.view', I.kandang], ['Mutasi', 'transfer.view', I.mutasi], ['Serah Terima Shift', 'handover.view', I.serah]
+      ] },
+      { nama: 'Stok & Persediaan', items: [
+        ['Stok & Persediaan', 'feed.view', I.kotak], ['Pemberian Pakan', 'feed.view', I.pakan]
+      ] },
+      { nama: 'Tim Kandang', items: [
+        ['Data ABK', 'employee.view', I.orang2], ['Tugas', 'task.view', I.tugas], ['Perpindahan ABK', 'employee.view', I.pindah],
+        ['Performa ABK', 'performance.view', I.performa], ['Gaji Tim Kandang', 'payroll.view', I.uang]
+      ] },
+      { nama: 'Pemotongan & Gudang', items: [
+        ['Pemotongan', 'slaughter.view', I.jadwal], ['Karkas', 'carcass.view', I.lapis], ['Cold Storage', 'inventory.view', I.salju], ['Produk Daging Potong', 'inventory.view', I.label]
+      ] },
+      { nama: 'Penjualan', items: [
+        ['Customer', 'customer.view', I.orang], ['Sales Order', 'sales.view', I.order], ['Jasa Aqiqah & Pupuk', 'sales.view', I.daun],
+        ['Nota Timbang', 'sales.view', I.nota], ['Invoice', 'invoice.view', I.invoice], ['Kwitansi', 'payment.view', I.kwitansi],
+        ['Surat Jalan', 'sales.view', I.suratjalan], ['Pembayaran', 'payment.view', I.kartu], ['Pengiriman', 'shipment.view', I.truk]
+      ] },
+      { nama: 'Mitra & Keuangan', items: [
+        ['Mitra', 'partner.view', I.mitra], ['Biaya', 'finance.view', I.biaya], ['Pendapatan', 'finance.view', I.pendapatan], ['Profitabilitas', 'finance.view', I.batang]
+      ] }
+    ];
+
+    const grup = katalog
+      .map((g) => ({ nama: g.nama, items: g.items.filter((it) => boleh(it[1])).map((it) => ({ nama: it[0], ikon: it[2], grup: g.nama })) }))
+      .filter((g) => g.items.length > 0);
+    const semua = grup.reduce((a, g) => a.concat(g.items), []);
+    const namaSering = peran === 'finance' ? ['Sales Order', 'Invoice', 'Pembayaran', 'Biaya'] : ['Penimbangan', 'Pemberian Pakan', 'Data Kandang', 'Tugas'];
+    const sering = namaSering.map((n) => semua.find((it) => it.nama === n)).filter(Boolean);
+
+    const s = this.state || {};
+    const q = s.q != null ? s.q : String(this.props.cari ?? '');
+    const kunci = q.trim().toLowerCase();
+    const hasil = kunci ? semua.filter((it) => it.nama.toLowerCase().indexOf(kunci) !== -1 || it.grup.toLowerCase().indexOf(kunci) !== -1) : [];
+
+    return {
+      q: q,
+      grup: grup,
+      sering: sering,
+      hasil: hasil,
+      jumlahHasil: hasil.length,
+      dNormal: kunci ? 'none' : 'block',
+      dHasil: kunci && hasil.length > 0 ? 'block' : 'none',
+      dKosong: kunci && hasil.length === 0 ? 'block' : 'none',
+      dHapus: q ? 'flex' : 'none',
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      tinggiAkar: (this.props.tinggi ?? 1900) + 'px',
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      hapusCari: () => this.setState({ q: '' })
+    };
+  }
+}
+</script>
+</body>
+</html>

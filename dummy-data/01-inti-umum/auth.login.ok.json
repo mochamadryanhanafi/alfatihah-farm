@@ -1,0 +1,57 @@
+{
+  "data": {
+    "access_token": "dummy-access-token-farm-manager-0001",
+    "refresh_token": "dummy-refresh-token-farm-manager-0001",
+    "token_type": "Bearer",
+    "expires_in": 900,
+    "refresh_expires_at": "2026-12-25T14:30:00+07:00",
+    "user": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo",
+      "display_name": "Pak Hadi",
+      "email": "manager@afms.test",
+      "phone": "0812 0000 0011",
+      "language": "id",
+      "version": 3,
+      "farms": [
+        {
+          "id": "01930000-0000-7000-8000-000000000001",
+          "name": "Alfatihah Farm Boyolali",
+          "short_name": "Boyolali",
+          "location": "Boyolali, Jawa Tengah",
+          "role_code": "farm_manager",
+          "role_label": "Farm Manager",
+          "permissions": [
+            "dashboard.view",
+            "livestock.*",
+            "weighing.*",
+            "health.*",
+            "mortality.*",
+            "farm.*",
+            "transfer.*",
+            "handover.*",
+            "feed.*",
+            "batch.*",
+            "slaughter.*",
+            "carcass.view",
+            "inventory.view",
+            "variance.*",
+            "report.*",
+            "scan.use",
+            "exit.*",
+            "master.view",
+            "master.manage",
+            "partner.view",
+            "customer.view",
+            "employee.*",
+            "task.*",
+            "performance.*",
+            "payroll.view"
+          ],
+          "can_manage_on_web": true,
+          "employee": null
+        }
+      ]
+    }
+  }
+}

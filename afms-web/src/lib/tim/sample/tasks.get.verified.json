@@ -1,0 +1,78 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050710",
+    "number": "TUGAS-2026-11-0010",
+    "title": "Bersihkan Kandang 3",
+    "description": null,
+    "status": "verified",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050781",
+      "name": "Kebersihan"
+    },
+    "date": "2026-11-12",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "name": "Fajar"
+    },
+    "started_at": "2026-11-12T07:30:00+07:00",
+    "completed_at": "2026-11-12T09:40:00+07:00",
+    "is_on_time": true,
+    "source": "custom",
+    "template": null,
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho",
+        "shift": "night",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": "https://files.example.test/task-proof/01930000-0000-7000-8000-000000050710.jpg?sig=dummy-5m",
+    "verification": {
+      "by_name": "Hadi Prasetyo",
+      "at": "2026-11-12T11:40:00+07:00",
+      "note": "Sudah bersih."
+    },
+    "rejection": null,
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-11T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      },
+      {
+        "event": "started",
+        "at": "2026-11-12T07:30:00+07:00",
+        "actor_name": "Fajar Nugroho",
+        "note": null
+      },
+      {
+        "event": "completed",
+        "at": "2026-11-12T09:40:00+07:00",
+        "actor_name": "Fajar Nugroho"
+      },
+      {
+        "event": "verified",
+        "at": "2026-11-12T11:40:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": "Sudah bersih."
+      }
+    ],
+    "version": 4,
+    "allowed_actions": [
+      "reopen"
+    ]
+  }
+}

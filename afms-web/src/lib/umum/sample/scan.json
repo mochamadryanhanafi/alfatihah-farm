@@ -1,0 +1,40 @@
+{
+	"match": {
+		"kind": "livestock",
+		"id": "0193-sample-livestock",
+		"code": "DMB-0142",
+		"qr_payload": "DMB-0142",
+		"title": "DMB-0142",
+		"subtitle": "Jantan · Garut · Kandang 2 · A1",
+		"facts": [
+			{ "key": "status", "label": "Status", "value": "Aktif" },
+			{ "key": "last_weight", "label": "Bobot terakhir", "value": "38,5 kg" }
+		],
+		"allowed_actions": ["view_detail", "trace"]
+	},
+	"trace": {
+		"root": { "type": "livestock", "id": "0193-sample-livestock", "title": "DMB-0142" },
+		"chain": [
+			{ "key": "origin", "state": "present", "count": 1, "title": "UD Berkah Ternak", "restricted": false },
+			{ "key": "livestock", "state": "present", "count": 1, "title": "DMB-0142", "restricted": false },
+			{ "key": "location", "state": "present", "count": 2, "title": "Kandang 2 · A1", "restricted": false },
+			{ "key": "slaughter", "state": "empty", "count": 0, "title": null, "restricted": false },
+			{ "key": "carcass", "state": "empty", "count": 0, "title": null, "restricted": false },
+			{ "key": "lot", "state": "empty", "count": 0, "title": null, "restricted": false },
+			{ "key": "shipment", "state": "empty", "count": 0, "title": null, "restricted": false },
+			{ "key": "customer", "state": "empty", "count": 0, "title": null, "restricted": false }
+		],
+		"livestock": [
+			{ "id": "0193-sample-livestock", "eartag": "DMB-0142", "sex": "male", "breed_name": "Garut", "status": "active", "origin": "purchase", "source_name": "UD Berkah Ternak", "entry_date": "2026-09-02", "initial_weight_g": 27800, "last_weight_g": 38500 }
+		],
+		"locations": [
+			{ "livestock_id": "0193-sample-livestock", "eartag": "DMB-0142", "pen": { "id": "p1", "name": "Kandang 1" }, "block": { "id": "b1", "name": "K1" }, "from_date": "2026-09-02", "to_date": "2026-09-10", "transfer": null },
+			{ "livestock_id": "0193-sample-livestock", "eartag": "DMB-0142", "pen": { "id": "p2", "name": "Kandang 2" }, "block": { "id": "b2", "name": "A1" }, "from_date": "2026-09-10", "to_date": null, "transfer": null }
+		],
+		"slaughter": [],
+		"carcasses": [],
+		"lots": [],
+		"shipments": [],
+		"is_truncated": false
+	}
+}

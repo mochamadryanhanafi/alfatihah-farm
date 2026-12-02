@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "to_location_id",
+        "code": "required",
+        "message": "Lokasi tujuan wajib dipilih."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039036"
+  }
+}

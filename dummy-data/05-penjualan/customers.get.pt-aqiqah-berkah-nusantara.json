@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "type": "corporate",
+    "company": "PT Aqiqah Berkah Nusantara",
+    "phone": "0821-3333-0001",
+    "whatsapp": "0821-3333-0001",
+    "is_active": true,
+    "receivable_amount": 5600000,
+    "email": "customer1@example.test",
+    "tax_id": null,
+    "address": "Jl. Contoh No. 10, Solo",
+    "note": null,
+    "total_purchase_amount": 9200000,
+    "issued_invoice_count": 2,
+    "total_paid_amount": 3600000,
+    "overdue_amount": 5600000,
+    "average_order_amount": 4600000,
+    "last_purchase_date": "2026-11-12",
+    "version": 4,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

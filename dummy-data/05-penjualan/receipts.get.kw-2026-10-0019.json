@@ -1,0 +1,56 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040615",
+    "number": "KW-2026-10-0019",
+    "status": "down_payment",
+    "payer_name": "PT Aqiqah Berkah Nusantara",
+    "date": "2026-10-23",
+    "amount": 8600000,
+    "amount_in_words": "delapan juta enam ratus ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-10-0019 (Jantan Muda)",
+    "paid_amount": 3000000,
+    "outstanding_amount": 5600000,
+    "print_count": 1,
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041112",
+        "number": "BAYAR-2026-10-0031",
+        "payment_date": "2026-10-23",
+        "method": "transfer",
+        "reference_number": "TRF-231026",
+        "amount": 3000000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040615",
+          "number": "KW-2026-10-0019",
+          "status": "down_payment",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "can_open": true
+    },
+    "invoice_total_amount": 8600000,
+    "invoice_shipping_amount": 100000,
+    "due_date": "2026-11-06",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf",
+      "record_payment"
+    ]
+  }
+}

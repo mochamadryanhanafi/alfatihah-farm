@@ -1,0 +1,67 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030016",
+    "number": "00029",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034002",
+      "code": "PRD-DGG",
+      "name": "Daging Domba Potong",
+      "category_name": "Daging"
+    },
+    "status": "available",
+    "qty": "10",
+    "unit": "pcs",
+    "weight_g": 95000,
+    "initial_weight_g": 95000,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033112",
+      "code": "C1-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000006002",
+      "warehouse_name": "Chiller Cadangan"
+    },
+    "fefo_rank": 4,
+    "production_date": null,
+    "received_on": "2026-11-13",
+    "expires_on": "2027-02-11",
+    "days_to_expiry": 90,
+    "age_days": 0,
+    "cost_per_kg_price": 110000,
+    "stock_value_amount": 10450000,
+    "slaughter_batch": null,
+    "note": null,
+    "source_carcasses": [],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036161",
+        "type": "receipt",
+        "occurred_at": "2026-11-13T10:42:00+07:00",
+        "qty_delta": "10",
+        "weight_delta_g": 95000,
+        "balance_qty": "10",
+        "balance_weight_g": 95000,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033112",
+          "code": "C1-B",
+          "warehouse_id": "01930000-0000-7000-8000-000000006002",
+          "warehouse_name": "Chiller Cadangan"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 1,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "location_over_capacity",
+      "message": "Isi lokasi melebihi kapasitas rak."
+    }
+  ]
+}

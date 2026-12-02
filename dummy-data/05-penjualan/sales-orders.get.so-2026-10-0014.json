@@ -1,0 +1,99 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040120",
+    "number": "SO-2026-10-0014",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "order_date": "2026-10-16",
+    "sale_type": "meat_cut",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "1",
+    "qty_unit": null,
+    "total_weight_g": 17500,
+    "has_weight_override": false,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040238",
+        "type": "product_weight",
+        "title": "Daging Paha",
+        "subtitle": "No. 00006 · Cold Storage Utama",
+        "livestock": null,
+        "stock_id": "01930000-0000-7000-8000-000000030007",
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 17500,
+        "last_weight_g": null,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 160000,
+        "price_source": "default",
+        "subtotal_amount": 2800000,
+        "expires_on": "2026-11-20"
+      }
+    ],
+    "subtotal_amount": 2800000,
+    "extra_costs": [],
+    "total_amount": 2800000,
+    "has_documents": true,
+    "submitted_at": "2026-10-16T10:15:00+07:00",
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": {
+        "id": "01930000-0000-7000-8000-000000040417",
+        "number": "NT-2026-10-0014",
+        "status": "completed",
+        "can_open": true,
+        "head_count": 0,
+        "total_weight_g": 0
+      },
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040516",
+        "number": "INV-2026-10-0014",
+        "status": "paid",
+        "can_open": true,
+        "total_amount": 2800000
+      },
+      "receipt": {
+        "id": "01930000-0000-7000-8000-000000040616",
+        "number": "KW-2026-10-0014",
+        "status": "paid",
+        "can_open": true,
+        "amount": 2800000
+      },
+      "delivery_note": {
+        "id": "01930000-0000-7000-8000-000000040710",
+        "number": "SJ-2026-10-0009",
+        "status": "issued",
+        "can_open": true,
+        "date": "2026-10-17"
+      },
+      "shipment": {
+        "id": "01930000-0000-7000-8000-000000040909",
+        "number": "KIRIM-2026-10-0006",
+        "status": "completed",
+        "can_open": true,
+        "date": "2026-10-17"
+      },
+      "completion_state": "completed"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-10-16T09:40:00+07:00",
+    "updated_at": "2026-10-16T10:15:00+07:00",
+    "version": 8,
+    "allowed_actions": []
+  }
+}

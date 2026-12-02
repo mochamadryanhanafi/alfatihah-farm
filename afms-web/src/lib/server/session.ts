@@ -1,0 +1,50 @@
+import type { Cookies } from '@sveltejs/kit';
+import type { TokenPair } from '#lib/types';
+
+export const COOKIE = {
+	access: 'afms_at',
+	refresh: 'afms_rt',
+	farm: 'afms_farm'
+} as const;
+
+const THIRTY_DAYS = 30 * 24 * 60 * 60;
+
+function base(secureHint: boolean) {
+	return { path: '/', httpOnly: true, sameSite: 'lax' as const, secure: secureHint };
+}
+
+/**
+ * Menyimpan token di cookie HttpOnly (browser tidak pernah membaca token lewat JS).
+ * `remember` = refresh token bertahan 30 hari; selain itu cookie sesi (hilang saat browser ditutup).
+ */
+export function setTokens(cookies: Cookies, tokens: TokenPair, remember: boolean): void {
+	const opts = base(true);
+	cookies.set(COOKIE.access, tokens.access_token, { ...opts, maxAge: Math.max(tokens.expires_in - 10, 1) });
+	cookies.set(COOKIE.refresh, tokens.refresh_token, remember ? { ...opts, maxAge: THIRTY_DAYS } : opts);
+	// Menyimpan pilihan "ingat saya" agar rotasi refresh tidak mengubahnya.
+	cookies.set('afms_rm', remember ? '1' : '0', remember ? { ...opts, maxAge: THIRTY_DAYS } : opts);
+}
+
+export function rememberChosen(cookies: Cookies): boolean {
+	return cookies.get('afms_rm') === '1';
+}
+
+export function setFarm(cookies: Cookies, farmId: string): void {
+	cookies.set(COOKIE.farm, farmId, { ...base(true), maxAge: THIRTY_DAYS });
+}
+
+export function clearSession(cookies: Cookies): void {
+	for (const name of [COOKIE.access, COOKIE.refresh, 'afms_rm']) cookies.delete(name, { path: '/' });
+	// Pilihan farm dipertahankan: membantu login berikutnya di perangkat yang sama.
+}
+
+export function hasSession(cookies: Cookies): boolean {
+	return Boolean(cookies.get(COOKIE.access) || cookies.get(COOKIE.refresh));
+}
+
+/** Tujuan setelah login: hanya path internal (cegah open redirect). */
+export function safeNext(next: string | null | undefined, fallback = '/dashboard'): string {
+	if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback;
+	if (next.startsWith('/login') || next.startsWith('/logout')) return fallback;
+	return next;
+}

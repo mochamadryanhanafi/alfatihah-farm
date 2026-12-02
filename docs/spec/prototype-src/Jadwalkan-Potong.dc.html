@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jadwalkan Potong AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Jadwalkan Potong</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">1. Jadwal</h2>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="j-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal potong</span>
+<button type="button" aria-labelledby="j-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer">Hari ini · 13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Pemotongan dicatat pada tanggal ini.</p>
+</div>
+
+<div role="radiogroup" aria-labelledby="j-alasan" style="display: flex; flex-direction: column; gap: 8px">
+<span id="j-alasan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alasan potong</span>
+<div style="display: flex; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cJual}}" onClick="{{ pJual }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gJual}}; border-radius: 12px; background: {{bJual}}; color: {{wJual}}; font: {{tJual}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Dijual</button>
+<button type="button" role="radio" aria-checked="{{cSakit}}" onClick="{{ pSakit }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gSakit}}; border-radius: 12px; background: {{bSakit}}; color: {{wSakit}}; font: {{tSakit}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Sakit</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="j-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="j-catatan" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">2. Pilih Ternak</h2>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #6B7280">Hanya ternak yang ada di kandang dan belum masuk batch potong lain.</p>
+</div>
+<p role="alert" style="display: {{dPilihSalah}}; margin: -8px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #B91C1C">Pilih minimal satu ternak untuk dijadwalkan potong.</p>
+
+<div style="position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari eartag" placeholder="Cari eartag…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div role="group" aria-label="Kandang" style="margin: -4px -16px 0; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ kandangChip }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+
+<div style="margin-top: -4px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ pilihSemua }}" style="height: 44px; margin-left: -8px; padding: 0 8px; border: 0; background: transparent; color: #99394E; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSemua}}</button>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{tampil}}</span>
+</div>
+
+<div style="margin-top: -8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="6">
+<button type="button" role="checkbox" aria-checked="{{ t.pilih }}" onClick="{{ t.ganti }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: {{ t.latar }}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: {{ t.garis }}; background: {{ t.isi }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ t.eartag }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ t.ket }}</span></span>
+<span style="flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ t.bobot }}</span>
+</button>
+</sc-for>
+</div>
+<p style="display: {{dNihil}}; margin: 0; text-align: center; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada ternak tersedia dengan saringan ini.</p>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<span style="flex-shrink: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{jumlah}} ekor</span><span style="font-size: 12px; line-height: 16px; color: #6B7280">dipilih</span></span>
+<button type="submit" style="flex: 1 1 0; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Jadwalkan Potong</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { alasan: null, pilih: null, q: null, kandang: null, periksa: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const alasan = s.alasan ?? 'jual';
+    const pilih = s.pilih ?? (keadaan === 'terisi' ? ['DMB-0021', 'DMB-0024', 'DMB-0027', 'DMB-0030', 'DMB-0033', 'DMB-0036'] : []);
+    const q = s.q ?? '';
+    const kandang = s.kandang ?? 'Semua';
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const DATA = [
+      ['DMB-0021', 'Kandang 1', 'A1', 'Jantan · Garut', '42,0 kg'],
+      ['DMB-0024', 'Kandang 1', 'A1', 'Jantan · Garut', '43,5 kg'],
+      ['DMB-0027', 'Kandang 1', 'A1', 'Jantan · Ekor Gemuk', '41,2 kg'],
+      ['DMB-0030', 'Kandang 1', 'A1', 'Jantan · Garut', '40,6 kg'],
+      ['DMB-0033', 'Kandang 1', 'A1', 'Jantan · Garut', '39,8 kg'],
+      ['DMB-0036', 'Kandang 1', 'A1', 'Jantan · Ekor Gemuk', '44,1 kg'],
+      ['DMB-0155', 'Kandang 2', 'A1', 'Jantan · Garut', '43,2 kg'],
+      ['DMB-0167', 'Kandang 2', 'A2', 'Jantan · Garut', '39,1 kg'],
+      ['DMB-0207', 'Kandang 3', 'B2', 'Jantan · Ekor Gemuk', '31,9 kg']
+    ];
+    const kata = q.trim().toLowerCase();
+    const tampil = DATA.filter((r) => (kandang === 'Semua' || r[1] === kandang) && r[0].toLowerCase().indexOf(kata) !== -1);
+    const ternak = tampil.map((r) => {
+      const a = pilih.indexOf(r[0]) !== -1;
+      return {
+        eartag: r[0], ket: r[3] + ' · ' + r[1] + ' · ' + r[2], bobot: r[4], pilih: a,
+        latar: a ? '#FDF5F7' : '#FFFFFF', garis: a ? '2px solid #B84A62' : '2px solid #8A92A0', isi: a ? '#B84A62' : '#FFFFFF',
+        ganti: () => this.setState({ pilih: a ? pilih.filter((x) => x !== r[0]) : pilih.concat([r[0]]), periksa: false })
+      };
+    });
+    const semua = tampil.length > 0 && tampil.every((r) => pilih.indexOf(r[0]) !== -1);
+    const pil = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '#99394E' : '#1F2937', a ? 600 : 400];
+    const pJ = pil(alasan === 'jual'), pS = pil(alasan === 'sakit');
+    const kandangChip = ['Semua', 'Kandang 1', 'Kandang 2', 'Kandang 3'].map((n) => {
+      const a = kandang === n;
+      return { nama: n, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ kandang: n }) };
+    });
+    return {
+      cJual: pJ[0], gJual: pJ[1], bJual: pJ[2], wJual: pJ[3], tJual: pJ[4],
+      cSakit: pS[0], gSakit: pS[1], bSakit: pS[2], wSakit: pS[3], tSakit: pS[4],
+      pJual: () => this.setState({ alasan: 'jual' }),
+      pSakit: () => this.setState({ alasan: 'sakit' }),
+      q: q,
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      kandangChip: kandangChip,
+      ternak: ternak,
+      dNihil: ternak.length === 0 ? 'block' : 'none',
+      labelSemua: semua ? 'Kosongkan pilihan' : 'Pilih semua yang tampil',
+      tampil: 'Menampilkan ' + ternak.length + ' dari 114',
+      pilihSemua: () => this.setState({ pilih: semua ? pilih.filter((x) => !tampil.some((r) => r[0] === x)) : pilih.concat(tampil.map((r) => r[0]).filter((x) => pilih.indexOf(x) === -1)), periksa: false }),
+      jumlah: pilih.length,
+      dPilihSalah: periksa && pilih.length === 0 ? 'block' : 'none',
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

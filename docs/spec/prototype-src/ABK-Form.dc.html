@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tambah ABK AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{judul}}</h1>
+</div>
+</header>
+
+<form style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="flex-shrink: 0; width: 64px; height: 64px; border-radius: 32px; background: {{latarFoto}}; color: #3730A3; display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 24px; font-weight: 600">{{inisial}}</span>
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #D1D5DB; border-radius: 12px; background: #FFFFFF; color: #374151; font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Ganti foto</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="a-nama" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nama lengkap <span style="color: #B91C1C">*</span></label>
+<input id="a-nama" type="text" value="{{nama}}" aria-invalid="{{namaSalah}}" placeholder="Nama sesuai KTP" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gNama}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dNamaSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Nama wajib diisi.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="a-telp" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nomor telepon</label>
+<input id="a-telp" type="tel" value="{{telp}}" placeholder="08xx-xxxx-xxxx" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="a-jabatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jabatan</span>
+<button type="button" aria-labelledby="a-jabatan" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wJabatan}}; text-align: left; cursor: pointer"><span>{{jabatan}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="a-masuk" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal masuk</span>
+<button type="button" aria-labelledby="a-masuk" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer"><span>{{masuk}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="a-status" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status</span>
+<div role="radiogroup" aria-labelledby="a-status" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EEF0F3">
+<button type="button" role="radio" aria-checked="{{aAktif}}" style="height: 40px; border: 0; border-radius: 9px; background: {{bAktif}}; color: {{wAktif}}; font: {{tAktif}} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Aktif</button>
+<button type="button" role="radio" aria-checked="{{aNonaktif}}" style="height: 40px; border: 0; border-radius: 9px; background: {{bNonaktif}}; color: {{wNonaktif}}; font: {{tNonaktif}} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Nonaktif</button>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 500">Akun login</span><span style="font-size: 12px; line-height: 16px; color: #4B5563">Dibuat di website. ABK menerima undangan untuk mengatur kata sandi.</span></span>
+<span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 26px; border-radius: 13px; background: {{bLogin}}; position: relative"><span style="position: absolute; top: 3px; left: {{posLogin}}; width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF"></span></span>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Penempatan</h2>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang · Blok · Shift</span>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: {{latarPenempatan}}">
+<span style="font-size: 14px; line-height: 20px; color: #1F2937">{{penempatan}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #4B5563">{{ketPenempatan}}</span>
+</div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Gaji <span style="font-weight: 400; letter-spacing: 0; text-transform: none; color: #6B7280">(hanya peran dengan izin gaji)</span></h2>
+
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; line-height: 18px; color: #374151">Gaji pokok</span><span style="font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; color: #6B7280">{{gajiPokok}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; line-height: 18px; color: #374151">Insentif</span><span style="font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; color: #6B7280">{{insentif}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; line-height: 18px; color: #374151">Potongan</span><span style="font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; color: #6B7280">{{potongan}}</span></div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="a-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="a-catatan" rows="3" placeholder="Misalnya: pengalaman sebelumnya, keahlian khusus" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none">{{catatan}}</textarea>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 34px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSimpan}}</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"tambah","options":["tambah","ubah"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","salah"]},"tinggi":{"editor":null,"default":1400},"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ubah = (this.props.mode ?? 'tambah') === 'ubah';
+    const salah = (this.props.keadaan ?? 'normal') === 'salah';
+    const nama = ubah ? 'Agus Setiawan' : '';
+    const namaSalah = salah && !nama;
+    const garis = (s) => (s ? '2px solid #B91C1C' : '1px solid #8A92A0');
+    return {
+      judul: ubah ? 'Ubah ABK' : 'Tambah ABK',
+      inisial: ubah ? 'AG' : '+',
+      latarFoto: ubah ? '#E0E7FF' : '#F3F4F6',
+      nama: nama,
+      namaSalah: namaSalah,
+      gNama: garis(namaSalah),
+      dNamaSalah: namaSalah ? 'block' : 'none',
+      telp: ubah ? '0812-3456-7890' : '',
+      jabatan: ubah ? 'ABK kandang' : 'Pilih jabatan',
+      wJabatan: ubah ? '#1F2937' : '#6B7280',
+      masuk: ubah ? '2 Sep 2026' : 'Pilih tanggal',
+      aAktif: true, aNonaktif: false,
+      bAktif: '#FFFFFF', wAktif: '#1F2937', tAktif: 600,
+      bNonaktif: 'transparent', wNonaktif: '#4B5563', tNonaktif: 500,
+      bLogin: '#D1D5DB', posLogin: '3px',
+      latarPenempatan: ubah ? '#F3F4F6' : '#FFFFFF',
+      penempatan: ubah ? 'Kandang 2 · Blok A1 · Shift Pagi' : 'Belum ditempatkan',
+      ketPenempatan: ubah ? 'Penempatan diubah lewat Perpindahan ABK, bukan di form ini.' : 'Penempatan hanya diisi saat tambah. Perubahan berikutnya lewat Perpindahan ABK.',
+      gajiPokok: ubah ? 'Rp 2.400.000' : 'Diisi setelah disimpan',
+      insentif: ubah ? 'Rp 300.000' : 'Diisi setelah disimpan',
+      potongan: ubah ? 'Rp 0' : 'Diisi setelah disimpan',
+      catatan: ubah ? 'Pengalaman tiga tahun di kandang domba.' : '',
+      labelSimpan: ubah ? 'Simpan Perubahan' : 'Simpan ABK',
+      tinggiAkar: (this.props.tinggi ?? 1400) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

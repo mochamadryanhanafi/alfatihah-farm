@@ -1,0 +1,74 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000031012",
+      "number": "KARKAS-2026-11-0012",
+      "eartag": "DMB-0125",
+      "status": "fresh",
+      "slaughter_date": "2026-11-13",
+      "live_weight_g": 47000,
+      "carcass_weight_g": 23800,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031011",
+      "number": "KARKAS-2026-11-0011",
+      "eartag": "DMB-0124",
+      "status": "fresh",
+      "slaughter_date": "2026-11-13",
+      "live_weight_g": 42000,
+      "carcass_weight_g": 21400,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031010",
+      "number": "KARKAS-2026-11-0010",
+      "eartag": "DMB-0123",
+      "status": "fresh",
+      "slaughter_date": "2026-11-13",
+      "live_weight_g": 37000,
+      "carcass_weight_g": 18800,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031009",
+      "number": "KARKAS-2026-11-0009",
+      "eartag": "DMB-0122",
+      "status": "fresh",
+      "slaughter_date": "2026-11-13",
+      "live_weight_g": 32000,
+      "carcass_weight_g": 16200,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031004",
+      "number": "KARKAS-2026-11-0008",
+      "eartag": "DMB-0117",
+      "status": "fresh",
+      "slaughter_date": "2026-11-09",
+      "live_weight_g": 29000,
+      "carcass_weight_g": 14400,
+      "location": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031003",
+      "number": "KARKAS-2026-11-0007",
+      "eartag": "DMB-0116",
+      "status": "fresh",
+      "slaughter_date": "2026-11-09",
+      "live_weight_g": 46000,
+      "carcass_weight_g": 23500,
+      "location": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 6
+  },
+  "summary": {
+    "in_stock_count": 9,
+    "in_stock_weight_g": 176600,
+    "not_stored_count": 6
+  }
+}

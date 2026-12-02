@@ -1,0 +1,101 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040709",
+    "number": "SJ-2026-10-0015",
+    "status": "issued",
+    "type": "live_animal",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "date": "2026-10-24",
+    "destination": "Jl. Contoh No. 10, Solo",
+    "destination_city": "Solo",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Truk Canter",
+    "plate_number": "AD 1234 XY",
+    "shipment_status": "received",
+    "line_count": 4,
+    "total_qty": "4",
+    "total_weight_g": 170000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040908",
+      "number": "KIRIM-2026-10-0012",
+      "status": "received",
+      "can_open": true,
+      "departed_at": "2026-10-24T06:45:00+07:00",
+      "received_at": "2026-10-24T09:10:00+07:00"
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040822",
+        "seq": 1,
+        "source_type": "livestock",
+        "title": "DMB-0094 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A1",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040823",
+        "seq": 2,
+        "source_type": "livestock",
+        "title": "DMB-0095 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43500,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040824",
+        "seq": 3,
+        "source_type": "livestock",
+        "title": "DMB-0097 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 41500,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040825",
+        "seq": 4,
+        "source_type": "livestock",
+        "title": "DMB-0104 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-B1",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "PT Aqiqah Berkah Nusantara",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

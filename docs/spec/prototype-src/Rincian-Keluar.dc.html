@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Ternak Keluar AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Detail Ternak Keluar</h1>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<button type="button" aria-label="Buka profil ternak" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 10px 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"></path><path d="M8 8h.01"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{eartag}}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{jenisTernak}}</span></span>
+<span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{bJenis}}; color: {{wJenis}}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wJenis}}"></span>{{kategori}}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ rincian }}" as="r" hint-placeholder-count="7">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Referensi Transaksi</h2>
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 10px 10px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"></path><path d="M9 8h6"></path><path d="M9 12h6"></path><path d="M9 16h3"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 18px; color: #6B7280">{{jenisSumber}}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; color: #99394E; font-variant-numeric: tabular-nums">{{kodeSumber}}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{pencatat}}</p>
+
+</main>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sumber":{"editor":"enum","default":"jual","options":["jual","potong","mati"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sumber = this.props.sumber ?? 'jual';
+    const DATA = {
+      jual: {
+        eartag: 'DMB-0075', jenisTernak: 'Jantan · Ekor Gemuk', kategori: 'Terjual', bJenis: '#ECFDF5', wJenis: '#047857',
+        rincian: [
+          { label: 'Nomor', nilai: 'KELUAR-2026-11-0001' },
+          { label: 'Tanggal', nilai: '4 Nov 2026' },
+          { label: 'Kandang asal', nilai: 'Kandang 2 · A1' },
+          { label: 'Bobot saat keluar', nilai: '42,0 kg' },
+          { label: 'Bobot terakhir', nilai: '41,6 kg' },
+          { label: 'Customer', nilai: 'Catering Amanah' },
+          { label: 'PIC', nilai: 'Sarah Wulandari' }
+        ],
+        jenisSumber: 'Invoice', kodeSumber: 'INV-2026-11-0002',
+        pencatat: 'Tercatat otomatis saat invoice terbit · 4 Nov 2026 14.20'
+      },
+      potong: {
+        eartag: 'DMB-0088', jenisTernak: 'Jantan · Garut', kategori: 'Dipotong', bJenis: '#FFFBEB', wJenis: '#B45309',
+        rincian: [
+          { label: 'Nomor', nilai: 'KELUAR-2026-11-0004' },
+          { label: 'Tanggal', nilai: '9 Nov 2026' },
+          { label: 'Kandang asal', nilai: 'Kandang 2 · A2' },
+          { label: 'Bobot saat keluar', nilai: '43,5 kg' },
+          { label: 'Bobot terakhir', nilai: '43,5 kg' },
+          { label: 'PIC', nilai: 'Dian Prasetyo' }
+        ],
+        jenisSumber: 'Pemotongan', kodeSumber: 'POTONG-2026-11-0003',
+        pencatat: 'Tercatat otomatis saat pemotongan dikonfirmasi · 9 Nov 2026 08.40'
+      },
+      mati: {
+        eartag: 'DMB-0098', jenisTernak: 'Betina · Garut', kategori: 'Mati', bJenis: '#FEF2F2', wJenis: '#B91C1C',
+        rincian: [
+          { label: 'Nomor', nilai: 'KELUAR-2026-11-0006' },
+          { label: 'Tanggal', nilai: '10 Nov 2026' },
+          { label: 'Kandang asal', nilai: 'Kandang 1 · K2' },
+          { label: 'Bobot saat keluar', nilai: '26,4 kg' },
+          { label: 'Bobot terakhir', nilai: '27,1 kg' },
+          { label: 'PIC', nilai: 'Slamet' },
+          { label: 'Keterangan', nilai: 'Mati: kembung' }
+        ],
+        jenisSumber: 'Kematian', kodeSumber: 'MATI-2026-11-0002',
+        pencatat: 'Tercatat otomatis dari laporan kematian · 10 Nov 2026 06.15'
+      }
+    };
+    return DATA[sumber] ?? DATA.jual;
+  }
+}
+</script>
+</body>
+</html>

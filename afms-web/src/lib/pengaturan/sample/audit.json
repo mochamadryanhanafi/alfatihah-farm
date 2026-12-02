@@ -1,0 +1,21 @@
+[
+  { "id": "sample-audit-1", "occurred_at": "2026-11-25T08:41:00+07:00", "actor": { "id": "sample-user-2", "name": "Pengguna Contoh Dua" },
+    "action": "update", "module": "sales", "record_type": "invoice", "record_id": "sample-inv-9", "record_label": "INV-2026-11-0009",
+    "changes": [
+      { "field": "due_date", "label": "Jatuh Tempo", "old": "2026-11-10", "new": "2026-11-17", "is_redacted": false },
+      { "field": "total_amount", "label": "Total", "old": 3850000, "new": 4100000, "is_redacted": false, "is_money": true },
+      { "field": "note", "label": "Catatan", "old": null, "new": "Revisi permintaan customer", "is_redacted": false }
+    ],
+    "reason": "Permintaan customer", "ip": "203.0.113.10", "user_agent": "Mozilla/5.0 (contoh)", "request_id": "sample-req-1" },
+  { "id": "sample-audit-2", "occurred_at": "2026-11-24T15:05:00+07:00", "actor": { "id": "sample-user-1", "name": "Pengguna Contoh Satu" },
+    "action": "update", "module": "role", "record_type": "role", "record_id": "sample-role-fm", "record_label": "Farm Manager",
+    "changes": [ { "field": "permissions", "label": "Hak Akses", "old": "dashboard.view, livestock.*", "new": "dashboard.view, livestock.*, export.run", "is_redacted": false } ],
+    "reason": null, "ip": "203.0.113.11", "user_agent": "Mozilla/5.0 (contoh)", "request_id": "sample-req-2" },
+  { "id": "sample-audit-3", "occurred_at": "2026-11-24T09:30:00+07:00", "actor": null,
+    "action": "close", "module": "period", "record_type": "period", "record_id": null, "record_label": "Oktober 2026",
+    "changes": [ { "field": "status", "label": "Status", "old": null, "new": "closed", "is_redacted": false } ],
+    "reason": "Tutup buku bulanan", "ip": null, "user_agent": null, "request_id": "sample-req-3" },
+  { "id": "sample-audit-4", "occurred_at": "2026-11-23T11:12:00+07:00", "actor": { "id": "sample-user-1", "name": "Pengguna Contoh Satu" },
+    "action": "login", "module": "user", "record_type": "user", "record_id": "sample-user-1", "record_label": "Pengguna Contoh Satu",
+    "changes": [], "reason": null, "ip": "203.0.113.12", "user_agent": "Mozilla/5.0 (contoh)", "request_id": "sample-req-4" }
+]

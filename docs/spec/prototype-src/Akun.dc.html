@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Akun AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 56px 16px 12px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Akun</h1>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 16px 16px 44px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="Profil" style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF">
+<span aria-hidden="true" style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 28px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 24px; font-weight: 600">{{inisial}}</span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600">{{nama}}</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563">{{labelPeran}} · Alfatihah Farm Boyolali</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #6B7280">{{email}}</p>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Ubah Profil</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Ubah Password</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<button type="button" onClick="{{ bukaBahasa }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Bahasa</span>
+<span style="font-size: 13px; line-height: 18px; color: #6B7280">{{labelBahasa}}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.5 16 6 15 6 9Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Notifikasi</span>
+<span style="box-sizing: border-box; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: #B84A62; color: #FFFFFF; font-size: 12px; line-height: 20px; font-weight: 700; text-align: center">3</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Tentang &amp; Bantuan</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+<button type="button" style="display: {{dWeb}}; align-items: center; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; border-top: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: #F3F4F6; color: #374151; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8"></path><path d="M12 16v4"></path></svg></span>
+<span style="flex: 1 1 0; font-size: 15px; line-height: 20px; font-weight: 500">Kelola di Web</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</div>
+
+<button type="button" onClick="{{ bukaKeluar }}" style="margin-top: 8px; width: 100%; height: 48px; padding: 0 16px; border: 1px solid #B91C1C; border-radius: 12px; background: #FFFFFF; color: #B91C1C; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"></path><path d="m15 8 4 4-4 4"></path><path d="M19 12H10"></path></svg>
+Keluar
+</button>
+<p style="margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: #6B7280">AFMS Mobile v1.0.0</p>
+
+</main>
+</div>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="akun" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+<div aria-hidden="true" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+
+<div role="alertdialog" aria-modal="true" aria-labelledby="judul-keluar" style="display: {{dKeluar}}; position: absolute; left: 24px; right: 24px; top: 50%; transform: translateY(-50%); box-sizing: border-box; padding: 20px; flex-direction: column; gap: 8px; border-radius: 20px; background: #FFFFFF">
+<h2 id="judul-keluar" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Keluar dari akun?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563">Anda perlu masuk lagi untuk memakai aplikasi di perangkat ini.</p>
+<div style="margin-top: 12px; display: flex; gap: 12px">
+<button type="button" onClick="{{ tutup }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" onClick="{{ tutup }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B91C1C; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Keluar</button>
+</div>
+</div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-bahasa" style="display: {{dBahasa}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 50px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-bahasa" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Bahasa</h2>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div role="radiogroup" aria-labelledby="judul-bahasa" style="margin-top: 8px; display: flex; flex-direction: column; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cId}}" onClick="{{ pilihId }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 14px; border: 1px solid {{gId}}; border-radius: 14px; background: {{bId}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="font-size: 15px; line-height: 20px; font-weight: 500">Bahasa Indonesia</span>
+<span aria-hidden="true" style="flex-shrink: 0; box-sizing: border-box; width: 22px; height: 22px; border: {{rId}}; border-radius: 11px; background: #FFFFFF"></span>
+</button>
+<button type="button" role="radio" aria-checked="{{cEn}}" onClick="{{ pilihEn }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; box-sizing: border-box; padding: 8px 14px; border: 1px solid {{gEn}}; border-radius: 14px; background: {{bEn}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="font-size: 15px; line-height: 20px; font-weight: 500">English</span>
+<span aria-hidden="true" style="flex-shrink: 0; box-sizing: border-box; width: 22px; height: 22px; border: {{rEn}}; border-radius: 11px; background: #FFFFFF"></span>
+</button>
+</div>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #4B5563">Bahasa langsung berganti setelah dipilih.</p>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"lapisan":{"editor":"enum","default":"none","options":["none","keluar","bahasa"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { lapisan: null, bahasa: null };
+
+  renderVals() {
+    const peran = this.props.peran ?? 'farm-manager';
+    const s = this.state || {};
+    const lapisan = s.lapisan ?? this.props.lapisan ?? 'none';
+    const bahasa = s.bahasa ?? 'id';
+    const profil = {
+      'farm-manager': { nama: 'Dian Prasetyo', inisial: 'DP', label: 'Farm Manager', email: 'dian@alfatihahfarm.test', web: true },
+      'abk': { nama: 'Agus Setiawan', inisial: 'AS', label: 'ABK / Anak Kandang', email: 'agus@alfatihahfarm.test', web: false },
+      'finance': { nama: 'Sarah Wulandari', inisial: 'SW', label: 'Finance / Admin', email: 'sarah@alfatihahfarm.test', web: true },
+      'super-admin': { nama: 'Ahmad Fauzi', inisial: 'AF', label: 'Super Admin', email: 'ahmad@alfatihahfarm.test', web: true }
+    };
+    const p = profil[peran] || profil['farm-manager'];
+    const radio = (aktif) => (aktif ? '7px solid #B84A62' : '2px solid #8A92A0');
+    return {
+      nama: p.nama,
+      inisial: p.inisial,
+      labelPeran: p.label,
+      email: p.email,
+      dWeb: p.web ? 'flex' : 'none',
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      labelBahasa: bahasa === 'en' ? 'English' : 'Indonesia',
+      dTirai: lapisan === 'none' ? 'none' : 'block',
+      dKeluar: lapisan === 'keluar' ? 'flex' : 'none',
+      dBahasa: lapisan === 'bahasa' ? 'flex' : 'none',
+      cId: bahasa === 'id', gId: bahasa === 'id' ? '#B84A62' : '#D1D5DB', bId: bahasa === 'id' ? '#FDF5F7' : '#FFFFFF', rId: radio(bahasa === 'id'),
+      cEn: bahasa === 'en', gEn: bahasa === 'en' ? '#B84A62' : '#D1D5DB', bEn: bahasa === 'en' ? '#FDF5F7' : '#FFFFFF', rEn: radio(bahasa === 'en'),
+      bukaKeluar: () => this.setState({ lapisan: 'keluar' }),
+      bukaBahasa: () => this.setState({ lapisan: 'bahasa' }),
+      tutup: () => this.setState({ lapisan: 'none' }),
+      pilihId: () => this.setState({ bahasa: 'id', lapisan: 'none' }),
+      pilihEn: () => this.setState({ bahasa: 'en', lapisan: 'none' }),
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

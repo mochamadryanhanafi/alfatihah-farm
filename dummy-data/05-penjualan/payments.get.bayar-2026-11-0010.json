@@ -1,0 +1,53 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000041102",
+    "number": "BAYAR-2026-11-0010",
+    "status": "posted",
+    "payment_date": "2026-11-10",
+    "method": "transfer",
+    "amount": 450000,
+    "amount_in_words": "empat ratus lima puluh ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "name": "Catering Amanah",
+      "can_open": true
+    },
+    "bank_account": "BRI a.n. CV Alfatihah Farm",
+    "reference_number": "TRF-101126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": {
+      "upload_id": "01930000-0000-7000-8000-000000041202",
+      "file_name": "bukti-transfer-101126.jpg",
+      "content_type": "image/jpeg",
+      "size": 1258291,
+      "url": "https://files.afms.test/payment-proof/bukti-transfer-101126.jpg?sig=dummy&exp=300"
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040503",
+      "number": "INV-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 450000,
+      "paid_amount": 450000,
+      "outstanding_amount": 0
+    },
+    "outcome": "full",
+    "overpaid_amount": 0,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  }
+}

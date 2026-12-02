@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005003",
+      "employee_name": "Fajar Nugroho",
+      "month": "2026-10",
+      "score": 97,
+      "score_tone": "success",
+      "task_completed_count": 10,
+      "task_total_count": 10,
+      "on_time_count": 9
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005004",
+      "employee_name": "Galih Ramadhan",
+      "month": "2026-10",
+      "score": 89,
+      "score_tone": "success",
+      "task_completed_count": 14,
+      "task_total_count": 16,
+      "on_time_count": 12
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000050601",
+      "employee_name": "Rina Wati",
+      "month": "2026-10",
+      "score": 89,
+      "score_tone": "success",
+      "task_completed_count": 13,
+      "task_total_count": 15,
+      "on_time_count": 11
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005001",
+      "employee_name": "Dimas Aryanto",
+      "month": "2026-10",
+      "score": 86,
+      "score_tone": "success",
+      "task_completed_count": 15,
+      "task_total_count": 18,
+      "on_time_count": 13
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000050602",
+      "employee_name": "Joko Prasetyo",
+      "month": "2026-10",
+      "score": 85,
+      "score_tone": "success",
+      "task_completed_count": 6,
+      "task_total_count": 8,
+      "on_time_count": 5
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005002",
+      "employee_name": "Eko Saputra",
+      "month": "2026-10",
+      "score": 84,
+      "score_tone": "success",
+      "task_completed_count": 12,
+      "task_total_count": 15,
+      "on_time_count": 9
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005005",
+      "employee_name": "Hendra Kusuma",
+      "month": "2026-10",
+      "score": 70,
+      "score_tone": "warning",
+      "task_completed_count": 9,
+      "task_total_count": 14,
+      "on_time_count": 6
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 7
+  },
+  "summary": {
+    "scope": "team",
+    "month": "2026-10",
+    "available_months": [
+      "2026-10",
+      "2026-11"
+    ],
+    "total_task_count": 96,
+    "completion_percent": 82,
+    "on_time_percent": 82,
+    "average_score": 86
+  }
+}

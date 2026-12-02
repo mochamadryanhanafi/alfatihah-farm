@@ -1,0 +1,16 @@
+[
+  { "id": "sample-role-sa", "code": "super_admin", "name": "Super Admin", "description": "Akses penuh ke seluruh sistem.", "is_system": true,
+    "home_variant": "super_admin", "can_manage_on_web": true, "user_count": 1, "permission_count": 1, "permissions": ["*"], "version": 1, "allowed_actions": [] },
+  { "id": "sample-role-fm", "code": "farm_manager", "name": "Farm Manager", "description": "Mengelola operasional kandang.", "is_system": true,
+    "home_variant": "manager", "can_manage_on_web": true, "user_count": 2, "permission_count": 7,
+    "permissions": ["dashboard.view", "livestock.*", "weighing.*", "health.view", "scan.use", "trace.view", "export.run"], "version": 4, "allowed_actions": ["edit"] },
+  { "id": "sample-role-fin", "code": "finance", "name": "Finance", "description": "Keuangan dan penjualan.", "is_system": true,
+    "home_variant": "finance", "can_manage_on_web": true, "user_count": 1, "permission_count": 6,
+    "permissions": ["dashboard.view", "invoice.*", "payment.*", "finance.*", "settings.view", "period.manage"], "version": 2, "allowed_actions": ["edit"] },
+  { "id": "sample-role-abk", "code": "abk", "name": "ABK", "description": "Anak buah kandang.", "is_system": true,
+    "home_variant": "staff", "can_manage_on_web": false, "user_count": 8, "permission_count": 4,
+    "permissions": ["weighing.manage", "health.view", "scan.use", "transfer.receive"], "version": 3, "allowed_actions": ["edit"] },
+  { "id": "sample-role-aud", "code": "pengawas_contoh", "name": "Pengawas Contoh", "description": null, "is_system": false,
+    "home_variant": "manager", "can_manage_on_web": false, "user_count": 0, "permission_count": 2,
+    "permissions": ["dashboard.view", "audit.view"], "version": 1, "allowed_actions": ["edit", "delete"] }
+]

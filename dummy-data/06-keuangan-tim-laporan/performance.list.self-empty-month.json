@@ -1,0 +1,16 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "scope": "self",
+    "month": "2026-09",
+    "available_months": [
+      "2026-10",
+      "2026-11"
+    ]
+  }
+}

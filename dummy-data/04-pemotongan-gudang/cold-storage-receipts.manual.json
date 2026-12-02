@@ -1,0 +1,61 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030016",
+    "number": "00029",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034004",
+      "code": "PRD-KKI",
+      "name": "Kaki Domba",
+      "category_name": "By-product"
+    },
+    "status": "available",
+    "qty": "6",
+    "unit": "set",
+    "weight_g": 9600,
+    "initial_weight_g": 9600,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033122",
+      "code": "F1-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000033001",
+      "warehouse_name": "Freezer 1"
+    },
+    "fefo_rank": 2,
+    "production_date": null,
+    "received_on": "2026-11-13",
+    "expires_on": "2026-12-13",
+    "days_to_expiry": 30,
+    "age_days": 0,
+    "cost_per_kg_price": 25000,
+    "stock_value_amount": 240000,
+    "slaughter_batch": null,
+    "note": null,
+    "source_carcasses": [],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036161",
+        "type": "receipt",
+        "occurred_at": "2026-11-13T10:42:00+07:00",
+        "qty_delta": "6",
+        "weight_delta_g": 9600,
+        "balance_qty": "6",
+        "balance_weight_g": 9600,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033122",
+          "code": "F1-B",
+          "warehouse_id": "01930000-0000-7000-8000-000000033001",
+          "warehouse_name": "Freezer 1"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 1,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

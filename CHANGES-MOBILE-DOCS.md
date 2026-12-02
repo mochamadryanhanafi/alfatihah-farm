@@ -1,0 +1,23 @@
+# CHANGES-MOBILE-DOCS.md — perubahan pada folder dokumen mobile
+
+Aturan: **hal baru tidak dicampur ke `docs/spec/` (spesifikasi aplikasi Android)**. Folder baru berdiri sendiri di root repo:
+
+| Folder | Isi |
+|---|---|
+| `afms-api/` | backend Go (kontrak 300 endpoint: 199 untuk Android + 101 untuk web/admin) |
+| `afms-web/` | frontend web SvelteKit + `DESIGN.md` web |
+| `dummy-data/` | data contoh respons API untuk `FakeRepository` Android |
+
+Perubahan yang **terpaksa** dilakukan pada dokumen mobile (semuanya hanya penunjuk, tidak mengubah desain atau aturan layar):
+
+| Berkas | Perubahan |
+|---|---|
+| `AGENTS.md` (root) §2 aturan 2 | Kalimat: data contoh ada di `dummy-data/` dan DTO mengikuti `afms-api/docs/endpoints/` |
+| `docs/spec/README.md` | Satu baris peta `../dummy-data/`; kalimat "Kontrak API masih draf" menyebut `afms-api/` |
+| `docs/spec/ARCHITECTURE.md` §9 | Satu kalimat penunjuk ke `../../dummy-data/` |
+
+Catatan web (peran yang bisa dibuat, tautan "Kelola di Web", ketidakpastian path URL) **tidak** ditulis di dokumen mobile; ada di `afms-web/docs/`.
+
+Sebelum perubahan ini, salinan asli paket desain ada di `_arsip/`.
+
+**2 Des 2026:** dokumen mobile (`docs/spec/`, `dummy-data/`) **tidak diubah**. Hasil pemeriksaan kecocokan API nyata ↔ data contoh mobile, selisih, dan keputusan terbuka ada di `afms-api/docs/MOBILE-ALIGNMENT.md`.

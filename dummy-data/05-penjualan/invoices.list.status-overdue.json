@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "invoice_date": "2026-11-04",
+      "due_date": "2026-11-10",
+      "is_overdue": true,
+      "customer_po": null,
+      "total_amount": 4200000,
+      "paid_amount": 0,
+      "outstanding_amount": 4200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "invoice_date": "2026-10-23",
+      "due_date": "2026-11-06",
+      "is_overdue": true,
+      "customer_po": null,
+      "total_amount": 8600000,
+      "paid_amount": 3000000,
+      "outstanding_amount": 5600000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "invoice_count": 2,
+    "total_amount": 12800000,
+    "paid_amount": 3000000,
+    "outstanding_amount": 9800000
+  }
+}

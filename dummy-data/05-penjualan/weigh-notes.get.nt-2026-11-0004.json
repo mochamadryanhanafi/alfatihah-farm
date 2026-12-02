@@ -1,0 +1,71 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040407",
+    "number": "NT-2026-11-0004",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "date": "2026-11-04",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "can_open": true
+    },
+    "head_count": 2,
+    "total_weight_g": 84000,
+    "average_weight_g": 42000,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0091",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001002",
+          "eartag": "DMB-0091",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 42000
+      },
+      {
+        "seq": 2,
+        "eartag": "DMB-0093",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001004",
+          "eartag": "DMB-0093",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 42000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 11, Boyolali",
+    "customer_po": null,
+    "checker_name": "Agus",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040607",
+      "number": "KW-2026-11-0004",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

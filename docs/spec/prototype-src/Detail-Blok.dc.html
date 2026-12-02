@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Blok AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Blok {{nama}}</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">{{kandang}} · {{kode}}</span>
+</div>
+<button type="button" onClick="{{ bukaQr }}" aria-label="Tampilkan QR blok" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><path d="M14 14h2v2"></path><path d="M20 14v2"></path><path d="M14 20h2"></path><path d="M19 19h1v1"></path></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 46px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Populasi saat ini</span>
+<span style="font-size: 26px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{total}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">/ {{maks}}</span></span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">terisi / maks · sisa {{sisa}}</span>
+</section>
+<section style="min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Total bobot</span>
+<span style="font-size: 26px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{bobot}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">kg</span></span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ditimbang}}</span>
+</section>
+</div>
+
+<section aria-label="Isi blok" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jantan</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{jantan}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Betina</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{betina}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Sakit</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: {{wSakit}}; font-variant-numeric: tabular-nums">{{sakit}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Dikarantina</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">0</span></div>
+</section>
+
+<div style="display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Catat Kesehatan</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Serah Terima</button>
+</div>
+
+<div style="display: {{dIsi}}; flex-direction: column; gap: 12px">
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Bobot Blok</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ barisBobot }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+<p style="margin: -4px 2px 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Update terakhir 12 Nov 2026 09.15 (mutasi, timbang, atau kesehatan).</p>
+
+<div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Ternak di Blok</h2>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{total}} ekor</span>
+</div>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="6">
+<button type="button" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ t.eartag }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ t.ket }}</span></span>
+<span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ t.bobot }}</span><span style="display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ t.bKondisi }}; color: {{ t.wKondisi }}; font-size: 11px; line-height: 14px; font-weight: 600"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ t.wKondisi }}"></span>{{ t.kondisi }}</span></span>
+</button>
+</sc-for>
+<button type="button" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0 14px; border: 0; background: #FFFFFF; color: #99394E; font: 600 14px/20px Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer">Lihat semua {{total}} ternak</button>
+</div>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Kejadian Terakhir</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ kejadian }}" as="k" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border-bottom: 1px solid #EEF0F3">
+<span aria-hidden="true" style="flex-shrink: 0; margin-top: 2px; width: 24px; height: 24px; border-radius: 12px; background: {{ k.latar }}; color: {{ k.warna }}; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 14px; font-weight: 700">{{ k.panah }}</span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ k.eartag }} <span style="font-size: 13px; font-weight: 400; color: #6B7280">· {{ k.arah }}</span></span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ k.rute }}</span></span>
+<span style="flex-shrink: 0; text-align: right; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ k.tanggal }}<br>{{ k.oleh }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 40px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 12 4l8 6v10H4V10Z"></path><path d="M9 20v-6h6v6"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada ternak di blok ini</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Ternak masuk ke blok lewat Mutasi atau Ternak Masuk.</p>
+</div>
+
+</main>
+</div>
+
+<div aria-hidden="true" onClick="{{ tutupQr }}" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="judul-qr" style="display: {{dSheet}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-qr" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">QR Blok {{nama}}</h2>
+<button type="button" onClick="{{ tutupQr }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<span role="img" aria-label="QR blok" style="width: 208px; height: 208px; box-sizing: border-box; border: 12px solid #FFFFFF; outline: 1px solid #E5E7EB; border-radius: 8px; background-color: #FFFFFF; background-image: repeating-linear-gradient(0deg, #111827 0 9px, transparent 9px 17px), repeating-linear-gradient(90deg, #111827 0 8px, transparent 8px 19px); background-blend-mode: multiply"></span>
+<span style="font-size: 20px; line-height: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{kode}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; text-align: center">{{kandang}} · Blok {{nama}}<br>Label QR dicetak lewat web.</span>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"terisi","options":["terisi","kosong"]},"lapisan":{"editor":"enum","default":"none","options":["none","qr"]},"tinggi":{"editor":null,"default":1420},"$preview":{"width":390,"height":1420}}'>
+class Component extends DCLogic {
+  state = { qr: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'terisi';
+    const s = this.state || {};
+    const qr = s.qr ?? (this.props.lapisan === 'qr');
+    const kosong = keadaan === 'kosong';
+    const SEHAT = ['#ECFDF5', '#047857'], SAKIT = ['#FEF2F2', '#B91C1C'];
+    const baris = (eartag, kelamin, bobot, kondisi) => {
+      const w = kondisi === 'Sakit' ? SAKIT : SEHAT;
+      return { eartag: eartag, ket: kelamin + ' · Garut', bobot: bobot + ' kg', kondisi: kondisi, bKondisi: w[0], wKondisi: w[1] };
+    };
+    return {
+      nama: kosong ? 'A3' : 'A1',
+      kandang: 'Kandang 2',
+      kode: kosong ? 'K2-A3' : 'K2-A1',
+      total: kosong ? 0 : 24, maks: 30, sisa: kosong ? 30 : 6,
+      bobot: kosong ? '0,0' : '852,0',
+      ditimbang: kosong ? 'Belum ada data timbang' : '24 dari 24 ekor ditimbang',
+      jantan: kosong ? 0 : 14, betina: kosong ? 0 : 10, sakit: kosong ? 0 : 1,
+      wSakit: kosong ? '#1F2937' : '#B91C1C',
+      dIsi: kosong ? 'none' : 'flex',
+      dKosong: kosong ? 'flex' : 'none',
+      barisBobot: [
+        { label: 'Rata-rata bobot', nilai: '35,5 kg' },
+        { label: 'Bobot tertinggi', nilai: '43,2 kg' },
+        { label: 'Bobot terendah', nilai: '27,8 kg' },
+        { label: 'Penimbangan terbaru', nilai: '10 Nov 2026' }
+      ],
+      ternak: [
+        baris('DMB-0142', 'Jantan', '38,5', 'Sehat'),
+        baris('DMB-0144', 'Betina', '33,1', 'Sehat'),
+        baris('DMB-0146', 'Jantan', '36,4', 'Sakit'),
+        baris('DMB-0151', 'Betina', '27,8', 'Sehat'),
+        baris('DMB-0155', 'Jantan', '43,2', 'Sehat'),
+        baris('DMB-0160', 'Jantan', '35,0', 'Sehat')
+      ],
+      kejadian: [
+        { eartag: 'DMB-0160', arah: 'masuk', panah: '←', latar: '#ECFDF5', warna: '#047857', rute: 'Kandang 2 · A2 → A1', tanggal: '8 Nov 2026', oleh: 'Agus' },
+        { eartag: 'DMB-0117', arah: 'keluar', panah: '→', latar: '#FEF2F2', warna: '#B91C1C', rute: 'A1 → Kandang 1 · K1', tanggal: '5 Nov 2026', oleh: 'Slamet' },
+        { eartag: 'DMB-0142', arah: 'masuk', panah: '←', latar: '#ECFDF5', warna: '#047857', rute: 'Kandang 1 · A2 → A1', tanggal: '12 Okt 2026', oleh: 'Agus' }
+      ],
+      dTirai: qr ? 'block' : 'none',
+      dSheet: qr ? 'flex' : 'none',
+      bukaQr: () => this.setState({ qr: true }),
+      tutupQr: () => this.setState({ qr: false }),
+      tinggiAkar: (this.props.tinggi ?? 1420) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

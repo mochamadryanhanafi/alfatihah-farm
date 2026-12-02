@@ -1,0 +1,87 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040116",
+    "number": "SO-2026-10-0022",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040004",
+      "name": "Toko Pupuk Subur",
+      "can_open": true
+    },
+    "order_date": "2026-10-29",
+    "sale_type": "fertilizer",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "80",
+    "qty_unit": null,
+    "total_weight_g": 0,
+    "has_weight_override": false,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040231",
+        "type": "service",
+        "title": "Pupuk Kandang (Kohe)",
+        "subtitle": null,
+        "livestock": null,
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": "01930000-0000-7000-8000-000000041302",
+        "qty": "80",
+        "unit": "karung",
+        "weight_g": null,
+        "last_weight_g": null,
+        "is_weight_overridden": false,
+        "price_unit": "karung",
+        "unit_price": 15000,
+        "price_source": "default",
+        "subtotal_amount": 1200000,
+        "expires_on": null
+      }
+    ],
+    "subtotal_amount": 1200000,
+    "extra_costs": [],
+    "total_amount": 1200000,
+    "has_documents": true,
+    "submitted_at": "2026-10-29T10:15:00+07:00",
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": {
+        "id": "01930000-0000-7000-8000-000000040413",
+        "number": "NT-2026-10-0022",
+        "status": "completed",
+        "can_open": true,
+        "head_count": 0,
+        "total_weight_g": 0
+      },
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040513",
+        "number": "INV-2026-10-0022",
+        "status": "paid",
+        "can_open": true,
+        "total_amount": 1200000
+      },
+      "receipt": {
+        "id": "01930000-0000-7000-8000-000000040613",
+        "number": "KW-2026-10-0022",
+        "status": "paid",
+        "can_open": true,
+        "amount": 1200000
+      },
+      "delivery_note": null,
+      "shipment": null,
+      "completion_state": "completed"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-10-29T09:40:00+07:00",
+    "updated_at": "2026-10-29T10:15:00+07:00",
+    "version": 8,
+    "allowed_actions": []
+  }
+}

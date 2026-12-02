@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000030002",
+      "number": "00021",
+      "product_type": {
+        "id": "01930000-0000-7000-8000-000000034001",
+        "code": "PRD-KRK",
+        "name": "Karkas Domba",
+        "category_name": "Karkas"
+      },
+      "status": "near_expiry",
+      "qty": "1",
+      "unit": "ekor",
+      "weight_g": 18200,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "received_on": "2026-11-09",
+      "expires_on": "2026-11-14",
+      "days_to_expiry": 1,
+      "age_days": 4
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000030003",
+      "number": "00022",
+      "product_type": {
+        "id": "01930000-0000-7000-8000-000000034001",
+        "code": "PRD-KRK",
+        "name": "Karkas Domba",
+        "category_name": "Karkas"
+      },
+      "status": "near_expiry",
+      "qty": "1",
+      "unit": "ekor",
+      "weight_g": 20600,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "received_on": "2026-11-09",
+      "expires_on": "2026-11-14",
+      "days_to_expiry": 1,
+      "age_days": 4
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "stock_count": 2,
+    "total_qty": "2",
+    "total_weight_g": 38800
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040904",
+    "number": "KIRIM-2026-11-0005",
+    "status": "completed",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040704",
+      "number": "SJ-2026-11-0003",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "live_animal",
+    "customer_name": "RM Sate Barokah",
+    "date": "2026-11-05",
+    "destination": "Jl. Contoh No. 11, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Pick-up",
+    "plate_number": "AD 5678 AB",
+    "shipped_qty": "2",
+    "shipped_weight_g": 84000,
+    "received_qty": "2",
+    "received_weight_g": 84000,
+    "qty_diff": "0",
+    "weight_diff_g": 0,
+    "has_variance": false,
+    "allowed_actions": [
+      "view_pdf"
+    ],
+    "variance": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041010",
+        "seq": 1,
+        "title": "DMB-0091 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-A2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 42000,
+        "received_qty": "1",
+        "received_weight_g": 42000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041011",
+        "seq": 2,
+        "title": "DMB-0093 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 1 · K1-B2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 42000,
+        "received_qty": "1",
+        "received_weight_g": 42000,
+        "is_different": false
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "can_open": true
+    },
+    "departed_at": "2026-11-05T07:00:00+07:00",
+    "received_at": "2026-11-05T09:30:00+07:00",
+    "recipient_name": "Pak Joko",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

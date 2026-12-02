@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Lokasi penyimpanan tidak ditemukan.",
+    "fields": [
+      {
+        "field": "location_id",
+        "code": "not_found",
+        "message": "Lokasi penyimpanan tidak ditemukan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039061"
+  }
+}

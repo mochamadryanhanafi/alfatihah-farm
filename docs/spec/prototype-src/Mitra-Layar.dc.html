@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mitra AFMS · layar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Mitra</h1>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="Ringkasan mitra" style="display: {{dIsi}}; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jumlah mitra</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nMitra}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Ternak di stok</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nTernak}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Kewajiban</span><span style="font-size: 14px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">{{vKewajiban}}</span></div>
+</section>
+
+<div style="display: {{dIsi}}; position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari nama mitra atau PIC" placeholder="Cari nama mitra atau PIC…" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ daftar }}" as="o" hint-placeholder-count="3">
+<button type="button" style="display: flex; flex-direction: column; gap: 4px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="min-width: 0; font-size: 15px; line-height: 20px; font-weight: 600">{{ o.nama }}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ o.bStatus }}; color: {{ o.wStatus }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ o.wStatus }}"></span>{{ o.status }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">PIC {{ o.pic }} · {{ o.skema }}</span>
+<span style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums"><span>{{ o.ternak }}</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #1F2937; white-space: nowrap">{{ o.kewajiban }}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div style="display: {{dNihil}}; margin-top: 48px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.500 10.500 15a2 2 0 0 0 2.800 0L16 12.300"></path><path d="M3 12h3l2-3h8l2 3h3"></path><path d="M4 16v3h16v-3"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada mitra</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Mitra ditambahkan dari website AFMS. Di HP, daftar ini hanya untuk dibaca.</p>
+</div>
+
+</main>
+</div>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="none" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kosong = (this.props.keadaan ?? 'normal') === 'kosong';
+    const rp = (n) => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Angka contoh. Kewajiban ke mitra belum tentu tampil untuk semua peran (lihat catatan G-12 di blueprint).
+    const DATA = kosong ? [] : [
+      ['Pak Hadi Susanto', 'Hadi', 'Bagi hasil', '42 ekor aktif · Kandang 2', 18750000, 'Aktif'],
+      ['CV Sumber Ternak Makmur', 'Dimas', 'Titip ternak', '65 ekor aktif · Kandang 1, 3', 41200000, 'Aktif'],
+      ['Ibu Ratna', 'Ratna', 'Bagi hasil', 'Tanpa ternak aktif', 0, 'Lunas']
+    ];
+    const total = DATA.reduce((a, r) => a + r[4], 0);
+    const ternak = kosong ? 0 : 107;
+    const STATUS = { Aktif: ['#ECFDF5', '#047857'], Lunas: ['#F3F4F6', '#374151'] };
+    const daftar = DATA.map((r) => ({ nama: r[0], pic: r[1], skema: r[2], ternak: r[3], kewajiban: rp(r[4]), status: r[5], bStatus: STATUS[r[5]][0], wStatus: STATUS[r[5]][1] }));
+    return {
+      nMitra: kosong ? 0 : DATA.length,
+      nTernak: ternak,
+      vKewajiban: rp(total),
+      daftar: daftar,
+      dIsi: kosong ? 'none' : 'grid',
+      dNihil: kosong ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

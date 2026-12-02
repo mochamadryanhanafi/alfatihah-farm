@@ -1,0 +1,71 @@
+/*
+ * Token desain AFMS Web.
+ * Sumber: ../../DESIGN.md §1 (nilai warna dasar, Inter, radius kartu 14, tombol 40/8)
+ * dan ../../../docs/spec/DESIGN.md §2.4 (warna status — web tidak memberi nilai, dipakai nilai Android agar konsisten).
+ * Tema terang saja.
+ */
+:root {
+	/* Aksen */
+	--color-brand-600: #b84a62;
+	--color-brand-700: #99394e; /* teks aksen/tautan (nilai Android PrimaryDark) */
+	--color-brand-100: #f9e5ea;
+	--color-on-brand: #ffffff;
+
+	/* Permukaan */
+	--color-bg: #f8f9fb;
+	--color-surface: #ffffff;
+	--color-surface-muted: #f3f4f6;
+
+	/* Teks & garis */
+	--color-text: #1f2937;
+	--color-text-secondary: #6b7280;
+	--color-border: #e5e7eb;
+	--color-input-border: #8a92a0; /* Android InputBorder: kontras non-teks ≥ 3:1 */
+	--color-text-strong: #374151;
+	--color-warm: #fbf7f2; /* Android SurfaceWarm */
+	--color-warm-border: #ede4d8;
+
+	/* Status: content / container / border */
+	--color-danger: #b91c1c;
+	--color-danger-bg: #fef2f2;
+	--color-danger-border: #fecaca;
+	--color-warning: #b45309;
+	--color-warning-bg: #fffbeb;
+	--color-warning-border: #fde68a;
+	--color-success: #047857;
+	--color-success-bg: #ecfdf5;
+	--color-success-border: #a7f3d0;
+	--color-info: #0369a1;
+	--color-info-bg: #f0f9ff;
+	--color-info-border: #bae6fd;
+
+	/* Palet grafik (dari warna status/aksen yang sudah ada; tanpa hex baru) */
+	--chart-1: var(--color-brand-600);
+	--chart-2: var(--color-info);
+	--chart-3: var(--color-success);
+	--chart-4: var(--color-warning);
+	--chart-5: var(--color-text-secondary);
+
+	/* Bentuk */
+	--radius-card: 14px;
+	--radius-control: 8px;
+	--border-width: 1px;
+	--shadow-card: 0 1px 2px rgb(17 24 39 / 0.04); /* "sangat tipis" — nilai perkiraan, TODO(design) konfirmasi */
+
+	/* Ukuran kerangka (DESIGN.md §2) */
+	--size-control: 40px;
+	--size-sidebar: 264px;
+	--size-topbar: 64px;
+	--size-appbar-mobile: 56px;
+	--size-content-max: 1440px;
+
+	/* Huruf */
+	--font-sans: 'Inter', system-ui, sans-serif;
+}
+
+body {
+	font-family: var(--font-sans);
+	font-variant-numeric: tabular-nums;
+	color: var(--color-text);
+	background: var(--color-bg);
+}

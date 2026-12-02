@@ -1,0 +1,15 @@
+{
+  "app": { "api_version": "1.9.0", "build": "2026.11.20-3f9a1c", "web_version": null },
+  "runtime": { "environment": "production", "time_zone": "Asia/Jakarta", "server_time": "2026-11-25T09:00:00+07:00" },
+  "database": { "engine": "PostgreSQL", "version": "16.3", "status": "ok" },
+  "data": {
+    "counts": [
+      { "key": "livestock", "label": "Ternak", "count": 421 },
+      { "key": "users", "label": "User", "count": 12 },
+      { "key": "employees", "label": "ABK", "count": 9 },
+      { "key": "customers", "label": "Customer", "count": 37 }
+    ],
+    "last_alert_at": "2026-11-25T06:40:00+07:00"
+  },
+  "maintenance_notes": ["Backup basis data harian 02.00 WIB."]
+}

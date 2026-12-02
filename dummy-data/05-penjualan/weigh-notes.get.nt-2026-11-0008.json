@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040403",
+    "number": "NT-2026-11-0008",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "name": "Catering Amanah",
+      "can_open": true
+    },
+    "date": "2026-11-10",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040106",
+      "number": "SO-2026-11-0008",
+      "status": "completed",
+      "can_open": true
+    },
+    "head_count": 0,
+    "total_weight_g": 0,
+    "average_weight_g": null,
+    "lines": [],
+    "customer_address": "Jl. Contoh No. 16, Boyolali",
+    "customer_po": null,
+    "checker_name": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040503",
+      "number": "INV-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

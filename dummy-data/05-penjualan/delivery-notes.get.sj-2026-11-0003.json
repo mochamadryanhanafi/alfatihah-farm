@@ -1,0 +1,79 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040704",
+    "number": "SJ-2026-11-0003",
+    "status": "issued",
+    "type": "live_animal",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "date": "2026-11-05",
+    "destination": "Jl. Contoh No. 11, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Pick-up",
+    "plate_number": "AD 5678 AB",
+    "shipment_status": "completed",
+    "line_count": 2,
+    "total_qty": "2",
+    "total_weight_g": 84000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040904",
+      "number": "KIRIM-2026-11-0005",
+      "status": "completed",
+      "can_open": true,
+      "departed_at": "2026-11-05T07:00:00+07:00",
+      "received_at": "2026-11-05T09:30:00+07:00"
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040810",
+        "seq": 1,
+        "source_type": "livestock",
+        "title": "DMB-0091 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-A2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040811",
+        "seq": 2,
+        "source_type": "livestock",
+        "title": "DMB-0093 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 1 · K1-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "RM Sate Barokah",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

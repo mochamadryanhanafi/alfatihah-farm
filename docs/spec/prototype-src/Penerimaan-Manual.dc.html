@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Penerimaan Manual AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Penerimaan Manual</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div role="note" style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #BAE6FD; border-radius: 14px; background: #F0F9FF; color: #0C4A6E; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+<span>Untuk produk di luar alur batch potong, misalnya kepala, kaki, atau daging. Karkas hasil potong diterima lewat tombol Terima di Cold Storage.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="m-produk" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Produk</span>
+<button type="button" aria-labelledby="m-produk" aria-invalid="{{produkSalah}}" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: {{gProduk}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wProduk}}; text-align: left; cursor: pointer">{{produk}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p role="alert" style="display: {{dProdukSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Produk wajib dipilih.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="m-jumlah" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jumlah</label>
+<div style="position: relative">
+<input id="m-jumlah" type="text" inputmode="decimal" placeholder="0" value="{{jumlah}}" onChange="{{ ubahJumlah }}" aria-invalid="{{jumlahSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 48px 0 14px; border: {{gJumlah}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<span aria-hidden="true" style="position: absolute; right: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">{{satuan}}</span>
+</div>
+<p role="alert" style="display: {{dJumlahSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Jumlah wajib diisi.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="m-berat" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Berat</label>
+<div style="position: relative">
+<input id="m-berat" type="text" inputmode="decimal" placeholder="0" value="{{berat}}" onChange="{{ ubahBerat }}" aria-invalid="{{beratSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 44px 0 14px; border: {{gBerat}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<span aria-hidden="true" style="position: absolute; right: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">kg</span>
+</div>
+<p role="alert" style="display: {{dBeratSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Berat wajib diisi.</p>
+</div>
+</div>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280">Jumlah mengikuti satuan produk: pcs, set, pack, atau ekor karkas.</p>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="m-terima" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal terima</span>
+<button type="button" aria-labelledby="m-terima" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 10px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer">13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="m-exp" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kedaluwarsa <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="m-exp" style="display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 10px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #6B7280; text-align: left; white-space: nowrap; cursor: pointer">Otomatis<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+</div>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketExp}}</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="m-lokasi" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Lokasi penyimpanan <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="m-lokasi" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wLokasi}}; text-align: left; cursor: pointer">{{lokasi}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="m-hpp" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">HPP per kg <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<div style="position: relative">
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">Rp</span>
+<input id="m-hpp" type="text" inputmode="numeric" placeholder="0" value="{{hpp}}" onChange="{{ ubahHpp }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="m-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="m-catatan" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Penerimaan</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { jumlah: null, berat: null, hpp: null, periksa: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const terisi = keadaan === 'terisi';
+    const jumlah = s.jumlah ?? (terisi ? '6' : '');
+    const berat = s.berat ?? (terisi ? '9,6' : '');
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const produkSalah = periksa && !terisi;
+    const jumlahSalah = periksa && String(jumlah).trim() === '';
+    const beratSalah = periksa && String(berat).trim() === '';
+    const garis = (salah) => (salah ? '2px solid #B91C1C' : '1px solid #8A92A0');
+    return {
+      produk: terisi ? 'Kaki Domba' : 'Pilih produk',
+      wProduk: terisi ? '#1F2937' : '#6B7280',
+      produkSalah: produkSalah, gProduk: garis(produkSalah), dProdukSalah: produkSalah ? 'block' : 'none',
+      satuan: terisi ? 'set' : '',
+      jumlah: jumlah, jumlahSalah: jumlahSalah, gJumlah: garis(jumlahSalah), dJumlahSalah: jumlahSalah ? 'block' : 'none',
+      berat: berat, beratSalah: beratSalah, gBerat: garis(beratSalah), dBeratSalah: beratSalah ? 'block' : 'none',
+      ketExp: terisi ? 'Kosongkan kedaluwarsa untuk otomatis: 13 Des 2026 (masa simpan 30 hari).' : 'Kosongkan kedaluwarsa untuk mengikuti masa simpan produk.',
+      lokasi: terisi ? 'Freezer 1 · F1-C' : 'Belum ditempatkan',
+      wLokasi: terisi ? '#1F2937' : '#6B7280',
+      hpp: s.hpp ?? '',
+      ubahJumlah: (e) => this.setState({ jumlah: e.target.value, periksa: false }),
+      ubahBerat: (e) => this.setState({ berat: e.target.value, periksa: false }),
+      ubahHpp: (e) => this.setState({ hpp: e.target.value }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

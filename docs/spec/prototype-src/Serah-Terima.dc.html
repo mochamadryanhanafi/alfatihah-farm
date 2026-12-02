@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Serah Terima Shift AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Serah Terima Shift</h1>
+<button type="button" aria-label="Filter tanggal, kandang, dan shift" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+</button>
+</div>
+<div role="group" aria-label="Tampilkan" style="padding: 0 16px 0 10px; display: flex; gap: 8px">
+<button type="button" onClick="{{ pSemua }}" aria-pressed="{{sSemua}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gSemua}}; border-radius: 18px; background: {{bSemua}}; color: {{wSemua}}; font: {{tSemua}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Semua</button>
+<button type="button" onClick="{{ pSelisih }}" aria-pressed="{{sSelisih}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gSelisih}}; border-radius: 18px; background: {{bSelisih}}; color: {{wSelisih}}; font: {{tSelisih}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Hanya yang berselisih</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<section aria-label="Ringkasan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #EEF0F3"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Serah terima hari ini</span><span style="font-size: 18px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums">{{hariIni}}</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Ada selisih bulan ini</span><span style="font-size: 18px; line-height: 24px; font-weight: 700; color: {{wJumlahSelisih}}; font-variant-numeric: tabular-nums">{{jumlahSelisih}}</span></div>
+</section>
+
+<div style="display: {{dIsi}}">
+<sc-for list="{{ daftar }}" as="it" hint-placeholder-count="5">
+<button type="button" style="display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 8px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ it.waktu }}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ it.bSelisih }}; color: {{ it.wSelisih }}; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ it.wSelisih }}"></span>{{ it.selisih }}</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ it.lokasi }}</span><span style="flex-shrink: 0; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Sistem {{ it.sistem }} · Fisik <span style="font-weight: 700; color: #1F2937">{{ it.fisik }}</span></span></span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: flex; gap: 6px"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: {{ it.bPakan }}; color: {{ it.wPakan }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Pakan {{ it.pakan }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: {{ it.bAir }}; color: {{ it.wAir }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">Air {{ it.air }}</span></span><span style="font-size: 13px; line-height: 18px; color: #6B7280; white-space: nowrap">{{ it.petugas }}</span></span>
+</button>
+</sc-for>
+<p style="margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ keterangan }}</p>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 72px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"></rect><path d="M9 4h6v3H9z"></path><path d="m9.500 13.500 2 2 3.500-4"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">{{judulKosong}}</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">{{isiKosong}}</p>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Buat Serah Terima
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tampil":{"editor":"enum","default":"semua","options":["semua","selisih"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"tinggi":{"editor":null,"default":1090},"$preview":{"width":390,"height":1090}}'>
+class Component extends DCLogic {
+  state = { tampil: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tampil = s.tampil ?? this.props.tampil ?? 'semua';
+    const keadaan = this.props.keadaan ?? 'normal';
+    const peran = this.props.peran ?? 'farm-manager';
+    const STOK = { 'Cukup': ['#ECFDF5', '#047857'], 'Kurang': ['#FFFBEB', '#B45309'], 'Habis': ['#FEF2F2', '#B91C1C'] };
+    const data = [
+      ['13 Nov 2026 · Pagi · 14.00', 'Kandang 2', 46, 46, 'Cukup', 'Cukup', 'Agus → Slamet'],
+      ['13 Nov 2026 · Pagi · 14.05', 'Kandang 1', 49, 48, 'Kurang', 'Cukup', 'Slamet → Agus'],
+      ['12 Nov 2026 · Malam · 06.00', 'Kandang 3 · B1', 13, 13, 'Cukup', 'Cukup', 'Agus → Slamet'],
+      ['12 Nov 2026 · Siang · 22.00', 'Kandang 2', 46, 46, 'Habis', 'Cukup', 'Slamet → Agus'],
+      ['12 Nov 2026 · Pagi · 14.00', 'Kandang 1', 49, 50, 'Cukup', 'Kurang', 'Agus → Slamet']
+    ];
+    const baris = (keadaan === 'kosong' ? [] : data).filter((r) => tampil === 'semua' || r[2] !== r[3]);
+    const daftar = baris.map((r) => {
+      const d = r[3] - r[2];
+      return {
+        waktu: r[0], lokasi: r[1], sistem: r[2], fisik: r[3],
+        selisih: d === 0 ? 'Sesuai' : (d > 0 ? '+' + d : '−' + Math.abs(d)),
+        bSelisih: d === 0 ? '#ECFDF5' : '#FEF2F2', wSelisih: d === 0 ? '#047857' : '#B91C1C',
+        pakan: r[4], bPakan: STOK[r[4]][0], wPakan: STOK[r[4]][1],
+        air: r[5], bAir: STOK[r[5]][0], wAir: STOK[r[5]][1],
+        petugas: r[6]
+      };
+    });
+    const chip = (a) => [a ? '#FDF5F7' : '#FFFFFF', a ? '#B84A62' : '#D1D5DB', a ? '#99394E' : '#374151', a ? 600 : 500, a];
+    const cS = chip(tampil === 'semua'), cV = chip(tampil === 'selisih');
+    const nSelisih = keadaan === 'kosong' ? 0 : 3;
+    return {
+      daftar: daftar,
+      hariIni: keadaan === 'kosong' ? 0 : 2,
+      jumlahSelisih: nSelisih,
+      wJumlahSelisih: nSelisih > 0 ? '#B91C1C' : '#1F2937',
+      keterangan: tampil === 'selisih' ? 'Menampilkan ' + daftar.length + ' dari 3 serah terima berselisih bulan ini' : 'Menampilkan ' + daftar.length + ' serah terima terbaru',
+      dIsi: daftar.length > 0 ? 'block' : 'none',
+      dKosong: daftar.length === 0 ? 'flex' : 'none',
+      judulKosong: tampil === 'selisih' ? 'Tidak ada selisih' : 'Belum ada serah terima',
+      isiKosong: tampil === 'selisih' ? 'Semua hitung fisik sesuai dengan sistem.' : 'Catat hitung fisik di akhir shift lewat tombol Buat Serah Terima.',
+      bSemua: cS[0], gSemua: cS[1], wSemua: cS[2], tSemua: cS[3], sSemua: cS[4],
+      bSelisih: cV[0], gSelisih: cV[1], wSelisih: cV[2], tSelisih: cV[3], sSelisih: cV[4],
+      pSemua: () => this.setState({ tampil: 'semua' }),
+      pSelisih: () => this.setState({ tampil: 'selisih' }),
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      tinggiAkar: (this.props.tinggi ?? 1090) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

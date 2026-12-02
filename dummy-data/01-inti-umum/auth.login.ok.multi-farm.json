@@ -1,0 +1,46 @@
+{
+  "data": {
+    "access_token": "dummy-access-token-super-admin-0001",
+    "refresh_token": "dummy-refresh-token-super-admin-0001",
+    "token_type": "Bearer",
+    "expires_in": 900,
+    "refresh_expires_at": "2026-12-25T14:30:00+07:00",
+    "user": {
+      "id": "01930000-0000-7000-8000-000000000010",
+      "name": "Rahmat Hidayat",
+      "display_name": "Pak Rahmat",
+      "email": "superadmin@afms.test",
+      "phone": "0812 0000 0010",
+      "language": "id",
+      "version": 4,
+      "farms": [
+        {
+          "id": "01930000-0000-7000-8000-000000000001",
+          "name": "Alfatihah Farm Boyolali",
+          "short_name": "Boyolali",
+          "location": "Boyolali, Jawa Tengah",
+          "role_code": "super_admin",
+          "role_label": "Super Admin",
+          "permissions": [
+            "*"
+          ],
+          "can_manage_on_web": true,
+          "employee": null
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000000002",
+          "name": "Alfatihah Farm Cabang Contoh",
+          "short_name": "Cabang",
+          "location": "Lokasi contoh (diisi dari data)",
+          "role_code": "super_admin",
+          "role_label": "Super Admin",
+          "permissions": [
+            "*"
+          ],
+          "can_manage_on_web": true,
+          "employee": null
+        }
+      ]
+    }
+  }
+}

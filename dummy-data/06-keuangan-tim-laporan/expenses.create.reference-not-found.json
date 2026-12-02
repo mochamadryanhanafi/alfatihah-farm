@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Ternak dengan eartag \"DMB-9999\" tidak ditemukan.",
+    "fields": [
+      {
+        "field": "eartag",
+        "code": "not_found",
+        "message": "Ternak dengan eartag ini tidak ditemukan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059007"
+  }
+}

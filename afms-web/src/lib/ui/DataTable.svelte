@@ -1,0 +1,129 @@
+<script module lang="ts">
+	export interface Column {
+		key: string;
+		label: string;
+		align?: 'left' | 'right' | 'center';
+		/** Lebar minimum kolom (CSS), mis. "120px". */
+		min?: string;
+		/** Sembunyikan kolom ini pada tampilan kartu HP. */
+		hideOnMobile?: boolean;
+	}
+</script>
+
+<script lang="ts" generics="T">
+	import type { Snippet } from 'svelte';
+
+	let {
+		columns,
+		rows,
+		rowKey,
+		cell,
+		footer
+	}: {
+		columns: Column[];
+		rows: readonly T[];
+		rowKey: (row: T) => string;
+		/** Isi satu sel. Kembalikan teks/markup; tautan aksi diletakkan di kolom terakhir. */
+		cell: Snippet<[T, Column]>;
+		/** Baris kaki (mis. total sesuai saringan); opsional. */
+		footer?: Snippet;
+	} = $props();
+</script>
+
+<div class="wrap">
+	<table>
+		<thead>
+			<tr>
+				{#each columns as c (c.key)}
+					<th scope="col" class={c.align ?? 'left'} style={c.min ? `min-width:${c.min}` : undefined}>{c.label}</th>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each rows as r (rowKey(r))}
+				<tr>
+					{#each columns as c (c.key)}
+						<td class="{c.align ?? 'left'}" class:hide={c.hideOnMobile} data-label={c.label}>{@render cell(r, c)}</td>
+					{/each}
+				</tr>
+			{/each}
+		</tbody>
+		{#if footer}<tfoot>{@render footer()}</tfoot>{/if}
+	</table>
+</div>
+
+<style>
+	.wrap {
+		overflow-x: auto;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		font: 400 14px/20px var(--font-sans);
+	}
+	th {
+		padding: 10px 12px;
+		background: var(--color-bg);
+		border-bottom: var(--border-width) solid var(--color-border);
+		font: 600 12px/16px var(--font-sans);
+		color: var(--color-text-secondary);
+		white-space: nowrap;
+	}
+	td {
+		padding: 12px;
+		border-bottom: var(--border-width) solid var(--color-border);
+		vertical-align: top;
+		font-variant-numeric: tabular-nums;
+	}
+	.left {
+		text-align: left;
+	}
+	.right {
+		text-align: right;
+	}
+	.center {
+		text-align: center;
+	}
+	tbody tr:hover {
+		background: var(--color-bg);
+	}
+	:global(tfoot td),
+	:global(tfoot th) {
+		font-weight: 600;
+		background: var(--color-bg);
+	}
+
+	/* HP: satu kartu per baris, label dari judul kolom (DESIGN.md §3). */
+	@media (max-width: 720px) {
+		thead {
+			display: none;
+		}
+		table,
+		tbody {
+			display: block;
+		}
+		tbody tr {
+			display: grid;
+			gap: 4px;
+			padding: 12px;
+			border-bottom: var(--border-width) solid var(--color-border);
+		}
+		td {
+			display: flex;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 0;
+			border: 0;
+			text-align: right;
+		}
+		td::before {
+			content: attr(data-label);
+			color: var(--color-text-secondary);
+			text-align: left;
+			flex: none;
+		}
+		td.hide {
+			display: none;
+		}
+	}
+</style>

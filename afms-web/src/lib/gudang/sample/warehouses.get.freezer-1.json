@@ -1,0 +1,65 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000033001",
+    "code": "FRZ-1",
+    "name": "Freezer 1",
+    "type": "freezer",
+    "location_count": 3,
+    "capacity_weight_g": 375000,
+    "stock_weight_g": 60400,
+    "utilization_percent": 16.1,
+    "stock_count": 2,
+    "near_expiry_count": 0,
+    "expired_count": 0,
+    "zones": [
+      {
+        "name": "Rak F1",
+        "location_count": 3,
+        "stock_weight_g": 60400,
+        "locations": [
+          {
+            "id": "01930000-0000-7000-8000-000000033121",
+            "code": "F1-A",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 48000,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030008",
+                "number": "00012",
+                "product_name": "Daging Domba Potong",
+                "weight_g": 48000,
+                "expires_on": "2027-01-20",
+                "days_to_expiry": 68,
+                "status": "available"
+              }
+            ]
+          },
+          {
+            "id": "01930000-0000-7000-8000-000000033122",
+            "code": "F1-B",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 0,
+            "stocks": []
+          },
+          {
+            "id": "01930000-0000-7000-8000-000000033123",
+            "code": "F1-C",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 12400,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030010",
+                "number": "00025",
+                "product_name": "Daging Domba Potong",
+                "weight_g": 12400,
+                "expires_on": "2027-02-04",
+                "days_to_expiry": 83,
+                "status": "available"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

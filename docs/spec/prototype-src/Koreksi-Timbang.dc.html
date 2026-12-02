@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sheet Koreksi Timbang AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+<dc-import name="Detail-Ternak" tab="bobot" peran="farm-manager" tinggi="844" hint-size="390px,844px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(17, 24, 39, 0.5)"></div>
+
+<form onSubmit="{{ simpan }}" role="dialog" aria-modal="true" aria-labelledby="judul-koreksi" style="position: absolute; left: 0; right: 0; bottom: 0; margin: 0; box-sizing: border-box; padding: 8px 16px 46px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 id="judul-koreksi" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Koreksi Bobot</h1>
+<button type="button" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+
+<div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #F8F9FB">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; line-height: 18px; color: #4B5563">Bobot tercatat</span><span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">DMB-0142 · 10 Nov 2026 · Agus</span></div>
+<span style="flex-shrink: 0; font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">38,5 kg</span>
+</div>
+
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<label for="koreksi-bobot" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Bobot baru</label>
+<div style="position: relative">
+<input id="koreksi-bobot" type="text" inputmode="decimal" placeholder="0,0" value="{{bobot}}" onChange="{{ ubahBobot }}" aria-invalid="{{bobotSalah}}" style="width: 100%; height: 64px; box-sizing: border-box; padding: 0 60px; border: {{gBobot}}; border-radius: 14px; background: #FFFFFF; font: 700 30px/38px Inter, system-ui, sans-serif; color: #1F2937; text-align: center; font-variant-numeric: tabular-nums">
+<span aria-hidden="true" style="position: absolute; right: 18px; top: 20px; font-size: 18px; line-height: 24px; font-weight: 600; color: #4B5563">kg</span>
+</div>
+<p role="alert" style="display: {{dBobotSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Bobot baru wajib diisi dan harus lebih dari 0.</p>
+</div>
+
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<label for="koreksi-alasan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alasan koreksi</label>
+<input id="koreksi-alasan" type="text" placeholder="Contoh: salah ketik angka" value="{{alasan}}" onChange="{{ ubahAlasan }}" aria-invalid="{{alasanSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gAlasan}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dAlasanSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Alasan koreksi wajib diisi.</p>
+</div>
+
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 18px; color: #4B5563">Data lama tidak dihapus, hanya ditandai sudah dikoreksi.</p>
+
+<button type="submit" style="margin-top: 16px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Koreksi</button>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"normal","options":["normal","salah"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { bobot: null, alasan: null, periksa: null };
+
+  renderVals() {
+    const salahAwal = (this.props.keadaan ?? 'normal') === 'salah';
+    const s = this.state || {};
+    const bobot = s.bobot ?? '38,9';
+    const alasan = s.alasan ?? (salahAwal ? '' : 'Salah baca angka timbangan');
+    const periksa = s.periksa ?? salahAwal;
+    const angka = parseFloat(String(bobot).replace(',', '.'));
+    const bobotSalah = periksa && !(angka > 0);
+    const alasanSalah = periksa && alasan.trim() === '';
+    const garis = (x) => (x ? '2px solid #B91C1C' : '1px solid #8A92A0');
+    return {
+      bobot: bobot,
+      alasan: alasan,
+      bobotSalah: bobotSalah,
+      alasanSalah: alasanSalah,
+      gBobot: bobotSalah ? '2px solid #B91C1C' : '2px solid #B84A62',
+      gAlasan: garis(alasanSalah),
+      dBobotSalah: bobotSalah ? 'block' : 'none',
+      dAlasanSalah: alasanSalah ? 'block' : 'none',
+      ubahBobot: (e) => this.setState({ bobot: e.target.value }),
+      ubahAlasan: (e) => this.setState({ alasan: e.target.value }),
+      simpan: (e) => { if (e && e.preventDefault) { e.preventDefault(); } this.setState({ periksa: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

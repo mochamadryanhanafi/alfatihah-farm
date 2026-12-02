@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040401",
+    "number": "NT-2026-11-0010",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "date": "2026-11-12",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040104",
+      "number": "SO-2026-11-0010",
+      "status": "processing",
+      "can_open": true
+    },
+    "head_count": 0,
+    "total_weight_g": 0,
+    "average_weight_g": null,
+    "lines": [],
+    "customer_address": "Jl. Contoh No. 10, Solo",
+    "customer_po": null,
+    "checker_name": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040501",
+      "number": "INV-2026-11-0010",
+      "status": "paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040601",
+      "number": "KW-2026-11-0010",
+      "status": "paid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

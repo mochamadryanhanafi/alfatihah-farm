@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Cold Storage AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Cold Storage</h1>
+</div>
+<div role="group" aria-label="Tipe gudang" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ tipeChip }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Kapasitas total</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">1.500 <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">kg</span></span>
+</section>
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Stok saat ini</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums">{{totalStok}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">kg</span></span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Utilisasi {{utilisasi}}</span>
+</section>
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Produk berstok</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums">{{berstok}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">stok produk</span>
+</section>
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Hampir kedaluwarsa</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 700; color: #B45309; font-variant-numeric: tabular-nums">{{hampirTotal}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">≤ 7 hari · sudah kedaluwarsa 0</span>
+</section>
+</div>
+
+<section style="display: {{dMenunggu}}; box-sizing: border-box; padding: 12px 14px; border: 1px solid #BAE6FD; border-radius: 14px; background: #F0F9FF; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 600; color: #0C4A6E">Karkas segar menunggu diterima</span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">POTONG-2026-11-0004</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">2 karkas · potong 13 Nov 2026</span></span>
+<button type="button" style="display: {{dKelola}}; flex-shrink: 0; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Terima</button>
+</div>
+</section>
+
+<div role="status" style="display: {{dTanpaLokasi}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FDE68A; border-radius: 14px; background: #FFFBEB; color: #78350F; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4 3 19h18L12 4Z"></path><path d="M12 10v4"></path><path d="M12 16.500v.01"></path></svg>
+<span>1 stok produk belum punya lokasi rak dan perlu ditempatkan.</span>
+</div>
+
+<sc-for list="{{ gudang }}" as="g" hint-placeholder-count="2">
+<button type="button" style="display: flex; flex-direction: column; width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 17px; line-height: 22px; font-weight: 700">{{ g.nama }}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span>
+<span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{ g.ket }}</span>
+<span style="margin-top: 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><span style="font-variant-numeric: tabular-nums"><span style="font-size: 26px; line-height: 32px; font-weight: 700">{{ g.stok }}</span> <span style="font-size: 14px; line-height: 20px; color: #4B5563">/ {{ g.kapasitas }} kg</span></span><span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums">{{ g.persen }}</span></span>
+<span aria-hidden="true" style="margin-top: 6px; display: block; height: 8px; border-radius: 4px; background: #EEF0F3; overflow: hidden"><span style="display: block; width: {{ g.lebar }}; height: 8px; border-radius: 4px; background: #047857"></span></span>
+<span style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<span style="padding: 6px 2px; border-radius: 10px; background: #F8F9FB; display: flex; flex-direction: column; justify-content: space-between; gap: 2px"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Stok produk</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ g.produk }}</span></span>
+<span style="padding: 6px 2px; border-radius: 10px; background: {{ g.bHampir }}; display: flex; flex-direction: column; justify-content: space-between; gap: 2px"><span style="font-size: 11px; line-height: 14px; color: {{ g.wHampir }}">Hampir kedaluwarsa</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; color: {{ g.wHampir }}; font-variant-numeric: tabular-nums">{{ g.hampir }}</span></span>
+<span style="padding: 6px 2px; border-radius: 10px; background: #F8F9FB; display: flex; flex-direction: column; justify-content: space-between; gap: 2px"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Kedaluwarsa</span><span style="font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">0</span></span>
+</span>
+</button>
+</sc-for>
+
+<p style="display: {{dNihil}}; margin: 24px 0 0; text-align: center; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada gudang dengan tipe ini.</p>
+
+</main>
+</div>
+
+<div role="status" style="display: {{dToast}}; position: absolute; left: 16px; right: 16px; bottom: 178px; box-sizing: border-box; min-height: 48px; padding: 12px 14px; align-items: flex-start; gap: 10px; border-radius: 12px; background: #047857; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+<span style="font-variant-numeric: tabular-nums">2 karkas (43,4 kg) diterima ke Chiller 1 · R2-B.</span>
+</div>
+
+<button type="button" style="display: {{dFab}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Penerimaan Manual
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"peran":{"editor":"enum","default":"cold-storage","options":["cold-storage","farm-manager","super-admin"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","diterima"]},"tinggi":{"editor":null,"default":1230},"$preview":{"width":390,"height":1230}}'>
+class Component extends DCLogic {
+  state = { tipe: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tipe = s.tipe ?? 'Semua';
+    const kelola = (this.props.peran ?? 'cold-storage') !== 'farm-manager';
+    const diterima = (this.props.keadaan ?? 'normal') === 'diterima';
+    const DATA = [
+      diterima
+        ? { nama: 'Chiller 1', tipe: 'Chiller', ket: 'CHL-1 · Chiller · 4 lokasi', stok: '192,0', kapasitas: '500', persen: '38,4%', lebar: '38.4%', produk: 9, hampir: 4 }
+        : { nama: 'Chiller 1', tipe: 'Chiller', ket: 'CHL-1 · Chiller · 4 lokasi', stok: '148,6', kapasitas: '500', persen: '29,7%', lebar: '29.7%', produk: 7, hampir: 2 },
+      { nama: 'Freezer 1', tipe: 'Freezer', ket: 'FRZ-1 · Freezer · 8 lokasi', stok: '163,8', kapasitas: '1.000', persen: '16,4%', lebar: '16.4%', produk: 7, hampir: 0 }
+    ];
+    const gudang = DATA.filter((g) => tipe === 'Semua' || g.tipe === tipe).map((g) => Object.assign({}, g, { bHampir: g.hampir ? '#FFFBEB' : '#F8F9FB', wHampir: g.hampir ? '#B45309' : '#4B5563' }));
+    const tipeChip = ['Semua', 'Cold Storage', 'Chiller', 'Freezer'].map((n) => {
+      const a = tipe === n;
+      return { nama: n, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ tipe: n }) };
+    });
+    return {
+      tipeChip: tipeChip,
+      gudang: gudang,
+      totalStok: diterima ? '355,8' : '312,4',
+      utilisasi: diterima ? '23,7%' : '20,8%',
+      berstok: diterima ? 16 : 14,
+      hampirTotal: diterima ? 4 : 2,
+      dNihil: gudang.length === 0 ? 'block' : 'none',
+      dMenunggu: diterima ? 'none' : 'flex',
+      dTanpaLokasi: diterima ? 'none' : 'flex',
+      dKelola: kelola ? 'block' : 'none',
+      dFab: kelola ? 'flex' : 'none',
+      dToast: diterima ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 1230) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000041108",
+      "number": "BAYAR-2026-11-0003",
+      "status": "posted",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "payment_date": "2026-11-05",
+      "method": "giro",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040511",
+        "number": "INV-2026-10-0027",
+        "status": "paid",
+        "can_open": true
+      },
+      "amount": 6400000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "transaction_count": 1,
+    "received_amount": 6400000
+  }
+}

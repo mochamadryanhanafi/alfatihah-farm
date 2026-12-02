@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000012411",
+      "date": "2026-11-12",
+      "type": "initial",
+      "weight_g": 26500,
+      "previous_weight_g": null,
+      "delta_weight_g": null,
+      "delta_percent": null,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      },
+      "notes": null,
+      "created_at": "2026-11-12T07:33:00+07:00",
+      "allowed_actions": [
+        "correct"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "initial_weight_g": 26500,
+    "last_weight_g": 26500,
+    "total_gain_g": 0,
+    "adg_g_per_day": null
+  }
+}

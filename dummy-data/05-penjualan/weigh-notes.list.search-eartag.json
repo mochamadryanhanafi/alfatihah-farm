@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040404",
+      "number": "NT-2026-11-0007",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "date": "2026-11-08",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040107",
+        "number": "SO-2026-11-0007",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 7,
+      "total_weight_g": 280000,
+      "average_weight_g": 40000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "note_count": 1,
+    "head_count": 7,
+    "total_weight_g": 280000,
+    "average_weight_g": 40000
+  }
+}

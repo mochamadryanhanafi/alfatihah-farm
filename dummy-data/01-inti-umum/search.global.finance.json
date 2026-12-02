@@ -1,0 +1,57 @@
+{
+  "data": {
+    "query": "014",
+    "total": 3,
+    "scopes": [
+      "livestock",
+      "customer",
+      "invoice",
+      "partner",
+      "meat_product"
+    ],
+    "groups": [
+      {
+        "type": "livestock",
+        "total": 1,
+        "items": [
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000001037",
+            "eartag": "DMB-0142",
+            "code": "AF-DMB-000142",
+            "sex": "female",
+            "breed_name": "Garut",
+            "status": "active"
+          }
+        ]
+      },
+      {
+        "type": "invoice",
+        "total": 1,
+        "items": [
+          {
+            "type": "invoice",
+            "id": "01930000-0000-7000-8000-000000007103",
+            "number": "INV-2026-10-0014",
+            "customer_name": "Bu Tini",
+            "total_amount": 2800000
+          }
+        ]
+      },
+      {
+        "type": "meat_product",
+        "total": 1,
+        "items": [
+          {
+            "type": "meat_product",
+            "id": "01930000-0000-7000-8000-000000007501",
+            "product_name": "Karkas Domba",
+            "stock_number": "00014",
+            "warehouse_name": "Cold Storage Utama",
+            "weight_g": 18400
+          }
+        ]
+      }
+    ]
+  }
+}

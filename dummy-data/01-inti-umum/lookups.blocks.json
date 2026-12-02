@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000201",
+      "label": "A1",
+      "sublabel": "Kandang 1 · K1-A1",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000202",
+      "label": "A2",
+      "sublabel": "Kandang 1 · K1-A2",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000203",
+      "label": "B1",
+      "sublabel": "Kandang 1 · K1-B1",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000204",
+      "label": "B2",
+      "sublabel": "Kandang 1 · K1-B2",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  }
+}

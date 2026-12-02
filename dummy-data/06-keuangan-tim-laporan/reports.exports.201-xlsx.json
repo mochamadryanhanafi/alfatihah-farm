@@ -1,0 +1,10 @@
+{
+  "data": {
+    "url": "https://files.example.test/exports/laporan-invoice-2026-11-01_2026-11-13.xlsx?sig=dummy-5m",
+    "filename": "laporan-invoice-2026-11-01_2026-11-13.xlsx",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "size": 19873,
+    "row_count": 9,
+    "expires_at": "2026-11-13T10:47:00+07:00"
+  }
+}

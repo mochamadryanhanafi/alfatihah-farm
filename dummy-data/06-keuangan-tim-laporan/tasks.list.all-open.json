@@ -1,0 +1,280 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050713",
+      "number": "TUGAS-2026-11-0013",
+      "title": "Periksa kaki dan kuku ternak",
+      "status": "overdue",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050784",
+        "name": "Kesehatan"
+      },
+      "date": "2026-11-10",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2"
+      },
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra"
+      },
+      "started_at": "2026-11-10T13:00:00+07:00",
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050701",
+      "number": "TUGAS-2026-11-0001",
+      "title": "Cek stok obat dan vitamin",
+      "status": "overdue",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050785",
+        "name": "Stok & Opname"
+      },
+      "date": "2026-11-12",
+      "pen": null,
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050702",
+      "number": "TUGAS-2026-11-0002",
+      "title": "Bersihkan tempat minum Kandang 1",
+      "status": "rejected",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050781",
+        "name": "Kebersihan"
+      },
+      "date": "2026-11-12",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": "2026-11-12T07:20:00+07:00",
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050703",
+      "number": "TUGAS-2026-11-0003",
+      "title": "Bersihkan Kandang 1",
+      "status": "in_progress",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050781",
+        "name": "Kebersihan"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": "2026-11-13T07:15:00+07:00",
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050704",
+      "number": "TUGAS-2026-11-0004",
+      "title": "Timbang Blok A1",
+      "status": "not_started",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050782",
+        "name": "Penimbangan"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000201",
+        "name": "A1"
+      },
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050705",
+      "number": "TUGAS-2026-11-0005",
+      "title": "Pemberian pakan sore",
+      "status": "not_started",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050783",
+        "name": "Pakan & Minum"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050706",
+      "number": "TUGAS-2026-11-0006",
+      "title": "Periksa ternak karantina",
+      "status": "not_started",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050784",
+        "name": "Kesehatan"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050714",
+      "number": "TUGAS-2026-11-0014",
+      "title": "Bersihkan Kandang 2",
+      "status": "not_started",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050781",
+        "name": "Kebersihan"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050715",
+      "number": "TUGAS-2026-11-0015",
+      "title": "Timbang Blok B2",
+      "status": "in_progress",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050782",
+        "name": "Penimbangan"
+      },
+      "date": "2026-11-13",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000204",
+        "name": "B2"
+      },
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000050601",
+        "name": "Rina"
+      },
+      "started_at": "2026-11-13T09:00:00+07:00",
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "complete",
+        "cancel"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 9
+  },
+  "summary": {
+    "total_count": 15,
+    "done_count": 6,
+    "overdue_count": 2,
+    "not_done_count": 7,
+    "mine_open_count": 0
+  }
+}

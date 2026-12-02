@@ -1,0 +1,3 @@
+# Salin ke .dev.vars (jangan di-commit) untuk `wrangler dev` / `vite dev`.
+# Produksi: nilai biasa lewat "vars" di wrangler.jsonc; rahasia lewat `wrangler secret put`.
+AFMS_API_BASE_URL=http://localhost:8080

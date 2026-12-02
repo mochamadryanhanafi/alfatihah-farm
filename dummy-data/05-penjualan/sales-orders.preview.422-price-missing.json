@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "items.1.unit_price",
+        "code": "required",
+        "message": "Harga belum tersedia. Isi harga baris ini."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049011"
+  }
+}

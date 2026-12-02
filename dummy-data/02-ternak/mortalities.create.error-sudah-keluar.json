@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartag",
+        "code": "not_allowed",
+        "message": "Eartag wajib diisi dengan ternak yang masih ada di farm."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "key": "master_data",
+      "is_allowed": false
+    },
+    {
+      "key": "users_access",
+      "is_allowed": false
+    },
+    {
+      "key": "audit_trail",
+      "is_allowed": false
+    },
+    {
+      "key": "import_excel",
+      "is_allowed": false
+    },
+    {
+      "key": "period_close",
+      "is_allowed": true,
+      "url": "https://web.afms.test/tutup-periode"
+    },
+    {
+      "key": "document_templates",
+      "is_allowed": false
+    },
+    {
+      "key": "system_settings",
+      "is_allowed": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020611",
+    "delivery_date": "2026-11-13",
+    "invoice_no": "1203",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003003",
+      "name": "CV Pakan Nusantara"
+    },
+    "pen": null,
+    "payment_status": "unpaid",
+    "paid_date": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "notes": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000020661",
+        "item": {
+          "id": "01930000-0000-7000-8000-000000020109",
+          "name": "Dedak Padi",
+          "unit": "kg"
+        },
+        "qty": "200",
+        "unit": "kg",
+        "package_qty": "4",
+        "package_unit": "karung",
+        "unit_price": 2500,
+        "line_amount": 500000
+      }
+    ],
+    "total_amount": 500000,
+    "cost": {
+      "id": "01930000-0000-7000-8000-000000022011",
+      "number": "BIAYA-2026-11-0022",
+      "amount": 500000
+    },
+    "allowed_actions": [
+      "mark_paid",
+      "delete"
+    ]
+  }
+}

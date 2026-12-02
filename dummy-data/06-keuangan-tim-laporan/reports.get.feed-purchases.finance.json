@@ -1,0 +1,150 @@
+{
+  "data": {
+    "id": "feed-purchases",
+    "title": "Laporan Pembelian Pakan",
+    "group": "operations",
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "kpis": [
+      {
+        "key": "purchase_count",
+        "label": "Jumlah Pembelian",
+        "type": "integer",
+        "value": 3,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "total_amount",
+        "label": "Total Pembelian",
+        "type": "money",
+        "value": 10850000,
+        "sub": null,
+        "tone": null
+      }
+    ],
+    "columns": [
+      {
+        "key": "date",
+        "label": "Tanggal",
+        "type": "date",
+        "width": 100
+      },
+      {
+        "key": "item",
+        "label": "Item",
+        "type": "text",
+        "width": 168
+      },
+      {
+        "key": "quantity",
+        "label": "Jumlah",
+        "type": "number",
+        "width": 90
+      },
+      {
+        "key": "unit",
+        "label": "Satuan",
+        "type": "text",
+        "width": 80
+      },
+      {
+        "key": "unit_price",
+        "label": "Harga Satuan",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "total",
+        "label": "Total",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "supplier",
+        "label": "Supplier",
+        "type": "text",
+        "width": 176
+      }
+    ],
+    "rows": [
+      {
+        "cells": [
+          "2026-11-03",
+          "Pollard",
+          500,
+          "kg",
+          4500,
+          2250000,
+          "CV Pakan Nusantara"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-07",
+          "Obat Cacing",
+          10,
+          "botol",
+          60000,
+          600000,
+          "CV Pakan Nusantara"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-10",
+          "CF (Complete Feed)",
+          2000,
+          "kg",
+          4000,
+          8000000,
+          "CV Pakan Nusantara"
+        ],
+        "tones": {}
+      }
+    ],
+    "totals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      10850000,
+      null
+    ],
+    "row_count": 3,
+    "total_row_count": 3,
+    "is_truncated": false,
+    "filters": [
+      {
+        "key": "supplier_id",
+        "label": "Supplier",
+        "type": "lookup",
+        "lookup": "suppliers",
+        "options": [],
+        "default": null,
+        "depends_on": null,
+        "help": null
+      }
+    ],
+    "active_filters": [],
+    "export": {
+      "formats": [
+        {
+          "format": "pdf",
+          "max_rows": 3000
+        },
+        {
+          "format": "xlsx",
+          "max_rows": null
+        },
+        {
+          "format": "csv",
+          "max_rows": null
+        }
+      ]
+    }
+  }
+}

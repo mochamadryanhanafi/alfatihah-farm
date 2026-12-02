@@ -1,0 +1,73 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030002",
+    "number": "00021",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "code": "PRD-KRK",
+      "name": "Karkas Domba",
+      "category_name": "Karkas"
+    },
+    "status": "near_expiry",
+    "qty": "1",
+    "unit": "ekor",
+    "weight_g": 18200,
+    "initial_weight_g": 18200,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033101",
+      "code": "R1-A",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "fefo_rank": 2,
+    "production_date": "2026-11-09",
+    "received_on": "2026-11-09",
+    "expires_on": "2026-11-14",
+    "days_to_expiry": 1,
+    "age_days": 4,
+    "cost_per_kg_price": 90000,
+    "stock_value_amount": 1638000,
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003"
+    },
+    "note": null,
+    "source_carcasses": [
+      {
+        "id": "01930000-0000-7000-8000-000000031001",
+        "number": "KARKAS-2026-11-0005",
+        "eartag": "DMB-0114",
+        "slaughter_date": "2026-11-09",
+        "supplier_name": null,
+        "carcass_weight_g": 18200
+      }
+    ],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036021",
+        "type": "receipt",
+        "occurred_at": "2026-11-09T14:20:00+07:00",
+        "qty_delta": "1",
+        "weight_delta_g": 18200,
+        "balance_qty": "1",
+        "balance_weight_g": 18200,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033101",
+          "code": "R1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 1,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

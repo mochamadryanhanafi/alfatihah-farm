@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "state_conflict",
+    "message": "Satu karkas hanya dapat diterima satu kali. Muat ulang daftar karkas.",
+    "request_id": "01930000-0000-7000-8000-000000039063"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "data": [
+    {
+      "date": "2026-11-13",
+      "opening_qty": "453",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "420"
+    },
+    {
+      "date": "2026-11-12",
+      "opening_qty": "486",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "453"
+    },
+    {
+      "date": "2026-11-11",
+      "opening_qty": "19",
+      "in_qty": "500",
+      "out_qty": "33",
+      "closing_qty": "486"
+    },
+    {
+      "date": "2026-11-10",
+      "opening_qty": "52",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "19"
+    },
+    {
+      "date": "2026-11-09",
+      "opening_qty": "85",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "52"
+    },
+    {
+      "date": "2026-11-08",
+      "opening_qty": "120.5",
+      "in_qty": "0",
+      "out_qty": "35.5",
+      "closing_qty": "85"
+    },
+    {
+      "date": "2026-11-07",
+      "opening_qty": "153.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "120.5"
+    },
+    {
+      "date": "2026-11-06",
+      "opening_qty": "186.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "153.5"
+    },
+    {
+      "date": "2026-11-05",
+      "opening_qty": "219.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "186.5"
+    },
+    {
+      "date": "2026-11-04",
+      "opening_qty": "252.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "219.5"
+    },
+    {
+      "date": "2026-11-03",
+      "opening_qty": "35.5",
+      "in_qty": "250",
+      "out_qty": "33",
+      "closing_qty": "252.5"
+    },
+    {
+      "date": "2026-11-02",
+      "opening_qty": "68.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "35.5"
+    },
+    {
+      "date": "2026-11-01",
+      "opening_qty": "101.5",
+      "in_qty": "0",
+      "out_qty": "33",
+      "closing_qty": "68.5"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 13
+  },
+  "summary": {
+    "unit": "kg",
+    "in_qty": "750",
+    "out_qty": "431.5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "slaughter_date",
+        "code": "required",
+        "message": "Tanggal potong wajib diisi."
+      },
+      {
+        "field": "livestock_ids",
+        "code": "required",
+        "message": "Pilih minimal satu ternak untuk dijadwalkan potong."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039002"
+  }
+}

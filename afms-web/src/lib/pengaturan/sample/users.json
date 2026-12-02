@@ -1,0 +1,20 @@
+[
+  { "id": "sample-user-1", "name": "Pengguna Contoh Satu", "email": "satu@contoh.test", "phone": "081200000001", "language": "id", "status": "active", "is_active": true,
+    "last_login_at": "2026-11-25T07:00:00+07:00",
+    "memberships": [ { "farm": { "id": "sample-farm", "name": "Alfatihah Farm Boyolali" }, "role": { "id": "sample-role-sa", "code": "super_admin", "name": "Super Admin" } } ],
+    "employee": null, "invitation": null, "version": 5, "allowed_actions": ["edit", "reset_password"] },
+  { "id": "sample-user-2", "name": "Pengguna Contoh Dua", "email": "dua@contoh.test", "phone": null, "language": "id", "status": "active", "is_active": true,
+    "last_login_at": "2026-11-24T16:20:00+07:00",
+    "memberships": [ { "farm": { "id": "sample-farm", "name": "Alfatihah Farm Boyolali" }, "role": { "id": "sample-role-fm", "code": "farm_manager", "name": "Farm Manager" } } ],
+    "employee": null, "invitation": null, "version": 2, "allowed_actions": ["edit", "reset_password"] },
+  { "id": "sample-user-3", "name": "Pengguna Contoh Tiga", "email": "tiga@contoh.test", "phone": "081200000003", "language": "en", "status": "invited", "is_active": true,
+    "last_login_at": null,
+    "memberships": [ { "farm": { "id": "sample-farm", "name": "Alfatihah Farm Boyolali" }, "role": { "id": "sample-role-abk", "code": "abk", "name": "ABK" } } ],
+    "employee": { "id": "sample-emp-1", "name": "ABK Contoh" },
+    "invitation": { "sent_at": "2026-11-23T10:00:00+07:00", "expires_at": "2026-11-30T10:00:00+07:00" }, "version": 1,
+    "allowed_actions": ["edit", "reset_password", "resend_invitation"] },
+  { "id": "sample-user-4", "name": "Pengguna Contoh Empat", "email": "empat@contoh.test", "phone": null, "language": "id", "status": "inactive", "is_active": false,
+    "last_login_at": "2026-09-02T08:00:00+07:00",
+    "memberships": [ { "farm": { "id": "sample-farm", "name": "Alfatihah Farm Boyolali" }, "role": { "id": "sample-role-fin", "code": "finance", "name": "Finance" } } ],
+    "employee": null, "invitation": null, "version": 3, "allowed_actions": ["edit"] }
+]

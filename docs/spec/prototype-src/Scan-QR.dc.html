@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Scan QR AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #111827; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; overflow: hidden">
+
+<div aria-hidden="true" style="display: {{dKamera}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 42%, #4B5563 0%, #1F2937 46%, #111827 100%)"></div>
+
+<div aria-hidden="true" style="display: {{dKamera}}; position: absolute; left: 115px; top: 276px; width: 160px; height: 144px; box-sizing: border-box; padding: 12px; border-radius: 8px; background: #FFFFFF; transform: rotate(-3deg); flex-direction: column; align-items: center; gap: 8px; opacity: 0.94">
+<span style="flex-shrink: 0; width: 84px; height: 84px; border-radius: 4px; background-color: #FFFFFF; background-image: repeating-linear-gradient(0deg, #111827 0 6px, transparent 6px 11px), repeating-linear-gradient(90deg, #111827 0 5px, transparent 5px 12px); background-blend-mode: multiply"></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 700; color: #111827; white-space: nowrap">BLOK A1 · K2-A1</span>
+</div>
+
+<div aria-hidden="true" style="display: {{dKamera}}; position: absolute; left: 65px; top: 218px; width: 260px; height: 260px">
+<span style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 4px solid #FFFFFF; border-top: 4px solid #FFFFFF; border-radius: 16px 0 0 0"></span>
+<span style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 4px solid #FFFFFF; border-top: 4px solid #FFFFFF; border-radius: 0 16px 0 0"></span>
+<span style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-left: 4px solid #FFFFFF; border-bottom: 4px solid #FFFFFF; border-radius: 0 0 0 16px"></span>
+<span style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-right: 4px solid #FFFFFF; border-bottom: 4px solid #FFFFFF; border-radius: 0 0 16px 0"></span>
+<span style="position: absolute; left: 18px; right: 18px; top: 128px; height: 2px; border-radius: 1px; background: #F9A8B8; box-shadow: 0 0 12px 2px rgba(249, 168, 184, 0.7)"></span>
+</div>
+
+<header style="position: absolute; left: 0; top: 0; right: 0; box-sizing: border-box; padding: 48px 6px 0">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Scan QR</h1>
+<button type="button" aria-label="Senter" aria-pressed="{{senter}}" onClick="{{ gantiSenter }}" style="display: {{dTombolSenter}}; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: {{bSenter}}; color: {{wSenter}}; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v4l-2 3v10a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 7V3Z"></path><path d="M8 7h8"></path><path d="M12 13v2"></path></svg>
+</button>
+</div>
+</header>
+
+<p style="display: {{dPetunjuk}}; position: absolute; left: 32px; right: 32px; top: 506px; margin: 0; text-align: center; font-size: 15px; line-height: 22px; color: #FFFFFF">Arahkan kamera ke QR blok kandang.<br><span style="font-size: 13px; line-height: 18px; color: #D1D5DB">Untuk melihat jumlah ternak dan total bobot di blok itu.</span></p>
+
+<div role="alert" style="display: {{dGagal}}; position: absolute; left: 16px; right: 16px; top: 506px; box-sizing: border-box; padding: 12px 14px; align-items: flex-start; gap: 10px; border-radius: 12px; background: #FFFBEB; color: #78350F; font-size: 14px; line-height: 20px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="M12 4 3 19h18L12 4Z"></path><path d="M12 10v4"></path><path d="M12 16.5v.01"></path></svg>
+<span><span style="font-weight: 600">Kode “TAG-7781” bukan QR blok kandang.</span> Kamera tetap aktif, coba pindai lagi atau ketik kode bloknya.</span>
+</div>
+
+<div style="display: {{dIzin}}; position: absolute; left: 32px; right: 32px; top: 236px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<span aria-hidden="true" style="width: 72px; height: 72px; border-radius: 36px; background: #1F2937; color: #D1D5DB; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle><path d="M3 3l18 18"></path></svg></span>
+<h2 style="margin: 12px 0 0; font-size: 18px; line-height: 24px; font-weight: 600">Izin kamera belum diberikan</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #D1D5DB">AFMS memerlukan kamera untuk memindai QR blok. Izinkan kamera di pengaturan HP, atau ketik kode bloknya.</p>
+<button type="button" style="margin-top: 16px; align-self: stretch; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Buka Pengaturan</button>
+</div>
+
+<div style="position: absolute; left: 16px; right: 16px; bottom: 46px">
+<button type="button" onClick="{{ bukaKetik }}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; padding: 0 16px; border: 1px solid #FFFFFF; border-radius: 12px; background: rgba(17, 24, 39, 0.6); color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10h.01"></path><path d="M11 10h.01"></path><path d="M15 10h.01"></path><path d="M8 14h8"></path></svg>
+Ketik Kode Blok
+</button>
+</div>
+
+<div aria-hidden="true" onClick="{{ tutupKetik }}" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="judul-ketik" style="display: {{dSheet}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; color: #1F2937; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-ketik" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Ketik Kode Blok</h2>
+<button type="button" onClick="{{ tutupKetik }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<form onSubmit="{{ cari }}" style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px">
+<label for="s-kode" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kode blok</label>
+<input id="s-kode" type="text" placeholder="Contoh: K2-A1" value="{{kode}}" onChange="{{ ubahKode }}" aria-invalid="{{kodeSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gKode}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-transform: uppercase">
+<p role="alert" style="display: {{dKodeSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">{{pesanKode}}</p>
+<p role="status" style="display: {{dKodeAda}}; margin: 0; font-size: 13px; line-height: 18px; color: #047857">Blok ditemukan. Membuka hasil…</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #6B7280">Kode blok tercetak di bawah QR pada label blok.</p>
+<button type="submit" style="margin-top: 12px; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Cari</button>
+</form>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"memindai","options":["memindai","tidak-dikenali","izin-ditolak","ketik","ketik-salah"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { senter: false, ketik: null, kode: null, hasil: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'memindai';
+    const peran = this.props.peran ?? 'farm-manager';
+    const s = this.state || {};
+    const izin = keadaan !== 'izin-ditolak';
+    const ketik = s.ketik ?? (keadaan === 'ketik' || keadaan === 'ketik-salah');
+    const kode = (s.kode ?? (keadaan === 'ketik-salah' ? 'K2-A9' : '')).toUpperCase();
+    const hasil = s.hasil ?? (keadaan === 'ketik-salah' ? 'salah' : '');
+    const kenal = ['K2-A1', 'K2-A2', 'K2-A3', 'K1-A1'].indexOf(kode) !== -1;
+    const salah = hasil === 'salah';
+    return {
+      dKamera: izin ? 'flex' : 'none',
+      dTombolSenter: izin ? 'flex' : 'none',
+      dPetunjuk: izin && keadaan !== 'tidak-dikenali' ? 'block' : 'none',
+      dGagal: keadaan === 'tidak-dikenali' ? 'flex' : 'none',
+      dIzin: izin ? 'none' : 'flex',
+      senter: !!s.senter,
+      bSenter: s.senter ? '#FFFFFF' : 'rgba(17, 24, 39, 0.6)',
+      wSenter: s.senter ? '#111827' : '#FFFFFF',
+      dTirai: ketik ? 'block' : 'none',
+      dSheet: ketik ? 'flex' : 'none',
+      kode: kode,
+      kodeSalah: salah,
+      gKode: salah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dKodeSalah: salah ? 'block' : 'none',
+      dKodeAda: hasil === 'ada' ? 'block' : 'none',
+      pesanKode: kode === '' ? 'Kode blok wajib diisi.' : 'Blok “' + kode + '” tidak ditemukan.',
+      gantiSenter: () => this.setState({ senter: !s.senter }),
+      bukaKetik: () => this.setState({ ketik: true }),
+      tutupKetik: () => this.setState({ ketik: false, hasil: '' }),
+      ubahKode: (e) => this.setState({ kode: e.target.value, hasil: '' }),
+      cari: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ hasil: kenal ? 'ada' : 'salah' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "bad_request",
+    "message": "Field tidak dikenal: base_salary_amount.",
+    "request_id": "01930000-0000-7000-8000-000000059029"
+  }
+}

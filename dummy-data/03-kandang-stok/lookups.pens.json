@@ -1,0 +1,36 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "label": "Kandang 1",
+      "sublabel": "K1 · 4 blok",
+      "disabled": false,
+      "meta": {
+        "code": "K1"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "label": "Kandang 2",
+      "sublabel": "K2 · 4 blok",
+      "disabled": false,
+      "meta": {
+        "code": "K2"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "label": "Kandang 3",
+      "sublabel": "K3 · 4 blok",
+      "disabled": false,
+      "meta": {
+        "code": "K3"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

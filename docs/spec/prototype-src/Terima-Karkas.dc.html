@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Terima Karkas AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<div style="min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Terima ke Cold Storage</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">POTONG-2026-11-0004 · potong 13 Nov 2026</span>
+</div>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">1. Penerimaan</h2>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-produk" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Produk</span>
+<button type="button" aria-labelledby="t-produk" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Karkas Domba<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Masa simpan 5 hari sejak tanggal potong. Kedaluwarsa otomatis 18 Nov 2026.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-lokasi" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Lokasi penyimpanan <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="t-lokasi" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wLokasi}}; text-align: left; cursor: pointer">{{lokasi}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketLokasi}}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal terima</span>
+<button type="button" aria-labelledby="t-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer">Hari ini · 13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+
+<div role="radiogroup" aria-labelledby="t-catat" style="display: flex; flex-direction: column; gap: 8px">
+<span id="t-catat" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Pencatatan stok</span>
+<div style="display: flex; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cPer}}" onClick="{{ pPer }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gPer}}; border-radius: 12px; background: {{bPer}}; color: {{wPer}}; font: {{tPer}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Per karkas</button>
+<button type="button" role="radio" aria-checked="{{cGabung}}" onClick="{{ pGabung }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gGabung}}; border-radius: 12px; background: {{bGabung}}; color: {{wGabung}}; font: {{tGabung}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Digabung</button>
+</div>
+<p style="margin: -2px 0 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketCatat}}</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="t-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="t-catatan" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">2. Pilih Karkas</h2>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #6B7280">Hanya karkas segar yang belum diterima. Satu karkas hanya dapat diterima satu kali.</p>
+</div>
+<p role="alert" style="display: {{dPilihSalah}}; margin: -8px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #B91C1C">Pilih minimal satu karkas untuk diterima.</p>
+
+<div style="margin-top: -4px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ pilihSemua }}" style="height: 44px; margin-left: -8px; padding: 0 8px; border: 0; background: transparent; color: #99394E; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSemua}}</button>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">2 karkas belum diterima</span>
+</div>
+
+<div style="margin-top: -8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ karkas }}" as="k" hint-placeholder-count="2">
+<button type="button" role="checkbox" aria-checked="{{ k.pilih }}" onClick="{{ k.ganti }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: {{ k.latar }}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: {{ k.garis }}; background: {{ k.isi }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ k.eartag }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ k.ket }}</span></span>
+<span style="flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ k.berat }}</span>
+</button>
+</sc-for>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<span style="flex-shrink: 0; display: flex; flex-direction: column"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{jumlah}} karkas</span><span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{total}} kg</span></span>
+<button type="submit" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Terima ke Cold Storage</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { pilih: null, cara: null, periksa: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const DATA = [
+      ['DMB-0021', 'KARKAS-2026-11-0015 · Fresh', 21.6],
+      ['DMB-0024', 'KARKAS-2026-11-0016 · Fresh', 21.8]
+    ];
+    const pilih = s.pilih ?? (keadaan === 'salah' ? [] : DATA.map((r) => r[0]));
+    const cara = s.cara ?? 'per';
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const ditempatkan = keadaan === 'terisi';
+    const angka = (n) => n.toFixed(1).replace('.', ',');
+    const karkas = DATA.map((r) => {
+      const a = pilih.indexOf(r[0]) !== -1;
+      return {
+        eartag: r[0], ket: r[1], berat: angka(r[2]) + ' kg', pilih: a,
+        latar: a ? '#FDF5F7' : '#FFFFFF', garis: a ? '2px solid #B84A62' : '2px solid #8A92A0', isi: a ? '#B84A62' : '#FFFFFF',
+        ganti: () => this.setState({ pilih: a ? pilih.filter((x) => x !== r[0]) : pilih.concat([r[0]]), periksa: false })
+      };
+    });
+    const total = DATA.filter((r) => pilih.indexOf(r[0]) !== -1).reduce((a, r) => a + r[2], 0);
+    const semua = pilih.length === DATA.length;
+    const pil = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '#99394E' : '#1F2937', a ? 600 : 400];
+    const pP = pil(cara === 'per'), pG = pil(cara === 'gabung');
+    return {
+      lokasi: ditempatkan ? 'Chiller 1 · R2-B' : 'Belum ditempatkan',
+      wLokasi: ditempatkan ? '#1F2937' : '#6B7280',
+      ketLokasi: ditempatkan ? 'R2-B kosong · kapasitas 125 kg.' : 'Boleh dikosongkan dan ditempatkan nanti. Stok tanpa lokasi tampil sebagai peringatan di Cold Storage.',
+      cPer: pP[0], gPer: pP[1], bPer: pP[2], wPer: pP[3], tPer: pP[4],
+      cGabung: pG[0], gGabung: pG[1], bGabung: pG[2], wGabung: pG[3], tGabung: pG[4],
+      pPer: () => this.setState({ cara: 'per' }),
+      pGabung: () => this.setState({ cara: 'gabung' }),
+      ketCatat: cara === 'per' ? 'Tiap karkas dicatat sebagai satu stok produk sendiri.' : 'Semua karkas terpilih dicatat sebagai satu stok produk.',
+      karkas: karkas,
+      labelSemua: semua ? 'Kosongkan pilihan' : 'Pilih semua',
+      pilihSemua: () => this.setState({ pilih: semua ? [] : DATA.map((r) => r[0]), periksa: false }),
+      jumlah: pilih.length,
+      total: angka(total),
+      dPilihSalah: periksa && pilih.length === 0 ? 'block' : 'none',
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

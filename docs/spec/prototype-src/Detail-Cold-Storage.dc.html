@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Cold Storage AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Chiller 1</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">CHL-1 · Chiller</span>
+</div>
+</div>
+<div role="group" aria-label="Lokasi" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ lokasiChip }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 46px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="Ringkasan" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Kapasitas</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">500 kg</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Stok</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">148,6 kg</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Utilisasi</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums">29,7%</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Stok produk</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">7</span></div>
+</section>
+
+<sc-for list="{{ zona }}" as="z" hint-placeholder-count="2">
+<div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">{{ z.nama }}</h2>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ z.ket }}</span>
+</div>
+<sc-for list="{{ z.lokasi }}" as="l" hint-placeholder-count="2">
+<section style="box-sizing: border-box; padding: 12px 14px; border: {{ l.garis }}; border-radius: 14px; background: {{ l.latar }}; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 16px; line-height: 22px; font-weight: 700">{{ l.kode }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums"><span style="font-weight: 700; color: #1F2937">{{ l.berat }}</span> / {{ l.kapasitas }} kg</span></div>
+<span aria-hidden="true" style="display: block; height: 6px; border-radius: 3px; background: #EEF0F3; overflow: hidden"><span style="display: block; width: {{ l.lebar }}; height: 6px; border-radius: 3px; background: #B84A62"></span></span>
+<sc-for list="{{ l.isi }}" as="p" hint-placeholder-count="2">
+<button type="button" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; margin: 0 -6px; box-sizing: content-box; padding: 0 6px; border: 0; border-top: 1px solid #EEF0F3; background: transparent; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer"><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 600">{{ p.produk }}</span><span style="font-size: 12px; line-height: 16px; color: {{ p.wKet }}; font-weight: {{ p.tKet }}; font-variant-numeric: tabular-nums">{{ p.ket }}</span></span><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ p.berat }}</span></button>
+</sc-for>
+<span style="display: {{ l.dKosong }}; font-size: 13px; line-height: 18px; color: #6B7280">Kosong</span>
+</section>
+</sc-for>
+</sc-for>
+
+<p style="display: {{dNihil}}; margin: 24px 0 0; text-align: center; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada lokasi yang cocok.</p>
+
+</main>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tampil":{"editor":"enum","default":"semua","options":["semua","terisi","kosong"]},"tinggi":{"editor":null,"default":1030},"$preview":{"width":390,"height":1030}}'>
+class Component extends DCLogic {
+  state = { tampil: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tampil = s.tampil ?? this.props.tampil ?? 'semua';
+    const isi = (produk, ket, berat, dekat) => ({ produk: produk, ket: ket, berat: berat, wKet: dekat ? '#B45309' : '#6B7280', tKet: dekat ? 600 : 400 });
+    const lokasi = (kode, berat, baris) => ({
+      kode: kode, berat: berat, kapasitas: '125', lebar: Math.round(parseFloat(berat.replace(',', '.')) / 125 * 100) + '%',
+      isi: baris, dKosong: baris.length === 0 ? 'block' : 'none',
+      garis: baris.length === 0 ? '1px dashed #D1D5DB' : '1px solid #E5E7EB', latar: baris.length === 0 ? '#F9FAFB' : '#FFFFFF'
+    });
+    const ZONA = [
+      { nama: 'Rak 1', semua: [
+        lokasi('R1-A', '65,2', [isi('Karkas Domba', 'No. 00021 · kedaluwarsa besok, 14 Nov', '21,9 kg', true), isi('Karkas Domba', 'No. 00022 · kedaluwarsa besok, 14 Nov', '20,8 kg', true), isi('Jeroan', 'No. 00023 · kedaluwarsa 23 Nov 2026', '22,5 kg', false)]),
+        lokasi('R1-B', '43,4', [isi('Kepala Domba', 'No. 00018 · kedaluwarsa 9 Des 2026', '13,0 kg', false), isi('Kaki Domba', 'No. 00019 · kedaluwarsa 9 Des 2026', '12,4 kg', false), isi('Jeroan', 'No. 00020 · kedaluwarsa 25 Nov 2026', '18,0 kg', false)])
+      ] },
+      { nama: 'Rak 2', semua: [
+        lokasi('R2-A', '40,0', [isi('Daging Domba Potong', 'No. 00016 · kedaluwarsa 7 Feb 2027', '40,0 kg', false)]),
+        lokasi('R2-B', '0', [])
+      ] }
+    ];
+    const zona = ZONA.map((z) => {
+      const daftar = z.semua.filter((l) => tampil === 'semua' || (tampil === 'terisi' ? l.isi.length > 0 : l.isi.length === 0));
+      const total = daftar.reduce((a, l) => a + parseFloat(l.berat.replace(',', '.')), 0);
+      return { nama: z.nama, lokasi: daftar, ket: daftar.length + ' lokasi · ' + String(Math.round(total * 10) / 10).replace('.', ',') + ' kg' };
+    }).filter((z) => z.lokasi.length > 0);
+    const lokasiChip = [['semua', 'Semua lokasi'], ['terisi', 'Lokasi terisi'], ['kosong', 'Lokasi kosong']].map((c) => {
+      const a = tampil === c[0];
+      return { nama: c[1], pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ tampil: c[0] }) };
+    });
+    return {
+      lokasiChip: lokasiChip,
+      zona: zona,
+      dNihil: zona.length === 0 ? 'block' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 1030) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

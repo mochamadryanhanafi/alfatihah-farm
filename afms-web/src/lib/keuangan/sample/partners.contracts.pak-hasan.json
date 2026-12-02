@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050353",
+      "number": "KTR-2026-0007",
+      "status": "active",
+      "scheme": "profit_sharing",
+      "share_ratio": {
+        "first": 60,
+        "second": 40
+      },
+      "start_date": "2026-09-01",
+      "end_date": "2026-12-31",
+      "livestock_count": 12,
+      "active_livestock_count": 12,
+      "pen_names": [
+        "Kandang 1",
+        "Kandang 3"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050354",
+      "number": "KTR-2026-0002",
+      "status": "completed",
+      "scheme": "profit_sharing",
+      "share_ratio": {
+        "first": 60,
+        "second": 40
+      },
+      "start_date": "2026-03-01",
+      "end_date": "2026-08-31",
+      "livestock_count": 30,
+      "active_livestock_count": 0,
+      "pen_names": [
+        "Kandang 1",
+        "Kandang 3"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Buat Tugas AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{judul}}</h1>
+</div>
+</header>
+
+<form style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div role="radiogroup" aria-label="Sumber pekerjaan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EEF0F3">
+<button type="button" role="radio" aria-checked="{{aJobdesk}}" style="height: 40px; border: 0; border-radius: 9px; background: {{bJobdesk}}; color: {{wJobdesk}}; font: {{tJobdesk}} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Dari Master Tugas</button>
+<button type="button" role="radio" aria-checked="{{aBebas}}" style="height: 40px; border: 0; border-radius: 9px; background: {{bBebas}}; color: {{wBebas}}; font: {{tBebas}} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Tulis sendiri</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-tugas" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">{{labelTugas}} <span style="color: #B91C1C">*</span></span>
+<button type="button" aria-labelledby="t-tugas" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wTugas}}; text-align: left; cursor: pointer"><span>{{tugas}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kategori</span>
+<div style="display: flex; gap: 8px; overflow-x: auto">
+<span style="flex-shrink: 0; height: 36px; line-height: 34px; padding: 0 14px; border-radius: 18px; border: 1px solid #B84A62; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif">Kandang</span>
+<span style="flex-shrink: 0; height: 36px; line-height: 34px; padding: 0 14px; border-radius: 18px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif">Pakan</span>
+<span style="flex-shrink: 0; height: 36px; line-height: 34px; padding: 0 14px; border-radius: 18px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif">Kebersihan</span>
+<span style="flex-shrink: 0; height: 36px; line-height: 34px; padding: 0 14px; border-radius: 18px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif">Kesehatan</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="t-tanggal" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer"><span>{{tanggal}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="t-pic" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">PIC <span style="color: #B91C1C">*</span></span>
+<button type="button" aria-labelledby="t-pic" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: {{gPic}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wPic}}; text-align: left; cursor: pointer"><span>{{pic}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p role="alert" style="display: {{dPicSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">PIC wajib dipilih.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas tambahan <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border-radius: 16px; background: #EEF0F3; font-size: 13px; line-height: 18px">Rina Wati<span aria-hidden="true" style="color: #6B7280">×</span></span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; border-radius: 16px; background: #EEF0F3; font-size: 13px; line-height: 18px">Joko Prasetyo<span aria-hidden="true" style="color: #6B7280">×</span></span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 16px; border: 1px dashed #8A92A0; color: #374151; font-size: 13px; line-height: 18px">+ Tambah petugas</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Lokasi</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer"><span>{{kandang}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer"><span>{{blok}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="t-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="t-catatan" rows="3" placeholder="Misalnya: bawa sekop dan sarung tangan" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none">{{catatan}}</textarea>
+</div>
+
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Tugas tidak memakai jam mulai atau batas waktu. Pekerjaan dicatat selesai oleh petugas di layar Tugas.</p>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 34px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSimpan}}</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"tambah","options":["tambah","ubah"]},"tinggi":{"editor":null,"default":1000},"$preview":{"width":390,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ubah = (this.props.mode ?? 'tambah') === 'ubah';
+    const garisPic = ubah ? '1px solid #8A92A0' : '2px solid #B91C1C';
+    return {
+      judul: ubah ? 'Ubah Tugas' : 'Buat Tugas',
+      aJobdesk: true, aBebas: false,
+      bJobdesk: '#FFFFFF', wJobdesk: '#1F2937', tJobdesk: 600,
+      bBebas: 'transparent', wBebas: '#4B5563', tBebas: 500,
+      labelTugas: 'Jobdesk',
+      tugas: ubah ? 'Bersihkan kandang' : 'Pilih jobdesk',
+      wTugas: ubah ? '#1F2937' : '#6B7280',
+      tanggal: ubah ? '12 Nov 2026' : '13 Nov 2026',
+      pic: ubah ? 'Agus Setiawan' : 'Pilih PIC',
+      wPic: ubah ? '#1F2937' : '#6B7280',
+      gPic: garisPic,
+      dPicSalah: ubah ? 'none' : 'none',
+      kandang: ubah ? 'Kandang 2' : 'Pilih kandang',
+      blok: ubah ? 'Blok A1' : 'Pilih blok',
+      catatan: ubah ? 'Pastikan saluran air bersih sebelum sore.' : '',
+      labelSimpan: ubah ? 'Simpan Perubahan' : 'Simpan Tugas',
+      tinggiAkar: (this.props.tinggi ?? 1000) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

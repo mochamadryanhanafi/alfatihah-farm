@@ -1,0 +1,800 @@
+{
+  "_readme": "Registri ID bersama untuk SEMUA berkas dummy-data. Data fiktif (dummy). Setiap berkas lain WAJIB memakai ID/nama dari sini; boleh menambah entitas baru dengan ID dari rentang domainnya (lihat README.md).",
+  "farms": [
+    {
+      "id": "01930000-0000-7000-8000-000000000001",
+      "name": "Alfatihah Farm Boyolali"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000002",
+      "name": "(farm kedua — nama dari data, bukan hardcode; isi oleh domain 01)"
+    }
+  ],
+  "users": [
+    {
+      "id": "01930000-0000-7000-8000-000000000010",
+      "email": "superadmin@afms.test",
+      "name": "Rahmat Hidayat",
+      "role_code": "super_admin"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "email": "manager@afms.test",
+      "name": "Hadi Prasetyo",
+      "role_code": "manager"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "email": "abk@afms.test",
+      "name": "Dimas Aryanto",
+      "role_code": "staff"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "email": "finance@afms.test",
+      "name": "Sarah Wulandari",
+      "role_code": "finance"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000014",
+      "email": "coldstorage@afms.test",
+      "name": "Yusuf Maulana",
+      "role_code": "cold_storage"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000015",
+      "email": "management@afms.test",
+      "name": "Ahmad Fauzi",
+      "role_code": "management"
+    }
+  ],
+  "barns": [
+    {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "code": "K1",
+      "name": "Kandang 1",
+      "capacity": 48,
+      "farm_id": "01930000-0000-7000-8000-000000000001"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "code": "K2",
+      "name": "Kandang 2",
+      "capacity": 48,
+      "farm_id": "01930000-0000-7000-8000-000000000001"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "code": "K3",
+      "name": "Kandang 3",
+      "capacity": 32,
+      "farm_id": "01930000-0000-7000-8000-000000000001"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "01930000-0000-7000-8000-000000000201",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "code": "K1-A1",
+      "name": "A1",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000202",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "code": "K1-A2",
+      "name": "A2",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000203",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "code": "K1-B1",
+      "name": "B1",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000204",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "code": "K1-B2",
+      "name": "B2",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000211",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "code": "K2-A1",
+      "name": "A1",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000212",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "code": "K2-A2",
+      "name": "A2",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000213",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "code": "K2-B1",
+      "name": "B1",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000214",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "code": "K2-B2",
+      "name": "B2",
+      "max_capacity": 12
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000221",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "code": "K3-A1",
+      "name": "A1",
+      "max_capacity": 8
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000222",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "code": "K3-A2",
+      "name": "A2",
+      "max_capacity": 8
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000223",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "code": "K3-B1",
+      "name": "B1",
+      "max_capacity": 8
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000224",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "code": "K3-B2",
+      "name": "B2",
+      "max_capacity": 8
+    }
+  ],
+  "animals": [
+    {
+      "id": "01930000-0000-7000-8000-000000001001",
+      "eartag": "DMB-0090",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000201",
+      "block_code": "K1-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 26000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001002",
+      "eartag": "DMB-0091",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000202",
+      "block_code": "K1-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 31000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001003",
+      "eartag": "DMB-0092",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000203",
+      "block_code": "K1-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 36000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001004",
+      "eartag": "DMB-0093",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000204",
+      "block_code": "K1-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 41000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001005",
+      "eartag": "DMB-0094",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000211",
+      "block_code": "K2-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 46000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001006",
+      "eartag": "DMB-0095",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000212",
+      "block_code": "K2-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 29000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001007",
+      "eartag": "DMB-0096",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000213",
+      "block_code": "K2-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 34000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001008",
+      "eartag": "DMB-0097",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000214",
+      "block_code": "K2-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 39000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001009",
+      "eartag": "DMB-0098",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000221",
+      "block_code": "K3-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 44000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001010",
+      "eartag": "DMB-0099",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000222",
+      "block_code": "K3-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 27000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001011",
+      "eartag": "DMB-0100",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000223",
+      "block_code": "K3-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 32000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001012",
+      "eartag": "DMB-0101",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "K3-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 37000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001013",
+      "eartag": "DMB-0102",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000201",
+      "block_code": "K1-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 42000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001014",
+      "eartag": "DMB-0103",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000202",
+      "block_code": "K1-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 47000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001015",
+      "eartag": "DMB-0104",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000203",
+      "block_code": "K1-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 30000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001016",
+      "eartag": "DMB-0105",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000204",
+      "block_code": "K1-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 35000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001017",
+      "eartag": "DMB-0106",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000211",
+      "block_code": "K2-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 40000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001018",
+      "eartag": "DMB-0107",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000212",
+      "block_code": "K2-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 45000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001019",
+      "eartag": "DMB-0108",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000213",
+      "block_code": "K2-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 28000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001020",
+      "eartag": "DMB-0109",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000214",
+      "block_code": "K2-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 33000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001021",
+      "eartag": "DMB-0110",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000221",
+      "block_code": "K3-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 38000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001022",
+      "eartag": "DMB-0111",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000222",
+      "block_code": "K3-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 43000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001023",
+      "eartag": "DMB-0112",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000223",
+      "block_code": "K3-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 26000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001024",
+      "eartag": "DMB-0113",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "K3-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 31000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001025",
+      "eartag": "DMB-0114",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000201",
+      "block_code": "K1-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 36000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001026",
+      "eartag": "DMB-0115",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000202",
+      "block_code": "K1-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 41000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001027",
+      "eartag": "DMB-0116",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000203",
+      "block_code": "K1-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 46000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001028",
+      "eartag": "DMB-0117",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000204",
+      "block_code": "K1-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 29000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001029",
+      "eartag": "DMB-0118",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000211",
+      "block_code": "K2-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 34000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001030",
+      "eartag": "DMB-0119",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000212",
+      "block_code": "K2-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 39000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001031",
+      "eartag": "DMB-0120",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000213",
+      "block_code": "K2-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 44000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001032",
+      "eartag": "DMB-0121",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000214",
+      "block_code": "K2-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 27000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001033",
+      "eartag": "DMB-0122",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000221",
+      "block_code": "K3-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 32000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001034",
+      "eartag": "DMB-0123",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000222",
+      "block_code": "K3-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 37000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001035",
+      "eartag": "DMB-0124",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000223",
+      "block_code": "K3-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 42000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001036",
+      "eartag": "DMB-0125",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "K3-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000103",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 47000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001037",
+      "eartag": "DMB-0142",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000201",
+      "block_code": "K1-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 30000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001038",
+      "eartag": "DMB-0167",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000202",
+      "block_code": "K1-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 35000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001039",
+      "eartag": "DMB-0168",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000203",
+      "block_code": "K1-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 40000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001040",
+      "eartag": "DMB-0169",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000204",
+      "block_code": "K1-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000101",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 45000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001041",
+      "eartag": "DMB-0170",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000211",
+      "block_code": "K2-A1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 28000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001042",
+      "eartag": "DMB-0171",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000212",
+      "block_code": "K2-A2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 33000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001043",
+      "eartag": "DMB-0172",
+      "sex": "betina",
+      "block_id": "01930000-0000-7000-8000-000000000213",
+      "block_code": "K2-B1",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 18000,
+      "latest_weight_g": 38000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001044",
+      "eartag": "DMB-0173",
+      "sex": "jantan",
+      "block_id": "01930000-0000-7000-8000-000000000214",
+      "block_code": "K2-B2",
+      "barn_id": "01930000-0000-7000-8000-000000000102",
+      "entry_weight_g": 25000,
+      "latest_weight_g": 43000,
+      "status": "aktif",
+      "_note": "status & bobot final ditetapkan domain 02-ternak"
+    }
+  ],
+  "customers": [
+    {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "type": "perusahaan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "type": "perusahaan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "type": "perorangan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "type": "perorangan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002005",
+      "name": "Pak Dian",
+      "type": "perorangan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002006",
+      "name": "Bu Sarah",
+      "type": "perorangan"
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "01930000-0000-7000-8000-000000003001",
+      "name": "CV Sumber Ternak Makmur",
+      "kind": "ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003002",
+      "name": "CV Maju Berkah",
+      "kind": "ternak"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003003",
+      "name": "CV Pakan Nusantara",
+      "kind": "pakan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003004",
+      "name": "CV Pakan Sejahtera",
+      "kind": "pakan"
+    }
+  ],
+  "partners": [
+    {
+      "id": "01930000-0000-7000-8000-000000004001",
+      "name": "Pak Yusuf",
+      "scheme": "titipan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000004002",
+      "name": "Pak Hasan",
+      "scheme": "kerja_sama"
+    }
+  ],
+  "employees": [
+    {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas Aryanto",
+      "user_id": "01930000-0000-7000-8000-000000000012",
+      "barn_id": "01930000-0000-7000-8000-000000000101"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko Saputra",
+      "user_id": null,
+      "barn_id": "01930000-0000-7000-8000-000000000102"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "name": "Fajar Nugroho",
+      "user_id": null,
+      "barn_id": "01930000-0000-7000-8000-000000000103"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005004",
+      "name": "Galih Ramadhan",
+      "user_id": null,
+      "barn_id": "01930000-0000-7000-8000-000000000101"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005005",
+      "name": "Hendra Kusuma",
+      "user_id": null,
+      "barn_id": "01930000-0000-7000-8000-000000000102"
+    }
+  ],
+  "storages": [
+    {
+      "id": "01930000-0000-7000-8000-000000006001",
+      "code": "CS-1",
+      "name": "Cold Storage Utama"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000006002",
+      "code": "CS-2",
+      "name": "Chiller Cadangan"
+    }
+  ]
+}

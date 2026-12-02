@@ -1,0 +1,79 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040906",
+    "number": "KIRIM-2026-10-0016",
+    "status": "completed",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040707",
+      "number": "SJ-2026-10-0020",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "meat_product",
+    "customer_name": "CV Daging Segar Jogja",
+    "date": "2026-10-31",
+    "destination": "Jl. Contoh No. 14, Yogyakarta",
+    "destination_city": "Yogyakarta",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipped_qty": "2",
+    "shipped_weight_g": 40000,
+    "received_qty": "2",
+    "received_weight_g": 40000,
+    "qty_diff": "0",
+    "weight_diff_g": 0,
+    "has_variance": false,
+    "allowed_actions": [
+      "view_pdf"
+    ],
+    "variance": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041019",
+        "seq": 1,
+        "title": "Daging Paha",
+        "subtitle": "No. 00008 · Cold Storage Utama",
+        "unit": "pcs",
+        "shipped_qty": "1",
+        "shipped_weight_g": 20000,
+        "received_qty": "1",
+        "received_weight_g": 20000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041020",
+        "seq": 2,
+        "title": "Daging Paha",
+        "subtitle": "No. 00009 · Cold Storage Utama",
+        "unit": "pcs",
+        "shipped_qty": "1",
+        "shipped_weight_g": 20000,
+        "received_qty": "1",
+        "received_weight_g": 20000,
+        "is_different": false
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040511",
+      "number": "INV-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040114",
+      "number": "SO-2026-10-0027",
+      "status": "completed",
+      "can_open": true
+    },
+    "departed_at": "2026-10-31T06:00:00+07:00",
+    "received_at": "2026-10-31T09:15:00+07:00",
+    "recipient_name": "Pak Anto",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

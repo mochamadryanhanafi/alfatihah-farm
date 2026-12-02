@@ -1,0 +1,74 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030007",
+    "number": "00024",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034006",
+      "code": "PRD-KLT",
+      "name": "Kulit",
+      "category_name": "By-product"
+    },
+    "status": "available",
+    "qty": "6",
+    "unit": "pcs",
+    "weight_g": 9000,
+    "initial_weight_g": 9000,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033104",
+      "code": "R2-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "fefo_rank": 1,
+    "production_date": "2026-11-11",
+    "received_on": "2026-11-11",
+    "expires_on": "2026-12-11",
+    "days_to_expiry": 28,
+    "age_days": 2,
+    "cost_per_kg_price": null,
+    "stock_value_amount": 0,
+    "slaughter_batch": null,
+    "note": "Titipan dari RPH",
+    "source_carcasses": [],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036072",
+        "type": "transfer",
+        "occurred_at": "2026-11-13T10:42:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": 0,
+        "balance_qty": "6",
+        "balance_weight_g": 9000,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033104",
+          "code": "R2-B",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": "Tempatkan stok baru"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036071",
+        "type": "receipt",
+        "occurred_at": "2026-11-11T16:05:00+07:00",
+        "qty_delta": "6",
+        "weight_delta_g": 9000,
+        "balance_qty": "6",
+        "balance_weight_g": 9000,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 2,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

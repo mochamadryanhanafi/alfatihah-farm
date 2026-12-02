@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000007001",
+    "name": "Indra Kusuma",
+    "display_name": "Pak Indra",
+    "email": "auditor@afms.test",
+    "phone": null,
+    "language": "id",
+    "version": 1,
+    "farms": [
+      {
+        "id": "01930000-0000-7000-8000-000000000001",
+        "name": "Alfatihah Farm Boyolali",
+        "short_name": "Boyolali",
+        "location": "Boyolali, Jawa Tengah",
+        "role_code": "auditor",
+        "role_label": "Auditor",
+        "permissions": [
+          "dashboard.view",
+          "livestock.view",
+          "weighing.view",
+          "health.view",
+          "mortality.view",
+          "farm.view",
+          "transfer.view",
+          "handover.view",
+          "feed.view",
+          "batch.view",
+          "slaughter.view",
+          "carcass.view",
+          "inventory.view",
+          "variance.view",
+          "report.view",
+          "exit.view",
+          "master.view",
+          "partner.view",
+          "customer.view",
+          "shipment.view",
+          "employee.view",
+          "task.view",
+          "performance.view"
+        ],
+        "can_manage_on_web": true,
+        "employee": null
+      }
+    ]
+  }
+}

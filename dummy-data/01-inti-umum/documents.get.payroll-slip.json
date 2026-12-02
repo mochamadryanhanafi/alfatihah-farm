@@ -1,0 +1,16 @@
+{
+  "data": {
+    "type": "payroll-slip",
+    "id": "01930000-0000-7000-8000-000000007141",
+    "status": "ready",
+    "number": null,
+    "file_name": "Slip-Gaji-Eko-Saputra-2026-10.pdf",
+    "page_count": 1,
+    "content_type": "application/pdf",
+    "size": 48750,
+    "url": "https://files.afms.test/signed/payroll-slip/01930000-0000-7000-8000-000000007141.pdf?sig=dummy-signature",
+    "url_expires_at": "2026-11-25T14:35:00+07:00",
+    "employee_name": "Eko Saputra",
+    "period": "2026-10"
+  }
+}

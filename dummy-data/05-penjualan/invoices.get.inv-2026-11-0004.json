@@ -1,0 +1,93 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040507",
+    "number": "INV-2026-11-0004",
+    "status": "overdue",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "invoice_date": "2026-11-04",
+    "due_date": "2026-11-10",
+    "term_days": 6,
+    "is_overdue": true,
+    "overdue_days": 3,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Jantan Muda · DMB-0091",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2100000
+      },
+      {
+        "seq": 2,
+        "title": "Betina Muda · DMB-0093",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2100000
+      }
+    ],
+    "subtotal_amount": 4200000,
+    "extra_costs": [],
+    "total_amount": 4200000,
+    "paid_amount": 0,
+    "outstanding_amount": 4200000,
+    "overpaid_amount": 0,
+    "amount_in_words": "empat juta dua ratus ribu rupiah",
+    "payments": [],
+    "ship_date": "2026-11-05",
+    "ship_address": "Jl. Contoh No. 11, Boyolali",
+    "sale_type": "live_animal",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040407",
+      "number": "NT-2026-11-0004",
+      "status": "completed",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040607",
+      "number": "KW-2026-11-0004",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040704",
+      "number": "SJ-2026-11-0003",
+      "status": "issued",
+      "can_open": true
+    },
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040904",
+      "number": "KIRIM-2026-11-0005",
+      "status": "completed",
+      "can_open": true
+    },
+    "issued_at": "2026-11-04T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": null,
+    "allowed_actions": [
+      "view_pdf",
+      "record_payment"
+    ]
+  }
+}

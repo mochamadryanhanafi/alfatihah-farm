@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "bank": { "name": "Bank Contoh", "account_number": "000-000-0000", "account_holder": "Alfatihah Farm" },
+  "signatory": { "name": "Nama Penandatangan Contoh", "title": "Manajer Operasional" },
+  "default_tax_percent": 0,
+  "invoice_footer": "Terima kasih atas kepercayaan Anda.",
+  "receipt": {
+    "instagram": "@contoh_farm",
+    "admin_phone": "+62 812 0000 0000",
+    "note": "Kwitansi ini sah tanpa tanda tangan basah.",
+    "receiver": { "name": "Admin Contoh", "title": "Admin", "signature": null },
+    "approver": { "name": "Manajer Contoh", "title": "Manajer", "signature": null }
+  },
+  "chiller": {
+    "rate_per_km_amount": 5000,
+    "driver_overtime_rate_per_hour_amount": 25000,
+    "work_start_time": "08:00",
+    "work_end_time": "17:00"
+  }
+}

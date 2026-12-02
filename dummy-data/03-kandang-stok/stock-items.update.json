@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020104",
+    "code": "PKN-004",
+    "name": "Ampas Tahu",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020001",
+      "name": "Pakan",
+      "kind": "feed"
+    },
+    "unit": "kg",
+    "package_unit": null,
+    "package_size_qty": null,
+    "on_hand_qty": "35",
+    "min_qty": "30",
+    "stock_status": "safe",
+    "status": "active",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000020202",
+      "name": "Pabrik Tahu Barokah"
+    },
+    "avg_price": 1000,
+    "last_price": 1000,
+    "stock_value_amount": 35000,
+    "version": 7,
+    "allowed_actions": [
+      "edit",
+      "adjust",
+      "purchase"
+    ]
+  }
+}

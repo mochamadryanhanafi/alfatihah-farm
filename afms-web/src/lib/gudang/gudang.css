@@ -1,0 +1,158 @@
+/* Gaya bersama halaman Pemotongan & Gudang (awalan g- agar tidak bentrok). Token saja. */
+.g-page {
+	display: grid;
+	gap: 12px;
+	transition: opacity 0.15s;
+}
+.g-page.g-loading {
+	opacity: 0.55;
+	pointer-events: none;
+}
+.g-stats {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 900px) {
+	.g-stats.g-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.g-stats.g-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+.g-back {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	margin-bottom: 4px;
+	font: 500 14px/20px var(--font-sans);
+}
+.g-sec {
+	margin: 4px 0 0;
+	font: 600 12px/16px var(--font-sans);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-secondary);
+}
+.g-card-title {
+	margin: 0 0 12px;
+	font: 600 16px/24px var(--font-sans);
+}
+.g-card-head {
+	padding: 16px 16px 0;
+}
+.g-split {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+}
+@media (min-width: 1000px) {
+	.g-split {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+}
+.g-dl {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+.g-dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+}
+.g-dl dt {
+	flex: none;
+	color: var(--color-text-secondary);
+	font: 400 14px/20px var(--font-sans);
+}
+.g-dl dd {
+	margin: 0;
+	text-align: right;
+	font: 500 14px/20px var(--font-sans);
+	overflow-wrap: anywhere;
+	font-variant-numeric: tabular-nums;
+}
+.g-muted {
+	color: var(--color-text-secondary);
+	font: 400 13px/18px var(--font-sans);
+}
+.g-note {
+	margin: 0;
+	padding: 16px;
+	color: var(--color-text-secondary);
+	font: 400 14px/20px var(--font-sans);
+}
+.g-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	padding: 4px;
+	width: fit-content;
+	max-width: 100%;
+	background: var(--color-surface-muted);
+	border-radius: var(--radius-card);
+}
+.g-chips a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 36px;
+	padding: 0 14px;
+	border-radius: var(--radius-control);
+	font: 500 14px/20px var(--font-sans);
+	color: var(--color-text-strong);
+	text-decoration: none;
+}
+.g-chips a[aria-current='true'] {
+	background: var(--color-surface);
+	color: var(--color-brand-700);
+	font-weight: 600;
+	box-shadow: var(--shadow-card);
+}
+.g-link-btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--size-control);
+	padding: 0 16px;
+	border-radius: var(--radius-control);
+	background: var(--color-brand-600);
+	color: var(--color-on-brand);
+	font: 600 14px/20px var(--font-sans);
+	text-decoration: none;
+}
+.g-num {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Banner sukses (aksi tulis) dan tautan bergaya tombol. */
+.banner.ok {
+	background: var(--color-success-bg);
+	border-color: var(--color-success-border);
+	color: var(--color-success);
+}
+.g-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+.g-form {
+	display: grid;
+	gap: 12px;
+	max-width: 880px;
+}
+.g-form-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 720px) {
+	.g-form-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.g-form-grid > .wide {
+		grid-column: 1 / -1;
+	}
+}

@@ -1,0 +1,34 @@
+{
+  "data": {
+    "item": {
+      "id": "01930000-0000-7000-8000-000000035010",
+      "eartag": "DMB-0122",
+      "status": "slaughtered",
+      "live_weight_g": 32000,
+      "carcass_weight_g": 16500,
+      "yield_percent": 51.6,
+      "carcass": {
+        "id": "01930000-0000-7000-8000-000000031009",
+        "number": "KARKAS-2026-11-0009"
+      },
+      "version": 3,
+      "allowed_actions": [
+        "edit_weight"
+      ]
+    },
+    "batch": {
+      "id": "01930000-0000-7000-8000-000000032002",
+      "status": "slaughtering",
+      "head_count": 6,
+      "slaughtered_count": 2,
+      "pending_count": 4,
+      "total_carcass_weight_g": 35300,
+      "version": 4,
+      "allowed_actions": [
+        "record_weight",
+        "complete"
+      ]
+    },
+    "next_item_id": "01930000-0000-7000-8000-000000035006"
+  }
+}

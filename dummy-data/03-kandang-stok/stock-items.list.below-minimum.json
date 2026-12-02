@@ -1,0 +1,90 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020104",
+      "code": "PKN-004",
+      "name": "Ampas Tahu",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000020001",
+        "name": "Pakan",
+        "kind": "feed"
+      },
+      "unit": "kg",
+      "package_unit": null,
+      "package_size_qty": null,
+      "on_hand_qty": "35",
+      "min_qty": "50",
+      "stock_status": "low",
+      "status": "active",
+      "in_qty": "0",
+      "out_qty": "0",
+      "avg_price": 1000,
+      "last_price": 1000,
+      "stock_value_amount": 35000,
+      "version": 6,
+      "allowed_actions": [
+        "edit",
+        "adjust",
+        "purchase"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020106",
+      "code": "PKN-006",
+      "name": "Povidone Iodine",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000020002",
+        "name": "Obat",
+        "kind": "medicine"
+      },
+      "unit": "botol",
+      "package_unit": null,
+      "package_size_qty": null,
+      "on_hand_qty": "0",
+      "min_qty": "2",
+      "stock_status": "out",
+      "status": "active",
+      "in_qty": "0",
+      "out_qty": "0",
+      "avg_price": 38000,
+      "last_price": 38000,
+      "stock_value_amount": 0,
+      "version": 5,
+      "allowed_actions": [
+        "edit",
+        "adjust",
+        "record_usage",
+        "purchase"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "feed_used_qty": "93",
+    "feed_unit": "kg",
+    "feed_used_by_item": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000020102",
+        "name": "Rumput Odot",
+        "qty": "54"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020101",
+        "name": "Konsentrat",
+        "qty": "33"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020103",
+        "name": "Silase Jagung",
+        "qty": "6"
+      }
+    ],
+    "usage_value_amount": 250200,
+    "stock_value_amount": 5517000,
+    "below_minimum_count": 2
+  }
+}

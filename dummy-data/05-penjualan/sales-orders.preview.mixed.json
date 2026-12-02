@@ -1,0 +1,47 @@
+{
+  "data": {
+    "sale_type": "mixed",
+    "item_count": 2,
+    "total_qty": "2",
+    "qty_unit": "ekor",
+    "total_weight_g": 26000,
+    "items": [
+      {
+        "index": 0,
+        "type": "livestock",
+        "title": "DMB-0090",
+        "subtitle": "Betina Muda · Garut · Kandang 1",
+        "weight_g": 26000,
+        "last_weight_g": 26000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 45000,
+        "price_source": "default",
+        "subtotal_amount": 1170000
+      },
+      {
+        "index": 1,
+        "type": "service",
+        "title": "Jasa Potong Aqiqah",
+        "subtitle": null,
+        "weight_g": null,
+        "last_weight_g": null,
+        "is_weight_overridden": false,
+        "price_unit": "ekor",
+        "unit_price": 150000,
+        "price_source": "default",
+        "subtotal_amount": 150000
+      }
+    ],
+    "subtotal_amount": 1320000,
+    "extra_costs": [
+      {
+        "kind": "shipping",
+        "amount": 100000,
+        "note": "antar ke lokasi"
+      }
+    ],
+    "extra_cost_total_amount": 100000,
+    "total_amount": 1420000
+  }
+}

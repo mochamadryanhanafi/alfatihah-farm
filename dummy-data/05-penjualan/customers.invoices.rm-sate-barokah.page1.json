@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040502",
+      "number": "INV-2026-11-0009",
+      "status": "unpaid",
+      "invoice_date": "2026-11-12",
+      "due_date": "2026-11-19",
+      "total_amount": 3200000,
+      "outstanding_amount": 3200000,
+      "can_open": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "invoice_date": "2026-11-04",
+      "due_date": "2026-11-10",
+      "total_amount": 4200000,
+      "outstanding_amount": 4200000,
+      "can_open": true
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjoyfQ",
+    "has_more": true,
+    "total": 4
+  }
+}

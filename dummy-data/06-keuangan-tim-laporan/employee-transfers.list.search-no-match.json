@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "month_transfer_count": 4,
+    "month_employee_count": 4
+  }
+}

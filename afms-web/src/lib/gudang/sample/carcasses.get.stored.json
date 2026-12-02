@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000031001",
+    "number": "KARKAS-2026-11-0005",
+    "eartag": "DMB-0114",
+    "status": "stored",
+    "slaughter_date": "2026-11-09",
+    "live_weight_g": 36000,
+    "carcass_weight_g": 18200,
+    "yield_percent": 50.6,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033101",
+      "code": "R1-A",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001025",
+      "eartag": "DMB-0114",
+      "sex": "betina",
+      "breed_name": "Garut",
+      "supplier_name": null,
+      "entry_date": "2026-09-11",
+      "last_pen_name": "Kandang 1",
+      "last_block_name": "A1",
+      "entry_weight_g": 18000
+    },
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003"
+    },
+    "storage": {
+      "product_stock_id": "01930000-0000-7000-8000-000000030002",
+      "product_stock_number": "00021",
+      "product_name": "Karkas Domba",
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "received_on": "2026-11-09",
+      "weight_g": 18200
+    }
+  }
+}

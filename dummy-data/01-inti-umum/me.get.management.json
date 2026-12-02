@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000015",
+    "name": "Ahmad Fauzi",
+    "display_name": "Pak Ahmad",
+    "email": "management@afms.test",
+    "phone": "0812 0000 0015",
+    "language": "id",
+    "version": 2,
+    "farms": [
+      {
+        "id": "01930000-0000-7000-8000-000000000001",
+        "name": "Alfatihah Farm Boyolali",
+        "short_name": "Boyolali",
+        "location": "Boyolali, Jawa Tengah",
+        "role_code": "management",
+        "role_label": "CEO / Management",
+        "permissions": [
+          "dashboard.view",
+          "livestock.view",
+          "weighing.view",
+          "health.view",
+          "mortality.view",
+          "farm.view",
+          "transfer.view",
+          "handover.view",
+          "feed.view",
+          "batch.view",
+          "slaughter.view",
+          "carcass.view",
+          "inventory.view",
+          "variance.view",
+          "report.view",
+          "exit.view",
+          "master.view",
+          "partner.view",
+          "customer.view",
+          "sales.view",
+          "invoice.view",
+          "payment.view",
+          "shipment.view",
+          "finance.view",
+          "employee.view",
+          "task.view",
+          "performance.view",
+          "payroll.view",
+          "scan.use",
+          "audit.view"
+        ],
+        "can_manage_on_web": true,
+        "employee": null
+      }
+    ]
+  }
+}

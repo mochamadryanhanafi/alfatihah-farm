@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "type",
+        "code": "required",
+        "message": "Jenis surat jalan wajib dipilih."
+      },
+      {
+        "field": "customer_id",
+        "code": "required",
+        "message": "Customer wajib dipilih."
+      },
+      {
+        "field": "destination",
+        "code": "required",
+        "message": "Tujuan / alamat kirim wajib diisi."
+      },
+      {
+        "field": "items",
+        "code": "required",
+        "message": "Tambahkan minimal satu item barang."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049044"
+  }
+}

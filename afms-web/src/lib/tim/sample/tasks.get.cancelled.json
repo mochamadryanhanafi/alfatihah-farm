@@ -1,0 +1,67 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050716",
+    "number": "TUGAS-2026-11-0016",
+    "title": "Perbaiki atap kandang",
+    "description": null,
+    "status": "cancelled",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050786",
+      "name": "Perbaikan"
+    },
+    "date": "2026-11-09",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "name": "Fajar"
+    },
+    "started_at": null,
+    "completed_at": null,
+    "is_on_time": null,
+    "source": "custom",
+    "template": null,
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho",
+        "shift": "night",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": null,
+    "verification": null,
+    "rejection": null,
+    "cancellation": {
+      "by_name": "Hadi Prasetyo",
+      "at": "2026-11-09T15:00:00+07:00",
+      "reason": "Ditunda sampai bahan atap tiba."
+    },
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-08T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      },
+      {
+        "event": "cancelled",
+        "at": "2026-11-09T15:00:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": "Ditunda sampai bahan atap tiba."
+      }
+    ],
+    "version": 2,
+    "allowed_actions": [
+      "reopen"
+    ]
+  }
+}

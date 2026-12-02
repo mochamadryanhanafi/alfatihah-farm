@@ -1,0 +1,32 @@
+{
+  "data": {
+    "source": {
+      "id": "01930000-0000-7000-8000-000000030003",
+      "number": "00022",
+      "status": "out_of_stock",
+      "qty": "0",
+      "weight_g": 0
+    },
+    "input_weight_g": 20600,
+    "output_weight_g": 14000,
+    "shrinkage_weight_g": 6600,
+    "yield_percent": 68,
+    "outputs": [
+      {
+        "id": "01930000-0000-7000-8000-000000030017",
+        "number": "00030",
+        "product_name": "Daging Domba Potong",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 14000,
+        "expires_on": "2027-02-11",
+        "location": {
+          "id": "01930000-0000-7000-8000-000000033101",
+          "code": "R1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010503",
+    "status": "cleared",
+    "source": "health_record",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001036",
+      "eartag": "DMB-0125",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "active",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    "quarantine_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "B2",
+      "is_quarantine_block": true
+    },
+    "origin_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000223",
+      "block_code": "B1",
+      "is_quarantine_block": false
+    },
+    "start_date": "2026-11-11",
+    "end_date": "2026-11-13",
+    "duration_days": 2,
+    "complaint": null,
+    "last_health_record": {
+      "id": "01930000-0000-7000-8000-000000010432",
+      "date": "2026-11-11",
+      "treatment_type": {
+        "id": "01930000-0000-7000-8000-000000010112",
+        "name": "Pemeriksaan"
+      },
+      "action": "Pemeriksaan umum",
+      "medicine": null,
+      "dose": null,
+      "result_notes": "Tampak lesu, dipantau."
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "name": "Fajar Nugroho"
+    },
+    "is_health_cleared": false,
+    "destination": "stay",
+    "end_transfer": null,
+    "end_notes": "Belum sepenuhnya pulih, tetap diamati.",
+    "health_records": [
+      {
+        "id": "01930000-0000-7000-8000-000000010432",
+        "date": "2026-11-11",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010112",
+          "name": "Pemeriksaan"
+        },
+        "complaint": null,
+        "action": "Pemeriksaan umum",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Tampak lesu, dipantau.",
+        "officer": {
+          "id": "01930000-0000-7000-8000-000000005003",
+          "name": "Fajar Nugroho"
+        },
+        "status_after": "quarantine",
+        "is_recovered": false
+      }
+    ],
+    "allowed_actions": []
+  }
+}

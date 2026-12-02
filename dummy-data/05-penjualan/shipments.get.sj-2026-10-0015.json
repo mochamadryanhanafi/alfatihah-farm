@@ -1,0 +1,104 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040908",
+    "number": "KIRIM-2026-10-0012",
+    "status": "received",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040709",
+      "number": "SJ-2026-10-0015",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "live_animal",
+    "customer_name": "PT Aqiqah Berkah Nusantara",
+    "date": "2026-10-24",
+    "destination": "Jl. Contoh No. 10, Solo",
+    "destination_city": "Solo",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Truk Canter",
+    "plate_number": "AD 1234 XY",
+    "shipped_qty": "4",
+    "shipped_weight_g": 170000,
+    "received_qty": "4",
+    "received_weight_g": 170000,
+    "qty_diff": "0",
+    "weight_diff_g": 0,
+    "has_variance": false,
+    "allowed_actions": [
+      "complete",
+      "view_pdf"
+    ],
+    "variance": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041022",
+        "seq": 1,
+        "title": "DMB-0094 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A1",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 42000,
+        "received_qty": "1",
+        "received_weight_g": 42000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041023",
+        "seq": 2,
+        "title": "DMB-0095 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 43500,
+        "received_qty": "1",
+        "received_weight_g": 43500,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041024",
+        "seq": 3,
+        "title": "DMB-0097 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-B2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 41500,
+        "received_qty": "1",
+        "received_weight_g": 41500,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041025",
+        "seq": 4,
+        "title": "DMB-0104 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-B1",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 43000,
+        "received_qty": "1",
+        "received_weight_g": 43000,
+        "is_different": false
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "can_open": true
+    },
+    "departed_at": "2026-10-24T06:45:00+07:00",
+    "received_at": "2026-10-24T09:10:00+07:00",
+    "recipient_name": "Pak Wahyu",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

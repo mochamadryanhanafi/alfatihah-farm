@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "account_inactive",
+    "message": "Akun Anda nonaktif. Hubungi admin farm untuk mengaktifkannya.",
+    "request_id": "01930000-0000-7000-8000-000000007909"
+  }
+}

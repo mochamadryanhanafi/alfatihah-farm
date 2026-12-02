@@ -1,0 +1,73 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030010",
+    "number": "00025",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034002",
+      "code": "PRD-DGG",
+      "name": "Daging Domba Potong",
+      "category_name": "Daging"
+    },
+    "status": "available",
+    "qty": "1",
+    "unit": "pcs",
+    "weight_g": 12400,
+    "initial_weight_g": 12400,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033123",
+      "code": "F1-C",
+      "warehouse_id": "01930000-0000-7000-8000-000000033001",
+      "warehouse_name": "Freezer 1"
+    },
+    "fefo_rank": 2,
+    "production_date": "2026-11-06",
+    "received_on": "2026-11-06",
+    "expires_on": "2027-02-04",
+    "days_to_expiry": 83,
+    "age_days": 7,
+    "cost_per_kg_price": 135605,
+    "stock_value_amount": 1681502,
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032006",
+      "number": "POTONG-2026-11-0002"
+    },
+    "note": null,
+    "source_carcasses": [
+      {
+        "id": "01930000-0000-7000-8000-000000031005",
+        "number": "KARKAS-2026-11-0004",
+        "eartag": "DMB-0118",
+        "slaughter_date": "2026-11-05",
+        "supplier_name": "CV Sumber Ternak Makmur",
+        "carcass_weight_g": 17700
+      }
+    ],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036101",
+        "type": "process_in",
+        "occurred_at": "2026-11-06T11:30:00+07:00",
+        "qty_delta": "1",
+        "weight_delta_g": 12400,
+        "balance_qty": "1",
+        "balance_weight_g": 12400,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033123",
+          "code": "F1-C",
+          "warehouse_id": "01930000-0000-7000-8000-000000033001",
+          "warehouse_name": "Freezer 1"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": "Hasil proses dari No. 00017"
+      }
+    ],
+    "shipments": [],
+    "version": 1,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

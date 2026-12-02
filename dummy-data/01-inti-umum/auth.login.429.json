@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "rate_limited",
+    "message": "Terlalu banyak percobaan. Tunggu 1 menit, lalu coba lagi.",
+    "request_id": "01930000-0000-7000-8000-000000007903"
+  }
+}

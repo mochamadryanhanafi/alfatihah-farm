@@ -1,0 +1,137 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050901",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "month": "2026-10",
+      "status": "paid",
+      "performance_score": 86,
+      "total_amount": 3850000,
+      "has_slip": true,
+      "approved_at": "2026-11-02T10:05:00+07:00",
+      "paid_date": "2026-11-03",
+      "payment_method": "transfer",
+      "allowed_actions": [
+        "view_slip"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050902",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko Saputra"
+      },
+      "month": "2026-10",
+      "status": "approved",
+      "performance_score": 84,
+      "total_amount": 3500000,
+      "has_slip": false,
+      "approved_at": "2026-11-04T09:10:00+07:00",
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050903",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 97,
+      "total_amount": 3300000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050904",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "month": "2026-10",
+      "status": "paid",
+      "performance_score": 89,
+      "total_amount": 3200000,
+      "has_slip": true,
+      "approved_at": "2026-11-02T10:07:00+07:00",
+      "paid_date": "2026-11-03",
+      "payment_method": "transfer",
+      "allowed_actions": [
+        "view_slip"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050905",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra Kusuma"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 70,
+      "total_amount": 4000000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050906",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000050602",
+        "name": "Joko Prasetyo"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 85,
+      "total_amount": 3100000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050907",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000050601",
+        "name": "Rina Wati"
+      },
+      "month": "2026-10",
+      "status": "approved",
+      "performance_score": 89,
+      "total_amount": 3200000,
+      "has_slip": false,
+      "approved_at": "2026-11-04T09:12:00+07:00",
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 7
+  },
+  "summary": {
+    "month": "2026-10",
+    "available_months": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "total_amount": 24150000,
+    "employee_count": 7,
+    "approved_count": 2,
+    "paid_count": 2
+  }
+}

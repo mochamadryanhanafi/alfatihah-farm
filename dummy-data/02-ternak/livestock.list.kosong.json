@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "sick_count": 0,
+    "quarantined_count": 0,
+    "total_weight_g": 0
+  }
+}

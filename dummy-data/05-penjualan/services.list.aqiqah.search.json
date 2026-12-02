@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040103",
+        "number": "SO-2026-11-0011",
+        "status": "proposed",
+        "can_open": true
+      },
+      "customer_name": "Pak Hadi Wijaya",
+      "order_date": "2026-11-13",
+      "kind": "aqiqah",
+      "service_name": "Jasa Potong Aqiqah",
+      "qty": "2",
+      "unit": "ekor",
+      "unit_price": 150000,
+      "subtotal_amount": 300000,
+      "invoice": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "aqiqah_this_month": {
+      "amount": 1350000,
+      "order_count": 3,
+      "qty": "9",
+      "unit": "ekor"
+    },
+    "fertilizer_this_month": {
+      "amount": 1800000,
+      "order_count": 2,
+      "qty": "120",
+      "unit": "karung"
+    },
+    "filtered": {
+      "order_count": 1,
+      "qty": "2",
+      "amount": 300000
+    }
+  }
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Penyesuaian Stok AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #7C818B; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; box-sizing: border-box; padding: 48px 16px 0 54px; height: 104px; display: flex; align-items: center; color: #E5E7EB; font-size: 20px; line-height: 28px; font-weight: 600">Konsentrat</div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-sesuai" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 id="judul-sesuai" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Penyesuaian Stok</h1>
+<button type="button" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+
+<form onSubmit="{{ simpan }}" style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 14px">
+
+<div role="alert" style="display: {{dSama}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FECACA; border-radius: 14px; background: #FEF2F2; color: #7F1D1D; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16v.01"></path></svg>
+<span>Stok fisik Konsentrat sama dengan stok sistem (420 kg); tidak ada yang dikoreksi.</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="s-item" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Item</span>
+<div aria-labelledby="s-item" aria-readonly="true" style="display: flex; align-items: center; width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font-size: 15px; line-height: 20px; color: #4B5563">Konsentrat</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="s-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="s-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Hari ini<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="s-sistem" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Stok sistem</span>
+<div aria-labelledby="s-sistem" aria-readonly="true" style="display: flex; align-items: center; height: 56px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font-size: 18px; line-height: 24px; font-weight: 700; color: #4B5563; font-variant-numeric: tabular-nums; white-space: nowrap">420 <span style="margin-left: 4px; font-size: 13px; font-weight: 500">kg</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-fisik" style="font-size: 13px; line-height: 18px; font-weight: 600; color: #374151">Stok fisik</label>
+<input id="s-fisik" type="text" inputmode="decimal" placeholder="0" value="{{fisik}}" onChange="{{ ubahFisik }}" aria-invalid="{{fisikSalah}}" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0 12px; border: {{gFisik}}; border-radius: 12px; background: #FFFFFF; font: 700 18px/24px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="s-selisih" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Selisih</span>
+<div aria-labelledby="s-selisih" aria-live="polite" style="display: flex; align-items: center; height: 56px; box-sizing: border-box; padding: 0 12px; border: 1px solid {{gSelisih}}; border-radius: 12px; background: {{bSelisih}}; font-size: 18px; line-height: 24px; font-weight: 700; color: {{wSelisih}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{selisih}}</div>
+</div>
+</div>
+<p role="alert" style="display: {{dFisikSalah}}; margin: -6px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C">Stok fisik wajib diisi.</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="s-alasan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alasan penyesuaian</label>
+<textarea id="s-alasan" rows="2" placeholder="Misalnya hasil hitung fisik gudang, pakan rusak atau berjamur" value="{{alasan}}" onChange="{{ ubahAlasan }}" aria-invalid="{{alasanSalah}}" style="width: 100%; height: 68px; box-sizing: border-box; padding: 12px 14px; border: {{gAlasan}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+<p role="alert" style="display: {{dAlasanSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Alasan penyesuaian wajib diisi.</p>
+</div>
+
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Sistem menyimpan stok sebelum, stok sesudah, selisih, alasan, petugas, dan tanggal. Penyesuaian tidak dicatat sebagai pengeluaran.</p>
+
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Penyesuaian</button>
+</form>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","sama","salah"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { fisik: null, alasan: null, periksa: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const fisik = s.fisik ?? ({ terisi: '417,5', sama: '420', salah: '417,5' }[keadaan] ?? '');
+    const alasan = s.alasan ?? ({ terisi: 'Karung sobek, sebagian tumpah', sama: 'Hasil hitung fisik gudang' }[keadaan] ?? '');
+    const periksa = s.periksa ?? (keadaan === 'sama' || keadaan === 'salah');
+    const isi = String(fisik).trim();
+    const n = parseFloat(isi.replace(',', '.'));
+    const adaAngka = isi !== '' && !isNaN(n);
+    const beda = adaAngka ? Math.round((n - 420) * 100) / 100 : null;
+    const tulis = (x) => String(x).replace('.', ',');
+    const fisikSalah = periksa && !adaAngka;
+    const alasanSalah = periksa && String(alasan).trim() === '';
+    const sama = periksa && adaAngka && beda === 0;
+    return {
+      fisik: fisik, fisikSalah: fisikSalah || sama,
+      gFisik: (fisikSalah || sama) ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dFisikSalah: fisikSalah ? 'block' : 'none',
+      selisih: beda === null ? '-' : (beda > 0 ? '+' : (beda < 0 ? '−' : '')) + tulis(Math.abs(beda)) + ' kg',
+      wSelisih: beda === null || beda === 0 ? '#4B5563' : (beda < 0 ? '#B91C1C' : '#047857'),
+      bSelisih: beda === null || beda === 0 ? '#F3F4F6' : (beda < 0 ? '#FEF2F2' : '#ECFDF5'),
+      gSelisih: beda === null || beda === 0 ? '#D1D5DB' : (beda < 0 ? '#FECACA' : '#A7F3D0'),
+      alasan: alasan, alasanSalah: alasanSalah,
+      gAlasan: alasanSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dAlasanSalah: alasanSalah ? 'block' : 'none',
+      dSama: sama ? 'flex' : 'none',
+      ubahFisik: (e) => this.setState({ fisik: e.target.value, periksa: false }),
+      ubahAlasan: (e) => this.setState({ alasan: e.target.value, periksa: false }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

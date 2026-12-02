@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000211",
+      "label": "A1",
+      "sublabel": "K2-A1",
+      "disabled": false,
+      "meta": {
+        "code": "K2-A1",
+        "is_quarantine": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000212",
+      "label": "A2",
+      "sublabel": "K2-A2",
+      "disabled": false,
+      "meta": {
+        "code": "K2-A2",
+        "is_quarantine": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000213",
+      "label": "B1",
+      "sublabel": "K2-B1",
+      "disabled": false,
+      "meta": {
+        "code": "K2-B1",
+        "is_quarantine": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000214",
+      "label": "B2",
+      "sublabel": "K2-B2",
+      "disabled": false,
+      "meta": {
+        "code": "K2-B2",
+        "is_quarantine": false
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  }
+}

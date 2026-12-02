@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "total_received_qty",
+        "code": "not_allowed",
+        "message": "Total qty diterima wajib diisi."
+      },
+      {
+        "field": "items.0.received_weight_g",
+        "code": "too_small",
+        "message": "Bobot diterima tidak boleh kurang dari 0."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049057"
+  }
+}

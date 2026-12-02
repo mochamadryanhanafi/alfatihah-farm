@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartag",
+        "code": "duplicate",
+        "message": "Eartag sudah ada sebelumnya."
+      },
+      {
+        "field": "sex",
+        "code": "required",
+        "message": "Kelamin wajib dipilih."
+      },
+      {
+        "field": "initial_weight_g",
+        "code": "required",
+        "message": "Bobot awal wajib diisi."
+      },
+      {
+        "field": "pen_id",
+        "code": "required",
+        "message": "Kandang wajib dipilih."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

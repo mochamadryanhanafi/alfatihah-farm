@@ -1,0 +1,31 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020111",
+    "code": "PKN-011",
+    "name": "Jerami Fermentasi",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020001",
+      "name": "Pakan",
+      "kind": "feed"
+    },
+    "unit": "kg",
+    "package_unit": null,
+    "package_size_qty": null,
+    "on_hand_qty": "0",
+    "min_qty": "100",
+    "stock_status": "out",
+    "status": "inactive",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000020201",
+      "name": "Kelompok Tani Subur"
+    },
+    "avg_price": 500,
+    "last_price": 500,
+    "stock_value_amount": 0,
+    "version": 2,
+    "allowed_actions": [
+      "edit",
+      "adjust"
+    ]
+  }
+}

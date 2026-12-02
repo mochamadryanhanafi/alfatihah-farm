@@ -1,0 +1,56 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010404",
+      "date": "2026-10-20",
+      "treatment_type": {
+        "id": "01930000-0000-7000-8000-000000010116",
+        "name": "Vitamin"
+      },
+      "complaint": null,
+      "action": "Suntik vitamin",
+      "medicine": {
+        "id": "01930000-0000-7000-8000-000000010121",
+        "name": "B-Kompleks"
+      },
+      "dose": "2 ml",
+      "result_notes": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "status_after": "active",
+      "is_recovered": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010401",
+      "date": "2026-10-06",
+      "treatment_type": {
+        "id": "01930000-0000-7000-8000-000000010114",
+        "name": "Obat Cacing"
+      },
+      "complaint": null,
+      "action": "Drenching",
+      "medicine": {
+        "id": "01930000-0000-7000-8000-000000010123",
+        "name": "Albendazole"
+      },
+      "dose": "5 ml",
+      "result_notes": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "status_after": "active",
+      "is_recovered": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "quarantine_episode_count": 0
+  }
+}

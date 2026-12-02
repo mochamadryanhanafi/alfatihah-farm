@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mutasi AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Mutasi</h1>
+<button type="button" aria-label="Filter tanggal, kandang, dan blok" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+</button>
+</div>
+<div role="group" aria-label="Jenis mutasi" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<button type="button" onClick="{{ pSemua }}" aria-pressed="{{sSemua}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gSemua}}; border-radius: 18px; background: {{bSemua}}; color: {{wSemua}}; font: {{tSemua}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Semua</button>
+<button type="button" onClick="{{ pKandang }}" aria-pressed="{{sKandang}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gKandang}}; border-radius: 18px; background: {{bKandang}}; color: {{wKandang}}; font: {{tKandang}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Kandang</button>
+<button type="button" onClick="{{ pBlok }}" aria-pressed="{{sBlok}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gBlok}}; border-radius: 18px; background: {{bBlok}}; color: {{wBlok}}; font: {{tBlok}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Blok</button>
+<button type="button" onClick="{{ pHewan }}" aria-pressed="{{sHewan}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gHewan}}; border-radius: 18px; background: {{bHewan}}; color: {{wHewan}}; font: {{tHewan}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Hewan</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<section aria-label="Ringkasan bulan ini" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid #EEF0F3"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Mutasi bulan ini</span><span style="font-size: 18px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums">9</span><span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">kandang 2 · blok 5 · hewan 2</span></div>
+<div style="padding: 10px 12px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Ternak dipindah bulan ini</span><span style="font-size: 18px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums">31 <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #4B5563">ekor</span></span></div>
+</section>
+
+<div style="display: {{dIsi}}">
+<sc-for list="{{ daftar }}" as="it" hint-placeholder-count="5">
+<button type="button" style="display: flex; flex-direction: column; gap: 4px; width: 100%; margin-top: 8px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ it.tanggal }} · {{ it.jenis }}</span><span style="flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.ekor }}</span></span>
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ it.dari }} <span aria-hidden="true" style="color: #6B7280">→</span> {{ it.ke }}</span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ it.bAlasan }}; color: {{ it.wAlasan }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ it.wAlasan }}"></span>{{ it.alasan }}</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">{{ it.pic }}</span></span>
+<span style="display: {{ it.dCatatan }}; font-size: 13px; line-height: 18px; font-weight: 600; color: #047857; font-variant-numeric: tabular-nums">{{ it.catatan }}</span>
+</button>
+</sc-for>
+<p style="margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ keterangan }}</p>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 72px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14"></path><path d="m14 4 4 4-4 4"></path><path d="M20 16H6"></path><path d="m10 12-4 4 4 4"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada mutasi</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Pindahkan ternak antar kandang atau antar blok lewat tombol Buat Mutasi.</p>
+</div>
+
+</main>
+</div>
+
+<div role="status" style="display: {{dToast}}; position: absolute; left: 16px; right: 16px; bottom: 178px; box-sizing: border-box; min-height: 48px; padding: 12px 14px; align-items: flex-start; gap: 10px; border-radius: 12px; background: #047857; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+<span style="font-variant-numeric: tabular-nums">Mutasi MUTASI-2026-11-0010 disimpan: 3 ekor dipindahkan ke Kandang 2 / A1.</span>
+</div>
+
+<button type="button" style="position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Buat Mutasi
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"jenis":{"editor":"enum","default":"semua","options":["semua","kandang","blok","hewan"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong","tersimpan"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"tinggi":{"editor":null,"default":1090},"$preview":{"width":390,"height":1090}}'>
+class Component extends DCLogic {
+  state = { jenis: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const jenis = s.jenis ?? this.props.jenis ?? 'semua';
+    const keadaan = this.props.keadaan ?? 'normal';
+    const peran = this.props.peran ?? 'farm-manager';
+    const NADA = { 'Pemisahan': ['#F3F4F6', '#374151'], 'Kapasitas': ['#F0F9FF', '#0369A1'], 'Karantina · Sakit': ['#FFFBEB', '#B45309'], 'Lainnya': ['#F3F4F6', '#374151'] };
+    const data = [
+      ['blok', '12 Nov 2026', 'Mutasi Blok', 'Kandang 3 · B1', 'B2', 'Kapasitas', '5 ekor', 'Agus'],
+      ['blok', '8 Nov 2026', 'Mutasi Blok', 'Kandang 2 · A2', 'A1', 'Pemisahan', '1 ekor', 'Agus'],
+      ['hewan', '5 Nov 2026', 'Mutasi Hewan', 'Kandang 2 · A1', 'Kandang 1 · K1', 'Karantina · Sakit', '1 ekor', 'Slamet', '1 ekor mulai dikarantina'],
+      ['kandang', '3 Nov 2026', 'Mutasi Kandang', 'Kandang 1 · A2', 'Kandang 3 · B1', 'Kapasitas', '8 ekor', 'Dian Prasetyo'],
+      ['hewan', '1 Nov 2026', 'Mutasi Hewan', 'Kandang 1 · K2', 'Kandang 1 · A2', 'Lainnya', '2 ekor', 'Slamet', '2 ekor selesai karantina']
+    ];
+    const daftar = (keadaan === 'kosong' ? [] : data).filter((r) => jenis === 'semua' || r[0] === jenis).map((r) => {
+      const n = NADA[r[5]];
+      return { tanggal: r[1], jenis: r[2], dari: r[3], ke: r[4], alasan: r[5], bAlasan: n[0], wAlasan: n[1], ekor: r[6], pic: r[7], catatan: r[8] || '', dCatatan: r[8] ? 'block' : 'none' };
+    });
+    const total = { semua: 9, kandang: 2, blok: 5, hewan: 2 }[jenis];
+    const chip = (a) => [a ? '#FDF5F7' : '#FFFFFF', a ? '#B84A62' : '#D1D5DB', a ? '#99394E' : '#374151', a ? 600 : 500, a];
+    const cS = chip(jenis === 'semua'), cK = chip(jenis === 'kandang'), cB = chip(jenis === 'blok'), cH = chip(jenis === 'hewan');
+    return {
+      daftar: daftar,
+      keterangan: 'Menampilkan ' + daftar.length + ' dari ' + total + ' mutasi bulan ini',
+      dIsi: daftar.length > 0 ? 'block' : 'none',
+      dKosong: daftar.length === 0 ? 'flex' : 'none',
+      dToast: keadaan === 'tersimpan' ? 'flex' : 'none',
+      bSemua: cS[0], gSemua: cS[1], wSemua: cS[2], tSemua: cS[3], sSemua: cS[4],
+      bKandang: cK[0], gKandang: cK[1], wKandang: cK[2], tKandang: cK[3], sKandang: cK[4],
+      bBlok: cB[0], gBlok: cB[1], wBlok: cB[2], tBlok: cB[3], sBlok: cB[4],
+      pSemua: () => this.setState({ jenis: 'semua' }),
+      pKandang: () => this.setState({ jenis: 'kandang' }),
+      pBlok: () => this.setState({ jenis: 'blok' }),
+      bHewan: cH[0], gHewan: cH[1], wHewan: cH[2], tHewan: cH[3], sHewan: cH[4],
+      pHewan: () => this.setState({ jenis: 'hewan' }),
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      tinggiAkar: (this.props.tinggi ?? 1090) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

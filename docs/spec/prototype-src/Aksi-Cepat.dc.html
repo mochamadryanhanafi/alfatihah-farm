@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sheet Aksi Cepat AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+<sc-if value="{{ latarBeranda }}" hint-placeholder-val="{{ true }}">
+<dc-import name="Beranda-Manajer" peran="farm-manager" tinggi="844" hint-size="390px,844px"></dc-import>
+</sc-if>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(17, 24, 39, 0.5)"></div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-aksi" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 50px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 id="judul-aksi" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Aksi Cepat</h1>
+<button type="button" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+
+<button type="button" style="margin-top: 8px; width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 14px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3"></path><path d="M16 4h3a1 1 0 0 1 1 1v3"></path><path d="M20 16v3a1 1 0 0 1-1 1h-3"></path><path d="M8 20H5a1 1 0 0 1-1-1v-3"></path><path d="M8 12h8"></path></svg>
+Scan QR
+</button>
+
+<div style="margin-top: 16px; max-height: 356px; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+
+<button type="button" style="display: {{dTimbang}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7.5 11a4.5 4.5 0 0 1 9 0Z"></path><path d="m12 11 1.5-2.5"></path><path d="M8 16h8"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Timbang</span>
+</button>
+
+<button type="button" style="display: {{dKesehatan}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8.5v7"></path><path d="M8.5 12h7"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Kesehatan</span>
+</button>
+
+<button type="button" style="display: {{dPakan}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"></path><path d="M9 8V6"></path><path d="M12 8V5"></path><path d="M15 8V6"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Pemberian Pakan</span>
+</button>
+
+<button type="button" style="display: {{dMutasi}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h13l-3-3"></path><path d="M19 16H6l3 3"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Mutasi</span>
+</button>
+
+<button type="button" style="display: {{dSerah}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"></rect><path d="M9 4h6v3H9z"></path><path d="m9.5 13.5 2 2 3.5-4"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Serah Terima</span>
+</button>
+
+<button type="button" style="display: {{dKematian}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12h7"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Kematian</span>
+</button>
+
+<button type="button" style="display: {{dMasuk}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"></path><path d="m8 10 4 4 4-4"></path><path d="M5 16v3h14v-3"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Ternak Masuk</span>
+</button>
+
+<button type="button" style="display: {{dPembelian}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2 10h9l2-7H7"></path><circle cx="9.5" cy="19" r="1.3"></circle><circle cx="16.5" cy="19" r="1.3"></circle></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Pembelian</span>
+</button>
+
+<button type="button" style="display: {{dTugas}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Tugas</span>
+</button>
+
+<button type="button" style="display: {{dSo}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21V3Z"></path><path d="M10 8h4"></path><path d="M10 12h4"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Sales Order</span>
+</button>
+
+<button type="button" style="display: {{dBayar}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path><path d="M7 14.5h3"></path></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Pembayaran</span>
+</button>
+
+<button type="button" style="display: {{dBiaya}}; flex-direction: column; align-items: center; gap: 8px; height: 100px; box-sizing: border-box; padding: 10px 6px 8px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg></span>
+<span style="font-size: 13px; line-height: 16px; font-weight: 500; text-align: center">Biaya</span>
+</button>
+
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"latar":{"editor":"enum","default":"beranda","options":["beranda","polos"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const peran = this.props.peran ?? 'farm-manager';
+    const semua = ['timbang', 'kesehatan', 'pakan', 'mutasi', 'serah', 'kematian', 'masuk', 'pembelian', 'tugas', 'so', 'bayar', 'biaya'];
+    const izin = {
+      'farm-manager': ['timbang', 'kesehatan', 'pakan', 'mutasi', 'serah', 'kematian', 'masuk', 'pembelian', 'tugas'],
+      'abk': ['timbang', 'kesehatan', 'pakan', 'mutasi', 'serah', 'kematian', 'pembelian', 'tugas'],
+      'finance': ['so', 'bayar', 'biaya'],
+      'super-admin': semua
+    };
+    const daftar = izin[peran] || izin['farm-manager'];
+    const d = (k) => (daftar.includes(k) ? 'flex' : 'none');
+    return {
+      latarBeranda: (this.props.latar ?? 'beranda') === 'beranda',
+      dTimbang: d('timbang'),
+      dKesehatan: d('kesehatan'),
+      dPakan: d('pakan'),
+      dMutasi: d('mutasi'),
+      dSerah: d('serah'),
+      dKematian: d('kematian'),
+      dMasuk: d('masuk'),
+      dPembelian: d('pembelian'),
+      dTugas: d('tugas'),
+      dSo: d('so'),
+      dBayar: d('bayar'),
+      dBiaya: d('biaya')
+    };
+  }
+}
+</script>
+</body>
+</html>

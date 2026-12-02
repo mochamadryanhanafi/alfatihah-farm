@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "quarantined_count": 6,
+    "recovered_count": 5,
+    "dead_count": 1,
+    "avg_duration_days": 5.6
+  }
+}

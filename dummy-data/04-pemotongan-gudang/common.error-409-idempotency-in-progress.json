@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "idempotency_in_progress",
+    "message": "Permintaan yang sama masih diproses. Coba lagi sebentar lagi.",
+    "request_id": "01930000-0000-7000-8000-000000039075"
+  }
+}

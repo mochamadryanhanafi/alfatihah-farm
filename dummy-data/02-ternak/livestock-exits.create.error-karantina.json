@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian wajib yang belum lengkap. Periksa ternak yang dipilih.",
+    "fields": [
+      {
+        "field": "livestock_id",
+        "code": "not_allowed",
+        "message": "Ternak sedang dikarantina. Akhiri karantina terlebih dahulu."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000032002",
+    "number": "POTONG-2026-11-0004",
+    "status": "slaughtering",
+    "slaughter_date": "2026-11-13",
+    "reason": "sale",
+    "head_count": 6,
+    "slaughtered_count": 2,
+    "note": null,
+    "pending_count": 4,
+    "total_live_weight_g": 69000,
+    "total_carcass_weight_g": 35000,
+    "avg_carcass_weight_g": 17500,
+    "shrinkage_weight_g": 34000,
+    "yield_percent": 50.7,
+    "receivable_carcass_count": 2,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-11T16:00:00+07:00",
+    "completed_at": null,
+    "completion_note": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000035006",
+        "livestock_id": "01930000-0000-7000-8000-000000001001",
+        "eartag": "DMB-0090",
+        "status": "scheduled",
+        "pen_name": "Kandang 1",
+        "block_name": "A1",
+        "last_weight_g": 26000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": [
+          "record_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035007",
+        "livestock_id": "01930000-0000-7000-8000-000000001002",
+        "eartag": "DMB-0091",
+        "status": "scheduled",
+        "pen_name": "Kandang 1",
+        "block_name": "A2",
+        "last_weight_g": 31000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": [
+          "record_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035008",
+        "livestock_id": "01930000-0000-7000-8000-000000001003",
+        "eartag": "DMB-0092",
+        "status": "scheduled",
+        "pen_name": "Kandang 1",
+        "block_name": "B1",
+        "last_weight_g": 36000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": [
+          "record_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035009",
+        "livestock_id": "01930000-0000-7000-8000-000000001004",
+        "eartag": "DMB-0093",
+        "status": "scheduled",
+        "pen_name": "Kandang 1",
+        "block_name": "B2",
+        "last_weight_g": 41000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": [
+          "record_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035010",
+        "livestock_id": "01930000-0000-7000-8000-000000001033",
+        "eartag": "DMB-0122",
+        "status": "slaughtered",
+        "pen_name": "Kandang 3",
+        "block_name": "A1",
+        "last_weight_g": 32000,
+        "live_weight_g": 32000,
+        "carcass_weight_g": 16200,
+        "yield_percent": 50.6,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031009",
+          "number": "KARKAS-2026-11-0009"
+        },
+        "version": 2,
+        "allowed_actions": [
+          "edit_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035011",
+        "livestock_id": "01930000-0000-7000-8000-000000001034",
+        "eartag": "DMB-0123",
+        "status": "slaughtered",
+        "pen_name": "Kandang 3",
+        "block_name": "A2",
+        "last_weight_g": 37000,
+        "live_weight_g": 37000,
+        "carcass_weight_g": 18800,
+        "yield_percent": 50.8,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031010",
+          "number": "KARKAS-2026-11-0010"
+        },
+        "version": 2,
+        "allowed_actions": [
+          "edit_weight"
+        ]
+      }
+    ],
+    "version": 3,
+    "allowed_actions": [
+      "record_weight",
+      "complete"
+    ]
+  }
+}

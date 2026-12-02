@@ -1,0 +1,79 @@
+{
+  "data": {
+    "created_count": 2,
+    "records": [
+      {
+        "id": "01930000-0000-7000-8000-000000013201",
+        "date": "2026-11-13",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000010206",
+          "eartag": "DMB-0149",
+          "sex": "male",
+          "breed_name": "Dorper",
+          "status": "active",
+          "location": {
+            "pen_id": "01930000-0000-7000-8000-000000000103",
+            "pen_name": "Kandang 3",
+            "block_id": "01930000-0000-7000-8000-000000000224",
+            "block_code": "B2",
+            "is_quarantine_block": true
+          }
+        },
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010111",
+          "name": "Pengobatan"
+        },
+        "status_after": "quarantine",
+        "is_recovered": false,
+        "quarantine": {
+          "id": "01930000-0000-7000-8000-000000010531",
+          "location": {
+            "pen_id": "01930000-0000-7000-8000-000000000103",
+            "pen_name": "Kandang 3",
+            "block_id": "01930000-0000-7000-8000-000000000224",
+            "block_code": "B2",
+            "is_quarantine_block": true
+          }
+        }
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000013202",
+        "date": "2026-11-13",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000010207",
+          "eartag": "DMB-0151",
+          "sex": "female",
+          "breed_name": "Ekor Gemuk",
+          "status": "active",
+          "location": {
+            "pen_id": "01930000-0000-7000-8000-000000000103",
+            "pen_name": "Kandang 3",
+            "block_id": "01930000-0000-7000-8000-000000000224",
+            "block_code": "B2",
+            "is_quarantine_block": true
+          }
+        },
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010111",
+          "name": "Pengobatan"
+        },
+        "status_after": "quarantine",
+        "is_recovered": false,
+        "quarantine": {
+          "id": "01930000-0000-7000-8000-000000010532",
+          "location": {
+            "pen_id": "01930000-0000-7000-8000-000000000103",
+            "pen_name": "Kandang 3",
+            "block_id": "01930000-0000-7000-8000-000000000224",
+            "block_code": "B2",
+            "is_quarantine_block": true
+          }
+        }
+      }
+    ],
+    "transfer": {
+      "id": "01930000-0000-7000-8000-000000013211",
+      "number": "MUTASI-2026-11-0016"
+    }
+  }
+}

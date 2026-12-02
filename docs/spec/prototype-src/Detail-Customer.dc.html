@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Customer AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Detail Customer</h1>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 46px; display: flex; flex-direction: column; gap: 12px">
+
+<div role="status" style="display: {{dBaru}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #A7F3D0; border-radius: 14px; background: #ECFDF5; color: #064E3B; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+<span>Customer {{nama}} berhasil ditambahkan.</span>
+</div>
+
+<section style="box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="min-width: 0; font-size: 18px; line-height: 24px; font-weight: 700">{{nama}}</span>
+<span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: #ECFDF5; color: #047857; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: #047857"></span>Aktif</span>
+</div>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ket}}</span>
+<div style="margin-top: 10px; display: flex; gap: 8px">
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 6px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 14px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2Z"></path></svg>Telepon</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 6px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #047857; font: 600 14px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.300-4A8 8 0 1 1 8.500 19L4 20Z"></path><path d="M9.500 9.500c0 2.500 2.500 5 5 5"></path></svg>WhatsApp</button>
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 6px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 14px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Email</button>
+</div>
+</section>
+
+<section aria-label="Ringkasan" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total pembelian</span><span style="font-size: 13px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">{{vBeli}}</span><span style="font-size: 11px; line-height: 14px; color: #6B7280; font-variant-numeric: tabular-nums">{{nInvoice}} invoice terbit</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total dibayar</span><span style="font-size: 13px; line-height: 22px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap">{{vBayar}}</span></div>
+<div style="padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Piutang berjalan</span><span style="font-size: 13px; line-height: 22px; font-weight: 700; color: {{wPiutang}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{vPiutang}}</span><span style="font-size: 11px; line-height: 14px; color: {{wTelat}}; font-weight: {{tTelat}}; font-variant-numeric: tabular-nums">{{ketTelat}}</span></div>
+</section>
+
+<div role="tablist" aria-label="Riwayat" style="margin: 4px -16px 0; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ tabList }}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{ t.pilih }}" onClick="{{ t.ganti }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ t.garis }}; border-radius: 18px; background: {{ t.latar }}; color: {{ t.warna }}; font: {{ t.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ t.nama }}</button>
+</sc-for>
+</div>
+<div style="display: {{dRiwayat}}; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ riwayat }}" as="r" hint-placeholder-count="3">
+<button type="button" style="display: flex; align-items: center; gap: 10px; width: 100%; min-height: 72px; box-sizing: border-box; padding: 10px 10px 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600; color: {{ r.wKode }}; font-variant-numeric: tabular-nums">{{ r.kode }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ r.ket }}</span></span>
+<span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 15px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{ r.nilai }}</span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: {{ r.bPil }}; color: {{ r.wPil }}; font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap">{{ r.pil }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: {{ r.dPanah }}; flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+<p style="display: {{dTanpaRiwayat}}; margin: 0; padding: 16px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; font-size: 14px; line-height: 20px; color: #4B5563">Belum ada data.</p>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Profil</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ profil }}" as="r" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+<p style="display: {{dCatatanWeb}}; margin: -4px 2px 0; font-size: 12px; line-height: 16px; color: #6B7280">Menghapus customer dilakukan lewat web. Customer yang sudah punya transaksi hanya dinonaktifkan.</p>
+
+</main>
+</div>
+
+<div style="display: {{dBar}}; flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Ubah</button>
+<button type="button" style="flex: 1.5 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Buat Sales Order</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"normal","options":["normal","baru"]},"tab":{"editor":"enum","default":"invoice","options":["invoice","order","bayar","kirim"]},"peran":{"editor":"enum","default":"finance","options":["finance","farm-manager","management","super-admin"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { tab: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const baru = (this.props.keadaan ?? 'normal') === 'baru';
+    const tab = s.tab ?? this.props.tab ?? 'invoice';
+    const peran = this.props.peran ?? 'finance';
+    const kelola = peran === 'finance' || peran === 'super-admin';
+    const bolehBuka = peran !== 'farm-manager';
+    const rp = (n) => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const TON = { hijau: ['#ECFDF5', '#047857'], biru: ['#F0F9FF', '#0369A1'], merah: ['#FEF2F2', '#B91C1C'], netral: ['#F3F4F6', '#374151'] };
+    const RIWAYAT = baru ? { invoice: [], order: [], bayar: [], kirim: [] } : {
+      invoice: [
+        ['INV-2026-10-0019', '23 Okt 2026 · tempo 6 Nov 2026 · sisa Rp 5.600.000', rp(8600000), 'Jatuh Tempo', 'merah'],
+        ['INV-2026-09-0011', '14 Sep 2026 · tempo 28 Sep 2026', rp(7250000), 'Lunas', 'hijau'],
+        ['INV-2026-08-0006', '9 Agt 2026 · tempo 23 Agt 2026', rp(9400000), 'Lunas', 'hijau']
+      ],
+      order: [
+        ['SO-2026-11-0012', '13 Nov 2026 · 3 ekor · 120,6 kg', rp(6766500), 'Draft', 'netral'],
+        ['SO-2026-10-0019', '23 Okt 2026 · 4 ekor · 170,0 kg', rp(8600000), 'Dikirim', 'biru'],
+        ['SO-2026-09-0011', '14 Sep 2026 · 3 ekor · 145,0 kg', rp(7250000), 'Selesai', 'hijau'],
+        ['SO-2026-08-0006', '9 Agt 2026 · 4 ekor · 188,0 kg', rp(9400000), 'Selesai', 'hijau']
+      ],
+      bayar: [
+        ['BAYAR-2026-10-0031', '23 Okt 2026 · Transfer Bank · INV-2026-10-0019', rp(3000000), 'KW-2026-10-0019', 'netral'],
+        ['BAYAR-2026-09-0022', '26 Sep 2026 · Transfer Bank · INV-2026-09-0011', rp(7250000), 'KW-2026-09-0011', 'netral'],
+        ['BAYAR-2026-08-0014', '20 Agt 2026 · Transfer Bank · INV-2026-08-0006', rp(9400000), 'KW-2026-08-0006', 'netral']
+      ],
+      kirim: [
+        ['KIRIM-2026-10-0012', '24 Okt 2026 · Solo · 4 ekor · selisih 0,0 kg', '170,0 kg', 'Diterima Customer', 'hijau'],
+        ['KIRIM-2026-09-0009', '15 Sep 2026 · Solo · 3 ekor · selisih −0,4 kg', '145,0 kg', 'Closed', 'netral'],
+        ['KIRIM-2026-08-0005', '10 Agt 2026 · Solo · 4 ekor · selisih 0,0 kg', '188,0 kg', 'Closed', 'netral']
+      ]
+    };
+    const baris = RIWAYAT[tab] || [];
+    const tabList = [['invoice', 'Riwayat Invoice'], ['order', 'Sales Order'], ['bayar', 'Pembayaran'], ['kirim', 'Pengiriman']].map((t) => {
+      const a = tab === t[0];
+      return { nama: t[1], pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ tab: t[0] }) };
+    });
+    const nama = baru ? 'Pondok Aqiqah Sakinah' : 'Aqiqah Berkah';
+    return {
+      nama: nama,
+      ket: baru ? 'Reseller · 0821-3333-0009' : 'Corporate · PT Aqiqah Berkah Nusantara',
+      dBaru: baru ? 'flex' : 'none',
+      vBeli: rp(baru ? 0 : 25250000), nInvoice: baru ? 0 : 3,
+      vBayar: rp(baru ? 0 : 19650000),
+      vPiutang: rp(baru ? 0 : 5600000), wPiutang: baru ? '#1F2937' : '#B45309',
+      ketTelat: baru ? 'Tidak ada yang jatuh tempo' : 'Jatuh tempo Rp 5.600.000', wTelat: baru ? '#6B7280' : '#B91C1C', tTelat: baru ? 400 : 600,
+      tabList: tabList,
+      riwayat: baris.map((r) => { const t = TON[r[4]]; return { kode: r[0], ket: r[1], nilai: r[2], pil: r[3], bPil: t[0], wPil: t[1], wKode: bolehBuka ? '#99394E' : '#1F2937', dPanah: bolehBuka ? 'block' : 'none' }; }),
+      dRiwayat: baris.length ? 'block' : 'none',
+      dTanpaRiwayat: baris.length ? 'none' : 'block',
+      profil: baru ? [
+        { label: 'Jenis customer', nilai: 'Reseller' }, { label: 'NPWP', nilai: '—' }, { label: 'Rata-rata order', nilai: 'Rp 0' }, { label: 'Pembelian terakhir', nilai: '—' },
+        { label: 'Telepon', nilai: '0821-3333-0009' }, { label: 'WhatsApp', nilai: '0821-3333-0009' }, { label: 'Email', nilai: '—' }, { label: 'Alamat', nilai: 'Jl. Contoh No. 21, Klaten' }, { label: 'Catatan', nilai: '—' }
+      ] : [
+        { label: 'Jenis customer', nilai: 'Corporate' }, { label: 'NPWP', nilai: '—' }, { label: 'Rata-rata order', nilai: 'Rp 8.416.667' }, { label: 'Pembelian terakhir', nilai: '23 Okt 2026' },
+        { label: 'Telepon', nilai: '0821-3333-0001' }, { label: 'WhatsApp', nilai: '0821-3333-0001' }, { label: 'Email', nilai: 'customer1@example.test' }, { label: 'Alamat', nilai: 'Jl. Contoh No. 10, Solo' }, { label: 'Catatan', nilai: '—' }
+      ],
+      dCatatanWeb: kelola ? 'block' : 'none',
+      dBar: kelola ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

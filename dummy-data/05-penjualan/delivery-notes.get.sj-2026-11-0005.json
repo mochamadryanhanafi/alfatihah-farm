@@ -1,0 +1,134 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040702",
+    "number": "SJ-2026-11-0005",
+    "status": "issued",
+    "type": "live_animal",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040002",
+      "name": "Yayasan Dompet Peduli",
+      "can_open": true
+    },
+    "date": "2026-11-09",
+    "destination": "Jl. Contoh No. 12, Semarang",
+    "destination_city": "Semarang",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Truk Canter",
+    "plate_number": "AD 1234 XY",
+    "shipment_status": "in_transit",
+    "line_count": 7,
+    "total_qty": "7",
+    "total_weight_g": 280000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040902",
+      "number": "KIRIM-2026-11-0010",
+      "status": "in_transit",
+      "can_open": true,
+      "departed_at": "2026-11-09T07:30:00+07:00",
+      "received_at": null
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040802",
+        "seq": 1,
+        "source_type": "livestock",
+        "title": "DMB-0101 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 3 · K3-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 41000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040803",
+        "seq": 2,
+        "source_type": "livestock",
+        "title": "DMB-0103 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-A2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 39500,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040804",
+        "seq": 3,
+        "source_type": "livestock",
+        "title": "DMB-0105 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 1 · K1-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 40000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040805",
+        "seq": 4,
+        "source_type": "livestock",
+        "title": "DMB-0107 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 40500,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040806",
+        "seq": 5,
+        "source_type": "livestock",
+        "title": "DMB-0109 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 39000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040807",
+        "seq": 6,
+        "source_type": "livestock",
+        "title": "DMB-0111 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 3 · K3-A2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 40000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040808",
+        "seq": 7,
+        "source_type": "livestock",
+        "title": "DMB-0113 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 3 · K3-B2",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 40000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "Yayasan Dompet Peduli",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040504",
+      "number": "INV-2026-11-0007",
+      "status": "partially_paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040107",
+      "number": "SO-2026-11-0007",
+      "status": "shipped",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

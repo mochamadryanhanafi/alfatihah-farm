@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Notifikasi AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Notifikasi</h1>
+</div>
+<div style="padding-left: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div role="group" aria-label="Saring notifikasi" style="display: flex; gap: 8px">
+<button type="button" onClick="{{ pilihSemua }}" aria-pressed="{{pSemua}}" style="height: 36px; padding: 0 14px; border: 1px solid {{gSemua}}; border-radius: 18px; background: {{bSemua}}; color: {{wSemua}}; font: {{tSemua}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Semua</button>
+<button type="button" onClick="{{ pilihBelum }}" aria-pressed="{{pBelum}}" style="height: 36px; padding: 0 14px; border: 1px solid {{gBelum}}; border-radius: 18px; background: {{bBelum}}; color: {{wBelum}}; font: {{tBelum}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer">Belum dibaca · {{jumlahBelum}}</button>
+</div>
+<button type="button" onClick="{{ tandaiSemua }}" disabled="{{tandaiMati}}" style="margin: -4px -8px -4px 0; height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: transparent; color: {{wTandai}}; font: 600 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Tandai semua dibaca</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 0 16px 50px">
+
+<div style="display: {{dDaftar}}">
+<sc-for list="{{ grup }}" as="g" hint-placeholder-count="3">
+<section style="margin-top: 20px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">{{ g.nama }}</h2>
+<div style="margin-top: 10px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<button type="button" onClick="{{ it.buka }}" aria-label="{{ it.aria }}" style="display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 72px; box-sizing: border-box; padding: 12px 12px 12px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: {{ it.latar }}; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; background: {{ it.bgIkon }}; color: {{ it.warna }}; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.ikon }}"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 15px; line-height: 20px; font-weight: {{ it.tebal }}">{{ it.judul }}</span><span style="flex-shrink: 0; font-size: 12px; line-height: 20px; color: #6B7280; font-variant-numeric: tabular-nums">{{ it.waktu }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ it.pesan }}</span>
+<span style="margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: 600; color: {{ it.warna }}">{{ it.tingkat }}</span>
+</span>
+<span aria-hidden="true" style="display: {{ it.dTitik }}; flex-shrink: 0; width: 8px; height: 8px; margin-top: 6px; border-radius: 4px; background: #B84A62"></span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+
+<div style="display: {{dSemuaDibaca}}">
+<div style="margin-top: 96px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Semua sudah dibaca</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada notifikasi yang belum dibaca.</p>
+<button type="button" onClick="{{ pilihSemua }}" style="margin-top: 12px; height: 48px; padding: 0 20px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Lihat semua notifikasi</button>
+</div>
+</div>
+
+<div style="display: {{dKosong}}">
+<div style="margin-top: 96px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 8h-17C3.5 16 6 15 6 9Z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada notifikasi</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">Peringatan dari sistem, seperti stok menipis atau invoice jatuh tempo, akan muncul di sini.</p>
+</div>
+</div>
+
+</main>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"peran":{"editor":"enum","default":"super-admin","options":["super-admin","farm-manager","finance","abk"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","belum","kosong"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { filter: null, dibaca: {}, semua: false };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'normal';
+    const s = this.state || {};
+    const sudahDibuka = s.dibaca || {};
+    const IKON = {
+      penting: 'M12 4l9 15H3L12 4ZM12 10v4M12 16.5v.01',
+      peringatan: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 8v5M12 16.5v.01',
+      info: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 11v5M12 7.5v.01'
+    };
+    const GAYA = {
+      penting: { label: 'Penting', warna: '#B91C1C', bg: '#FEF2F2' },
+      peringatan: { label: 'Peringatan', warna: '#B45309', bg: '#FFFBEB' },
+      info: { label: 'Info', warna: '#0369A1', bg: '#F0F9FF' }
+    };
+    const peran = this.props.peran ?? 'super-admin';
+    const izin = {
+      'super-admin': ['*'],
+      'farm-manager': ['livestock.*', 'weighing.*', 'health.*', 'mortality.*', 'farm.*', 'transfer.*', 'handover.*', 'feed.*', 'variance.*', 'payroll.view'],
+      'abk': ['livestock.view', 'weighing.*', 'health.view', 'health.manage', 'mortality.view', 'mortality.manage', 'farm.view', 'transfer.view', 'handover.*', 'feed.*'],
+      'finance': ['livestock.view', 'invoice.*', 'payment.*', 'finance.*', 'variance.view', 'inventory.view', 'payroll.*']
+    };
+    const punya = izin[peran] || izin['super-admin'];
+    const boleh = (p) => punya.some((x) => x === '*' || x === p || (x.slice(-2) === '.*' && p.indexOf(x.slice(0, -1)) === 0));
+    const rupiahBoleh = boleh('finance.view');
+    const dasar = [
+      { id: 1, izin: 'invoice.view', hari: 'Hari ini', tingkat: 'peringatan', judul: 'Invoice jatuh tempo: INV-2026-10-0019', pesan: 'Aqiqah Berkah · sisa Rp 5.600.000 · terlambat 7 hari.', waktu: '13.00', dibaca: false },
+      { id: 2, izin: 'invoice.view', hari: 'Hari ini', tingkat: 'peringatan', judul: 'Invoice jatuh tempo: INV-2026-11-0004', pesan: 'RM Sate Barokah · sisa Rp 4.200.000 · terlambat 3 hari.', waktu: '13.00', dibaca: false },
+      { id: 3, izin: 'weighing.view', hari: 'Hari ini', tingkat: 'peringatan', judul: 'Bobot tidak wajar: DMB-0142', pesan: 'Bobot berubah dari 38,5 kg menjadi 31,0 kg. Mohon verifikasi.', waktu: '10.25', dibaca: false },
+      { id: 4, izin: 'health.view', hari: 'Hari ini', tingkat: 'peringatan', judul: 'Ternak sakit: DMB-0143', pesan: 'Gejala: nafsu makan turun.', waktu: '09.12', dibaca: false },
+      { id: 5, izin: 'feed.view', hari: 'Hari ini', tingkat: 'peringatan', judul: 'Stok pakan menipis: CF', pesan: 'Stok 300 kg di bawah minimum 500 kg.', waktu: '06.00', dibaca: false },
+      { id: 6, izin: 'variance.view', hari: 'Kemarin', tingkat: 'peringatan', judul: 'Variance Serah Terima Shift: Kandang 2', pesan: 'Expected vs actual berbeda 1 ekor.', waktu: '14.05', dibaca: true },
+      { id: 7, izin: 'farm.view', hari: 'Kemarin', tingkat: 'peringatan', judul: 'Kandang hampir penuh: Kandang 1', pesan: 'Populasi 49 dari kapasitas 60 (82 %).', waktu: '06.00', dibaca: true },
+      { id: 8, izin: 'mortality.view', hari: 'Minggu ini', tingkat: 'penting', judul: 'Kematian ternak: DMB-0098', pesan: rupiahBoleh ? 'Penyebab: kembung. Estimasi kerugian Rp 2.400.000.' : 'Penyebab: kembung.', waktu: '10 Nov', dibaca: true }
+    ];
+    const semuaData = keadaan === 'kosong' ? [] : dasar.filter((n) => boleh(n.izin));
+    const sudah = (n) => n.dibaca || !!s.semua || !!sudahDibuka[n.id];
+    const filter = s.filter ?? (keadaan === 'belum' ? 'belum' : 'semua');
+    const tampil = semuaData.filter((n) => filter === 'semua' || !sudah(n));
+    const jumlahBelum = semuaData.filter((n) => !sudah(n)).length;
+
+    const grup = [];
+    tampil.forEach((n) => {
+      const g = GAYA[n.tingkat];
+      const dibaca = sudah(n);
+      let wadah = grup.find((x) => x.nama === n.hari);
+      if (!wadah) { wadah = { nama: n.hari, items: [] }; grup.push(wadah); }
+      wadah.items.push({
+        judul: n.judul,
+        pesan: n.pesan,
+        waktu: n.waktu,
+        tingkat: g.label,
+        warna: g.warna,
+        bgIkon: g.bg,
+        ikon: IKON[n.tingkat],
+        tebal: dibaca ? 500 : 600,
+        latar: dibaca ? '#FFFFFF' : '#FDF5F7',
+        dTitik: dibaca ? 'none' : 'block',
+        aria: (dibaca ? '' : 'Belum dibaca. ') + g.label + '. ' + n.judul + '. ' + n.pesan,
+        buka: () => this.setState({ dibaca: Object.assign({}, sudahDibuka, { [n.id]: true }) })
+      });
+    });
+
+    const aktif = (k) => filter === k;
+    return {
+      grup: grup,
+      jumlahBelum: jumlahBelum,
+      dDaftar: tampil.length > 0 ? 'block' : 'none',
+      dSemuaDibaca: semuaData.length > 0 && tampil.length === 0 ? 'block' : 'none',
+      dKosong: semuaData.length === 0 ? 'block' : 'none',
+      bSemua: aktif('semua') ? '#FDF5F7' : '#FFFFFF', gSemua: aktif('semua') ? '#B84A62' : '#D1D5DB', wSemua: aktif('semua') ? '#99394E' : '#374151', tSemua: aktif('semua') ? 600 : 500, pSemua: aktif('semua'),
+      bBelum: aktif('belum') ? '#FDF5F7' : '#FFFFFF', gBelum: aktif('belum') ? '#B84A62' : '#D1D5DB', wBelum: aktif('belum') ? '#99394E' : '#374151', tBelum: aktif('belum') ? 600 : 500, pBelum: aktif('belum'),
+      tandaiMati: jumlahBelum === 0,
+      wTandai: jumlahBelum === 0 ? '#6B7280' : '#99394E',
+      pilihSemua: () => this.setState({ filter: 'semua' }),
+      pilihBelum: () => this.setState({ filter: 'belum' }),
+      tandaiSemua: () => this.setState({ semua: true }),
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

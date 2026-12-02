@@ -1,0 +1,82 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000211",
+      "name": "A1",
+      "code": "K2-A1",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "is_quarantine": false,
+      "capacity": 12,
+      "population": 4,
+      "remaining": 8,
+      "fill_state": "filled",
+      "total_weight_g": 148000,
+      "sick_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000212",
+      "name": "A2",
+      "code": "K2-A2",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "is_quarantine": false,
+      "capacity": 12,
+      "population": 4,
+      "remaining": 8,
+      "fill_state": "filled",
+      "total_weight_g": 146000,
+      "sick_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000213",
+      "name": "B1",
+      "code": "K2-B1",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "is_quarantine": false,
+      "capacity": 12,
+      "population": 4,
+      "remaining": 8,
+      "fill_state": "filled",
+      "total_weight_g": 144000,
+      "sick_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000214",
+      "name": "B2",
+      "code": "K2-B2",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "is_quarantine": false,
+      "capacity": 12,
+      "population": 4,
+      "remaining": 8,
+      "fill_state": "filled",
+      "total_weight_g": 142000,
+      "sick_count": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "block_count": 12,
+    "empty_block_count": 0,
+    "empty_block_capacity": 0
+  }
+}

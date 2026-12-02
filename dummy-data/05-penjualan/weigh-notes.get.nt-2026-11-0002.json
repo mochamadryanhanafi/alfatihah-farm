@@ -1,0 +1,119 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040409",
+    "number": "NT-2026-11-0002",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "name": "Catering Amanah",
+      "can_open": true
+    },
+    "date": "2026-11-04",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040112",
+      "number": "SO-2026-11-0002",
+      "status": "completed",
+      "can_open": true
+    },
+    "head_count": 6,
+    "total_weight_g": 250000,
+    "average_weight_g": 41667,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0114",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001025",
+          "eartag": "DMB-0114",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 42000
+      },
+      {
+        "seq": 2,
+        "eartag": "DMB-0115",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001026",
+          "eartag": "DMB-0115",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 41000
+      },
+      {
+        "seq": 3,
+        "eartag": "DMB-0116",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001027",
+          "eartag": "DMB-0116",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 42500
+      },
+      {
+        "seq": 4,
+        "eartag": "DMB-0117",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001028",
+          "eartag": "DMB-0117",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 40500
+      },
+      {
+        "seq": 5,
+        "eartag": "DMB-0118",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001029",
+          "eartag": "DMB-0118",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 43000
+      },
+      {
+        "seq": 6,
+        "eartag": "DMB-0119",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001030",
+          "eartag": "DMB-0119",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 41000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 16, Boyolali",
+    "customer_po": null,
+    "checker_name": "Slamet",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040509",
+      "number": "INV-2026-11-0002",
+      "status": "paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040609",
+      "number": "KW-2026-11-0002",
+      "status": "paid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

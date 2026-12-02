@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000007201",
+      "type": "invoice_overdue",
+      "severity": "warning",
+      "title": "Invoice jatuh tempo: INV-2026-10-0019",
+      "message": "PT Aqiqah Berkah Nusantara · sisa Rp 5.600.000 · terlambat 19 hari.",
+      "is_read": false,
+      "created_at": "2026-11-25T13:00:00+07:00",
+      "target": {
+        "screen": "AFMS-510",
+        "id": "01930000-0000-7000-8000-000000007101",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007202",
+      "type": "invoice_overdue",
+      "severity": "warning",
+      "title": "Invoice jatuh tempo: INV-2026-11-0004",
+      "message": "CV Daging Segar Jogja · sisa Rp 4.200.000 · terlambat 15 hari.",
+      "is_read": false,
+      "created_at": "2026-11-25T12:59:00+07:00",
+      "target": {
+        "screen": "AFMS-510",
+        "id": "01930000-0000-7000-8000-000000007102",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007203",
+      "type": "weight_anomaly",
+      "severity": "warning",
+      "title": "Bobot tidak wajar: DMB-0142",
+      "message": "Bobot berubah dari 38,5 kg menjadi 30,0 kg. Mohon verifikasi.",
+      "is_read": false,
+      "created_at": "2026-11-25T10:25:00+07:00",
+      "target": {
+        "screen": "AFMS-102",
+        "id": "01930000-0000-7000-8000-000000001037",
+        "params": {
+          "tab": "weight"
+        }
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007204",
+      "type": "livestock_sick",
+      "severity": "warning",
+      "title": "Ternak sakit: DMB-0167",
+      "message": "Gejala: nafsu makan turun.",
+      "is_read": false,
+      "created_at": "2026-11-25T09:12:00+07:00",
+      "target": {
+        "screen": "AFMS-111",
+        "id": "01930000-0000-7000-8000-000000007601",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007205",
+      "type": "feed_stock_low",
+      "severity": "warning",
+      "title": "Stok pakan menipis: CF",
+      "message": "Stok 300 kg di bawah minimum 500 kg.",
+      "is_read": false,
+      "created_at": "2026-11-25T06:00:00+07:00",
+      "target": {
+        "screen": "AFMS-302",
+        "id": "01930000-0000-7000-8000-000000007411",
+        "params": {}
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  },
+  "summary": {
+    "unread_count": 5
+  }
+}

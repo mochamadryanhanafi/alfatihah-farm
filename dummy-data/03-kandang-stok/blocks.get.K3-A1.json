@@ -1,0 +1,125 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000221",
+    "name": "A1",
+    "code": "K3-A1",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3",
+      "code": "K3"
+    },
+    "is_quarantine": false,
+    "capacity": 8,
+    "population": 3,
+    "remaining": 5,
+    "fill_state": "filled",
+    "total_weight_g": 114000,
+    "sick_count": 0,
+    "weighed_count": 3,
+    "male_count": 3,
+    "female_count": 0,
+    "quarantined_count": 0,
+    "avg_weight_g": 38000,
+    "max_weight_g": 44000,
+    "min_weight_g": 32000,
+    "last_weighing_date": "2026-11-10",
+    "updated_at": "2026-11-12T10:05:00+07:00",
+    "qr_payload": "K3-A1",
+    "livestock_preview": [
+      {
+        "id": "01930000-0000-7000-8000-000000001009",
+        "eartag": "DMB-0098",
+        "sex": "male",
+        "breed": "Garut",
+        "weight_g": 44000,
+        "health_status": "healthy"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000001021",
+        "eartag": "DMB-0110",
+        "sex": "male",
+        "breed": "Garut",
+        "weight_g": 38000,
+        "health_status": "healthy"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000001033",
+        "eartag": "DMB-0122",
+        "sex": "male",
+        "breed": "Garut",
+        "weight_g": 32000,
+        "health_status": "healthy"
+      }
+    ],
+    "recent_events": [
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001021",
+        "eartag": "DMB-0110",
+        "direction": "in",
+        "from": {
+          "pen": {
+            "id": "01930000-0000-7000-8000-000000000102",
+            "name": "Kandang 2",
+            "code": "K2"
+          },
+          "block": {
+            "id": "01930000-0000-7000-8000-000000000211",
+            "name": "A1",
+            "code": "K2-A1"
+          }
+        },
+        "to": {
+          "pen": {
+            "id": "01930000-0000-7000-8000-000000000103",
+            "name": "Kandang 3",
+            "code": "K3"
+          },
+          "block": {
+            "id": "01930000-0000-7000-8000-000000000221",
+            "name": "A1",
+            "code": "K3-A1"
+          }
+        },
+        "date": "2026-11-12",
+        "actor_name": "Dimas Aryanto",
+        "transfer_id": "01930000-0000-7000-8000-000000020909"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001033",
+        "eartag": "DMB-0122",
+        "direction": "in",
+        "from": {
+          "pen": {
+            "id": "01930000-0000-7000-8000-000000000102",
+            "name": "Kandang 2",
+            "code": "K2"
+          },
+          "block": {
+            "id": "01930000-0000-7000-8000-000000000211",
+            "name": "A1",
+            "code": "K2-A1"
+          }
+        },
+        "to": {
+          "pen": {
+            "id": "01930000-0000-7000-8000-000000000103",
+            "name": "Kandang 3",
+            "code": "K3"
+          },
+          "block": {
+            "id": "01930000-0000-7000-8000-000000000221",
+            "name": "A1",
+            "code": "K3-A1"
+          }
+        },
+        "date": "2026-11-12",
+        "actor_name": "Dimas Aryanto",
+        "transfer_id": "01930000-0000-7000-8000-000000020909"
+      }
+    ],
+    "allowed_actions": [
+      "record_health",
+      "create_handover"
+    ]
+  }
+}

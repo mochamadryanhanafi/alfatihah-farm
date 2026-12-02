@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Profitabilitas AFMS · layar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Profitabilitas</h1>
+</div>
+<div role="group" aria-label="Periode" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ periodeChip }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px; display: flex; flex-direction: column; gap: 12px">
+
+<section aria-label="Ringkasan laba" style="display: {{dIsi}}; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Pendapatan</span><span style="font-size: 17px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{kPendapatan}}</span></div>
+<div style="padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Total biaya</span><span style="font-size: 17px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{kBiaya}}</span></div>
+<div style="padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #ECFDF5; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #047857">Profit</span><span style="font-size: 17px; line-height: 24px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap">{{kProfit}}</span></div>
+<div style="padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #4B5563">Margin</span><span style="font-size: 17px; line-height: 24px; font-weight: 700; font-variant-numeric: tabular-nums">{{kMargin}}</span></div>
+</section>
+
+<div role="tablist" aria-label="Tampilan" style="display: {{dIsi}}; padding: 4px; border-radius: 12px; background: #EEF0F3; display: {{dIsi}}; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px">
+<button type="button" role="tab" onClick="{{ tabKandang }}" aria-selected="{{ aKandang }}" style="height: 36px; border: 0; border-radius: 9px; background: {{ bKandang }}; color: {{ wKandang }}; font: {{ tKandang }} 14px/20px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: {{ sKandang }}">Kandang</button>
+<button type="button" role="tab" onClick="{{ tabProduk }}" aria-selected="{{ aProduk }}" style="height: 36px; border: 0; border-radius: 9px; background: {{ bProduk }}; color: {{ wProduk }}; font: {{ tProduk }} 14px/20px Inter, system-ui, sans-serif; cursor: pointer; box-shadow: {{ sProduk }}">Produk</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ daftar }}" as="o" hint-placeholder-count="4">
+<div style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="min-width: 0; font-size: 15px; line-height: 20px; font-weight: 600">{{ o.nama }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; white-space: nowrap; font-variant-numeric: tabular-nums">{{ o.ekor }}</span></span>
+<span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-variant-numeric: tabular-nums">
+<span style="display: flex; flex-direction: column"><span style="font-size: 11px; line-height: 14px; color: #6B7280">Pendapatan</span><span style="font-size: 13px; line-height: 18px; white-space: nowrap">{{ o.pendapatan }}</span></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 11px; line-height: 14px; color: #6B7280">Biaya</span><span style="font-size: 13px; line-height: 18px; white-space: nowrap">{{ o.biaya }}</span></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 11px; line-height: 14px; color: #6B7280">Profit</span><span style="font-size: 13px; line-height: 18px; font-weight: 600; color: {{ o.wProfit }}; white-space: nowrap">{{ o.profit }}</span></span>
+</span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="flex: 1 1 0; min-width: 0; height: 6px; border-radius: 3px; background: #EEF0F3; overflow: hidden"><span style="display: block; height: 100%; width: {{ o.lebar }}; background: #B84A62; border-radius: 3px"></span></span><span style="font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums">Margin {{ o.margin }}</span></span>
+</div>
+</sc-for>
+</div>
+
+<p style="margin: 4px 0 0; text-align: center; font-size: 12px; line-height: 16px; color: #6B7280">{{catatan}}</p>
+
+<div style="display: {{dNihil}}; margin-top: 48px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m8 15 3-4 3 2 4-5"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada data laba pada periode ini</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Profit dihitung dari pendapatan dan biaya yang sudah terposting. Catat transaksi dulu agar laba bisa dilihat.</p>
+</div>
+
+</main>
+</div>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"periode":{"editor":"enum","default":"bulan","options":["semua","bulan","tahun"]},"tampilan":{"editor":"enum","default":"kandang","options":["kandang","produk"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { periode: null, tampilan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const periode = s.periode ?? this.props.periode ?? 'bulan';
+    const tampilan = s.tampilan ?? this.props.tampilan ?? 'kandang';
+    const kosong = (this.props.keadaan ?? 'normal') === 'kosong';
+    const rp = (n) => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    // Angka contoh untuk periode Bulan Ini. Semua/Tahun Ini memakai data yang sama dalam contoh ini.
+    const KANDANG = [
+      ['Kandang 1', '84 ekor', 24800000, 15120000],
+      ['Kandang 2', '62 ekor', 18950000, 14230000],
+      ['Kandang 3', '45 ekor', 13000000, 9400000],
+      ['Tanpa kandang (umum)', '—', 8000000, 4600000]
+    ];
+    const PRODUK = [
+      ['Hewan hidup', '—', 40000000, 27450000],
+      ['Karkas', '—', 12350000, 8200000],
+      ['Daging potong', '—', 8400000, 5700000],
+      ['Jasa aqiqah & pupuk', '—', 4000000, 2000000]
+    ];
+    const baris = kosong ? [] : (tampilan === 'produk' ? PRODUK : KANDANG);
+    const totPend = kosong ? 0 : baris.reduce((a, r) => a + r[2], 0);
+    const totBiaya = kosong ? 0 : baris.reduce((a, r) => a + r[3], 0);
+    const profit = totPend - totBiaya;
+    const margin = totPend > 0 ? (profit / totPend * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    const daftar = baris.map((r) => {
+      const pr = r[2] - r[3];
+      const mg = r[2] > 0 ? (pr / r[2] * 100).toFixed(1).replace('.', ',') : '0';
+      return { nama: r[0], ekor: r[1], pendapatan: rp(r[2]), biaya: rp(r[3]), profit: rp(pr), wProfit: pr < 0 ? '#B91C1C' : '#047857', margin: mg + '%', lebar: Math.max(4, Math.min(100, Number(mg.replace(',', '.')) * 2.5)) + '%' };
+    });
+    const aktif = (a) => ({ bg: a ? '#FFFFFF' : 'transparent', w: a ? '#1F2937' : '#4B5563', t: a ? 600 : 500, sh: a ? '0 1px 2px rgba(31,41,55,0.12)' : 'none' });
+    const kA = aktif(tampilan === 'kandang');
+    const pA = aktif(tampilan === 'produk');
+    const chip = (a, nama, ganti) => ({ nama: nama, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: ganti });
+    const periodeChip = [['semua', 'Semua'], ['bulan', 'Bulan Ini'], ['tahun', 'Tahun Ini']].map((c) => chip(periode === c[0], c[1], () => this.setState({ periode: c[0] })));
+    return {
+      periodeChip: periodeChip,
+      tabKandang: () => this.setState({ tampilan: 'kandang' }),
+      tabProduk: () => this.setState({ tampilan: 'produk' }),
+      aKandang: tampilan === 'kandang', aProduk: tampilan === 'produk',
+      bKandang: kA.bg, wKandang: kA.w, tKandang: kA.t, sKandang: kA.sh,
+      bProduk: pA.bg, wProduk: pA.w, tProduk: pA.t, sProduk: pA.sh,
+      kPendapatan: rp(totPend), kBiaya: rp(totBiaya), kProfit: rp(profit), kMargin: margin,
+      daftar: daftar,
+      dIsi: kosong ? 'none' : 'grid',
+      dNihil: kosong ? 'flex' : 'none',
+      catatan: kosong ? '' : 'Hanya baca. Cetak atau PDF lewat website AFMS atau Laporan Laba Rugi.',
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

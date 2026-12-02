@@ -1,0 +1,15 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "total_amount": 0,
+    "purchase_count": 0,
+    "active_supplier_count": 0,
+    "unpaid_amount": 0,
+    "paid_amount": 0
+  }
+}

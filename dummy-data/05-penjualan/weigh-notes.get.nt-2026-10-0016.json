@@ -1,0 +1,49 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040416",
+    "number": "NT-2026-10-0016",
+    "status": "cancelled",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "can_open": true
+    },
+    "date": "2026-10-18",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040119",
+      "number": "SO-2026-10-0016",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "head_count": 1,
+    "total_weight_g": 38000,
+    "average_weight_g": 38000,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0121",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001032",
+          "eartag": "DMB-0121",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 38000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 13, Klaten",
+    "customer_po": null,
+    "checker_name": "Slamet",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": null,
+    "receipt": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

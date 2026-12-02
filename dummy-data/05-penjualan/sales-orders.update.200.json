@@ -1,0 +1,132 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040102",
+    "number": "SO-2026-11-0012",
+    "status": "draft",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "order_date": "2026-11-13",
+    "sale_type": "live_animal",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "3",
+    "qty_unit": "ekor",
+    "total_weight_g": 105500,
+    "has_weight_override": true,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040202",
+        "type": "livestock",
+        "title": "DMB-0142",
+        "subtitle": "Betina Muda · Garut · Kandang 1",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001037",
+          "eartag": "DMB-0142",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 30500,
+        "last_weight_g": 30000,
+        "is_weight_overridden": true,
+        "price_unit": "kg",
+        "unit_price": 45000,
+        "price_source": "default",
+        "subtotal_amount": 1372500,
+        "expires_on": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040203",
+        "type": "livestock",
+        "title": "DMB-0167",
+        "subtitle": "Jantan Muda · Garut · Kandang 1",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001038",
+          "eartag": "DMB-0167",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 35000,
+        "last_weight_g": 35000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 1750000,
+        "expires_on": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040204",
+        "type": "livestock",
+        "title": "DMB-0168",
+        "subtitle": "Jantan Tanduk · Garut · Kandang 1",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001039",
+          "eartag": "DMB-0168",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 40000,
+        "last_weight_g": 40000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 65000,
+        "price_source": "default",
+        "subtotal_amount": 2600000,
+        "expires_on": null
+      }
+    ],
+    "subtotal_amount": 5722500,
+    "extra_costs": [
+      {
+        "kind": "shipping",
+        "amount": 150000,
+        "note": null
+      }
+    ],
+    "total_amount": 5872500,
+    "has_documents": false,
+    "submitted_at": null,
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": null,
+      "invoice": null,
+      "receipt": null,
+      "delivery_note": null,
+      "shipment": null,
+      "completion_state": "no_invoice"
+    },
+    "customer_po": "PO-AQ-1113",
+    "sales_batch_number": null,
+    "note": "Mohon antar sebelum pukul 10.00.",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-13T09:40:00+07:00",
+    "updated_at": "2026-11-13T11:05:00+07:00",
+    "version": 3,
+    "allowed_actions": [
+      "edit",
+      "propose",
+      "submit"
+    ]
+  }
+}

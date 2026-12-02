@@ -1,0 +1,131 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040404",
+    "number": "NT-2026-11-0007",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040002",
+      "name": "Yayasan Dompet Peduli",
+      "can_open": true
+    },
+    "date": "2026-11-08",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040107",
+      "number": "SO-2026-11-0007",
+      "status": "shipped",
+      "can_open": true
+    },
+    "head_count": 7,
+    "total_weight_g": 280000,
+    "average_weight_g": 40000,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0101",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001012",
+          "eartag": "DMB-0101",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 41000
+      },
+      {
+        "seq": 2,
+        "eartag": "DMB-0103",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001014",
+          "eartag": "DMB-0103",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 39500
+      },
+      {
+        "seq": 3,
+        "eartag": "DMB-0105",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001016",
+          "eartag": "DMB-0105",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 40000
+      },
+      {
+        "seq": 4,
+        "eartag": "DMB-0107",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001018",
+          "eartag": "DMB-0107",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 40500
+      },
+      {
+        "seq": 5,
+        "eartag": "DMB-0109",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001020",
+          "eartag": "DMB-0109",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 39000
+      },
+      {
+        "seq": 6,
+        "eartag": "DMB-0111",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001022",
+          "eartag": "DMB-0111",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 40000
+      },
+      {
+        "seq": 7,
+        "eartag": "DMB-0113",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001024",
+          "eartag": "DMB-0113",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 40000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 12, Semarang",
+    "customer_po": null,
+    "checker_name": "Agus",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040504",
+      "number": "INV-2026-11-0007",
+      "status": "partially_paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040604",
+      "number": "KW-2026-11-0007",
+      "status": "down_payment",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

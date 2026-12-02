@@ -1,0 +1,95 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040415",
+    "number": "NT-2026-10-0019",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "date": "2026-10-23",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "can_open": true
+    },
+    "head_count": 4,
+    "total_weight_g": 170000,
+    "average_weight_g": 42500,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0094",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001005",
+          "eartag": "DMB-0094",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 42000
+      },
+      {
+        "seq": 2,
+        "eartag": "DMB-0095",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001006",
+          "eartag": "DMB-0095",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 43500
+      },
+      {
+        "seq": 3,
+        "eartag": "DMB-0097",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001008",
+          "eartag": "DMB-0097",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 41500
+      },
+      {
+        "seq": 4,
+        "eartag": "DMB-0104",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001015",
+          "eartag": "DMB-0104",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Jantan Muda",
+        "weight_g": 43000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 10, Solo",
+    "customer_po": null,
+    "checker_name": "Dian Prasetyo",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040615",
+      "number": "KW-2026-10-0019",
+      "status": "down_payment",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

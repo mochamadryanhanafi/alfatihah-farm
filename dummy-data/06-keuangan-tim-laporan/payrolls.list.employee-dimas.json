@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050901",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "month": "2026-10",
+      "status": "paid",
+      "performance_score": 86,
+      "total_amount": 3850000,
+      "has_slip": true,
+      "approved_at": "2026-11-02T10:05:00+07:00",
+      "paid_date": "2026-11-03",
+      "payment_method": "transfer",
+      "allowed_actions": [
+        "view_slip"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050910",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "month": "2026-09",
+      "status": "paid",
+      "performance_score": 84,
+      "total_amount": 3600000,
+      "has_slip": true,
+      "approved_at": "2026-10-02T10:00:00+07:00",
+      "paid_date": "2026-10-03",
+      "payment_method": "transfer",
+      "allowed_actions": [
+        "view_slip"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050911",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "month": "2026-08",
+      "status": "draft",
+      "performance_score": 80,
+      "total_amount": 3400000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": [
+        "approve"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "month": null,
+    "available_months": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "total_amount": 10850000,
+    "employee_count": 1,
+    "approved_count": 0,
+    "paid_count": 2
+  }
+}

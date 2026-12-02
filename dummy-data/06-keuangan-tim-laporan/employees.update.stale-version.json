@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "stale_version",
+    "message": "Data sudah diubah pengguna lain. Muat ulang, lalu coba lagi.",
+    "request_id": "01930000-0000-7000-8000-000000059031"
+  }
+}

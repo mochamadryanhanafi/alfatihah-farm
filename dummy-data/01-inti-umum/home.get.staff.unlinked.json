@@ -1,0 +1,52 @@
+{
+  "data": {
+    "variant": "staff",
+    "unread_notification_count": 3,
+    "placement": null,
+    "attention": {
+      "total": 0,
+      "items": []
+    },
+    "quick_actions": [
+      "weigh",
+      "health",
+      "feeding",
+      "transfer",
+      "handover",
+      "scan_qr"
+    ],
+    "livestock_summary": {
+      "scope": "farm",
+      "scope_pen_name": null,
+      "active_count": 44,
+      "pen_count": 3,
+      "sick_count": 4,
+      "quarantined_count": 3,
+      "unweighed_count": 6
+    },
+    "tasks_today": {
+      "scope": "mine",
+      "done_count": 0,
+      "total_count": 0,
+      "items": []
+    },
+    "stock_alerts": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000007411",
+        "item_name": "CF",
+        "remaining_qty": "300",
+        "unit": "kg"
+      }
+    ],
+    "last_handover": {
+      "id": "01930000-0000-7000-8000-000000007402",
+      "pen_name": "Kandang 1",
+      "from_shift": "night",
+      "to_shift": "morning",
+      "handed_over_at": "2026-11-25T06:00:00+07:00",
+      "from_name": "Galih Ramadhan",
+      "to_name": "Dimas Aryanto",
+      "variance_count": 0
+    }
+  }
+}

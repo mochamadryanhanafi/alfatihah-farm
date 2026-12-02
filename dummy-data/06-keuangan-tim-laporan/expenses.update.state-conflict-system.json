@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "state_conflict",
+    "message": "Biaya ini dibuat otomatis oleh sistem (feed-tx-48) dan tidak dapat diubah di sini. Koreksi dari transaksi sumbernya.",
+    "request_id": "01930000-0000-7000-8000-000000059010"
+  }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jasa Aqiqah dan Pupuk AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Jasa Aqiqah &amp; Pupuk</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">Order baru dibuat lewat Sales Order</span>
+</div>
+</div>
+<div role="tablist" aria-label="Jenis" style="margin-left: 10px; display: flex; padding: 3px; border-radius: 12px; background: #EEF0F3">
+<sc-for list="{{ tabList }}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{ t.pilih }}" onClick="{{ t.ganti }}" style="flex: 1 1 0; height: 38px; padding: 0 4px; border: 0; border-radius: 10px; background: {{ t.latar }}; color: {{ t.warna }}; font: {{ t.tebal }} 14px/20px Inter, system-ui, sans-serif; box-shadow: {{ t.bayang }}; cursor: pointer">{{ t.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="box-sizing: border-box; padding: 10px 14px; border: {{gAqiqah}}; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Aqiqah bulan ini</span>
+<span style="font-size: 18px; line-height: 28px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">{{vAqiqah}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketAqiqah}}</span>
+</section>
+<section style="box-sizing: border-box; padding: 10px 14px; border: {{gPupuk}}; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Pupuk bulan ini</span>
+<span style="font-size: 18px; line-height: 28px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap">{{vPupuk}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketPupuk}}</span>
+</section>
+</div>
+
+<section aria-label="Ringkasan sesuai saringan" style="display: {{dIsi}}; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jumlah order · {{satuanTotal}}</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nOrder}}</span></div>
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total sesuai saringan</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{vTotal}}</span></div>
+</section>
+
+<div style="display: {{dIsi}}; position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari nomor SO atau customer" placeholder="Cari no. SO atau customer…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ daftar }}" as="o" hint-placeholder-count="4">
+<button type="button" style="display: flex; flex-direction: column; gap: 3px; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="min-width: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums">{{ o.kode }}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ o.bStatus }}; color: {{ o.wStatus }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ o.wStatus }}"></span>{{ o.status }}</span></span>
+<span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ o.customer }}</span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ o.tanggal }} · {{ o.item }}</span>
+<span style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums"><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ o.hitung }}</span><span style="font-size: 15px; line-height: 22px; font-weight: 700; white-space: nowrap">{{ o.subtotal }}</span></span>
+<span style="margin-top: 4px; display: flex; align-items: center; gap: 8px; min-height: 24px; padding-top: 8px; border-top: 1px solid #EEF0F3; font-size: 13px; line-height: 18px; color: {{ o.wInvoice }}; font-variant-numeric: tabular-nums">{{ o.invoice }}<span style="display: {{ o.dPil }}; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: {{ o.bPil }}; color: {{ o.wPil }}; font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap">{{ o.pil }}</span></span>
+</button>
+</sc-for>
+</div>
+
+<p style="display: {{dHitung}}; margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{hitung}}</p>
+<p style="display: {{dHitung}}; margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Catatan dari sebelum digabung ke Sales Order tetap tersimpan dan bisa dilihat serta dicetak lewat web.</p>
+
+<div style="display: {{dNihil}}; margin-top: 40px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4.500h6v3H9z"></path><path d="M9 12h6"></path><path d="M9 16h4"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">{{nihilJudul}}</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">{{nihilKet}}</p>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="display: {{dFab}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+{{labelFab}}
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"jenis":{"editor":"enum","default":"aqiqah","options":["aqiqah","pupuk"]},"peran":{"editor":"enum","default":"finance","options":["finance","management","super-admin"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong"]},"tinggi":{"editor":null,"default":1360},"$preview":{"width":390,"height":1360}}'>
+class Component extends DCLogic {
+  state = { jenis: null, q: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const jenis = s.jenis ?? this.props.jenis ?? 'aqiqah';
+    const q = s.q ?? '';
+    const kelola = (this.props.peran ?? 'finance') !== 'management';
+    const kosong = (this.props.keadaan ?? 'normal') === 'kosong';
+    const aqiqah = jenis === 'aqiqah';
+    const rp = (n) => 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const SO = { draft: ['Draft', '#F3F4F6', '#374151'], diajukan: ['Diajukan', '#FFFBEB', '#B45309'], diproses: ['Diproses', '#F0F9FF', '#0369A1'], selesai: ['Selesai', '#ECFDF5', '#047857'] };
+    const DATA = {
+      aqiqah: [
+        ['SO-2026-11-0011', '13 Nov 2026', 'Bapak Hendra', 2, 150000, 'diajukan', '', ''],
+        ['SO-2026-11-0010', '12 Nov 2026', 'Aqiqah Berkah', 4, 150000, 'diproses', 'INV-2026-11-0010', 'Lunas'],
+        ['SO-2026-11-0008', '10 Nov 2026', 'Catering Amanah', 3, 150000, 'selesai', 'INV-2026-11-0008', 'Lunas'],
+        ['SO-2026-10-0024', '30 Okt 2026', 'Yayasan Dompet Peduli', 10, 150000, 'selesai', 'INV-2026-10-0024', 'Lunas']
+      ],
+      pupuk: [
+        ['SO-2026-11-0013', '13 Nov 2026', 'Warung Bu Tini', 20, 15000, 'draft', '', ''],
+        ['SO-2026-11-0003', '3 Nov 2026', 'Toko Pupuk Subur', 100, 15000, 'selesai', 'INV-2026-11-0003', 'Lunas'],
+        ['SO-2026-10-0022', '29 Okt 2026', 'Toko Pupuk Subur', 80, 15000, 'selesai', 'INV-2026-10-0022', 'Lunas']
+      ]
+    };
+    const satuan = aqiqah ? 'ekor' : 'karung';
+    const item = aqiqah ? 'Jasa Potong Aqiqah' : 'Pupuk Kandang (Kohe)';
+    const kata = q.trim().toLowerCase();
+    const semua = kosong ? [] : DATA[jenis];
+    const tampil = semua.filter((r) => kata === '' || r[0].toLowerCase().indexOf(kata) !== -1 || r[2].toLowerCase().indexOf(kata) !== -1);
+    const daftar = tampil.map((r) => {
+      const st = SO[r[5]];
+      return {
+        kode: r[0], tanggal: r[1], customer: r[2], item: item, hitung: r[3] + ' ' + satuan + ' × ' + rp(r[4]), subtotal: rp(r[3] * r[4]),
+        status: st[0], bStatus: st[1], wStatus: st[2],
+        invoice: r[6] || 'Belum di-submit, belum ada invoice', wInvoice: r[6] ? '#99394E' : '#6B7280',
+        dPil: r[6] ? 'inline-flex' : 'none', pil: r[7], bPil: '#ECFDF5', wPil: '#047857'
+      };
+    });
+    const RINGKAS = { aqiqah: [18, 63, 9450000], pupuk: [9, 420, 6300000] };
+    const ringkas = kata !== '' ? [tampil.length, tampil.reduce((a, r) => a + r[3], 0), tampil.reduce((a, r) => a + r[3] * r[4], 0)] : (kosong ? [0, 0, 0] : RINGKAS[jenis]);
+    const tabList = [['aqiqah', 'Jasa Aqiqah'], ['pupuk', 'Pupuk']].map((t) => {
+      const a = jenis === t[0];
+      return { nama: t[1], pilih: a, latar: a ? '#FFFFFF' : 'transparent', warna: a ? '#99394E' : '#4B5563', tebal: a ? 600 : 500, bayang: a ? '0 1px 2px rgba(31, 41, 55, 0.16)' : 'none', ganti: () => this.setState({ jenis: t[0], q: '' }) };
+    });
+    const adaIsi = daftar.length > 0;
+    return {
+      tabList: tabList,
+      vAqiqah: rp(kosong ? 0 : 1050000), ketAqiqah: kosong ? '0 order · 0 ekor' : '2 order · 7 ekor', gAqiqah: aqiqah ? '2px solid #B84A62' : '1px solid #E5E7EB',
+      vPupuk: rp(kosong ? 0 : 1500000), ketPupuk: kosong ? '0 order · 0 karung' : '1 order · 100 karung', gPupuk: aqiqah ? '1px solid #E5E7EB' : '2px solid #047857',
+      dIsi: kosong ? 'none' : 'grid',
+      nOrder: ringkas[0] + ' · ' + ringkas[1], satuanTotal: satuan, vTotal: rp(ringkas[2]),
+      q: q,
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      daftar: daftar,
+      dHitung: adaIsi ? 'block' : 'none',
+      hitung: kata !== '' ? daftar.length + ' order sesuai pencarian' : 'Menampilkan ' + daftar.length + ' dari ' + ringkas[0] + ' order',
+      dNihil: adaIsi ? 'none' : 'flex',
+      nihilJudul: kosong ? 'Belum ada order' : 'Tidak ada order yang cocok',
+      nihilKet: kosong ? (aqiqah ? 'Order jasa potong aqiqah dibuat lewat Sales Order, dihitung per ekor.' : 'Order pupuk dibuat lewat Sales Order, dihitung per karung.') : 'Ubah kata pencarian.',
+      dFab: kelola ? 'flex' : 'none',
+      labelFab: aqiqah ? 'Order Jasa Aqiqah' : 'Order Pupuk',
+      tinggiAkar: (this.props.tinggi ?? 1360) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

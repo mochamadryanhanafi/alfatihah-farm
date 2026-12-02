@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+docker/web.dev.vars
+node_modules/

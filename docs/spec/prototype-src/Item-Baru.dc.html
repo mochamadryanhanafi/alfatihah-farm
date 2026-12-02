@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Item Persediaan AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{judul}}</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div role="note" style="display: {{dCatatanBaru}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #BAE6FD; border-radius: 14px; background: #F0F9FF; color: #0C4A6E; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+<span>Mendaftarkan item tidak menambah stok. Stok bertambah lewat Pembelian.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="i-nama" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nama item</label>
+<input id="i-nama" type="text" value="{{nama}}" onChange="{{ ubahNama }}" aria-invalid="{{namaSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gNama}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dNamaSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Nama item wajib diisi.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="i-kategori" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kategori</span>
+<button type="button" aria-labelledby="i-kategori" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">{{kategori}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Kategori baru dibuat di web (Master Data).</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="i-satuan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Satuan</label>
+<input id="i-satuan" type="text" value="{{satuan}}" onChange="{{ ubahSatuan }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="i-kemasan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kemasan</label>
+<input id="i-kemasan" type="text" placeholder="karung" value="{{kemasan}}" onChange="{{ ubahKemasan }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="i-isi" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Isi kemasan</label>
+<input id="i-isi" type="text" inputmode="decimal" placeholder="50" value="{{isi}}" onChange="{{ ubahIsi }}" aria-invalid="{{isiSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px; border: {{gIsi}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+</div>
+<p role="alert" style="display: {{dIsiSalah}}; margin: -8px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C">Isi per kemasan wajib diisi bila satuan kemasan diisi.</p>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketKemasan}}</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="i-supplier" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Supplier bawaan <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="i-supplier" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wSupplier}}; text-align: left; cursor: pointer">{{supplier}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="i-min" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Stok minimum</label>
+<input id="i-min" type="text" inputmode="decimal" value="{{minimum}}" onChange="{{ ubahMinimum }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: {{dHargaIsi}}; flex-direction: column; gap: 6px">
+<label for="i-harga" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Harga terakhir</label>
+<div style="position: relative">
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">Rp</span>
+<input id="i-harga" type="text" inputmode="numeric" placeholder="0" value="{{harga}}" onChange="{{ ubahHarga }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+</div>
+<div style="display: {{dHargaBaca}}; flex-direction: column; gap: 6px">
+<span id="i-harga-baca" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Harga terakhir</span>
+<div aria-labelledby="i-harga-baca" aria-readonly="true" style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font-size: 15px; line-height: 20px; color: #4B5563; font-variant-numeric: tabular-nums">Rp 6.000</div>
+</div>
+</div>
+<p style="display: {{dHargaBaca}}; margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280">Harga terakhir mengikuti pembelian terbaru.</p>
+
+<div role="radiogroup" aria-labelledby="i-status" style="display: flex; flex-direction: column; gap: 8px">
+<span id="i-status" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status</span>
+<div style="display: flex; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cAktif}}" onClick="{{ pAktif }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gAktif}}; border-radius: 12px; background: {{bAktif}}; color: {{wAktif}}; font: {{tAktif}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Aktif</button>
+<button type="button" role="radio" aria-checked="{{cNon}}" onClick="{{ pNon }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gNon}}; border-radius: 12px; background: {{bNon}}; color: {{wNon}}; font: {{tNon}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Nonaktif</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="i-kode" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kode internal</span>
+<div aria-labelledby="i-kode" aria-readonly="true" style="display: flex; align-items: center; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font-size: 15px; line-height: 20px; color: #4B5563; font-variant-numeric: tabular-nums">{{kode}}</div>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSimpan}}</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"baru","options":["baru","ubah"]},"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { nama: null, satuan: null, kemasan: null, isi: null, minimum: null, harga: null, status: null, periksa: null };
+
+  renderVals() {
+    const mode = this.props.mode ?? 'baru';
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const ubah = mode === 'ubah';
+    const terisi = ubah || keadaan === 'terisi';
+    const nama = s.nama ?? (ubah ? 'Konsentrat' : (keadaan === 'terisi' ? 'Dedak Halus' : ''));
+    const satuan = s.satuan ?? 'kg';
+    const kemasan = s.kemasan ?? (terisi || keadaan === 'salah' ? 'karung' : '');
+    const isi = s.isi ?? (terisi ? '50' : '');
+    const status = s.status ?? 'aktif';
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const namaSalah = periksa && String(nama).trim() === '';
+    const isiSalah = periksa && String(kemasan).trim() !== '' && String(isi).trim() === '';
+    const pil = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '#99394E' : '#1F2937', a ? 600 : 400];
+    const pA = pil(status === 'aktif'), pN = pil(status === 'nonaktif');
+    return {
+      judul: ubah ? 'Ubah Item' : 'Item Baru',
+      labelSimpan: ubah ? 'Simpan Perubahan' : 'Simpan Item',
+      dCatatanBaru: ubah ? 'none' : 'flex',
+      nama: nama, namaSalah: namaSalah, gNama: namaSalah ? '2px solid #B91C1C' : '1px solid #8A92A0', dNamaSalah: namaSalah ? 'block' : 'none',
+      kategori: 'Pakan',
+      satuan: satuan, kemasan: kemasan, isi: isi,
+      isiSalah: isiSalah, gIsi: isiSalah ? '2px solid #B91C1C' : '1px solid #8A92A0', dIsiSalah: isiSalah ? 'block' : 'none',
+      ketKemasan: String(kemasan).trim() !== '' && String(isi).trim() !== '' ? '1 ' + kemasan + ' = ' + isi + ' ' + satuan + '. Jumlah bisa diisi dalam ' + kemasan + '.' : 'Kemasan opsional, misalnya 1 karung = 50 kg.',
+      supplier: terisi ? 'CV Pakan Sejahtera' : 'Tanpa supplier', wSupplier: terisi ? '#1F2937' : '#6B7280',
+      minimum: s.minimum ?? (terisi ? '100' : '0'),
+      harga: s.harga ?? (keadaan === 'terisi' ? '3.500' : ''),
+      dHargaIsi: ubah ? 'none' : 'flex',
+      dHargaBaca: ubah ? 'flex' : 'none',
+      cAktif: pA[0], gAktif: pA[1], bAktif: pA[2], wAktif: pA[3], tAktif: pA[4],
+      cNon: pN[0], gNon: pN[1], bNon: pN[2], wNon: pN[3], tNon: pN[4],
+      kode: ubah ? 'PKN-001' : 'Dibuat otomatis',
+      ubahNama: (e) => this.setState({ nama: e.target.value, periksa: false }),
+      ubahSatuan: (e) => this.setState({ satuan: e.target.value }),
+      ubahKemasan: (e) => this.setState({ kemasan: e.target.value, periksa: false }),
+      ubahIsi: (e) => this.setState({ isi: e.target.value, periksa: false }),
+      ubahMinimum: (e) => this.setState({ minimum: e.target.value }),
+      ubahHarga: (e) => this.setState({ harga: e.target.value }),
+      pAktif: () => this.setState({ status: 'aktif' }),
+      pNon: () => this.setState({ status: 'nonaktif' }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

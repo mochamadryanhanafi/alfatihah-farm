@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000031008",
+      "number": "KARKAS-2026-11-0003",
+      "eartag": "DMB-0121",
+      "status": "rejected",
+      "slaughter_date": "2026-11-02",
+      "live_weight_g": 27000,
+      "carcass_weight_g": 13900,
+      "location": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "in_stock_count": 9,
+    "in_stock_weight_g": 176600,
+    "not_stored_count": 6
+  }
+}

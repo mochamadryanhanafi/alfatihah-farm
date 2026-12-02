@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000002003",
+    "name": "Bu Tini",
+    "type": "retail",
+    "company": null,
+    "phone": "0821-3333-0007",
+    "whatsapp": "0821-3333-0007",
+    "is_active": true,
+    "receivable_amount": 0,
+    "email": null,
+    "tax_id": null,
+    "address": "Jl. Contoh No. 17, Boyolali",
+    "note": null,
+    "total_purchase_amount": 1850000,
+    "issued_invoice_count": 1,
+    "total_paid_amount": 1850000,
+    "overdue_amount": 0,
+    "average_order_amount": 1850000,
+    "last_purchase_date": "2026-11-02",
+    "version": 4,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

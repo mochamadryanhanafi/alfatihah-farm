@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "label": "ABK kandang",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050502",
+      "label": "Tim cold storage",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

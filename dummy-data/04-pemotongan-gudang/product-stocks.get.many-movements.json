@@ -1,0 +1,118 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030008",
+    "number": "00012",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034002",
+      "code": "PRD-DGG",
+      "name": "Daging Domba Potong",
+      "category_name": "Daging"
+    },
+    "status": "available",
+    "qty": "1",
+    "unit": "pcs",
+    "weight_g": 48000,
+    "initial_weight_g": 50000,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033121",
+      "code": "F1-A",
+      "warehouse_id": "01930000-0000-7000-8000-000000033001",
+      "warehouse_name": "Freezer 1"
+    },
+    "fefo_rank": 1,
+    "production_date": "2026-10-22",
+    "received_on": "2026-10-22",
+    "expires_on": "2027-01-20",
+    "days_to_expiry": 68,
+    "age_days": 22,
+    "cost_per_kg_price": 110000,
+    "stock_value_amount": 5280000,
+    "slaughter_batch": null,
+    "note": null,
+    "source_carcasses": [],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036086",
+        "type": "adjustment",
+        "occurred_at": "2026-11-09T08:50:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": -500,
+        "balance_qty": "1",
+        "balance_weight_g": 48000,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Susut penyimpanan"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036085",
+        "type": "adjustment",
+        "occurred_at": "2026-11-06T10:05:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": -300,
+        "balance_qty": "1",
+        "balance_weight_g": 48500,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Susut penyimpanan"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036084",
+        "type": "adjustment",
+        "occurred_at": "2026-11-02T09:30:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": -700,
+        "balance_qty": "1",
+        "balance_weight_g": 48800,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Selisih timbang ulang"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036083",
+        "type": "adjustment",
+        "occurred_at": "2026-10-29T09:00:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": -500,
+        "balance_qty": "1",
+        "balance_weight_g": 49500,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Susut penyimpanan"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036082",
+        "type": "transfer",
+        "occurred_at": "2026-10-24T13:40:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": 0,
+        "balance_qty": "1",
+        "balance_weight_g": 50000,
+        "from_location": {
+          "id": "01930000-0000-7000-8000-000000033103",
+          "code": "R2-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033121",
+          "code": "F1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000033001",
+          "warehouse_name": "Freezer 1"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 6,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

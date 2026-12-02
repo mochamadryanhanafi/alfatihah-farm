@@ -1,0 +1,42 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000006002",
+      "label": "Chiller Cadangan",
+      "sublabel": "CS-2 · Chiller · 2 lokasi",
+      "disabled": false,
+      "meta": {
+        "code": "CS-2",
+        "type": "chiller",
+        "location_count": 2
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000006001",
+      "label": "Cold Storage Utama",
+      "sublabel": "CS-1 · Cold Storage · 4 lokasi",
+      "disabled": false,
+      "meta": {
+        "code": "CS-1",
+        "type": "cold_storage",
+        "location_count": 4
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033001",
+      "label": "Freezer 1",
+      "sublabel": "FRZ-1 · Freezer · 3 lokasi",
+      "disabled": false,
+      "meta": {
+        "code": "FRZ-1",
+        "type": "freezer",
+        "location_count": 3
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000032001",
+      "number": "POTONG-2026-11-0005",
+      "status": "scheduled",
+      "slaughter_date": "2026-11-15",
+      "reason": "sale",
+      "head_count": 5,
+      "slaughtered_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032005",
+      "number": "POTONG-2026-11-0006",
+      "status": "cancelled",
+      "slaughter_date": "2026-11-14",
+      "reason": "sale",
+      "head_count": 3,
+      "slaughtered_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032004",
+      "number": "POTONG-2026-11-0007",
+      "status": "carcass_recorded",
+      "slaughter_date": "2026-11-13",
+      "reason": "sale",
+      "head_count": 2,
+      "slaughtered_count": 2
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032002",
+      "number": "POTONG-2026-11-0004",
+      "status": "slaughtering",
+      "slaughter_date": "2026-11-13",
+      "reason": "sale",
+      "head_count": 6,
+      "slaughtered_count": 2
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003",
+      "status": "completed",
+      "slaughter_date": "2026-11-09",
+      "reason": "sale",
+      "head_count": 4,
+      "slaughtered_count": 4
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjo1fQ",
+    "has_more": true,
+    "total": 8
+  },
+  "summary": {
+    "active_batch_count": 3,
+    "scheduled_today_count": 2,
+    "slaughtered_this_month_count": 12
+  }
+}

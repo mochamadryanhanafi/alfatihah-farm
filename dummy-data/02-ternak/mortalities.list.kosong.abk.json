@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "dead_count": 0,
+    "pending_approval_count": 0
+  }
+}

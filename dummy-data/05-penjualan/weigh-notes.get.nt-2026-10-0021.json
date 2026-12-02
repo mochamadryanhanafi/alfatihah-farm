@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040414",
+    "number": "NT-2026-10-0021",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "date": "2026-10-28",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040117",
+      "number": "SO-2026-10-0021",
+      "status": "completed",
+      "can_open": true
+    },
+    "head_count": 0,
+    "total_weight_g": 0,
+    "average_weight_g": null,
+    "lines": [],
+    "customer_address": "Jl. Contoh No. 11, Boyolali",
+    "customer_po": null,
+    "checker_name": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040514",
+      "number": "INV-2026-10-0021",
+      "status": "paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040614",
+      "number": "KW-2026-10-0021",
+      "status": "paid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

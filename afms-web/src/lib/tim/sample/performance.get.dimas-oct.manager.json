@@ -1,0 +1,58 @@
+{
+  "data": {
+    "employee_id": "01930000-0000-7000-8000-000000005001",
+    "employee_name": "Dimas Aryanto",
+    "month": "2026-10",
+    "score": 86,
+    "score_tone": "success",
+    "task_completed_count": 15,
+    "task_total_count": 18,
+    "on_time_count": 13,
+    "attendance_percent": 89,
+    "kpis": [
+      {
+        "key": "task_completion",
+        "weight": 40,
+        "value": 83,
+        "points": 33,
+        "basis_numerator": 15,
+        "basis_denominator": 18
+      },
+      {
+        "key": "punctuality",
+        "weight": 30,
+        "value": 87,
+        "points": 26,
+        "basis_numerator": 13,
+        "basis_denominator": 15
+      },
+      {
+        "key": "shift_attendance",
+        "weight": 30,
+        "value": 89,
+        "points": 27,
+        "basis_numerator": 24,
+        "basis_denominator": 27
+      }
+    ],
+    "notes": [
+      {
+        "id": "01930000-0000-7000-8000-000000051002",
+        "note": "Inisiatif membantu timbang di blok lain.",
+        "bonus_score": null,
+        "author_name": "Hadi Prasetyo",
+        "created_at": "2026-11-09T15:10:00+07:00"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000051001",
+        "note": "Konsisten di Kandang 1. Perlu lebih cepat saat tugas pagi.",
+        "bonus_score": null,
+        "author_name": "Hadi Prasetyo",
+        "created_at": "2026-11-05T09:30:00+07:00"
+      }
+    ],
+    "allowed_actions": [
+      "add_note"
+    ]
+  }
+}

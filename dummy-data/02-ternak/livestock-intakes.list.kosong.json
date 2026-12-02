@@ -1,0 +1,15 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "intake_count": 0,
+    "total_initial_weight_g": 0,
+    "avg_initial_weight_g": 0,
+    "top_supplier": null,
+    "by_date": []
+  }
+}

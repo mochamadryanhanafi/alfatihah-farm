@@ -1,0 +1,192 @@
+{
+  "data": {
+    "id": "audit-trail",
+    "title": "Laporan Audit Trail",
+    "group": "control",
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "kpis": [
+      {
+        "key": "entry_count",
+        "label": "Jumlah Catatan",
+        "type": "integer",
+        "value": 8,
+        "sub": null,
+        "tone": null
+      }
+    ],
+    "columns": [
+      {
+        "key": "at",
+        "label": "Waktu",
+        "type": "datetime",
+        "width": 150
+      },
+      {
+        "key": "user",
+        "label": "Pengguna",
+        "type": "text",
+        "width": 140
+      },
+      {
+        "key": "action",
+        "label": "Aksi",
+        "type": "text",
+        "width": 140
+      },
+      {
+        "key": "module",
+        "label": "Modul",
+        "type": "text",
+        "width": 90
+      },
+      {
+        "key": "ref",
+        "label": "Rujukan",
+        "type": "text",
+        "width": 190
+      },
+      {
+        "key": "reason",
+        "label": "Alasan",
+        "type": "text",
+        "width": 190
+      }
+    ],
+    "rows": [
+      {
+        "cells": [
+          "2026-11-12T15:20:00+07:00",
+          "Sarah Wulandari",
+          "Posting",
+          "Invoice",
+          "INV-2026-11-0011",
+          null
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-11T14:00:00+07:00",
+          "Hadi Prasetyo",
+          "Verifikasi",
+          "Tugas",
+          "TUGAS-2026-11-0012",
+          null
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-11T09:12:00+07:00",
+          "Sarah Wulandari",
+          "Posting",
+          "Biaya",
+          "BIAYA-2026-11-0024",
+          null
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-10T07:30:00+07:00",
+          "Hadi Prasetyo",
+          "Catat Perpindahan",
+          "ABK",
+          "Dimas Aryanto",
+          "Rotasi kandang mingguan"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-03T14:20:00+07:00",
+          "Sarah Wulandari",
+          "Void",
+          "Biaya",
+          "BIAYA-2026-11-0015",
+          "Salah input nominal"
+        ],
+        "tones": {
+          "action": "danger"
+        }
+      },
+      {
+        "cells": [
+          "2026-11-03T10:00:00+07:00",
+          "Sarah Wulandari",
+          "Bayar",
+          "Gaji",
+          "Gaji Dimas Aryanto 2026-10",
+          "Transfer"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-02T10:05:00+07:00",
+          "Rahmat Hidayat",
+          "Setujui",
+          "Gaji",
+          "Gaji Dimas Aryanto 2026-10",
+          null
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "2026-11-01T08:30:00+07:00",
+          "Rahmat Hidayat",
+          "Tutup Periode",
+          "Periode",
+          "Oktober 2026",
+          "Penutupan bulanan"
+        ],
+        "tones": {}
+      }
+    ],
+    "totals": null,
+    "row_count": 8,
+    "total_row_count": 8,
+    "is_truncated": false,
+    "filters": [
+      {
+        "key": "module",
+        "label": "Modul",
+        "type": "select",
+        "lookup": null,
+        "default": null,
+        "depends_on": null,
+        "options": [
+          {
+            "value": "invoice",
+            "label": "Invoice"
+          },
+          {
+            "value": "tugas",
+            "label": "Tugas"
+          },
+          {
+            "value": "biaya",
+            "label": "Biaya"
+          },
+          {
+            "value": "abk",
+            "label": "ABK"
+          },
+          {
+            "value": "gaji",
+            "label": "Gaji"
+          },
+          {
+            "value": "periode",
+            "label": "Periode"
+          }
+        ],
+        "help": null
+      }
+    ],
+    "active_filters": [],
+    "export": null
+  }
+}

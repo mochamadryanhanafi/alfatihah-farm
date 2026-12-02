@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040103",
+      "number": "SO-2026-11-0011",
+      "status": "proposed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "aqiqah_service",
+      "total_qty": "2",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 300000,
+      "has_documents": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "order_count": 1,
+    "total_weight_g": 0,
+    "total_amount": 300000
+  }
+}

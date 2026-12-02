@@ -1,0 +1,29 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000031003",
+    "number": "KARKAS-2026-11-0007",
+    "eartag": "DMB-0116",
+    "status": "fresh",
+    "slaughter_date": "2026-11-09",
+    "live_weight_g": 46000,
+    "carcass_weight_g": 23500,
+    "yield_percent": 51.1,
+    "location": null,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001027",
+      "eartag": "DMB-0116",
+      "sex": "jantan",
+      "breed_name": "Texel",
+      "supplier_name": "CV Maju Berkah",
+      "entry_date": "2026-09-17",
+      "last_pen_name": "Kandang 1",
+      "last_block_name": "B1",
+      "entry_weight_g": 18000
+    },
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003"
+    },
+    "storage": null
+  }
+}

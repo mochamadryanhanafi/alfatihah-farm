@@ -1,0 +1,72 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040903",
+    "number": "KIRIM-2026-11-0009",
+    "status": "received",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040703",
+      "number": "SJ-2026-11-0004",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "meat_product",
+    "customer_name": "CV Daging Segar Jogja",
+    "date": "2026-11-08",
+    "destination": "Jl. Contoh No. 14, Yogyakarta",
+    "destination_city": "Yogyakarta",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipped_qty": "1",
+    "shipped_weight_g": 20000,
+    "received_qty": "1",
+    "received_weight_g": 19700,
+    "qty_diff": "0",
+    "weight_diff_g": -300,
+    "has_variance": true,
+    "allowed_actions": [
+      "complete",
+      "view_pdf"
+    ],
+    "variance": {
+      "number": "SELISIH-2026-11-0003",
+      "qty_diff": "0",
+      "weight_diff_g": -300
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041009",
+        "seq": 1,
+        "title": "KARKAS-2026-11-0009",
+        "subtitle": "Karkas · DMB-0092",
+        "unit": "pcs",
+        "shipped_qty": "1",
+        "shipped_weight_g": 20000,
+        "received_qty": "1",
+        "received_weight_g": 19700,
+        "is_different": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040505",
+      "number": "INV-2026-11-0006",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040108",
+      "number": "SO-2026-11-0006",
+      "status": "shipped",
+      "can_open": true
+    },
+    "departed_at": "2026-11-08T05:30:00+07:00",
+    "received_at": "2026-11-08T08:20:00+07:00",
+    "recipient_name": "Bu Rini",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

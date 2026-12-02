@@ -1,0 +1,57 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000003001",
+      "label": "CV Sumber Ternak Makmur",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003002",
+      "label": "CV Maju Berkah",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003003",
+      "label": "CV Pakan Nusantara",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000003004",
+      "label": "CV Pakan Sejahtera",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020201",
+      "label": "Kelompok Tani Subur",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020202",
+      "label": "Pabrik Tahu Barokah",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020203",
+      "label": "Toko Tani Jaya",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020204",
+      "label": "Apotek Ternak Sehat",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 8
+  }
+}

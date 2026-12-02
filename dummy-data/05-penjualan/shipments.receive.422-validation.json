@@ -1,0 +1,24 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "recipient_name",
+        "code": "required",
+        "message": "Nama penerima wajib diisi."
+      },
+      {
+        "field": "items",
+        "code": "required",
+        "message": "Isi penerimaan untuk semua item."
+      },
+      {
+        "field": "received_at",
+        "code": "out_of_range",
+        "message": "Waktu diterima tidak boleh sebelum berangkat."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049056"
+  }
+}

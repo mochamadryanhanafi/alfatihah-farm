@@ -1,0 +1,64 @@
+{
+  "data": [
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001040",
+      "eartag": "DMB-0169",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 1",
+      "last_weight_g": 45000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001041",
+      "eartag": "DMB-0170",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 28000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001042",
+      "eartag": "DMB-0171",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 33000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001043",
+      "eartag": "DMB-0172",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 38000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001044",
+      "eartag": "DMB-0173",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 43000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 17
+  }
+}

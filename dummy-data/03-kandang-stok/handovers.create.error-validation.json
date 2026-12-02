@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "to_shift_id",
+        "code": "invalid",
+        "message": "Shift berikutnya harus berbeda dari shift asal."
+      },
+      {
+        "field": "receiver_id",
+        "code": "invalid",
+        "message": "Petugas menerima harus berbeda dari petugas menyerahkan."
+      },
+      {
+        "field": "pen_id",
+        "code": "required",
+        "message": "Kandang wajib dipilih."
+      },
+      {
+        "field": "physical_count",
+        "code": "required",
+        "message": "Jumlah fisik wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029013"
+  }
+}

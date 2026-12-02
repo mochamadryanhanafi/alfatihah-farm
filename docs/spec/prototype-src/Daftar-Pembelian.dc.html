@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Daftar Pembelian AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Daftar Pembelian</h1>
+<button type="button" aria-label="Filter item, supplier, dan kandang" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+</button>
+</div>
+<div role="group" aria-label="Periode" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Minggu Ini</button>
+<button type="button" aria-pressed="true" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #B84A62; border-radius: 18px; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Bulan Ini</button>
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Tahun Ini</button>
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Pilih Tanggal</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Nilai pembelian</span>
+<span style="font-size: 19px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{nTotal}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{nNota}} nota pembelian</span>
+</section>
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Supplier aktif</span>
+<span style="font-size: 19px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums">4</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">pada periode ini</span>
+</section>
+<section style="min-height: 72px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Belum dibayar</span>
+<span style="font-size: 19px; line-height: 28px; font-weight: 700; color: {{wBelumBayar}}; font-variant-numeric: tabular-nums; white-space: nowrap">{{nBelum}}</span>
+</section>
+<section style="min-height: 72px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Sudah dibayar</span>
+<span style="font-size: 19px; line-height: 28px; font-weight: 700; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap">{{nSudah}}</span>
+</section>
+</div>
+
+<div role="group" aria-label="Status bayar" style="margin-top: 12px; display: flex; gap: 8px">
+<sc-for list="{{ statusChip }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+
+<div style="display: {{dIsi}}">
+<sc-for list="{{ daftar }}" as="it" hint-placeholder-count="4">
+<div style="margin-top: 8px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ it.tanggal }}</span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ it.bStatus }}; color: {{ it.wStatus }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ it.wStatus }}"></span>{{ it.status }}</span></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ it.item }}</span><span style="flex-shrink: 0; font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.total }}</span></div>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ it.jumlah }}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{ it.sumber }}</span>
+<div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<button type="button" onClick="{{ it.bayar }}" style="display: {{ it.dBayar }}; height: 44px; padding: 0 14px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">Tandai dibayar</button>
+<span style="display: {{ it.dLunas }}; font-size: 13px; line-height: 18px; color: #047857; font-variant-numeric: tabular-nums">{{ it.lunas }}</span>
+<button type="button" aria-label="{{ it.labelHapus }}" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #B91C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14"></path><path d="M10 7V4h4v3"></path><path d="M7 7l1 13h8l1-13"></path></svg>
+</button>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 56px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h2l2 11h10l2-8H7"></path><circle cx="9" cy="19" r="1.300"></circle><circle cx="17" cy="19" r="1.300"></circle></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada pembelian pada periode ini</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Catat barang yang masuk lewat tombol Pembelian.</p>
+</div>
+
+</main>
+</div>
+
+<div role="status" style="display: {{dToast}}; position: absolute; left: 16px; right: 16px; bottom: 178px; box-sizing: border-box; min-height: 48px; padding: 12px 14px; align-items: flex-start; gap: 10px; border-radius: 12px; background: #047857; color: #FFFFFF; font-size: 14px; line-height: 20px; font-weight: 500; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22)">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>
+<span style="font-variant-numeric: tabular-nums">{{toast}}</span>
+</div>
+
+<button type="button" style="position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; display: flex; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Pembelian
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="laporan" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+<div aria-hidden="true" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="judul-bayar" style="display: {{dDialog}}; position: absolute; left: 24px; right: 24px; top: 316px; box-sizing: border-box; padding: 20px; flex-direction: column; gap: 8px; border-radius: 20px; background: #FFFFFF">
+<h2 id="judul-bayar" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Tandai sudah dibayar?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563; font-variant-numeric: tabular-nums">{{isiDialog}} Tanggal bayar dicatat hari ini.</p>
+<div style="margin-top: 12px; display: flex; gap: 12px">
+<button type="button" onClick="{{ batal }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" onClick="{{ yakin }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Tandai Dibayar</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","default":"semua","options":["semua","belum","sudah"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","kosong","tersimpan","konfirmasi"]},"tinggi":{"editor":null,"default":1500},"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  state = { status: null, lunas: null, tanya: null, pesan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const keadaan = this.props.keadaan ?? 'normal';
+    const status = s.status ?? this.props.status ?? 'semua';
+    const lunas = s.lunas ?? [];
+    const tanya = s.tanya === undefined || s.tanya === null ? (keadaan === 'konfirmasi' ? 1 : 0) : s.tanya;
+    const titik = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const DATA = keadaan === 'kosong' ? [] : [
+      { id: 1, tanggal: '11 Nov 2026', item: 'Konsentrat', jumlah: '500 kg · 10 karung · Rp 6.000 / kg', nilai: 3000000, sumber: 'CV Pakan Sejahtera · Nota 0457 · Dian Prasetyo', dibayar: '' },
+      { id: 2, tanggal: '9 Nov 2026', item: 'Rumput Odot', jumlah: '400 kg · Rp 800 / kg', nilai: 320000, sumber: 'Kelompok Tani Subur · Dian Prasetyo', dibayar: '9 Nov 2026' },
+      { id: 3, tanggal: '6 Nov 2026', item: 'Mineral Blok', jumlah: '10 pcs · Rp 25.000 / pcs', nilai: 250000, sumber: 'Toko Tani Jaya · Nota 2231 · Dian Prasetyo', dibayar: '6 Nov 2026' },
+      { id: 4, tanggal: '4 Nov 2026', item: 'Rumput Odot', jumlah: '400 kg · Rp 800 / kg', nilai: 320000, sumber: 'Kelompok Tani Subur · Dian Prasetyo', dibayar: '' },
+      { id: 5, tanggal: '2 Nov 2026', item: 'Ampas Tahu', jumlah: '50 kg · Rp 1.000 / kg', nilai: 50000, sumber: 'Pabrik Tahu Barokah · Dian Prasetyo', dibayar: '2 Nov 2026' }
+    ].map((r) => (lunas.indexOf(r.id) !== -1 ? Object.assign({}, r, { dibayar: '13 Nov 2026' }) : r));
+    const total = DATA.reduce((a, r) => a + r.nilai, 0);
+    const belum = DATA.filter((r) => !r.dibayar).reduce((a, r) => a + r.nilai, 0);
+    const daftar = DATA.filter((r) => status === 'semua' || (status === 'belum' ? !r.dibayar : !!r.dibayar)).map((r) => ({
+      tanggal: r.tanggal, item: r.item, jumlah: r.jumlah, total: 'Rp ' + titik(r.nilai), sumber: r.sumber,
+      status: r.dibayar ? 'Sudah Dibayar' : 'Belum Dibayar',
+      bStatus: r.dibayar ? '#ECFDF5' : '#FFFBEB', wStatus: r.dibayar ? '#047857' : '#B45309',
+      dBayar: r.dibayar ? 'none' : 'block',
+      dLunas: r.dibayar ? 'block' : 'none',
+      lunas: 'Dibayar ' + r.dibayar,
+      labelHapus: 'Hapus pembelian ' + r.item,
+      bayar: () => this.setState({ tanya: r.id })
+    }));
+    const target = DATA.filter((r) => r.id === tanya)[0];
+    const statusChip = [['semua', 'Semua'], ['belum', 'Belum Dibayar'], ['sudah', 'Sudah Dibayar']].map((c) => {
+      const a = status === c[0];
+      return { nama: c[1], pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ status: c[0] }) };
+    });
+    const pesan = s.pesan ?? (keadaan === 'tersimpan' ? 'Pembelian Konsentrat 500 kg dicatat. Pengeluaran BIAYA-2026-11-0021 (Rp 3.000.000) diposting otomatis.' : '');
+    return {
+      nTotal: 'Rp ' + titik(total), nNota: DATA.length,
+      nBelum: 'Rp ' + titik(belum), wBelumBayar: belum > 0 ? '#B45309' : '#047857',
+      nSudah: 'Rp ' + titik(total - belum),
+      statusChip: statusChip,
+      daftar: daftar,
+      dIsi: daftar.length > 0 ? 'block' : 'none',
+      dKosong: daftar.length === 0 ? 'flex' : 'none',
+      dToast: pesan ? 'flex' : 'none',
+      toast: pesan,
+      dTirai: target ? 'block' : 'none',
+      dDialog: target ? 'flex' : 'none',
+      isiDialog: target ? target.item + ' ' + target.tanggal + ', Rp ' + titik(target.nilai) + '.' : '',
+      batal: () => this.setState({ tanya: 0 }),
+      yakin: () => this.setState({ lunas: lunas.concat([tanya]), tanya: 0, pesan: 'Pembelian ' + (target ? target.item : '') + ' ditandai sudah dibayar.' }),
+      tinggiAkar: (this.props.tinggi ?? 1500) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

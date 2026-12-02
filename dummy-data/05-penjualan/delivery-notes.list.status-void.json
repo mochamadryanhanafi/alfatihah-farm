@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040706",
+      "number": "SJ-2026-11-0001",
+      "status": "void",
+      "type": "live_animal",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "date": "2026-11-03",
+      "destination": "Jl. Contoh No. 17, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Budi Santoso",
+      "vehicle": "Pick-up",
+      "plate_number": "AD 5678 AB",
+      "shipment_status": null,
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 37000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

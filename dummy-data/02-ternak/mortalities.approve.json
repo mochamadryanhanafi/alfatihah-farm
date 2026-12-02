@@ -1,0 +1,44 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010705",
+    "number": "MATI-2026-11-0003",
+    "date": "2026-11-10",
+    "death_weight_g": 32400,
+    "cause": "Pneumonia",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010212",
+      "eartag": "DMB-0152",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "dead",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000204",
+        "block_code": "B2",
+        "is_quarantine_block": false
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas Aryanto"
+    },
+    "status": "approved",
+    "loss_amount": 2916000,
+    "price_per_kg_amount": 90000,
+    "notes": null,
+    "photo_url": null,
+    "exit_id": "01930000-0000-7000-8000-000000010612",
+    "reported_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-10T06:50:00+07:00",
+    "approved_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "approved_at": "2026-11-13T09:12:00+07:00",
+    "allowed_actions": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020610",
+    "delivery_date": "2026-11-11",
+    "invoice_no": "0457",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003004",
+      "name": "CV Pakan Sejahtera"
+    },
+    "pen": null,
+    "payment_status": "paid",
+    "paid_date": "2026-11-13",
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "notes": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000020660",
+        "item": {
+          "id": "01930000-0000-7000-8000-000000020101",
+          "name": "Konsentrat",
+          "unit": "kg"
+        },
+        "qty": "500",
+        "unit": "kg",
+        "package_qty": "10",
+        "package_unit": "karung",
+        "unit_price": 6000,
+        "line_amount": 3000000
+      }
+    ],
+    "total_amount": 3000000,
+    "cost": {
+      "id": "01930000-0000-7000-8000-000000022010",
+      "number": "BIAYA-2026-11-0021",
+      "amount": 3000000
+    },
+    "allowed_actions": [
+      "delete"
+    ]
+  }
+}

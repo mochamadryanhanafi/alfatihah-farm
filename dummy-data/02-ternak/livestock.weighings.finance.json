@@ -1,0 +1,176 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000012350",
+      "date": "2026-11-13",
+      "type": "routine",
+      "weight_g": 30000,
+      "previous_weight_g": 28600,
+      "delta_weight_g": 1400,
+      "delta_percent": 4.9,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "notes": null,
+      "created_at": "2026-11-13T08:30:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012349",
+      "date": "2026-11-03",
+      "type": "routine",
+      "weight_g": 28600,
+      "previous_weight_g": 26800,
+      "delta_weight_g": 1800,
+      "delta_percent": 6.7,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "notes": null,
+      "created_at": "2026-11-03T08:27:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012581",
+      "date": "2026-10-24",
+      "type": "routine",
+      "weight_g": 26800,
+      "previous_weight_g": 24900,
+      "delta_weight_g": 1900,
+      "delta_percent": 7.6,
+      "is_unusual": false,
+      "correction_state": "corrected",
+      "correction": {
+        "replaces_id": "01930000-0000-7000-8000-000000012348",
+        "previous_weight_g": 27700,
+        "reason": "Salah baca angka timbangan",
+        "corrected_by": {
+          "id": "01930000-0000-7000-8000-000000000011",
+          "name": "Hadi Prasetyo"
+        },
+        "corrected_at": "2026-10-25T10:42:00+07:00"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "notes": null,
+      "created_at": "2026-10-25T10:42:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012347",
+      "date": "2026-10-14",
+      "type": "routine",
+      "weight_g": 24900,
+      "previous_weight_g": 23700,
+      "delta_weight_g": 1200,
+      "delta_percent": 5.1,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "notes": null,
+      "created_at": "2026-10-14T08:21:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012346",
+      "date": "2026-10-04",
+      "type": "routine",
+      "weight_g": 23700,
+      "previous_weight_g": 21900,
+      "delta_weight_g": 1800,
+      "delta_percent": 8.2,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "notes": null,
+      "created_at": "2026-10-04T08:18:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012345",
+      "date": "2026-09-24",
+      "type": "routine",
+      "weight_g": 21900,
+      "previous_weight_g": 20100,
+      "delta_weight_g": 1800,
+      "delta_percent": 9,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "notes": null,
+      "created_at": "2026-09-24T08:15:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012344",
+      "date": "2026-09-14",
+      "type": "routine",
+      "weight_g": 20100,
+      "previous_weight_g": 18000,
+      "delta_weight_g": 2100,
+      "delta_percent": 11.7,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "notes": null,
+      "created_at": "2026-09-14T08:12:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000012343",
+      "date": "2026-08-31",
+      "type": "initial",
+      "weight_g": 18000,
+      "previous_weight_g": null,
+      "delta_weight_g": null,
+      "delta_percent": null,
+      "is_unusual": false,
+      "correction_state": "none",
+      "correction": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "notes": null,
+      "created_at": "2026-08-31T08:09:00+07:00",
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 8
+  },
+  "summary": {
+    "initial_weight_g": 18000,
+    "last_weight_g": 30000,
+    "total_gain_g": 12000,
+    "adg_g_per_day": 162.2
+  }
+}

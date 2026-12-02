@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "live_weight_g",
+        "code": "required",
+        "message": "Bobot hidup dan bobot karkas wajib diisi, lebih dari 0."
+      },
+      {
+        "field": "carcass_weight_g",
+        "code": "required",
+        "message": "Bobot hidup dan bobot karkas wajib diisi, lebih dari 0."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039010"
+  }
+}

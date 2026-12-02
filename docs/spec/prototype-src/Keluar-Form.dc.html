@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Catat Ternak Keluar AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Catat Ternak Keluar</h1>
+</div>
+</header>
+
+<form style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563">Untuk ternak yang keluar dari farm karena hibah, pindah farm, atau alasan lain. Penjualan dan pemotongan dicatat dari modulnya sendiri.</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-eartag" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Ternak (eartag) <span style="color: #B91C1C">*</span></span>
+<button type="button" aria-labelledby="k-eartag" aria-invalid="{{eartagSalah}}" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: {{gEartag}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wEartag}}; text-align: left; cursor: pointer"><span>{{eartag}}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+<p role="alert" style="display: {{dEartagSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Pilih ternak yang akan dicatat keluar.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jenis keluar <span style="color: #B91C1C">*</span></span>
+<div role="radiogroup" aria-label="Jenis keluar" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EEF0F3">
+<button type="button" role="radio" aria-checked="true" style="height: 40px; border: 0; border-radius: 9px; background: #FFFFFF; color: #1F2937; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Hibah</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: #4B5563; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Pindah farm</button>
+<button type="button" role="radio" aria-checked="false" style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: #4B5563; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Lainnya</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal keluar</span>
+<button type="button" aria-labelledby="k-tanggal" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer"><span>18 Nov 2026</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M8 3v4"></path><path d="M16 3v4"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-bobot" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Bobot saat keluar (kg) <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="k-bobot" type="text" inputmode="decimal" placeholder="mis. 42,5" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-tujuan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tujuan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="k-tujuan" type="text" placeholder="mis. Yayasan Dompet Peduli" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="k-catatan" rows="3" placeholder="Alasan atau keterangan tambahan" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+<div role="alert" style="display: {{dGalat}}; box-sizing: border-box; padding: 10px 12px; border: 1px solid #FECACA; border-radius: 12px; background: #FEF2F2; font-size: 13px; line-height: 18px; color: #1F2937">{{galat}}</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 34px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Ternak Keluar</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"normal","options":["normal","salah"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const salah = (this.props.keadaan ?? 'normal') === 'salah';
+    const garis = salah ? '2px solid #B91C1C' : '1px solid #8A92A0';
+    return {
+      eartag: salah ? 'Pilih ternak' : 'ALF-0091 · Kandang 2',
+      wEartag: salah ? '#6B7280' : '#1F2937',
+      eartagSalah: salah,
+      gEartag: garis,
+      dEartagSalah: salah ? 'block' : 'none',
+      dGalat: salah ? 'block' : 'none',
+      galat: 'Ada isian wajib yang belum lengkap. Periksa ternak yang dipilih.'
+    };
+  }
+}
+</script>
+</body>
+</html>

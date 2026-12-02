@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Form Customer AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{{judul}}</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-nama" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nama customer</label>
+<input id="c-nama" type="text" value="{{nama}}" onChange="{{ ubahNama }}" aria-invalid="{{namaSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gNama}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dNamaSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Nama customer wajib diisi.</p>
+</div>
+
+<div role="radiogroup" aria-labelledby="c-jenis" style="display: flex; flex-direction: column; gap: 8px">
+<span id="c-jenis" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jenis customer</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ jenisPilihan }}" as="j" hint-placeholder-count="6">
+<button type="button" role="radio" aria-checked="{{ j.pilih }}" onClick="{{ j.ganti }}" style="height: 40px; padding: 0 16px; border: {{ j.garis }}; border-radius: 20px; background: {{ j.latar }}; color: {{ j.warna }}; font: {{ j.tebal }} 14px/20px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ j.nama }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-perusahaan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Perusahaan / instansi <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="c-perusahaan" type="text" value="{{perusahaan}}" onChange="{{ ubahPerusahaan }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-hp" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nomor HP</label>
+<input id="c-hp" type="text" inputmode="tel" value="{{hp}}" onChange="{{ ubahHp }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-wa" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">WhatsApp</label>
+<input id="c-wa" type="text" inputmode="tel" value="{{wa}}" onChange="{{ ubahWa }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-email" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Email <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="c-email" type="text" inputmode="email" value="{{email}}" onChange="{{ ubahEmail }}" aria-invalid="{{emailSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gEmail}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dEmailSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Format email tidak valid.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-npwp" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">NPWP <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="c-npwp" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+
+<div role="radiogroup" aria-labelledby="c-status" style="display: flex; flex-direction: column; gap: 8px">
+<span id="c-status" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status</span>
+<div style="display: flex; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cAktif}}" onClick="{{ pAktif }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gAktif}}; border-radius: 12px; background: {{bAktif}}; color: {{wAktif}}; font: {{tAktif}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Aktif</button>
+<button type="button" role="radio" aria-checked="{{cNon}}" onClick="{{ pNon }}" style="flex: 1 1 0; height: 48px; padding: 0 8px; border: {{gNon}}; border-radius: 12px; background: {{bNon}}; color: {{wNon}}; font: {{tNon}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Nonaktif</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-alamat" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alamat <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="c-alamat" type="text" value="{{alamat}}" onChange="{{ ubahAlamat }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="c-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="c-catatan" type="text" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSimpan}}</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","default":"baru","options":["baru","ubah"]},"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { nama: null, jenis: null, perusahaan: null, hp: null, wa: null, email: null, alamat: null, status: null, periksa: null };
+
+  renderVals() {
+    const mode = this.props.mode ?? 'baru';
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const ubah = mode === 'ubah';
+    const terisi = keadaan === 'terisi';
+    const nama = s.nama ?? (ubah ? 'Aqiqah Berkah' : (terisi ? 'Pondok Aqiqah Sakinah' : ''));
+    const jenis = s.jenis ?? (ubah ? 'corporate' : (terisi ? 'reseller' : 'retail'));
+    const email = s.email ?? (ubah ? 'customer1@example.test' : (keadaan === 'salah' ? 'sakinah@' : ''));
+    const status = s.status ?? 'aktif';
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const namaSalah = periksa && String(nama).trim() === '';
+    const emailSalah = periksa && String(email).trim() !== '' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(email).trim());
+    const pil = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '#99394E' : '#1F2937', a ? 600 : 400];
+    const pA = pil(status === 'aktif'), pN = pil(status === 'nonaktif');
+    const jenisPilihan = [['retail', 'Retail'], ['reseller', 'Reseller'], ['instansi', 'Instansi'], ['partner', 'Partner'], ['corporate', 'Corporate'], ['lainnya', 'Lainnya']].map((j) => {
+      const p = pil(jenis === j[0]);
+      return { nama: j[1], pilih: p[0], garis: p[1], latar: p[2], warna: p[3], tebal: p[4], ganti: () => this.setState({ jenis: j[0] }) };
+    });
+    const garis = (salah) => (salah ? '2px solid #B91C1C' : '1px solid #8A92A0');
+    return {
+      judul: ubah ? 'Ubah Customer' : 'Tambah Customer',
+      labelSimpan: ubah ? 'Simpan Perubahan' : 'Simpan Customer',
+      nama: nama, namaSalah: namaSalah, gNama: garis(namaSalah), dNamaSalah: namaSalah ? 'block' : 'none',
+      jenisPilihan: jenisPilihan,
+      perusahaan: s.perusahaan ?? (ubah ? 'PT Aqiqah Berkah Nusantara' : ''),
+      hp: s.hp ?? (ubah ? '0821-3333-0001' : (terisi ? '0821-3333-0009' : '')),
+      wa: s.wa ?? (ubah ? '0821-3333-0001' : (terisi ? '0821-3333-0009' : '')),
+      email: email, emailSalah: emailSalah, gEmail: garis(emailSalah), dEmailSalah: emailSalah ? 'block' : 'none',
+      alamat: s.alamat ?? (ubah ? 'Jl. Contoh No. 10, Solo' : (terisi ? 'Jl. Contoh No. 21, Klaten' : '')),
+      cAktif: pA[0], gAktif: pA[1], bAktif: pA[2], wAktif: pA[3], tAktif: pA[4],
+      cNon: pN[0], gNon: pN[1], bNon: pN[2], wNon: pN[3], tNon: pN[4],
+      pAktif: () => this.setState({ status: 'aktif' }),
+      pNon: () => this.setState({ status: 'nonaktif' }),
+      ubahNama: (e) => this.setState({ nama: e.target.value, periksa: false }),
+      ubahPerusahaan: (e) => this.setState({ perusahaan: e.target.value }),
+      ubahHp: (e) => this.setState({ hp: e.target.value }),
+      ubahWa: (e) => this.setState({ wa: e.target.value }),
+      ubahEmail: (e) => this.setState({ email: e.target.value, periksa: false }),
+      ubahAlamat: (e) => this.setState({ alamat: e.target.value }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "service_fee_per_head_amount",
+        "code": "too_small",
+        "message": "Jasa potong per ekor tidak boleh negatif."
+      },
+      {
+        "field": "note",
+        "code": "too_long",
+        "message": "Catatan maksimal 500 karakter."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039021"
+  }
+}

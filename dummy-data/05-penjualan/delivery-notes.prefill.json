@@ -1,0 +1,31 @@
+{
+  "data": {
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040510",
+      "number": "INV-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+    },
+    "type": "live_animal",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "destination": "Jl. Contoh No. 17, Boyolali",
+    "purpose": "Pembelian Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": null,
+    "items": [
+      {
+        "invoice_item_id": "01930000-0000-7000-8000-000000040227",
+        "source_type": "livestock",
+        "title": "DMB-0120 · Betina Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-B1",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 37000
+      }
+    ]
+  }
+}

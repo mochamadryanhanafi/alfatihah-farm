@@ -1,0 +1,37 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050115",
+    "number": "BIAYA-2026-11-0015",
+    "date": "2026-11-03",
+    "status": "void",
+    "source": "manual",
+    "source_ref": null,
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050011",
+      "name": "Operasional Kandang"
+    },
+    "group": "operational",
+    "amount": 380000,
+    "description": "Sekam dan alat kebersihan",
+    "supplier": null,
+    "allocation": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "livestock": null,
+      "partner": null,
+      "product": null
+    },
+    "void_reason": "Salah input nominal",
+    "voided_at": "2026-11-03T14:20:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-03T08:24:00+07:00",
+    "updated_at": "2026-11-03T14:20:00+07:00",
+    "version": 3,
+    "allowed_actions": []
+  }
+}

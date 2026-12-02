@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "label": "Kandang 1",
+      "sublabel": "4 blok",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "label": "Kandang 2",
+      "sublabel": "4 blok",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": "dummy-cursor-pens-2",
+    "has_more": true,
+    "total": 3
+  }
+}

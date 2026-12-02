@@ -1,0 +1,43 @@
+{
+  "data": {
+    "employee_id": "01930000-0000-7000-8000-000000005001",
+    "employee_name": "Dimas Aryanto",
+    "month": "2026-11",
+    "score": 71,
+    "score_tone": "warning",
+    "task_completed_count": 2,
+    "task_total_count": 7,
+    "on_time_count": 2,
+    "attendance_percent": 100,
+    "kpis": [
+      {
+        "key": "task_completion",
+        "weight": 40,
+        "value": 29,
+        "points": 11,
+        "basis_numerator": 2,
+        "basis_denominator": 7
+      },
+      {
+        "key": "punctuality",
+        "weight": 30,
+        "value": 100,
+        "points": 30,
+        "basis_numerator": 2,
+        "basis_denominator": 2
+      },
+      {
+        "key": "shift_attendance",
+        "weight": 30,
+        "value": 100,
+        "points": 30,
+        "basis_numerator": 13,
+        "basis_denominator": 13
+      }
+    ],
+    "notes": [],
+    "allowed_actions": [
+      "add_note"
+    ]
+  }
+}

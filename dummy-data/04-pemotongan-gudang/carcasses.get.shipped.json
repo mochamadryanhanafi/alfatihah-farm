@@ -1,0 +1,29 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000031007",
+    "number": "KARKAS-2026-11-0002",
+    "eartag": "DMB-0120",
+    "status": "shipped",
+    "slaughter_date": "2026-11-02",
+    "live_weight_g": 44000,
+    "carcass_weight_g": 22400,
+    "yield_percent": 50.9,
+    "location": null,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001031",
+      "eartag": "DMB-0120",
+      "sex": "betina",
+      "breed_name": "Garut",
+      "supplier_name": null,
+      "entry_date": "2026-09-29",
+      "last_pen_name": "Kandang 2",
+      "last_block_name": "B1",
+      "entry_weight_g": 18000
+    },
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032007",
+      "number": "POTONG-2026-11-0001"
+    },
+    "storage": null
+  }
+}

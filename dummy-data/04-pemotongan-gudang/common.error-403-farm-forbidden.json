@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "farm_forbidden",
+    "message": "Anda tidak terdaftar di farm ini.",
+    "request_id": "01930000-0000-7000-8000-000000039080"
+  }
+}

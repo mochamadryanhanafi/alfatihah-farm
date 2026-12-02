@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Bukti pembayaran tidak ditemukan. Unggah ulang.",
+    "fields": [
+      {
+        "field": "proof_upload_id",
+        "code": "not_found",
+        "message": "Bukti pembayaran tidak ditemukan. Unggah ulang."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049065"
+  }
+}

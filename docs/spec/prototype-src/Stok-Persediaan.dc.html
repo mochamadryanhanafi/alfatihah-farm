@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Stok dan Persediaan AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Stok &amp; Persediaan</h1>
+<button type="button" onClick="{{ bukaMenu }}" aria-label="Tindakan lain" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.800"></circle><circle cx="12" cy="12" r="1.800"></circle><circle cx="12" cy="19" r="1.800"></circle></svg>
+</button>
+</div>
+<div style="padding: 0 16px 0 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari nama item" placeholder="Cari nama item…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div role="group" aria-label="Periode" style="display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ periodeChip }}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<div style="display: grid; grid-template-columns: {{kolomRingkas}}; gap: 12px">
+<section style="min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Pakan terpakai {{namaPeriode}}</span>
+<span style="font-size: 22px; line-height: 30px; font-weight: 700; color: #99394E; font-variant-numeric: tabular-nums; white-space: nowrap">{{pakanKg}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">kg</span></span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{pakanRincian}}</span>
+</section>
+<section style="display: {{dNilai}}; min-height: 96px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Nilai pemakaian {{namaPeriode}}</span>
+<span style="font-size: 20px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{nilaiPakai}}</span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">bukan pengeluaran kas baru</span>
+</section>
+</div>
+
+<div style="margin-top: 12px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="display: {{dNilaiBaris}}; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="font-size: 14px; line-height: 20px; color: #4B5563">Nilai stok tersisa</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">Rp 4.412.000</span></div>
+<button type="button" onClick="{{ gantiRendah }}" aria-pressed="{{rendah}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; background: {{bRendah}}; text-align: left; font-family: inherit; color: inherit; cursor: pointer"><span style="font-size: 14px; line-height: 20px; color: #4B5563">Item di bawah minimum</span><span style="display: flex; align-items: center; gap: 6px"><span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #B45309; font-variant-numeric: tabular-nums">2</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"></path></svg></span></button>
+</div>
+
+<div role="group" aria-label="Kategori" style="margin: 12px -16px 0; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ kategoriChip }}" as="c" hint-placeholder-count="5">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+
+<div style="display: {{dIsi}}">
+<sc-for list="{{ daftar }}" as="it" hint-placeholder-count="5">
+<button type="button" style="display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 8px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 8px"><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ it.nama }}</span><span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ it.kategori }}</span></span><span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{ it.bStatus }}; color: {{ it.wStatus }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ it.wStatus }}"></span>{{ it.status }}</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 24px; line-height: 30px; font-weight: 700; color: {{ it.wSisa }}; font-variant-numeric: tabular-nums">{{ it.sisa }} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">{{ it.satuan }}</span></span><span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">min {{ it.min }} {{ it.satuan }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ it.gerak }}</span>
+</button>
+</sc-for>
+<p style="margin: 14px 2px 0; font-size: 12px; line-height: 16px; color: #6B7280">Sisa stok adalah posisi saat ini. Masuk dan terpakai mengikuti periode yang dipilih.</p>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 48px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 12 4l8 4v8l-8 4-8-4V8Z"></path><path d="M4 8l8 4 8-4"></path><path d="M12 12v8"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Tidak ada item yang cocok</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Ubah kata cari, kategori, atau saringan stok minimum.</p>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="display: {{dBeli}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Pembelian
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+<div aria-hidden="true" onClick="{{ tutupMenu }}" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<section role="dialog" aria-modal="true" aria-labelledby="judul-menu-stok" style="display: {{dSheet}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 50px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-menu-stok" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Tindakan Lain</h2>
+<button type="button" onClick="{{ tutupMenu }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+<sc-for list="{{ menu }}" as="m" hint-placeholder-count="3">
+<button type="button" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 10px 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 500">{{ m.judul }}</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">{{ m.ket }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"periode":{"editor":"enum","default":"hari","options":["hari","bulan"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"saring":{"editor":"enum","default":"semua","options":["semua","rendah"]},"lapisan":{"editor":"enum","default":"none","options":["none","menu"]},"tinggi":{"editor":null,"default":1830},"$preview":{"width":390,"height":1830}}'>
+class Component extends DCLogic {
+  state = { periode: null, kategori: null, q: null, rendah: null, menu: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const periode = s.periode ?? this.props.periode ?? 'hari';
+    const peran = this.props.peran ?? 'farm-manager';
+    const abk = peran === 'abk';
+    const kategori = s.kategori ?? 'Semua';
+    const q = s.q ?? '';
+    const rendah = s.rendah ?? (this.props.saring === 'rendah');
+    const menuBuka = s.menu ?? (this.props.lapisan === 'menu');
+    const NADA = { 'Aman': ['#ECFDF5', '#047857'], 'Menipis': ['#FFFBEB', '#B45309'], 'Habis': ['#FEF2F2', '#B91C1C'] };
+    const hari = periode === 'hari';
+    const DATA = [
+      ['Konsentrat', 'Pakan', '420', 'kg', '100', 'Aman', hari ? [0, 33] : [500, 452]],
+      ['Rumput Odot', 'Pakan', '180', 'kg', '100', 'Aman', hari ? [0, 54] : [800, 731]],
+      ['Silase Jagung', 'Pakan', '640', 'kg', '150', 'Aman', hari ? [0, 6] : [0, 86]],
+      ['Ampas Tahu', 'Pakan', '35', 'kg', '50', 'Menipis', hari ? [0, 0] : [50, 15]],
+      ['Obat Cacing', 'Obat', '12', 'botol', '5', 'Aman', hari ? [0, 0] : [0, 3]],
+      ['Povidone Iodine', 'Obat', '0', 'botol', '2', 'Habis', hari ? [0, 0] : [0, 2]],
+      ['Vitamin B-Kompleks', 'Vitamin', '180', 'ml', '100', 'Aman', hari ? [0, 2] : [0, 46]],
+      ['Mineral Blok', 'Suplemen / Mineral', '6', 'pcs', '4', 'Aman', hari ? [0, 0] : [10, 4]]
+    ];
+    const kata = q.trim().toLowerCase();
+    const daftar = DATA.filter((r) => (kategori === 'Semua' || r[1] === kategori) && r[0].toLowerCase().indexOf(kata) !== -1 && (!rendah || r[5] !== 'Aman')).map((r) => {
+      const n = NADA[r[5]];
+      return {
+        nama: r[0], kategori: r[1], sisa: r[2], satuan: r[3], min: r[4], status: r[5], bStatus: n[0], wStatus: n[1],
+        wSisa: r[5] === 'Habis' ? '#B91C1C' : '#1F2937',
+        gerak: (hari ? 'Hari ini' : 'Bulan ini') + ': masuk +' + r[6][0] + ' · terpakai −' + r[6][1]
+      };
+    });
+    const chip = (a) => [a ? '#FDF5F7' : '#FFFFFF', a ? '#B84A62' : '#D1D5DB', a ? '#99394E' : '#374151', a ? 600 : 500];
+    const periodeChip = [['hari', 'Hari Ini'], ['minggu', 'Minggu Ini'], ['bulan', 'Bulan Ini'], ['tahun', 'Tahun Ini'], ['pilih', 'Pilih Tanggal']].map((c) => {
+      const a = periode === c[0], g = chip(a);
+      return { nama: c[1], pilih: a, latar: g[0], garis: g[1], warna: g[2], tebal: g[3], ganti: () => { if (c[0] === 'hari' || c[0] === 'bulan') { this.setState({ periode: c[0] }); } } };
+    });
+    const kategoriChip = ['Semua', 'Pakan', 'Obat', 'Vitamin', 'Suplemen / Mineral', 'Lainnya'].map((n) => {
+      const a = kategori === n, g = chip(a);
+      return { nama: n, pilih: a, latar: g[0], garis: g[1], warna: g[2], tebal: g[3], ganti: () => this.setState({ kategori: n }) };
+    });
+    const MENU = [
+      { judul: 'Daftar Pembelian', ket: 'Riwayat pembelian dan status bayar', hanyaKelola: true },
+      { judul: 'Penyesuaian', ket: 'Samakan stok sistem dengan hitungan fisik', hanyaKelola: false },
+      { judul: 'Item Baru', ket: 'Daftarkan jenis barang baru', hanyaKelola: true }
+    ];
+    return {
+      q: q,
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      periodeChip: periodeChip,
+      kategoriChip: kategoriChip,
+      namaPeriode: hari ? 'hari ini' : 'bulan ini',
+      pakanKg: hari ? '93,0' : '1.284,0',
+      pakanRincian: hari ? 'Rumput 54 · Konsentrat 33 · Silase 6' : 'Rumput 731 · Konsentrat 452 · lainnya 101',
+      nilaiPakai: hari ? 'Rp 250.900' : 'Rp 3.527.600',
+      dNilai: abk ? 'none' : 'flex',
+      dNilaiBaris: abk ? 'none' : 'flex',
+      kolomRingkas: abk ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+      rendah: rendah,
+      bRendah: rendah ? '#FFFBEB' : '#FFFFFF',
+      gantiRendah: () => this.setState({ rendah: !rendah }),
+      daftar: daftar,
+      dIsi: daftar.length > 0 ? 'block' : 'none',
+      dKosong: daftar.length === 0 ? 'flex' : 'none',
+      dBeli: abk ? 'none' : 'flex',
+      slot4: abk ? 'tugas' : 'laporan',
+      menu: MENU.filter((m) => !(abk && m.hanyaKelola)),
+      bukaMenu: () => this.setState({ menu: true }),
+      tutupMenu: () => this.setState({ menu: false }),
+      dTirai: menuBuka ? 'block' : 'none',
+      dSheet: menuBuka ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 1830) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

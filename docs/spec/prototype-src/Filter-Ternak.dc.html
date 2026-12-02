@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sheet Filter Ternak AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px">
+<dc-import name="Daftar-Ternak" peran="farm-manager" saring="2" tinggi="844" hint-size="390px,844px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: rgba(17, 24, 39, 0.5)"></div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-filter" style="position: absolute; left: 0; right: 0; top: 84px; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0; overflow: hidden">
+<div style="flex-shrink: 0; padding: 8px 16px 0; display: flex; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 id="judul-filter" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Filter</h1>
+<button type="button" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+</div>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 8px 16px 20px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="f-kandang" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang</span>
+<button type="button" aria-labelledby="f-kandang" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #B84A62; border-radius: 12px; background: #FDF5F7; font: 600 15px/20px Inter, system-ui, sans-serif; color: #99394E; text-align: left; cursor: pointer">Kandang 2<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="f-blok" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Blok</span>
+<button type="button" aria-labelledby="f-blok" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Semua blok<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div role="group" aria-labelledby="f-kelamin" style="display: flex; flex-direction: column; gap: 8px">
+<span id="f-kelamin" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kelamin</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Semua</button>
+<button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border: 1px solid #B84A62; border-radius: 18px; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Jantan</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Betina</button>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="f-ras" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Ras</span>
+<button type="button" aria-labelledby="f-ras" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Semua ras<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="f-supplier" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Supplier</span>
+<button type="button" aria-labelledby="f-supplier" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Semua supplier<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div role="group" aria-labelledby="f-kondisi" style="display: flex; flex-direction: column; gap: 8px">
+<span id="f-kondisi" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kondisi</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Sehat</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Sakit</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Lemah</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Menyusui</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Sapih</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Adaptasi Ternak Baru</button>
+</div>
+</div>
+
+<div role="group" aria-labelledby="f-karantina" style="display: flex; flex-direction: column; gap: 8px">
+<span id="f-karantina" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Dikarantina</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" aria-pressed="true" style="height: 36px; padding: 0 14px; border: 1px solid #B84A62; border-radius: 18px; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Semua</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Ya</button>
+<button type="button" aria-pressed="false" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; cursor: pointer">Tidak</button>
+</div>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; display: flex; gap: 12px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="flex-shrink: 0; width: 112px; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Reset</button>
+<button type="button" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Terapkan (2)</button>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

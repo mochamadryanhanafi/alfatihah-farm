@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000211",
+      "label": "A1",
+      "sublabel": "Kandang 2 · K2-A1 · sudah dipilih",
+      "disabled": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000212",
+      "label": "A2",
+      "sublabel": "Kandang 2 · K2-A2",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "intake_count": 9,
+    "total_initial_weight_g": 248200,
+    "avg_initial_weight_g": 27578,
+    "top_supplier": {
+      "id": "01930000-0000-7000-8000-000000003001",
+      "name": "CV Sumber Ternak Makmur",
+      "count": 5
+    },
+    "by_date": [
+      {
+        "date": "2026-11-12",
+        "count": 2
+      },
+      {
+        "date": "2026-11-11",
+        "count": 1
+      },
+      {
+        "date": "2026-11-08",
+        "count": 3
+      },
+      {
+        "date": "2026-11-05",
+        "count": 2
+      },
+      {
+        "date": "2026-11-03",
+        "count": 1
+      }
+    ]
+  }
+}

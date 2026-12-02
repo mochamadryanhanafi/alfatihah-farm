@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Selesaikan Tugas AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: rgba(17,24,39,0.5)"></div>
+
+<section role="dialog" aria-label="Selesaikan tugas" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 34px; border-radius: 20px 20px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Selesaikan tugas</h2>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Bersihkan kandang · Kandang 2 · Blok A1</span>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Foto bukti <span style="color: #B91C1C">*</span></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 88px; height: 88px; box-sizing: border-box; border: 1px dashed #8A92A0; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #4B5563">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+</span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Ambil foto dari kamera. Foto dikompres sebelum dikirim.</span>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #B91C1C">Foto bukti wajib diisi sebelum tugas dapat diselesaikan.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="sl-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="sl-catatan" rows="2" placeholder="Misalnya: saluran air sudah dibersihkan" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="height: 48px; padding: 0 12px; border: 1px solid #D1D5DB; border-radius: 12px; background: #FFFFFF; color: #374151; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" style="height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Tandai Selesai</button>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

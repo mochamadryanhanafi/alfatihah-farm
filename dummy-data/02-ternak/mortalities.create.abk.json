@@ -1,0 +1,39 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000013401",
+    "number": "MATI-2026-11-0004",
+    "date": "2026-11-13",
+    "death_weight_g": 38200,
+    "cause": "Kembung",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001043",
+      "eartag": "DMB-0172",
+      "sex": "female",
+      "breed_name": "Ekor Gemuk",
+      "status": "dead",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000213",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko Saputra"
+    },
+    "status": "reported",
+    "notes": null,
+    "photo_url": null,
+    "exit_id": "01930000-0000-7000-8000-000000013411",
+    "reported_by": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "created_at": "2026-11-13T06:15:00+07:00",
+    "approved_by": null,
+    "approved_at": null,
+    "allowed_actions": []
+  }
+}

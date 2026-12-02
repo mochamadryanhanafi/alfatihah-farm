@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kartu Stok AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">{{nama}}</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Kartu stok · {{kategori}} · {{kode}}</span>
+</div>
+</div>
+<div role="tablist" aria-label="Tampilan kartu stok" style="padding: 0 16px 0 10px; display: flex; gap: 4px">
+<button type="button" role="tab" aria-selected="{{sHari}}" onClick="{{ pHari }}" style="flex: 1 1 0; height: 44px; padding: 0 8px; border: 0; border-bottom: 3px solid {{gHari}}; background: transparent; color: {{wHari}}; font: {{tHari}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Per Hari</button>
+<button type="button" role="tab" aria-selected="{{sTx}}" onClick="{{ pTx }}" style="flex: 1 1 0; height: 44px; padding: 0 8px; border: 0; border-bottom: 3px solid {{gTx}}; background: transparent; color: {{wTx}}; font: {{tTx}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Transaksi</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Sisa stok</span>
+<span style="font-size: 26px; line-height: 32px; font-weight: 700; color: {{wSisa}}; font-variant-numeric: tabular-nums">{{sisa}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">{{satuan}}</span></span>
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 11px; background: {{bStatus}}; color: {{wStatus}}; font-size: 12px; line-height: 16px; font-weight: 600"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wStatus}}"></span>{{status}}</span>
+</section>
+<section style="min-height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Stok minimum</span>
+<span style="font-size: 26px; line-height: 32px; font-weight: 700; font-variant-numeric: tabular-nums">{{minimum}} <span style="font-size: 14px; line-height: 20px; font-weight: 500; color: #4B5563">{{satuan}}</span></span>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{kemasan}}</span>
+</section>
+<section style="display: {{dRupiah}}; min-height: 76px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Harga beli rata-rata</span>
+<span style="font-size: 18px; line-height: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{harga}}</span>
+</section>
+<section style="display: {{dRupiah}}; min-height: 76px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Nilai stok tersisa</span>
+<span style="font-size: 18px; line-height: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{nilaiStok}}</span>
+</section>
+</div>
+
+<div role="group" aria-label="Periode" style="margin: 0 -16px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto">
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Hari Ini</button>
+<button type="button" aria-pressed="true" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #B84A62; border-radius: 18px; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Minggu Ini</button>
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Bulan Ini</button>
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Pilih Tanggal</button>
+</div>
+
+<div role="tabpanel" style="display: {{dHari}}">
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div aria-hidden="true" style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.1fr; gap: 4px; padding: 8px 14px; background: #F8F9FB; border-bottom: 1px solid #EEF0F3; font-size: 11px; line-height: 14px; font-weight: 600; color: #4B5563; text-align: right"><span style="text-align: left">Tanggal</span><span>Awal</span><span>Masuk</span><span>Terpakai</span><span>Sisa</span></div>
+<sc-for list="{{ harian }}" as="h" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.1fr; gap: 4px; align-items: center; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3; font-size: 14px; line-height: 20px; text-align: right; font-variant-numeric: tabular-nums"><span style="text-align: left; color: #4B5563">{{ h.tanggal }}</span><span style="color: #4B5563">{{ h.awal }}</span><span style="color: {{ h.wMasuk }}; font-weight: {{ h.tMasuk }}">{{ h.masuk }}</span><span>{{ h.pakai }}</span><span style="font-weight: 700">{{ h.sisa }}</span></div>
+</sc-for>
+</div>
+<p style="margin: 8px 2px 0; font-size: 12px; line-height: 16px; color: #6B7280">Angka dalam {{satuan}}. Baris teratas adalah hari terbaru.</p>
+</div>
+
+<div role="tabpanel" style="display: {{dTx}}">
+<sc-for list="{{ transaksi }}" as="t" hint-placeholder-count="4">
+<div style="margin-bottom: 8px; box-sizing: border-box; padding: 12px 6px 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; align-items: flex-start; gap: 8px">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: {{ t.bJenis }}; color: {{ t.wJenis }}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap">{{ t.jenis }}</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; color: {{ t.wJumlah }}; font-variant-numeric: tabular-nums">{{ t.jumlah }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ t.ket }}</span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums"><span>{{ t.tanggal }}</span><span style="display: {{ t.dNilai }}">{{ t.nilai }}</span></span>
+</div>
+<button type="button" aria-label="Hapus transaksi" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #B91C1C; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14"></path><path d="M10 7V4h4v3"></path><path d="M7 7l1 13h8l1-13"></path></svg>
+</button>
+</div>
+</sc-for>
+</div>
+
+</main>
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; display: flex; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Penyesuaian</button>
+<button type="button" style="display: {{dPakai}}; flex: 1.2 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Catat Pemakaian</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":"enum","default":"pakan","options":["pakan","obat"]},"tab":{"editor":"enum","default":"hari","options":["hari","transaksi"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { tab: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const tab = s.tab ?? this.props.tab ?? 'hari';
+    const abk = (this.props.peran ?? 'farm-manager') === 'abk';
+    const pakan = (this.props.item ?? 'pakan') === 'pakan';
+    const JENIS = { 'Pembelian': ['#ECFDF5', '#047857'], 'Pemakaian': ['#F3F4F6', '#374151'], 'Penyesuaian': ['#FFFBEB', '#B45309'] };
+    const tx = (jenis, jumlah, ket, tanggal, nilai) => ({
+      jenis: jenis, bJenis: JENIS[jenis][0], wJenis: JENIS[jenis][1], jumlah: jumlah,
+      wJumlah: jumlah.charAt(0) === '+' ? '#047857' : '#1F2937',
+      ket: ket, tanggal: tanggal, nilai: nilai, dNilai: abk ? 'none' : 'inline'
+    });
+    const hari = (tanggal, awal, masuk, pakai, sisa) => ({ tanggal: tanggal, awal: awal, masuk: masuk, pakai: pakai, sisa: sisa, wMasuk: masuk === '0' ? '#6B7280' : '#047857', tMasuk: masuk === '0' ? 400 : 700 });
+    const d = pakan ? {
+      nama: 'Konsentrat', kategori: 'Pakan', kode: 'PKN-001', sisa: '420', satuan: 'kg', minimum: '100', kemasan: '1 karung = 50 kg', status: 'Aman',
+      harga: 'Rp 6.000 / kg', nilaiStok: 'Rp 2.520.000',
+      harian: [hari('13 Nov', '453', '0', '33', '420'), hari('12 Nov', '485', '0', '32', '453'), hari('11 Nov', '17', '500', '32', '485'), hari('10 Nov', '49', '0', '32', '17'), hari('9 Nov', '81', '0', '32', '49')],
+      transaksi: [
+        tx('Pemakaian', '−12 kg', 'Kandang 2 · Pagi · PAKAN-2026-11-0034 · Agus', '13 Nov 2026', 'Rp 72.000'),
+        tx('Pemakaian', '−14 kg', 'Kandang 1 · Pagi · PAKAN-2026-11-0033 · Slamet', '13 Nov 2026', 'Rp 84.000'),
+        tx('Pembelian', '+500 kg', '10 karung · CV Pakan Sejahtera · Nota 0457', '11 Nov 2026', 'Rp 3.000.000'),
+        tx('Penyesuaian', '−2,5 kg', 'Stok 87,5 → 85 · karung sobek · Dian Prasetyo', '8 Nov 2026', 'Rp 15.000')
+      ]
+    } : {
+      nama: 'Vitamin B-Kompleks', kategori: 'Vitamin', kode: 'PKN-007', sisa: '180', satuan: 'ml', minimum: '100', kemasan: '1 botol = 100 ml', status: 'Aman',
+      harga: 'Rp 350 / ml', nilaiStok: 'Rp 63.000',
+      harian: [hari('13 Nov', '182', '0', '2', '180'), hari('11 Nov', '186', '0', '4', '182'), hari('9 Nov', '190', '0', '4', '186')],
+      transaksi: [
+        tx('Pemakaian', '−2 ml', 'Kandang 1 · suntik vitamin DMB-0143 · Slamet', '13 Nov 2026', 'Rp 700'),
+        tx('Pemakaian', '−4 ml', 'Kandang 1 · Slamet', '11 Nov 2026', 'Rp 1.400'),
+        tx('Pemakaian', '−4 ml', 'Kandang 2 · Agus', '9 Nov 2026', 'Rp 1.400')
+      ]
+    };
+    const tabGaya = (a) => [a, a ? '#B84A62' : 'transparent', a ? '#99394E' : '#4B5563', a ? 600 : 500];
+    const tH = tabGaya(tab === 'hari'), tT = tabGaya(tab === 'transaksi');
+    return {
+      nama: d.nama, kategori: d.kategori, kode: d.kode, sisa: d.sisa, satuan: d.satuan, minimum: d.minimum, kemasan: d.kemasan,
+      status: d.status, bStatus: '#ECFDF5', wStatus: '#047857', wSisa: '#1F2937',
+      harga: d.harga, nilaiStok: d.nilaiStok,
+      dRupiah: abk ? 'none' : 'flex',
+      sHari: tH[0], gHari: tH[1], wHari: tH[2], tHari: tH[3],
+      sTx: tT[0], gTx: tT[1], wTx: tT[2], tTx: tT[3],
+      pHari: () => this.setState({ tab: 'hari' }),
+      pTx: () => this.setState({ tab: 'transaksi' }),
+      dHari: tab === 'hari' ? 'block' : 'none',
+      dTx: tab === 'transaksi' ? 'block' : 'none',
+      harian: d.harian,
+      transaksi: d.transaksi,
+      dPakai: pakan ? 'none' : 'block',
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

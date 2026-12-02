@@ -1,0 +1,28 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050902",
+    "employee": {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko Saputra"
+    },
+    "month": "2026-10",
+    "status": "paid",
+    "performance_score": 84,
+    "total_amount": 3500000,
+    "base_salary_amount": 2400000,
+    "incentive_amount": 500000,
+    "overtime_amount": 600000,
+    "performance_bonus_amount": 0,
+    "deduction_amount": 0,
+    "approved_by_name": "Rahmat Hidayat",
+    "approved_at": "2026-11-04T09:10:00+07:00",
+    "paid_by_name": "Sarah Wulandari",
+    "paid_date": "2026-11-13",
+    "payment_method": "transfer",
+    "has_slip": true,
+    "version": 3,
+    "allowed_actions": [
+      "view_slip"
+    ]
+  }
+}

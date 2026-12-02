@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "period_closed",
+    "message": "Periode akuntansi untuk tanggal ini sudah ditutup.",
+    "fields": [
+      {
+        "field": "date",
+        "code": "not_allowed",
+        "message": "Periode akuntansi untuk tanggal ini sudah ditutup."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029019"
+  }
+}

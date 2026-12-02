@@ -1,0 +1,33 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010901",
+      "name": "Surat Keterangan Kesehatan Hewan.pdf",
+      "content_type": "application/pdf",
+      "size": 183422,
+      "uploaded_at": "2026-08-31T15:10:00+07:00",
+      "uploaded_by": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "file_url": "https://files.afms.test/signed/livestock-docs/10901.pdf?exp=300&sig=dummy"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010902",
+      "name": "Foto Penerimaan.jpg",
+      "content_type": "image/jpeg",
+      "size": 482113,
+      "uploaded_at": "2026-08-31T15:12:00+07:00",
+      "uploaded_by": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "file_url": "https://files.afms.test/signed/livestock-docs/10902.jpg?exp=300&sig=dummy"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

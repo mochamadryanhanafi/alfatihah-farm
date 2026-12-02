@@ -1,0 +1,77 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050813",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "effective_date": "2026-11-10",
+      "type": "combination",
+      "from": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000102",
+          "name": "Kandang 2"
+        },
+        "block": {
+          "id": "01930000-0000-7000-8000-000000000211",
+          "name": "A1"
+        },
+        "shift": "afternoon"
+      },
+      "to": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000101",
+          "name": "Kandang 1"
+        },
+        "block": {
+          "id": "01930000-0000-7000-8000-000000000201",
+          "name": "A1"
+        },
+        "shift": "morning"
+      },
+      "reason": "Rotasi kandang mingguan",
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "created_at": "2026-11-10T07:30:00+07:00"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050800",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "effective_date": "2026-09-02",
+      "type": "entry",
+      "from": null,
+      "to": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000102",
+          "name": "Kandang 2"
+        },
+        "block": {
+          "id": "01930000-0000-7000-8000-000000000211",
+          "name": "A1"
+        },
+        "shift": "afternoon"
+      },
+      "reason": "Penempatan awal saat ABK didaftarkan",
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "created_at": "2026-09-02T07:30:00+07:00"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "month_transfer_count": 4,
+    "month_employee_count": 4
+  }
+}

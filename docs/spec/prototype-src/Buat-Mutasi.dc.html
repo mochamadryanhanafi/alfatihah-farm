@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Buat Mutasi AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="display: {{dTutup}}; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<button type="button" onClick="{{ mundur }}" aria-label="Langkah sebelumnya" style="display: {{dMundur}}; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Buat Mutasi</h1>
+</div>
+<div style="padding-left: 10px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Langkah {{langkah}} dari 3 · <span style="font-weight: 600; color: #1F2937">{{namaLangkah}}</span></span>
+<div role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="{{langkah}}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<span style="height: 4px; border-radius: 2px; background: #B84A62"></span>
+<span style="height: 4px; border-radius: 2px; background: {{wBar2}}"></span>
+<span style="height: 4px; border-radius: 2px; background: {{wBar3}}"></span>
+</div>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+
+<div style="display: {{dL1}}; box-sizing: border-box; padding: 16px; flex-direction: column; gap: 16px">
+<div role="radiogroup" aria-labelledby="b-jenis" style="display: flex; flex-direction: column; gap: 8px">
+<span id="b-jenis" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jenis mutasi</span>
+<button type="button" role="radio" aria-checked="{{cKandang}}" onClick="{{ pKandang }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gKandang}}; border-radius: 12px; background: {{bKandang}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: {{rKandang}}; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Mutasi Kandang</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Pindah ke kandang lain</span></span>
+</button>
+<button type="button" role="radio" aria-checked="{{cBlok}}" onClick="{{ pBlok }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gBlok}}; border-radius: 12px; background: {{bBlok}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: {{rBlok}}; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Mutasi Blok</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Pindah dari satu blok ke blok lain</span></span>
+</button>
+<button type="button" role="radio" aria-checked="{{cHewan}}" onClick="{{ pHewan }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: {{gHewan}}; border-radius: 12px; background: {{bHewan}}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 20px; height: 20px; box-sizing: border-box; border-radius: 10px; border: {{rHewan}}; background: #FFFFFF"></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Mutasi Hewan</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">Pindahkan ternak tertentu, misalnya keluar dari karantina</span></span>
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="b-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="b-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer">Hari ini · 13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+<div role="note" style="display: {{dAsalHewan}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #BAE6FD; border-radius: 14px; background: #F0F9FF; color: #0C4A6E; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0369A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+<span>Kandang dan blok asal mengikuti lokasi ternak yang dipilih di langkah berikutnya.</span>
+</div>
+<div style="display: {{dAsal}}; flex-direction: column; gap: 6px">
+<span id="b-kandang-asal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang asal</span>
+<button type="button" aria-labelledby="b-kandang-asal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Kandang 2<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: {{dAsal}}; flex-direction: column; gap: 6px">
+<span id="b-blok-asal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Blok asal <span style="display: {{dOpsional}}; font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" aria-labelledby="b-blok-asal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; font-variant-numeric: tabular-nums; cursor: pointer">A2 (K2-A2) · 22/30<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<div style="display: {{dL2}}; box-sizing: border-box; padding: 16px; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{asalTeks}}</p>
+<div role="group" aria-label="Tampilkan" style="display: {{dSaringHewan}}; gap: 8px">
+<button type="button" onClick="{{ pKarantinaSaja }}" aria-pressed="{{sQ}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gQ}}; border-radius: 18px; background: {{bQ}}; color: {{wQ}}; font: {{tQ}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer">Dikarantina (6)</button>
+<button type="button" onClick="{{ pSemuaTernak }}" aria-pressed="{{sA}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gA}}; border-radius: 18px; background: {{bA}}; color: {{wA}}; font: {{tA}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Semua ternak</button>
+</div>
+<div style="position: relative">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 13px; top: 12px"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input type="text" aria-label="Cari eartag" placeholder="Cari eartag…" value="{{q}}" onChange="{{ ubahCari }}" style="width: 100%; height: 44px; box-sizing: border-box; padding: 0 14px 0 42px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" onClick="{{ pilihSemua }}" style="height: 44px; margin-left: -8px; padding: 0 8px; border: 0; background: transparent; color: #99394E; font: 600 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelSemua}}</button>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{tampil}}</span>
+</div>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="7">
+<button type="button" role="checkbox" aria-checked="{{ t.pilih }}" onClick="{{ t.ganti }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; box-sizing: border-box; padding: 8px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: {{ t.latar }}; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 24px; height: 24px; box-sizing: border-box; border-radius: 6px; border: {{ t.garis }}; background: {{ t.isi }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ t.eartag }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ t.ket }}</span></span>
+<span style="flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ t.bLencana }}; color: {{ t.wLencana }}; font-size: 11px; line-height: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ t.wLencana }}"></span>{{ t.lencana }}</span>
+</button>
+</sc-for>
+</div>
+<p style="display: {{dNihil}}; margin: 0; text-align: center; font-size: 14px; line-height: 20px; color: #4B5563">Tidak ada eartag yang cocok.</p>
+<p style="display: {{dSaringHewan}}; margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Ternak yang dipilih harus berada di kandang asal yang sama.</p>
+</div>
+
+<div style="display: {{dL3}}; box-sizing: border-box; padding: 16px; flex-direction: column; gap: 16px">
+<div role="alert" style="display: {{dTolak}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FECACA; border-radius: 14px; background: #FEF2F2; color: #7F1D1D; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16v.01"></path></svg>
+<span><span style="font-weight: 600">Mutasi tidak dapat diproses.</span> Blok K1 adalah blok karantina — pilih alasan Karantina (Sakit / Melahirkan) agar ternak tercatat di halaman Karantina.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="b-kandang-tujuan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang tujuan</span>
+<button type="button" aria-labelledby="b-kandang-tujuan" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">{{kandangTujuan}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="b-blok-tujuan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Blok tujuan</span>
+<button type="button" aria-labelledby="b-blok-tujuan" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: {{gBlokTujuan}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">{{blokTujuan}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{ketBlokTujuan}}</p>
+
+<div role="radiogroup" aria-labelledby="b-alasan" style="display: flex; flex-direction: column; gap: 8px">
+<span id="b-alasan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alasan mutasi</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ alasan }}" as="a" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ a.pilih }}" onClick="{{ a.ganti }}" style="height: 44px; padding: 0 8px; border: 1px solid {{ a.garis }}; border-radius: 12px; background: {{ a.latar }}; color: {{ a.warna }}; font: {{ a.tebal }} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{ a.nama }}</button>
+</sc-for>
+</div>
+</div>
+
+<div role="radiogroup" aria-labelledby="b-sebab" style="display: {{dSebab}}; flex-direction: column; gap: 8px">
+<span id="b-sebab" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Alasan karantina</span>
+<div style="display: flex; gap: 8px">
+<button type="button" role="radio" aria-checked="{{cSakit}}" onClick="{{ pSakit }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: {{gSakit}}; border-radius: 12px; background: {{bSakit}}; color: {{wSakit}}; font: {{tSakit}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Sakit</button>
+<button type="button" role="radio" aria-checked="{{cLahir}}" onClick="{{ pLahir }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: {{gLahir}}; border-radius: 12px; background: {{bLahir}}; color: {{wLahir}}; font: {{tLahir}} 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Melahirkan</button>
+</div>
+</div>
+
+<div style="display: {{dKeterangan}}; flex-direction: column; gap: 6px">
+<label for="b-keterangan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Keterangan alasan</label>
+<input id="b-keterangan" type="text" value="{{keterangan}}" onChange="{{ ubahKeterangan }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="b-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="b-catatan" rows="2" style="width: 100%; height: 68px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+<section aria-label="Ringkasan" style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #99394E">Ringkasan</span>
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">{{ringkasAsal}} <span aria-hidden="true" style="color: #6B7280">→</span> {{ringkasTujuan}}</span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{jumlah}} ekor · {{jenisLabel}} · 13 Nov 2026</span>
+<span style="display: {{dMulaiKarantina}}; font-size: 13px; line-height: 18px; font-weight: 600; color: #B45309; font-variant-numeric: tabular-nums">{{jumlah}} ekor akan mulai dikarantina.</span>
+<span style="display: {{dSelesaiKarantina}}; font-size: 13px; line-height: 18px; font-weight: 600; color: #047857; font-variant-numeric: tabular-nums">{{jumlahKarantina}} ekor akan selesai karantina.</span>
+</section>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<span style="display: {{dHitung}}; flex-shrink: 0; font-size: 14px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{jumlah}} dipilih</span>
+<button type="button" onClick="{{ maju }}" style="flex: 1 1 0; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: {{bMaju}}; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelMaju}}</button>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"langkah":{"editor":"enum","default":"satu","options":["satu","dua","tiga"]},"keadaan":{"editor":"enum","default":"normal","options":["normal","karantina","ditolak"]},"jenis":{"editor":"enum","default":"auto","options":["auto","kandang","blok","hewan"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { langkah: null, jenis: null, pilih: null, q: null, alasan: null, sebab: null, saring: null, keterangan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const keadaan = this.props.keadaan ?? 'normal';
+    const langkah = s.langkah ?? ({ satu: 1, dua: 2, tiga: 3 }[this.props.langkah] ?? 1);
+    const keKarantina = keadaan !== 'normal';
+    const jenisAwal = (this.props.jenis && this.props.jenis !== 'auto') ? this.props.jenis : (keKarantina ? 'kandang' : 'blok');
+    const jenis = s.jenis ?? jenisAwal;
+    const hewan = jenis === 'hewan';
+    const saring = s.saring ?? 'karantina';
+    const BLOK = [
+      ['DMB-0161', 'Jantan · 34,2 kg', 'Sehat'], ['DMB-0163', 'Betina · 31,0 kg', 'Sehat'], ['DMB-0164', 'Jantan · 36,8 kg', 'Sehat'], ['DMB-0165', 'Betina · 29,5 kg', 'Sehat'],
+      ['DMB-0167', 'Jantan · 39,1 kg', 'Sehat'], ['DMB-0168', 'Jantan · 35,6 kg', 'Sehat'], ['DMB-0169', 'Betina · 32,3 kg', 'Sehat']
+    ];
+    const KARANTINA = [
+      ['DMB-0171', 'Kandang 1 · K1 · 21,4 kg', 'Hari ke-6'], ['DMB-0172', 'Kandang 1 · K1 · 20,8 kg', 'Hari ke-6'], ['DMB-0173', 'Kandang 1 · K1 · 22,1 kg', 'Hari ke-6'],
+      ['DMB-0117', 'Kandang 1 · K1 · 24,6 kg', 'Hari ke-9'], ['DMB-0143', 'Kandang 1 · K2 · 33,1 kg', 'Hari ke-3'], ['DMB-0128', 'Kandang 1 · K2 · 30,2 kg', 'Hari ke-12']
+    ];
+    const LAIN = [['DMB-0142', 'Kandang 2 · A1 · 38,5 kg', 'Sehat'], ['DMB-0155', 'Kandang 2 · A1 · 43,2 kg', 'Sehat'], ['DMB-0161', 'Kandang 2 · A2 · 34,2 kg', 'Sehat']];
+    const DATA = hewan ? (saring === 'karantina' ? KARANTINA : KARANTINA.concat(LAIN)) : BLOK;
+    const awalPilih = hewan ? ['DMB-0171', 'DMB-0172', 'DMB-0173'] : (keKarantina ? ['DMB-0161'] : ['DMB-0161', 'DMB-0163', 'DMB-0164']);
+    const pilih = s.pilih ?? (langkah >= 2 ? awalPilih : []);
+    const q = s.q ?? '';
+    const kata = q.trim().toLowerCase();
+    const tampil = DATA.filter((r) => r[0].toLowerCase().indexOf(kata) !== -1);
+    const ternak = tampil.map((r) => {
+      const a = pilih.indexOf(r[0]) !== -1;
+      const sehat = r[2] === 'Sehat';
+      return {
+        eartag: r[0], ket: r[1], pilih: a,
+        lencana: r[2], bLencana: sehat ? '#ECFDF5' : '#FFFBEB', wLencana: sehat ? '#047857' : '#B45309',
+        latar: a ? '#FDF5F7' : '#FFFFFF', garis: a ? '2px solid #B84A62' : '2px solid #8A92A0', isi: a ? '#B84A62' : '#FFFFFF',
+        ganti: () => this.setState({ pilih: a ? pilih.filter((x) => x !== r[0]) : pilih.concat([r[0]]) })
+      };
+    });
+    const semua = DATA.every((r) => pilih.indexOf(r[0]) !== -1);
+    const jumlahKarantina = pilih.filter((x) => KARANTINA.some((r) => r[0] === x)).length;
+    const alasanAktif = s.alasan ?? (keadaan === 'karantina' ? 'Karantina' : (hewan ? 'Lainnya' : 'Pemisahan'));
+    const cQ = hewan && saring === 'karantina', cA = hewan && saring === 'semua';
+    const chipH = (a) => [a ? '#FDF5F7' : '#FFFFFF', a ? '#B84A62' : '#D1D5DB', a ? '#99394E' : '#374151', a ? 600 : 500, a];
+    const hQ = chipH(cQ), hA = chipH(cA);
+    const sebab = s.sebab ?? (keadaan === 'karantina' ? 'sakit' : '');
+    const alasan = ['Pemisahan', 'Kapasitas', 'Karantina', 'Lainnya'].map((n) => {
+      const a = alasanAktif === n;
+      return { nama: n, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ alasan: n }) };
+    });
+    const radio = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '7px solid #B84A62' : '2px solid #8A92A0'];
+    const pil = (a) => [a, a ? '2px solid #B84A62' : '1px solid #8A92A0', a ? '#FDF5F7' : '#FFFFFF', a ? '#99394E' : '#1F2937', a ? 600 : 400];
+    const jK = radio(jenis === 'kandang'), jB = radio(jenis === 'blok'), jH = radio(hewan);
+    const keA2 = hewan && !keKarantina;
+    const sS = pil(sebab === 'sakit'), sL = pil(sebab === 'lahir');
+    const ditolak = keadaan === 'ditolak' && alasanAktif !== 'Karantina';
+    const bisaMaju = langkah !== 2 || pilih.length > 0;
+    return {
+      langkah: langkah,
+      namaLangkah: ['Asal', 'Pilih ternak', 'Tujuan dan alasan'][langkah - 1],
+      wBar2: langkah >= 2 ? '#B84A62' : '#E5E7EB',
+      wBar3: langkah >= 3 ? '#B84A62' : '#E5E7EB',
+      dTutup: langkah === 1 ? 'flex' : 'none',
+      dMundur: langkah === 1 ? 'none' : 'flex',
+      dL1: langkah === 1 ? 'flex' : 'none',
+      dL2: langkah === 2 ? 'flex' : 'none',
+      dL3: langkah === 3 ? 'flex' : 'none',
+      cKandang: jK[0], gKandang: jK[1], bKandang: jK[2], rKandang: jK[3],
+      cBlok: jB[0], gBlok: jB[1], bBlok: jB[2], rBlok: jB[3],
+      cHewan: jH[0], gHewan: jH[1], bHewan: jH[2], rHewan: jH[3],
+      dAsal: hewan ? 'none' : 'flex',
+      dAsalHewan: hewan ? 'flex' : 'none',
+      dSaringHewan: hewan ? 'flex' : 'none',
+      bQ: hQ[0], gQ: hQ[1], wQ: hQ[2], tQ: hQ[3], sQ: hQ[4],
+      bA: hA[0], gA: hA[1], wA: hA[2], tA: hA[3], sA: hA[4],
+      asalTeks: hewan ? 'Pilih ternak yang akan dipindah.' : 'Dari Kandang 2 · A2 · 22 ekor',
+      pHewan: () => this.setState({ jenis: 'hewan', pilih: [] }),
+      pKarantinaSaja: () => this.setState({ saring: 'karantina' }),
+      pSemuaTernak: () => this.setState({ saring: 'semua' }),
+      keterangan: s.keterangan ?? (hewan ? 'Selesai adaptasi' : ''),
+      ubahKeterangan: (e) => this.setState({ keterangan: e.target.value }),
+      ringkasAsal: hewan ? 'Kandang 1 · K1' : 'Kandang 2 · A2',
+      jumlahKarantina: jumlahKarantina,
+      dSelesaiKarantina: hewan && alasanAktif !== 'Karantina' && jumlahKarantina > 0 ? 'block' : 'none',
+      dOpsional: jenis === 'kandang' ? 'inline' : 'none',
+      q: q,
+      ternak: ternak,
+      dNihil: ternak.length === 0 ? 'block' : 'none',
+      labelSemua: semua ? 'Kosongkan pilihan' : 'Pilih semua',
+      tampil: hewan ? ternak.length + ' ternak' : 'Menampilkan ' + ternak.length + ' dari 22',
+      jumlah: pilih.length,
+      dHitung: langkah === 2 ? 'block' : 'none',
+      kandangTujuan: keKarantina ? 'Kandang 1' : 'Kandang 2',
+      blokTujuan: keKarantina ? 'K1 · 4/5' : (keA2 ? 'A2 · 22/30' : 'A1 · 24/30'),
+      gBlokTujuan: ditolak ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      ketBlokTujuan: keKarantina ? 'K1 adalah blok karantina · sisa 1 ekor' : (keA2 ? 'Blok A2 (K2-A2) · sisa 8 ekor' : 'Blok A1 (K2-A1) · sisa 6 ekor'),
+      alasan: alasan,
+      dSebab: alasanAktif === 'Karantina' ? 'flex' : 'none',
+      cSakit: sS[0], gSakit: sS[1], bSakit: sS[2], wSakit: sS[3], tSakit: sS[4],
+      cLahir: sL[0], gLahir: sL[1], bLahir: sL[2], wLahir: sL[3], tLahir: sL[4],
+      dKeterangan: alasanAktif === 'Lainnya' ? 'flex' : 'none',
+      dTolak: ditolak ? 'flex' : 'none',
+      ringkasTujuan: keKarantina ? 'Kandang 1 · K1' : (keA2 ? 'Kandang 2 · A2' : 'Kandang 2 · A1'),
+      jenisLabel: hewan ? 'Mutasi Hewan' : (jenis === 'kandang' ? 'Mutasi Kandang' : 'Mutasi Blok'),
+      dMulaiKarantina: alasanAktif === 'Karantina' ? 'block' : 'none',
+      labelMaju: ['Lanjut: Pilih Ternak', 'Lanjut: Tujuan', 'Simpan Mutasi'][langkah - 1],
+      bMaju: bisaMaju ? '#B84A62' : '#D1D5DB',
+      pKandang: () => this.setState({ jenis: 'kandang', pilih: [] }),
+      pBlok: () => this.setState({ jenis: 'blok', pilih: [] }),
+      ubahCari: (e) => this.setState({ q: e.target.value }),
+      pilihSemua: () => this.setState({ pilih: semua ? [] : DATA.map((r) => r[0]) }),
+      pSakit: () => this.setState({ sebab: 'sakit' }),
+      pLahir: () => this.setState({ sebab: 'lahir' }),
+      maju: () => { if (bisaMaju && langkah < 3) { this.setState({ langkah: langkah + 1, pilih: pilih }); } },
+      mundur: () => this.setState({ langkah: Math.max(1, langkah - 1), pilih: pilih }),
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

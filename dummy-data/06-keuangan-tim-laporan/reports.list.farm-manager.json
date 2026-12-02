@@ -1,0 +1,290 @@
+{
+  "data": [
+    {
+      "id": "livestock-population",
+      "title": "Laporan Populasi Ternak",
+      "description": "Posisi stok per kandang: awal, masuk, mutasi, keluar, akhir.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "livestock-population-by-block",
+      "title": "Laporan Populasi per Blok",
+      "description": "Posisi stok per blok dari catatan mutasi.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "livestock-entries",
+      "title": "Laporan Ternak Masuk",
+      "description": "Ternak masuk beserta asal, supplier, dan bobot awal.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "livestock-exits",
+      "title": "Laporan Ternak Keluar",
+      "description": "Terjual, dipotong, dan mati beserta bobot terakhir.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "livestock-mortality",
+      "title": "Laporan Kematian Ternak",
+      "description": "Kematian per kandang, penyebab, dan estimasi kerugian.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "weight-growth",
+      "title": "Laporan Bobot & Pertumbuhan",
+      "description": "Bobot awal dan akhir periode, kenaikan, dan ADG per ternak.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "weighing-log",
+      "title": "Laporan Log Penimbangan",
+      "description": "Semua catatan timbang: bobot, selisih, ADG, dan sesi.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "weighing-session-comparison",
+      "title": "Perbandingan Sesi Timbang",
+      "description": "Bobot tiga sesi timbang terakhir per ternak.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "livestock-health",
+      "title": "Laporan Kesehatan Ternak",
+      "description": "Catatan kesehatan: penyakit, tindakan, obat, petugas.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "treatments",
+      "title": "Laporan Treatment",
+      "description": "Sesi treatment: suntik, obat, vitamin, cukur, potong kuku.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "quarantine",
+      "title": "Laporan Karantina",
+      "description": "Episode karantina: asal, tanggal mulai dan selesai.",
+      "group": "livestock",
+      "can_export": true
+    },
+    {
+      "id": "pens",
+      "title": "Laporan Kandang",
+      "description": "Kapasitas, populasi, utilisasi, sakit, karantina, kematian.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "pen-transfers",
+      "title": "Laporan Mutasi Kandang",
+      "description": "Mutasi antar kandang: asal, tujuan, jumlah, dan status.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "shift-handovers",
+      "title": "Laporan Serah Terima Shift",
+      "description": "Jumlah sistem dibanding hitung fisik dan selisihnya.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feed",
+      "title": "Laporan Pakan",
+      "description": "Pembelian dan pemakaian pakan per item dan kandang.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "team-performance",
+      "title": "Laporan Performa Tim Kandang",
+      "description": "Tugas, ketepatan waktu, dan aktivitas per ABK.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "payroll",
+      "title": "Laporan Gaji Tim Kandang",
+      "description": "Slip gaji: pokok, insentif, lembur, potongan, total.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feed-stock-card",
+      "title": "Laporan Kartu Stok Pakan",
+      "description": "Stok awal, masuk, terpakai, dan sisa per item per hari.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feed-purchases",
+      "title": "Laporan Pembelian Pakan",
+      "description": "Pembelian pakan dan obat: jumlah, harga, supplier.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feeding",
+      "title": "Laporan Pemberian Pakan",
+      "description": "Pemakaian pakan harian per kandang dan waktu pemberian.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feeding-daily",
+      "title": "Rekap Pemberian Pakan per Hari",
+      "description": "Total tiap jenis pakan per hari beserta nilainya.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feeding-monthly",
+      "title": "Rekap Pemberian Pakan per Bulan",
+      "description": "Total tiap jenis pakan per bulan beserta nilainya.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "feed-cost-by-batch",
+      "title": "Laporan Biaya Pakan per Batch",
+      "description": "Nilai pakan per batch: per ekor dan per kg pertambahan bobot.",
+      "group": "operations",
+      "can_export": true
+    },
+    {
+      "id": "slaughter",
+      "title": "Laporan Pemotongan",
+      "description": "Batch potong: rencana, dipotong, bobot hidup, total karkas.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "slaughter-yield",
+      "title": "Laporan Yield Pemotongan",
+      "description": "Bobot hidup, karkas, kepala, kaki, jeroan, dan yield.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "carcasses",
+      "title": "Laporan Karkas",
+      "description": "Karkas pada periode: ternak asal, bobot, dan status.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "cold-storage-stock",
+      "title": "Laporan Stok Cold Storage",
+      "description": "Stok produk yang masih ada: lokasi, bobot, kedaluwarsa.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "warehouse-movements",
+      "title": "Laporan Mutasi Stok Gudang",
+      "description": "Penerimaan, pengiriman, penyesuaian, dan opname stok.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "expiry",
+      "title": "Laporan Expired & Hampir Expired",
+      "description": "Stok yang sudah atau segera kedaluwarsa.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "shipments",
+      "title": "Laporan Pengiriman",
+      "description": "Jumlah dan bobot dikirim dibanding diterima customer.",
+      "group": "slaughter_warehouse",
+      "can_export": true
+    },
+    {
+      "id": "sales",
+      "title": "Laporan Penjualan",
+      "description": "Rincian item invoice terbit: customer, produk, bobot, nilai.",
+      "group": "sales_finance",
+      "can_export": true
+    },
+    {
+      "id": "sales-batches",
+      "title": "Laporan Batch Penjualan",
+      "description": "Sales order yang di-submit per batch penjualan.",
+      "group": "sales_finance",
+      "can_export": true
+    },
+    {
+      "id": "aqiqah-fertilizer",
+      "title": "Laporan Jasa Aqiqah & Pupuk",
+      "description": "Transaksi jasa potong aqiqah dan penjualan pupuk.",
+      "group": "sales_finance",
+      "can_export": true
+    },
+    {
+      "id": "invoices",
+      "title": "Laporan Invoice",
+      "description": "Invoice: jatuh tempo, total, terbayar, sisa, dan status.",
+      "group": "sales_finance",
+      "can_export": true
+    },
+    {
+      "id": "partners",
+      "title": "Laporan Mitra",
+      "description": "Jumlah ternak, bobot stok, dan biaya per mitra.",
+      "group": "partner",
+      "can_export": true
+    },
+    {
+      "id": "variance",
+      "title": "Laporan Selisih (Variance)",
+      "description": "Selisih angka sistem dan hasil fisik beserta penyelesaiannya.",
+      "group": "control",
+      "can_export": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 36
+  },
+  "summary": {
+    "total_count": 36,
+    "groups": [
+      {
+        "group": "livestock",
+        "count": 11
+      },
+      {
+        "group": "operations",
+        "count": 12
+      },
+      {
+        "group": "slaughter_warehouse",
+        "count": 7
+      },
+      {
+        "group": "sales_finance",
+        "count": 4
+      },
+      {
+        "group": "partner",
+        "count": 1
+      },
+      {
+        "group": "control",
+        "count": 1
+      }
+    ]
+  }
+}

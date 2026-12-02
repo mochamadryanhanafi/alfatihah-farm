@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020104",
+      "label": "Ampas Tahu (kg)",
+      "sublabel": "Pakan · PKN-004",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "35",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020202",
+        "last_price": 1000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020109",
+      "label": "Dedak Padi (kg)",
+      "sublabel": "Pakan · PKN-009",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": "karung",
+        "package_size_qty": "50",
+        "on_hand_qty": "250",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003003",
+        "last_price": 2500
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020101",
+      "label": "Konsentrat (kg)",
+      "sublabel": "Pakan · PKN-001",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": "karung",
+        "package_size_qty": "50",
+        "on_hand_qty": "420",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003004",
+        "last_price": 6000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020102",
+      "label": "Rumput Odot (kg)",
+      "sublabel": "Pakan · PKN-002",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "180",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020201",
+        "last_price": 800
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020103",
+      "label": "Silase Jagung (kg)",
+      "sublabel": "Pakan · PKN-003",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "640",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003003",
+        "last_price": 1500
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  }
+}

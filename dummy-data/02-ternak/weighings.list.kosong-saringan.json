@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "weighed_count": 12,
+    "avg_weight_g": 35833,
+    "never_weighed_count": 3,
+    "overdue_count": 15
+  }
+}

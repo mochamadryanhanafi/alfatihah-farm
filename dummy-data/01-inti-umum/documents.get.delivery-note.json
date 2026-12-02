@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "delivery-note",
+    "id": "01930000-0000-7000-8000-000000007131",
+    "status": "ready",
+    "number": "SJ-2026-10-0015",
+    "file_name": "Surat-Jalan-SJ-2026-10-0015.pdf",
+    "page_count": 2,
+    "content_type": "application/pdf",
+    "size": 97433,
+    "url": "https://files.afms.test/signed/delivery-note/01930000-0000-7000-8000-000000007131.pdf?sig=dummy-signature",
+    "url_expires_at": "2026-11-25T14:35:00+07:00"
+  }
+}

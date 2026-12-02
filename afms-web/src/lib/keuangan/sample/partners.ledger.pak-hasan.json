@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050413",
+      "date": "2026-11-05",
+      "description": "Bagi hasil siklus Oktober",
+      "direction": "increase",
+      "amount": 9000000,
+      "balance_after_amount": 41200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050412",
+      "date": "2026-10-29",
+      "description": "Pembayaran sebagian",
+      "direction": "decrease",
+      "amount": 5000000,
+      "balance_after_amount": 32200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050411",
+      "date": "2026-10-12",
+      "description": "Pembelian pakan titipan",
+      "direction": "increase",
+      "amount": 17200000,
+      "balance_after_amount": 37200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050410",
+      "date": "2026-09-15",
+      "description": "Pembelian ternak awal kontrak",
+      "direction": "increase",
+      "amount": 20000000,
+      "balance_after_amount": 20000000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "balance_amount": 41200000,
+    "entry_count": 4
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000001001",
+      "label": "DMB-0090",
+      "sublabel": "Betina · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 26000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001004",
+      "label": "DMB-0093",
+      "sublabel": "Betina · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 41000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001007",
+      "label": "DMB-0096",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 34000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001010",
+      "label": "DMB-0099",
+      "sublabel": "Betina · Garut · Kandang 3",
+      "disabled": false,
+      "last_weight_g": 27000,
+      "pen_name": "Kandang 3"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001013",
+      "label": "DMB-0102",
+      "sublabel": "Betina · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 42000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001016",
+      "label": "DMB-0105",
+      "sublabel": "Betina · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 35000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001019",
+      "label": "DMB-0108",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 28000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001022",
+      "label": "DMB-0111",
+      "sublabel": "Betina · Garut · Kandang 3",
+      "disabled": false,
+      "last_weight_g": 43000,
+      "pen_name": "Kandang 3"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001025",
+      "label": "DMB-0114",
+      "sublabel": "Betina · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 36000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001028",
+      "label": "DMB-0117",
+      "sublabel": "Betina · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 29000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001031",
+      "label": "DMB-0120",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 44000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001034",
+      "label": "DMB-0123",
+      "sublabel": "Betina · Garut · Kandang 3",
+      "disabled": false,
+      "last_weight_g": 37000,
+      "pen_name": "Kandang 3"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010201",
+      "label": "DMB-0143",
+      "sublabel": "Betina · Garut · Kandang 3",
+      "disabled": false,
+      "last_weight_g": 26500,
+      "pen_name": "Kandang 3"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010205",
+      "label": "DMB-0147",
+      "sublabel": "Betina · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 26660,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010207",
+      "label": "DMB-0151",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 26040,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001040",
+      "label": "DMB-0169",
+      "sublabel": "Betina · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 45000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001043",
+      "label": "DMB-0172",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 38000,
+      "pen_name": "Kandang 2"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 17
+  }
+}

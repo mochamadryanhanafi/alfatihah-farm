@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ternak Masuk AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 0 12px 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; padding-right: 16px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="flex: 1 1 0; min-width: 0; margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Ternak Masuk</h1>
+<button type="button" aria-label="Filter" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -6px; padding: 0; border: 1px solid #E5E7EB; border-radius: 12px; background: #FFFFFF; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+</button>
+</div>
+<div role="group" aria-label="Periode" style="padding: 0 16px 0 10px; display: flex; gap: 8px; overflow-x: auto">
+<button type="button" onClick="{{ pHari }}" aria-pressed="{{sHari}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gHari}}; border-radius: 18px; background: {{bHari}}; color: {{wHari}}; font: {{tHari}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Hari Ini</button>
+<button type="button" onClick="{{ pMinggu }}" aria-pressed="{{sMinggu}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gMinggu}}; border-radius: 18px; background: {{bMinggu}}; color: {{wMinggu}}; font: {{tMinggu}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Minggu Ini</button>
+<button type="button" onClick="{{ pBulan }}" aria-pressed="{{sBulan}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gBulan}}; border-radius: 18px; background: {{bBulan}}; color: {{wBulan}}; font: {{tBulan}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Bulan Ini</button>
+<button type="button" onClick="{{ pTahun }}" aria-pressed="{{sTahun}}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{gTahun}}; border-radius: 18px; background: {{bTahun}}; color: {{wTahun}}; font: {{tTahun}} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Tahun Ini</button>
+<button type="button" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 18px; background: #FFFFFF; color: #374151; font: 500 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Pilih Tanggal</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 120px">
+
+<div style="display: {{dIsi}}">
+<section aria-label="Ringkasan" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Jumlah Masuk</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{nJumlah}}</span></div>
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-right: 1px solid #EEF0F3; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Total Bobot Awal</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{nTotal}}</span></div>
+<div style="padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center"><span style="font-size: 11px; line-height: 14px; color: #4B5563">Rata-rata</span><span style="font-size: 16px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{nRata}}</span></div>
+</section>
+<p style="margin: 6px 2px 0; font-size: 13px; line-height: 18px; color: #4B5563">Supplier utama: <strong style="font-weight: 600; color: #1F2937">{{supplierUtama}}</strong></p>
+
+<sc-for list="{{ grup }}" as="g" hint-placeholder-count="2">
+<section style="margin-top: 16px">
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563; font-variant-numeric: tabular-nums">{{ g.judul }}</h2>
+<sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+<button type="button" style="display: flex; flex-direction: column; gap: 4px; width: 100%; margin-top: 8px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; text-align: left; font-family: inherit; color: inherit; cursor: pointer">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: 17px; line-height: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ it.eartag }}</span><span style="flex-shrink: 0; font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{ it.bobot }}</span></span>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ it.jenis }}</span>
+<span style="font-size: 13px; line-height: 18px; color: #6B7280">{{ it.asal }}</span>
+</button>
+</sc-for>
+</section>
+</sc-for>
+<p style="margin: 16px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ keterangan }}</p>
+</div>
+
+<div style="display: {{dKosong}}">
+<div style="margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"></path><path d="m8 10 4 4 4-4"></path><path d="M5 16v3h14v-3"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Belum ada ternak masuk pada periode ini</p>
+<p style="margin: 0; max-width: 280px; font-size: 14px; line-height: 20px; color: #4B5563">Pilih periode lain, atau catat ternak yang baru datang.</p>
+</div>
+</div>
+
+</main>
+</div>
+
+<button type="button" style="display: {{dTombol}}; position: absolute; right: 16px; bottom: 114px; height: 52px; padding: 0 20px 0 16px; border: 0; border-radius: 26px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; align-items: center; gap: 8px; box-shadow: 0 6px 16px rgba(31, 41, 55, 0.22); cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+Catat Ternak Masuk
+</button>
+
+<div style="position: relative; flex-shrink: 0; height: 98px">
+<div style="position: absolute; left: 0; bottom: 0; width: 390px; height: 118px">
+<dc-import name="BottomNav" aktif="modul" tengah="aksi" slot4="{{slot4}}" hint-size="390px,118px"></dc-import>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"periode":{"editor":"enum","default":"bulan","options":["hari","minggu","bulan","tahun"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","finance","super-admin"]},"tinggi":{"editor":null,"default":1320},"$preview":{"width":390,"height":1320}}'>
+class Component extends DCLogic {
+  state = { periode: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const periode = s.periode ?? this.props.periode ?? 'bulan';
+    const peran = this.props.peran ?? 'farm-manager';
+    const semua = [
+      { hari: 8, judul: '8 Nov 2026 · 3 ekor', items: [
+        ['DMB-0171', '27,5 kg', 'Jantan · Garut', 'UD Berkah Ternak · Kandang 1 · K1'],
+        ['DMB-0172', '26,9 kg', 'Jantan · Garut', 'UD Berkah Ternak · Kandang 1 · K1'],
+        ['DMB-0173', '28,3 kg', 'Betina · Garut', 'UD Berkah Ternak · Kandang 1 · K1']
+      ] },
+      { hari: 3, judul: '3 Nov 2026 · 4 ekor', items: [
+        ['DMB-0167', '28,1 kg', 'Jantan · Ekor Gemuk', 'UD Berkah Ternak · Kandang 3 · B2'],
+        ['DMB-0168', '27,2 kg', 'Jantan · Ekor Gemuk', 'UD Berkah Ternak · Kandang 3 · B2'],
+        ['DMB-0169', '29,0 kg', 'Betina · Ekor Gemuk', 'UD Berkah Ternak · Kandang 3 · B2'],
+        ['DMB-0170', '26,4 kg', 'Jantan · Garut', 'Lahir di farm · Kandang 3 · B1']
+      ] }
+    ];
+    const tampil = periode === 'hari' ? [] : (periode === 'minggu' ? semua.filter((g) => g.hari >= 8) : semua);
+    const grup = tampil.map((g) => ({ judul: g.judul, items: g.items.map((r) => ({ eartag: r[0], bobot: r[1], jenis: r[2], asal: r[3] })) }));
+    const jumlahTampil = grup.reduce((a, g) => a + g.items.length, 0);
+    const ringkas = {
+      hari: ['0 ekor', '0 kg', '0 kg', '-', 0],
+      minggu: ['3 ekor', '82,7 kg', '27,6 kg', 'UD Berkah Ternak (3 ekor)', 3],
+      bulan: ['11 ekor', '302,5 kg', '27,5 kg', 'UD Berkah Ternak (8 ekor)', 11],
+      tahun: ['96 ekor', '2.611 kg', '27,2 kg', 'UD Berkah Ternak (61 ekor)', 96]
+    }[periode];
+    const chip = (k) => {
+      const a = periode === k;
+      return [a ? '#FDF5F7' : '#FFFFFF', a ? '#B84A62' : '#D1D5DB', a ? '#99394E' : '#374151', a ? 600 : 500, a];
+    };
+    const h = chip('hari'), m = chip('minggu'), b = chip('bulan'), t = chip('tahun');
+    const bolehTambah = peran === 'farm-manager' || peran === 'super-admin';
+    return {
+      grup: grup,
+      nJumlah: ringkas[0], nTotal: ringkas[1], nRata: ringkas[2], supplierUtama: ringkas[3],
+      keterangan: 'Menampilkan ' + jumlahTampil + ' dari ' + ringkas[4] + ' ternak',
+      dIsi: jumlahTampil > 0 ? 'block' : 'none',
+      dKosong: jumlahTampil === 0 ? 'block' : 'none',
+      dTombol: bolehTambah ? 'flex' : 'none',
+      bHari: h[0], gHari: h[1], wHari: h[2], tHari: h[3], sHari: h[4],
+      bMinggu: m[0], gMinggu: m[1], wMinggu: m[2], tMinggu: m[3], sMinggu: m[4],
+      bBulan: b[0], gBulan: b[1], wBulan: b[2], tBulan: b[3], sBulan: b[4],
+      bTahun: t[0], gTahun: t[1], wTahun: t[2], tTahun: t[3], sTahun: t[4],
+      pHari: () => this.setState({ periode: 'hari' }),
+      pMinggu: () => this.setState({ periode: 'minggu' }),
+      pBulan: () => this.setState({ periode: 'bulan' }),
+      pTahun: () => this.setState({ periode: 'tahun' }),
+      slot4: peran === 'abk' ? 'tugas' : 'laporan',
+      tinggiAkar: (this.props.tinggi ?? 1320) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

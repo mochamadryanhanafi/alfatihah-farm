@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "sold_count": 0,
+    "dead_count": 0,
+    "slaughtered_count": 0,
+    "total_count": 0
+  }
+}

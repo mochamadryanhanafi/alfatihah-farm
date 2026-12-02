@@ -1,0 +1,79 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040707",
+    "number": "SJ-2026-10-0020",
+    "status": "issued",
+    "type": "meat_product",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "date": "2026-10-31",
+    "destination": "Jl. Contoh No. 14, Yogyakarta",
+    "destination_city": "Yogyakarta",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipment_status": "completed",
+    "line_count": 2,
+    "total_qty": "2",
+    "total_weight_g": 40000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040906",
+      "number": "KIRIM-2026-10-0016",
+      "status": "completed",
+      "can_open": true,
+      "departed_at": "2026-10-31T06:00:00+07:00",
+      "received_at": "2026-10-31T09:15:00+07:00"
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040819",
+        "seq": 1,
+        "source_type": "product",
+        "title": "Daging Paha",
+        "subtitle": "No. 00008 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "note": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040820",
+        "seq": 2,
+        "source_type": "product",
+        "title": "Daging Paha",
+        "subtitle": "No. 00009 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Daging Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "CV Daging Segar Jogja",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040511",
+      "number": "INV-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040114",
+      "number": "SO-2026-10-0027",
+      "status": "completed",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

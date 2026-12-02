@@ -1,0 +1,72 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040101",
+    "number": "SO-2026-11-0013",
+    "status": "draft",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "order_date": "2026-11-13",
+    "sale_type": "fertilizer",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "20",
+    "qty_unit": null,
+    "total_weight_g": 0,
+    "has_weight_override": false,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040201",
+        "type": "service",
+        "title": "Pupuk Kandang (Kohe)",
+        "subtitle": null,
+        "livestock": null,
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": "01930000-0000-7000-8000-000000041302",
+        "qty": "20",
+        "unit": "karung",
+        "weight_g": null,
+        "last_weight_g": null,
+        "is_weight_overridden": false,
+        "price_unit": "karung",
+        "unit_price": 15000,
+        "price_source": "default",
+        "subtotal_amount": 300000,
+        "expires_on": null
+      }
+    ],
+    "subtotal_amount": 300000,
+    "extra_costs": [],
+    "total_amount": 300000,
+    "has_documents": false,
+    "submitted_at": null,
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": null,
+      "invoice": null,
+      "receipt": null,
+      "delivery_note": null,
+      "shipment": null,
+      "completion_state": "no_invoice"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-13T09:40:00+07:00",
+    "updated_at": "2026-11-13T09:55:00+07:00",
+    "version": 2,
+    "allowed_actions": [
+      "edit",
+      "propose",
+      "submit"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "afms-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "^1.80.0",
+    "@playwright/test": "^1.65.1",
+    "@sveltejs/adapter-cloudflare": "^9.0.0",
+    "@sveltejs/adapter-node": "^6.0.5",
+    "@sveltejs/kit": "^3.4.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte": "^5.59.1",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.168.0"
+  },
+  "imports": {
+    "#lib/*.svelte": "./src/lib/*.svelte",
+    "#lib/*.css": "./src/lib/*.css",
+    "#lib/*": "./src/lib/*.ts"
+  }
+}

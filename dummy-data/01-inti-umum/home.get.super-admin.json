@@ -1,0 +1,125 @@
+{
+  "data": {
+    "variant": "super_admin",
+    "unread_notification_count": 5,
+    "attention": {
+      "total": 6,
+      "items": [
+        {
+          "key": "overdue_invoices",
+          "severity": "danger",
+          "count": 2,
+          "title": "2 invoice jatuh tempo",
+          "subtitle": "Sisa tagihan Rp 9,8 jt",
+          "short_label": "invoice jatuh tempo",
+          "target": {
+            "screen": "AFMS-509",
+            "id": null,
+            "params": {
+              "status": "overdue"
+            }
+          }
+        },
+        {
+          "key": "overdue_tasks",
+          "severity": "danger",
+          "count": 2,
+          "title": "2 tugas terlambat",
+          "subtitle": "Melewati batas waktu hari ini",
+          "short_label": "tugas terlambat",
+          "target": {
+            "screen": "AFMS-704",
+            "id": null,
+            "params": {
+              "status": "overdue"
+            }
+          }
+        },
+        {
+          "key": "low_stock_items",
+          "severity": "warning",
+          "count": 3,
+          "title": "3 item stok di bawah minimum",
+          "subtitle": "Perlu pembelian ulang",
+          "short_label": "stok menipis",
+          "target": {
+            "screen": "AFMS-301",
+            "id": null,
+            "params": {
+              "filter": "low"
+            }
+          }
+        },
+        {
+          "key": "unweighed_livestock",
+          "severity": "warning",
+          "count": 6,
+          "title": "6 ternak belum ditimbang",
+          "subtitle": "Melewati jadwal timbang",
+          "short_label": "belum ditimbang",
+          "target": {
+            "screen": "AFMS-106",
+            "id": null,
+            "params": {
+              "tab": "unweighed"
+            }
+          }
+        },
+        {
+          "key": "unpaid_purchases",
+          "severity": "warning",
+          "count": 3,
+          "title": "3 pembelian belum dibayar",
+          "subtitle": "Persediaan · Rp 14,6 jt",
+          "short_label": "pembelian belum dibayar",
+          "target": {
+            "screen": "AFMS-304",
+            "id": null,
+            "params": {}
+          }
+        },
+        {
+          "key": "pending_approvals",
+          "severity": "warning",
+          "count": 2,
+          "title": "2 menunggu persetujuan",
+          "subtitle": null,
+          "short_label": "persetujuan"
+        }
+      ]
+    },
+    "livestock_summary": {
+      "scope": "farm",
+      "scope_pen_name": null,
+      "active_count": 44,
+      "pen_count": 3,
+      "sick_count": 4,
+      "quarantined_count": 3,
+      "unweighed_count": 6
+    },
+    "finance_summary": {
+      "period": "this_month",
+      "revenue_amount": 136000000,
+      "expense_amount": 87200000,
+      "profit_amount": 48800000,
+      "margin_percent": 35.9,
+      "receivable_amount": 21500000
+    },
+    "quick_actions": [
+      "scan_qr",
+      "sales_order",
+      "purchase",
+      "tasks"
+    ],
+    "operations": {
+      "pen_count": 3,
+      "block_count": 12,
+      "weighed_today_count": 9,
+      "transferred_today_count": 2,
+      "feed_used_this_month_qty": "1850",
+      "unit": "kg",
+      "slaughtered_this_month_count": 6,
+      "cold_storage_stock_weight_g": 312400
+    }
+  }
+}

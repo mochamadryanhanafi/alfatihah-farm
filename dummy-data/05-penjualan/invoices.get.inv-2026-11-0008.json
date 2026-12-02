@@ -1,0 +1,87 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040503",
+    "number": "INV-2026-11-0008",
+    "status": "paid",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "name": "Catering Amanah",
+      "can_open": true
+    },
+    "invoice_date": "2026-11-10",
+    "due_date": "2026-11-17",
+    "term_days": 7,
+    "is_overdue": false,
+    "overdue_days": 0,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Jasa Potong Aqiqah",
+        "subtitle": null,
+        "qty": "3",
+        "unit": "ekor",
+        "weight_g": null,
+        "price_unit": "ekor",
+        "unit_price": 150000,
+        "subtotal_amount": 450000
+      }
+    ],
+    "subtotal_amount": 450000,
+    "extra_costs": [],
+    "total_amount": 450000,
+    "paid_amount": 450000,
+    "outstanding_amount": 0,
+    "overpaid_amount": 0,
+    "amount_in_words": "empat ratus lima puluh ribu rupiah",
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041102",
+        "number": "BAYAR-2026-11-0010",
+        "payment_date": "2026-11-10",
+        "method": "transfer",
+        "reference_number": "TRF-101126",
+        "amount": 450000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040603",
+          "number": "KW-2026-11-0008",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "ship_date": null,
+    "ship_address": null,
+    "sale_type": "aqiqah_service",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040106",
+      "number": "SO-2026-11-0008",
+      "status": "completed",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040403",
+      "number": "NT-2026-11-0008",
+      "status": "completed",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "delivery_note": null,
+    "shipment": null,
+    "issued_at": "2026-11-10T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

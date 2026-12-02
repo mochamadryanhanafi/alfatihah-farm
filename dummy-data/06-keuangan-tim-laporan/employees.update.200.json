@@ -1,0 +1,45 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000005005",
+    "name": "Hendra Kusuma",
+    "photo_url": null,
+    "status": "active",
+    "position": {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "name": "ABK kandang"
+    },
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2"
+      },
+      "shift": "morning",
+      "since_date": "2026-10-05"
+    },
+    "has_login_account": false,
+    "phone": "081200000155",
+    "join_date": "2026-09-20",
+    "notes": "Siap ditugaskan shift pagi maupun siang.",
+    "monthly_performance": {
+      "month": "2026-11",
+      "task_count": 2,
+      "completed_count": 0,
+      "on_time_count": 0,
+      "performance_score": 30
+    },
+    "salary": {
+      "base_salary_amount": 2400000,
+      "incentive_amount": 700000,
+      "deduction_amount": 0
+    },
+    "version": 3,
+    "allowed_actions": [
+      "edit",
+      "record_transfer"
+    ]
+  }
+}

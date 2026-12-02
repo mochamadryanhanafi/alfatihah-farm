@@ -1,0 +1,72 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050707",
+    "number": "TUGAS-2026-11-0007",
+    "title": "Semprot disinfektan Kandang 2",
+    "description": null,
+    "status": "completed",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050781",
+      "name": "Kebersihan"
+    },
+    "date": "2026-11-13",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "name": "Kandang 2"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko"
+    },
+    "started_at": "2026-11-13T06:50:00+07:00",
+    "completed_at": "2026-11-13T08:10:00+07:00",
+    "is_on_time": true,
+    "source": "custom",
+    "template": null,
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko Saputra",
+        "shift": "afternoon",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": "Seluruh lorong dan sekat sudah disemprot.",
+    "proof_photo_url": "https://files.example.test/task-proof/01930000-0000-7000-8000-000000050707.jpg?sig=dummy-5m",
+    "verification": null,
+    "rejection": null,
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-12T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      },
+      {
+        "event": "started",
+        "at": "2026-11-13T06:50:00+07:00",
+        "actor_name": "Eko Saputra",
+        "note": null
+      },
+      {
+        "event": "completed",
+        "at": "2026-11-13T08:10:00+07:00",
+        "actor_name": "Eko Saputra",
+        "note": "Seluruh lorong dan sekat sudah disemprot."
+      }
+    ],
+    "version": 3,
+    "allowed_actions": [
+      "verify",
+      "reject",
+      "cancel",
+      "reopen"
+    ]
+  }
+}

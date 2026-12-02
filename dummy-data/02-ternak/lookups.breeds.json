@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010101",
+      "label": "Garut",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010102",
+      "label": "Ekor Gemuk",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010103",
+      "label": "Dorper",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Splash AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&display=swap">
+<style>
+body{margin:0}
+@keyframes afms-putar{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<svg aria-hidden="true" width="390" height="844" viewBox="0 0 390 844" style="position: absolute; left: 0; top: 0">
+<defs>
+<pattern id="afms-kisi-splash" x="3" y="6" width="64" height="64" patternUnits="userSpaceOnUse">
+<path d="M32 2 39 23 60 32 39 41 32 62 25 41 4 32 25 23Z" fill="none" stroke="#B84A62" stroke-opacity="0.09" stroke-width="1"></path>
+<path d="M32 12 36 28 52 32 36 36 32 52 28 36 12 32 28 28Z" fill="none" stroke="#B84A62" stroke-opacity="0.06" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect width="390" height="844" fill="url(#afms-kisi-splash)"></rect>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; background: radial-gradient(ellipse 95% 62% at 50% 46%, #FFFFFF 0%, #FFFFFF 58%, rgba(255, 255, 255, 0) 100%)"></div>
+
+<div style="position: relative; margin-top: 300px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<h1 style="margin: 0; line-height: 0"><img src="/_blob/b66b7cf8220c5fa6d2511ca59890f438" alt="Alfatihah Farm" width="280" height="106" style="display: block; width: 280px; height: 106px"></h1>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563">Sistem Manajemen Farm</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; font-style: italic; font-weight: 500; color: #99394E">Dikelola Amanah, Tumbuh Berkah</p>
+</div>
+
+<div role="status" style="position: relative; margin-top: 40px; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 18px; color: #4B5563">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" style="animation: afms-putar 0.9s linear infinite"><circle cx="12" cy="12" r="9" stroke="#B84A62" stroke-opacity="0.25" stroke-width="3"></circle><path d="M21 12a9 9 0 0 0-9-9" stroke="#B84A62" stroke-width="3" stroke-linecap="round"></path></svg>
+Menyiapkan aplikasi…
+</div>
+
+<p style="position: absolute; left: 0; right: 0; bottom: 50px; margin: 0; text-align: center; font-size: 12px; line-height: 16px; color: #6B7280">AFMS Mobile v1.0.0</p>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

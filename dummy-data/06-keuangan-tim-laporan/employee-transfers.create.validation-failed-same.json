@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Tujuan sama dengan penempatan saat ini. Ubah kandang, blok, atau shift.",
+    "request_id": "01930000-0000-7000-8000-000000059061"
+  }
+}

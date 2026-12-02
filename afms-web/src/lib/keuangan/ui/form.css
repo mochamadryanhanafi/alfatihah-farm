@@ -1,0 +1,91 @@
+/* Gaya bersama formulir & dialog modul keuangan (global karena isi field dirender lewat snippet). */
+.kf-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 720px) {
+	.kf-grid.two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.kf-grid .wide {
+		grid-column: 1 / -1;
+	}
+}
+.kf-input,
+.kf-select,
+.kf-textarea {
+	min-height: var(--size-control);
+	padding: 0 10px;
+	border: var(--border-width) solid var(--color-input-border);
+	border-radius: var(--radius-control);
+	background: var(--color-surface);
+	font: 400 14px/20px var(--font-sans);
+	color: var(--color-text);
+	width: 100%;
+	box-sizing: border-box;
+}
+.kf-textarea {
+	padding: 10px;
+	resize: vertical;
+}
+.kf-input[aria-invalid='true'],
+.kf-select[aria-invalid='true'],
+.kf-textarea[aria-invalid='true'] {
+	border: 2px solid var(--color-danger);
+}
+.kf-input:focus-visible,
+.kf-select:focus-visible,
+.kf-textarea:focus-visible {
+	outline: 2px solid var(--color-brand-600);
+	outline-offset: 0;
+}
+.kf-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	min-height: 44px;
+	font: 400 14px/20px var(--font-sans);
+}
+.kf-check input {
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+}
+.kf-sec {
+	margin: 0 0 16px;
+	font: 600 12px/16px var(--font-sans);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-secondary);
+}
+.kf-muted {
+	margin: 0;
+	font: 400 14px/20px var(--font-sans);
+	color: var(--color-text-secondary);
+}
+.kf-linkbtn {
+	min-height: 44px;
+	padding: 0 8px;
+	border: 0;
+	background: transparent;
+	color: var(--color-brand-700);
+	font: 500 14px/20px var(--font-sans);
+	cursor: pointer;
+	text-decoration: underline;
+}
+.kf-linkbtn.danger {
+	color: var(--color-danger);
+}
+.kf-rowacts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 4px;
+	align-items: center;
+}
+.kf-notice {
+	margin: 0 0 12px;
+	background: var(--color-success-bg);
+	border-color: var(--color-success-border);
+	color: var(--color-success);
+}

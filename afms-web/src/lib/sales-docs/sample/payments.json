@@ -1,0 +1,871 @@
+{
+ "data": [
+  {
+   "id": "01930000-0000-7000-8000-000000041101",
+   "number": "BAYAR-2026-11-0011",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "payment_date": "2026-11-12",
+   "method": "qris",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040501",
+    "number": "INV-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 600000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041103",
+   "number": "BAYAR-2026-11-0008",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "payment_date": "2026-11-12",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040509",
+    "number": "INV-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 12500000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041104",
+   "number": "BAYAR-2026-11-0007",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "payment_date": "2026-11-11",
+   "method": "cash",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040514",
+    "number": "INV-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 3000000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041102",
+   "number": "BAYAR-2026-11-0010",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "payment_date": "2026-11-10",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040503",
+    "number": "INV-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 450000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041105",
+   "number": "BAYAR-2026-11-0006",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "payment_date": "2026-11-10",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040504",
+    "number": "INV-2026-11-0007",
+    "status": "partially_paid",
+    "can_open": true
+   },
+   "amount": 8300000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041106",
+   "number": "BAYAR-2026-11-0005",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002003",
+    "name": "Bu Tini",
+    "can_open": true
+   },
+   "payment_date": "2026-11-09",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040510",
+    "number": "INV-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1850000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041107",
+   "number": "BAYAR-2026-11-0004",
+   "status": "void",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002004",
+    "name": "Pak Hadi Wijaya",
+    "can_open": true
+   },
+   "payment_date": "2026-11-06",
+   "method": "qris",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040506",
+    "number": "INV-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "amount": 2750000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041108",
+   "number": "BAYAR-2026-11-0003",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "payment_date": "2026-11-05",
+   "method": "giro",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040511",
+    "number": "INV-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 6400000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041109",
+   "number": "BAYAR-2026-11-0001",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "payment_date": "2026-11-03",
+   "method": "cash",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040508",
+    "number": "INV-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1500000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041110",
+   "number": "BAYAR-2026-10-0035",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "payment_date": "2026-10-30",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040512",
+    "number": "INV-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1500000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041111",
+   "number": "BAYAR-2026-10-0033",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "payment_date": "2026-10-29",
+   "method": "cash",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040513",
+    "number": "INV-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1200000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041112",
+   "number": "BAYAR-2026-10-0031",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "payment_date": "2026-10-23",
+   "method": "transfer",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040515",
+    "number": "INV-2026-10-0019",
+    "status": "overdue",
+    "can_open": true
+   },
+   "amount": 3000000
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000041113",
+   "number": "BAYAR-2026-10-0027",
+   "status": "posted",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "payment_date": "2026-10-20",
+   "method": "cash",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040516",
+    "number": "INV-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 2800000
+  }
+ ],
+ "details": {
+  "01930000-0000-7000-8000-000000041113": {
+   "id": "01930000-0000-7000-8000-000000041113",
+   "number": "BAYAR-2026-10-0027",
+   "status": "posted",
+   "payment_date": "2026-10-20",
+   "method": "cash",
+   "amount": 2800000,
+   "amount_in_words": "dua juta delapan ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": null,
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040616",
+    "number": "KW-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040516",
+    "number": "INV-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 2800000,
+    "paid_amount": 2800000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041112": {
+   "id": "01930000-0000-7000-8000-000000041112",
+   "number": "BAYAR-2026-10-0031",
+   "status": "posted",
+   "payment_date": "2026-10-23",
+   "method": "transfer",
+   "amount": 3000000,
+   "amount_in_words": "tiga juta rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-231026",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": {
+    "upload_id": "01930000-0000-7000-8000-000000041212",
+    "file_name": "bukti-transfer-231026.jpg",
+    "content_type": "image/jpeg",
+    "size": 1258291,
+    "url": "https://files.afms.test/payment-proof/bukti-transfer-231026.jpg?sig=dummy&exp=300"
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040615",
+    "number": "KW-2026-10-0019",
+    "status": "down_payment",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040515",
+    "number": "INV-2026-10-0019",
+    "status": "overdue",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 8600000,
+    "paid_amount": 3000000,
+    "outstanding_amount": 5600000
+   },
+   "outcome": "partial",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf",
+    "record_next_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041111": {
+   "id": "01930000-0000-7000-8000-000000041111",
+   "number": "BAYAR-2026-10-0033",
+   "status": "posted",
+   "payment_date": "2026-10-29",
+   "method": "cash",
+   "amount": 1200000,
+   "amount_in_words": "satu juta dua ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": null,
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040613",
+    "number": "KW-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040513",
+    "number": "INV-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 1200000,
+    "paid_amount": 1200000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041110": {
+   "id": "01930000-0000-7000-8000-000000041110",
+   "number": "BAYAR-2026-10-0035",
+   "status": "posted",
+   "payment_date": "2026-10-30",
+   "method": "transfer",
+   "amount": 1500000,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-301026",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040612",
+    "number": "KW-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040512",
+    "number": "INV-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 1500000,
+    "paid_amount": 1500000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041109": {
+   "id": "01930000-0000-7000-8000-000000041109",
+   "number": "BAYAR-2026-11-0001",
+   "status": "posted",
+   "payment_date": "2026-11-03",
+   "method": "cash",
+   "amount": 1500000,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040004",
+    "name": "Toko Pupuk Subur",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": null,
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040608",
+    "number": "KW-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040508",
+    "number": "INV-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 1500000,
+    "paid_amount": 1500000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041108": {
+   "id": "01930000-0000-7000-8000-000000041108",
+   "number": "BAYAR-2026-11-0003",
+   "status": "posted",
+   "payment_date": "2026-11-05",
+   "method": "giro",
+   "amount": 6400000,
+   "amount_in_words": "enam juta empat ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002001",
+    "name": "CV Daging Segar Jogja",
+    "can_open": true
+   },
+   "bank_account": "BCA a.n. CV Alfatihah Farm",
+   "reference_number": "GR-051126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040611",
+    "number": "KW-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040511",
+    "number": "INV-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 6400000,
+    "paid_amount": 6400000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041107": {
+   "id": "01930000-0000-7000-8000-000000041107",
+   "number": "BAYAR-2026-11-0004",
+   "status": "void",
+   "payment_date": "2026-11-06",
+   "method": "qris",
+   "amount": 2750000,
+   "amount_in_words": "dua juta tujuh ratus lima puluh ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002004",
+    "name": "Pak Hadi Wijaya",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": "QR-061126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": {
+    "upload_id": "01930000-0000-7000-8000-000000041207",
+    "file_name": "qris-061126.png",
+    "content_type": "image/png",
+    "size": 1258291,
+    "url": "https://files.afms.test/payment-proof/qris-061126.png?sig=dummy&exp=300"
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040606",
+    "number": "KW-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040506",
+    "number": "INV-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 2750000,
+    "paid_amount": 0,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": {
+    "reason": "Invoice dibatalkan, pembayaran dikembalikan ke customer",
+    "at": "2026-11-06T15:20:00+07:00",
+    "by": {
+     "id": "01930000-0000-7000-8000-000000000013",
+     "name": "Sarah Wulandari"
+    }
+   },
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041106": {
+   "id": "01930000-0000-7000-8000-000000041106",
+   "number": "BAYAR-2026-11-0005",
+   "status": "posted",
+   "payment_date": "2026-11-09",
+   "method": "transfer",
+   "amount": 1850000,
+   "amount_in_words": "satu juta delapan ratus lima puluh ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002003",
+    "name": "Bu Tini",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-091126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040610",
+    "number": "KW-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040510",
+    "number": "INV-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 1850000,
+    "paid_amount": 1850000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041105": {
+   "id": "01930000-0000-7000-8000-000000041105",
+   "number": "BAYAR-2026-11-0006",
+   "status": "posted",
+   "payment_date": "2026-11-10",
+   "method": "transfer",
+   "amount": 8300000,
+   "amount_in_words": "delapan juta tiga ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-101126",
+   "note": "Uang muka 3 termin",
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040604",
+    "number": "KW-2026-11-0007",
+    "status": "down_payment",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040504",
+    "number": "INV-2026-11-0007",
+    "status": "partially_paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 14000000,
+    "paid_amount": 8300000,
+    "outstanding_amount": 5700000
+   },
+   "outcome": "partial",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf",
+    "record_next_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041104": {
+   "id": "01930000-0000-7000-8000-000000041104",
+   "number": "BAYAR-2026-11-0007",
+   "status": "posted",
+   "payment_date": "2026-11-11",
+   "method": "cash",
+   "amount": 3000000,
+   "amount_in_words": "tiga juta rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": null,
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040614",
+    "number": "KW-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040514",
+    "number": "INV-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 3000000,
+    "paid_amount": 3000000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041103": {
+   "id": "01930000-0000-7000-8000-000000041103",
+   "number": "BAYAR-2026-11-0008",
+   "status": "posted",
+   "payment_date": "2026-11-12",
+   "method": "transfer",
+   "amount": 12500000,
+   "amount_in_words": "dua belas juta lima ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-121126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": {
+    "upload_id": "01930000-0000-7000-8000-000000041203",
+    "file_name": "bukti-transfer-121126.jpg",
+    "content_type": "image/jpeg",
+    "size": 1258291,
+    "url": "https://files.afms.test/payment-proof/bukti-transfer-121126.jpg?sig=dummy&exp=300"
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040609",
+    "number": "KW-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040509",
+    "number": "INV-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 12500000,
+    "paid_amount": 12500000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041102": {
+   "id": "01930000-0000-7000-8000-000000041102",
+   "number": "BAYAR-2026-11-0010",
+   "status": "posted",
+   "payment_date": "2026-11-10",
+   "method": "transfer",
+   "amount": 450000,
+   "amount_in_words": "empat ratus lima puluh ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000040003",
+    "name": "Catering Amanah",
+    "can_open": true
+   },
+   "bank_account": "BRI a.n. CV Alfatihah Farm",
+   "reference_number": "TRF-101126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": {
+    "upload_id": "01930000-0000-7000-8000-000000041202",
+    "file_name": "bukti-transfer-101126.jpg",
+    "content_type": "image/jpeg",
+    "size": 1258291,
+    "url": "https://files.afms.test/payment-proof/bukti-transfer-101126.jpg?sig=dummy&exp=300"
+   },
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040603",
+    "number": "KW-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040503",
+    "number": "INV-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 450000,
+    "paid_amount": 450000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000041101": {
+   "id": "01930000-0000-7000-8000-000000041101",
+   "number": "BAYAR-2026-11-0011",
+   "status": "posted",
+   "payment_date": "2026-11-12",
+   "method": "qris",
+   "amount": 600000,
+   "amount_in_words": "enam ratus ribu rupiah",
+   "customer": {
+    "id": "01930000-0000-7000-8000-000000002002",
+    "name": "PT Aqiqah Berkah Nusantara",
+    "can_open": true
+   },
+   "bank_account": null,
+   "reference_number": "QR-121126",
+   "note": null,
+   "received_by": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "proof": null,
+   "receipt": {
+    "id": "01930000-0000-7000-8000-000000040601",
+    "number": "KW-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040501",
+    "number": "INV-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "invoice_summary": {
+    "total_amount": 600000,
+    "paid_amount": 600000,
+    "outstanding_amount": 0
+   },
+   "outcome": "full",
+   "overpaid_amount": 0,
+   "void": null,
+   "allowed_actions": [
+    "view_receipt_pdf"
+   ]
+  }
+ }
+}

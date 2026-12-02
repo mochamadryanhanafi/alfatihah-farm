@@ -1,0 +1,424 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020610",
+      "delivery_date": "2026-11-11",
+      "invoice_no": "0457",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003004",
+        "name": "CV Pakan Sejahtera"
+      },
+      "pen": null,
+      "payment_status": "unpaid",
+      "paid_date": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020660",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020101",
+            "name": "Konsentrat",
+            "unit": "kg"
+          },
+          "qty": "500",
+          "unit": "kg",
+          "package_qty": "10",
+          "package_unit": "karung",
+          "unit_price": 6000,
+          "line_amount": 3000000
+        }
+      ],
+      "total_amount": 3000000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022010",
+        "number": "BIAYA-2026-11-0021",
+        "amount": 3000000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020609",
+      "delivery_date": "2026-11-09",
+      "invoice_no": null,
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020201",
+        "name": "Kelompok Tani Subur"
+      },
+      "pen": null,
+      "payment_status": "paid",
+      "paid_date": "2026-11-09",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020659",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020102",
+            "name": "Rumput Odot",
+            "unit": "kg"
+          },
+          "qty": "400",
+          "unit": "kg",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 800,
+          "line_amount": 320000
+        }
+      ],
+      "total_amount": 320000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022009",
+        "number": "BIAYA-2026-11-0020",
+        "amount": 320000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020608",
+      "delivery_date": "2026-11-08",
+      "invoice_no": "A-3340",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020204",
+        "name": "Apotek Ternak Sehat"
+      },
+      "pen": null,
+      "payment_status": "unpaid",
+      "paid_date": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020658",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020110",
+            "name": "Probiotik Ternak",
+            "unit": "botol"
+          },
+          "qty": "4",
+          "unit": "botol",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 60000,
+          "line_amount": 240000
+        }
+      ],
+      "total_amount": 240000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022008",
+        "number": "BIAYA-2026-11-0019",
+        "amount": 240000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020607",
+      "delivery_date": "2026-11-06",
+      "invoice_no": "2231",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020203",
+        "name": "Toko Tani Jaya"
+      },
+      "pen": null,
+      "payment_status": "paid",
+      "paid_date": "2026-11-06",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020657",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020108",
+            "name": "Mineral Blok",
+            "unit": "pcs"
+          },
+          "qty": "10",
+          "unit": "pcs",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 25000,
+          "line_amount": 250000
+        }
+      ],
+      "total_amount": 250000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022007",
+        "number": "BIAYA-2026-11-0018",
+        "amount": 250000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020606",
+      "delivery_date": "2026-11-05",
+      "invoice_no": "1195",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "payment_status": "unpaid",
+      "paid_date": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020656",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020103",
+            "name": "Silase Jagung",
+            "unit": "kg"
+          },
+          "qty": "300",
+          "unit": "kg",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 1500,
+          "line_amount": 450000
+        }
+      ],
+      "total_amount": 450000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022006",
+        "number": "BIAYA-2026-11-0017",
+        "amount": 450000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020605",
+      "delivery_date": "2026-11-04",
+      "invoice_no": "1180",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "pen": null,
+      "payment_status": "paid",
+      "paid_date": "2026-11-05",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020655",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020109",
+            "name": "Dedak Padi",
+            "unit": "kg"
+          },
+          "qty": "200",
+          "unit": "kg",
+          "package_qty": "4",
+          "package_unit": "karung",
+          "unit_price": 2500,
+          "line_amount": 500000
+        }
+      ],
+      "total_amount": 500000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022005",
+        "number": "BIAYA-2026-11-0016",
+        "amount": 500000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020604",
+      "delivery_date": "2026-11-03",
+      "invoice_no": "0431",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003004",
+        "name": "CV Pakan Sejahtera"
+      },
+      "pen": null,
+      "payment_status": "paid",
+      "paid_date": "2026-11-03",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020654",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020101",
+            "name": "Konsentrat",
+            "unit": "kg"
+          },
+          "qty": "250",
+          "unit": "kg",
+          "package_qty": "5",
+          "package_unit": "karung",
+          "unit_price": 6000,
+          "line_amount": 1500000
+        }
+      ],
+      "total_amount": 1500000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022004",
+        "number": "BIAYA-2026-11-0015",
+        "amount": 1500000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020603",
+      "delivery_date": "2026-11-03",
+      "invoice_no": "A-3321",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020204",
+        "name": "Apotek Ternak Sehat"
+      },
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "payment_status": "paid",
+      "paid_date": "2026-11-03",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020653",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020105",
+            "name": "Obat Cacing",
+            "unit": "botol"
+          },
+          "qty": "6",
+          "unit": "botol",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 45000,
+          "line_amount": 270000
+        }
+      ],
+      "total_amount": 270000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022003",
+        "number": "BIAYA-2026-11-0014",
+        "amount": 270000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020602",
+      "delivery_date": "2026-11-02",
+      "invoice_no": null,
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020202",
+        "name": "Pabrik Tahu Barokah"
+      },
+      "pen": null,
+      "payment_status": "paid",
+      "paid_date": "2026-11-02",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020652",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020104",
+            "name": "Ampas Tahu",
+            "unit": "kg"
+          },
+          "qty": "50",
+          "unit": "kg",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 1000,
+          "line_amount": 50000
+        }
+      ],
+      "total_amount": 50000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022002",
+        "number": "BIAYA-2026-11-0013",
+        "amount": 50000
+      },
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020601",
+      "delivery_date": "2026-11-02",
+      "invoice_no": null,
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000020201",
+        "name": "Kelompok Tani Subur"
+      },
+      "pen": null,
+      "payment_status": "unpaid",
+      "paid_date": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020651",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020102",
+            "name": "Rumput Odot",
+            "unit": "kg"
+          },
+          "qty": "400",
+          "unit": "kg",
+          "package_qty": null,
+          "package_unit": null,
+          "unit_price": 800,
+          "line_amount": 320000
+        }
+      ],
+      "total_amount": 320000,
+      "cost": {
+        "id": "01930000-0000-7000-8000-000000022001",
+        "number": "BIAYA-2026-11-0012",
+        "amount": 320000
+      },
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  },
+  "summary": {
+    "total_amount": 6900000,
+    "purchase_count": 10,
+    "active_supplier_count": 6,
+    "unpaid_amount": 4010000,
+    "paid_amount": 2890000
+  }
+}

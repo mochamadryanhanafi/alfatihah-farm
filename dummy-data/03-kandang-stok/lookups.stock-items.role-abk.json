@@ -1,0 +1,139 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020104",
+      "label": "Ampas Tahu (kg)",
+      "sublabel": "Pakan · PKN-004",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "35",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020202"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020109",
+      "label": "Dedak Padi (kg)",
+      "sublabel": "Pakan · PKN-009",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": "karung",
+        "package_size_qty": "50",
+        "on_hand_qty": "250",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003003"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020101",
+      "label": "Konsentrat (kg)",
+      "sublabel": "Pakan · PKN-001",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": "karung",
+        "package_size_qty": "50",
+        "on_hand_qty": "420",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003004"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020102",
+      "label": "Rumput Odot (kg)",
+      "sublabel": "Pakan · PKN-002",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "180",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020201"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020103",
+      "label": "Silase Jagung (kg)",
+      "sublabel": "Pakan · PKN-003",
+      "disabled": false,
+      "meta": {
+        "unit": "kg",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "640",
+        "default_supplier_id": "01930000-0000-7000-8000-000000003003"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020105",
+      "label": "Obat Cacing (botol)",
+      "sublabel": "Obat · PKN-005",
+      "disabled": false,
+      "meta": {
+        "unit": "botol",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "12",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020204"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020106",
+      "label": "Povidone Iodine (botol)",
+      "sublabel": "Obat · PKN-006",
+      "disabled": false,
+      "meta": {
+        "unit": "botol",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "0",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020204"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020107",
+      "label": "Vitamin B-Kompleks (ml)",
+      "sublabel": "Vitamin · PKN-007",
+      "disabled": false,
+      "meta": {
+        "unit": "ml",
+        "package_unit": "botol",
+        "package_size_qty": "100",
+        "on_hand_qty": "180",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020204"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020108",
+      "label": "Mineral Blok (pcs)",
+      "sublabel": "Suplemen / Mineral · PKN-008",
+      "disabled": false,
+      "meta": {
+        "unit": "pcs",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "6",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020203"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020110",
+      "label": "Probiotik Ternak (botol)",
+      "sublabel": "Suplemen / Mineral · PKN-010",
+      "disabled": false,
+      "meta": {
+        "unit": "botol",
+        "package_unit": null,
+        "package_size_qty": null,
+        "on_hand_qty": "8",
+        "default_supplier_id": "01930000-0000-7000-8000-000000020204"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  }
+}

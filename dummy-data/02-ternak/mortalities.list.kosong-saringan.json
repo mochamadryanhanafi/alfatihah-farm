@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "dead_count": 3,
+    "pending_approval_count": 2,
+    "loss_amount": 8055000
+  }
+}

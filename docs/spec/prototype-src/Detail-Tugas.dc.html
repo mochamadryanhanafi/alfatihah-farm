@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Tugas AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 600">Detail Tugas</h1>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">TUGAS-2026-11-0041</span>
+</div>
+<button type="button" aria-label="Tindakan lain: ubah, batalkan, buka lagi" style="flex-shrink: 0; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #374151; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.800"></circle><circle cx="12" cy="12" r="1.800"></circle><circle cx="12" cy="19" r="1.800"></circle></svg>
+</button>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<div role="alert" style="display: {{dTolakInfo}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FECACA; border-radius: 14px; background: #FEF2F2; color: #7F1D1D; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5"></path><path d="M12 16v.01"></path></svg>
+<span><span style="font-weight: 600">Perlu perbaikan:</span> {{catatanTolak}} <span style="color: #991B1B; font-variant-numeric: tabular-nums">— Dian Prasetyo, 13 Nov 2026 11.40</span></span>
+</div>
+
+<section style="box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #99394E">Kebersihan</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{bStatus}}; color: {{wStatus}}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wStatus}}"></span>{{status}}</span>
+</div>
+<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Bersihkan Kandang 2</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563">Sapu lantai dan lorong, angkat kotoran ke tempat kompos, bilas tempat pakan, lalu taburi kapur di bagian yang basah.</p>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">13 Nov 2026 · Kandang 2 · semua blok</span>
+</section>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Petugas</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Agus</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">Shift Pagi</span></span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: #F9E5EA; color: #99394E; font-size: 12px; line-height: 16px; font-weight: 600">PIC Utama</span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 14px"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">Slamet</span><span style="font-size: 13px; line-height: 18px; color: #6B7280">Shift Pagi</span></span><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px; background: #F3F4F6; color: #374151; font-size: 12px; line-height: 16px; font-weight: 600">Pendamping</span></div>
+</div>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ rincian }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+
+<div style="display: {{dBukti}}; flex-direction: column; gap: 8px">
+<h2 style="margin: 4px 0 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Foto Bukti</h2>
+<div role="img" aria-label="Foto bukti pekerjaan" style="height: 168px; border: 1px solid #E5E7EB; border-radius: 14px; background: #E5E7EB; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #4B5563; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.800"></circle><path d="m5 17 5-5 3 3 3-3 4 5"></path></svg>
+Foto bukti dari petugas
+</div>
+</div>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Riwayat Status</h2>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ riwayat }}" as="h" hint-placeholder-count="3">
+<div style="display: flex; align-items: flex-start; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 10px 14px; border-bottom: 1px solid #EEF0F3">
+<span aria-hidden="true" style="flex-shrink: 0; margin-top: 6px; width: 8px; height: 8px; border-radius: 4px; background: {{ h.warna }}"></span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ h.judul }}</span><span style="font-size: 13px; line-height: 18px; color: #6B7280; font-variant-numeric: tabular-nums">{{ h.ket }}</span></span>
+</div>
+</sc-for>
+</div>
+
+</main>
+</div>
+
+<div style="display: {{dBar}}; flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; gap: 8px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" onClick="{{ mulai }}" style="display: {{dMulai}}; flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B84A62; border-radius: 12px; background: #FFFFFF; color: #99394E; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Mulai Kerjakan</button>
+<button type="button" onClick="{{ bukaSelesai }}" style="display: {{dSelesai}}; flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Selesai</button>
+<button type="button" onClick="{{ bukaTolak }}" style="display: {{dVerif}}; flex: 1 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 1px solid #B91C1C; border-radius: 12px; background: #FFFFFF; color: #B91C1C; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Tolak</button>
+<button type="button" onClick="{{ bukaVerif }}" style="display: {{dVerif}}; flex: 1.4 1 0; min-width: 0; height: 48px; padding: 0 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Verifikasi</button>
+</div>
+
+<div aria-hidden="true" onClick="{{ tutup }}" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-selesai" style="display: {{dSheetSelesai}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-selesai" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Tandai Selesai</h2>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Foto bukti <span style="font-weight: 400; color: #6B7280">(opsional)</span></span>
+<button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 72px; box-sizing: border-box; border: 1px dashed #8A92A0; border-radius: 12px; background: #FFFFFF; color: #374151; font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+Ambil foto
+</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="t-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="t-catatan" rows="2" style="width: 100%; height: 68px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280">Waktu selesai dicatat otomatis.</p>
+<button type="button" onClick="{{ selesai }}" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Selesai</button>
+</div>
+</section>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-verif" style="display: {{dSheetVerif}}; position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="judul-verif" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">{{judulSheet}}</h2>
+<button type="button" onClick="{{ tutup }}" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+<div style="margin-top: 4px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563; font-variant-numeric: tabular-nums">{{isiSheet}}</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="t-nota" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">{{labelNota}} <span style="display: {{dOpsional}}; font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="t-nota" rows="3" value="{{nota}}" onChange="{{ ubahNota }}" aria-invalid="{{notaSalah}}" style="width: 100%; height: 88px; box-sizing: border-box; padding: 12px 14px; border: {{gNota}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+<p role="alert" style="display: {{dNotaSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Catatan perbaikan wajib diisi.</p>
+</div>
+<div style="margin-top: 4px; display: flex; gap: 12px">
+<button type="button" onClick="{{ tutup }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" onClick="{{ kirim }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: {{bKirim}}; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelKirim}}</button>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"belum","options":["belum","proses","selesai","diverifikasi","ditolak"]},"peran":{"editor":"enum","default":"abk","options":["abk","farm-manager","super-admin"]},"lapisan":{"editor":"enum","default":"none","options":["none","selesai","verifikasi","tolak","tolak-salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { keadaan: null, lapisan: null, nota: null, periksa: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const keadaan = s.keadaan ?? this.props.keadaan ?? 'belum';
+    const peran = this.props.peran ?? 'abk';
+    const abk = peran === 'abk';
+    const lapisanAwal = this.props.lapisan ?? 'none';
+    const lapisan = s.lapisan ?? (lapisanAwal === 'tolak-salah' ? 'tolak' : lapisanAwal);
+    const nota = s.nota ?? '';
+    const periksa = s.periksa ?? (lapisanAwal === 'tolak-salah');
+    const STATUS = {
+      belum: ['Belum Dikerjakan', '#FFFBEB', '#B45309'], proses: ['Proses', '#FFFBEB', '#B45309'], selesai: ['Selesai', '#ECFDF5', '#047857'],
+      diverifikasi: ['Diverifikasi', '#F0F9FF', '#0369A1'], ditolak: ['Ditolak / Perlu Perbaikan', '#FEF2F2', '#B91C1C']
+    }[keadaan];
+    const terbuka = keadaan === 'belum' || keadaan === 'proses' || keadaan === 'ditolak';
+    const sudahMulai = keadaan !== 'belum';
+    const sudahSelesai = keadaan === 'selesai' || keadaan === 'diverifikasi' || keadaan === 'ditolak';
+    const riwayat = [{ judul: 'Tugas dibuat', ket: '12 Nov 2026 16.30 · Dian Prasetyo', warna: '#D1D5DB' }];
+    if (sudahMulai) { riwayat.push({ judul: 'Mulai dikerjakan', ket: '13 Nov 2026 07.15 · Agus', warna: '#D1D5DB' }); }
+    if (sudahSelesai) { riwayat.push({ judul: 'Ditandai selesai', ket: '13 Nov 2026 09.40 · Agus', warna: '#047857' }); }
+    if (keadaan === 'diverifikasi') { riwayat.push({ judul: 'Diverifikasi', ket: '13 Nov 2026 11.40 · Dian Prasetyo', warna: '#047857' }); }
+    if (keadaan === 'ditolak') { riwayat.push({ judul: 'Ditolak — perlu perbaikan', ket: '13 Nov 2026 11.40 · Dian Prasetyo', warna: '#B91C1C' }); }
+    const bolehKerja = terbuka;
+    const bolehVerif = !abk && keadaan === 'selesai';
+    const tolak = lapisan === 'tolak';
+    const notaSalah = tolak && periksa && nota.trim() === '';
+    return {
+      status: STATUS[0], bStatus: STATUS[1], wStatus: STATUS[2],
+      dTolakInfo: keadaan === 'ditolak' ? 'flex' : 'none',
+      catatanTolak: nota.trim() !== '' ? nota : 'Lorong belakang masih kotor, tolong ulangi dan foto ulang.',
+      rincian: [
+        { label: 'Master tugas', nilai: 'Kebersihan kandang harian' },
+        { label: 'Dibuat oleh', nilai: 'Dian Prasetyo' },
+        { label: 'Waktu mulai', nilai: sudahMulai ? '13 Nov 2026 07.15' : '-' },
+        { label: 'Waktu selesai', nilai: sudahSelesai ? '13 Nov 2026 09.40' : '-' },
+        { label: 'Verifikasi', nilai: keadaan === 'diverifikasi' ? 'Dian Prasetyo · 13 Nov 2026 11.40' : '-' }
+      ],
+      dBukti: sudahSelesai ? 'flex' : 'none',
+      riwayat: riwayat,
+      dBar: (bolehKerja || bolehVerif) ? 'flex' : 'none',
+      dMulai: bolehKerja && keadaan !== 'proses' ? 'block' : 'none',
+      dSelesai: bolehKerja ? 'block' : 'none',
+      dVerif: bolehVerif ? 'block' : 'none',
+      dTirai: lapisan !== 'none' ? 'block' : 'none',
+      dSheetSelesai: lapisan === 'selesai' ? 'flex' : 'none',
+      dSheetVerif: (lapisan === 'verifikasi' || tolak) ? 'flex' : 'none',
+      judulSheet: tolak ? 'Tolak — Perlu Perbaikan' : 'Verifikasi Tugas',
+      isiSheet: tolak ? 'Tugas kembali terbuka dan harus diselesaikan ulang oleh petugas.' : 'Tugas TUGAS-2026-11-0041 dinyatakan selesai dengan benar.',
+      labelNota: tolak ? 'Catatan perbaikan' : 'Catatan verifikasi',
+      dOpsional: tolak ? 'none' : 'inline',
+      nota: nota, notaSalah: notaSalah,
+      gNota: notaSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dNotaSalah: notaSalah ? 'block' : 'none',
+      labelKirim: tolak ? 'Tolak' : 'Verifikasi',
+      bKirim: tolak ? '#B91C1C' : '#B84A62',
+      mulai: () => this.setState({ keadaan: 'proses' }),
+      bukaSelesai: () => this.setState({ lapisan: 'selesai' }),
+      selesai: () => this.setState({ keadaan: 'selesai', lapisan: 'none' }),
+      bukaVerif: () => this.setState({ lapisan: 'verifikasi', nota: '', periksa: false }),
+      bukaTolak: () => this.setState({ lapisan: 'tolak', nota: '', periksa: false }),
+      ubahNota: (e) => this.setState({ nota: e.target.value, periksa: false }),
+      tutup: () => this.setState({ lapisan: 'none', periksa: false }),
+      kirim: () => {
+        if (tolak) {
+          if (nota.trim() === '') { this.setState({ periksa: true }); return; }
+          this.setState({ keadaan: 'ditolak', lapisan: 'none' });
+          return;
+        }
+        this.setState({ keadaan: 'diverifikasi', lapisan: 'none' });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

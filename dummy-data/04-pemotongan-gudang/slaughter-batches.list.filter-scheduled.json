@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000032001",
+      "number": "POTONG-2026-11-0005",
+      "status": "scheduled",
+      "slaughter_date": "2026-11-15",
+      "reason": "sale",
+      "head_count": 5,
+      "slaughtered_count": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "active_batch_count": 3,
+    "scheduled_today_count": 2,
+    "slaughtered_this_month_count": 12
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ubah Profil AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Ubah Profil</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="profil-nama" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Nama lengkap</label>
+<input id="profil-nama" type="text" value="{{nama}}" onChange="{{ ubahNama }}" disabled="{{sibuk}}" aria-invalid="{{namaSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gNama}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dNamaSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Nama wajib diisi.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="profil-telepon" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Telepon <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="profil-telepon" type="tel" placeholder="Contoh: 0812 0000 1234" value="{{telepon}}" onChange="{{ ubahTelepon }}" disabled="{{sibuk}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="profil-email" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Email</label>
+<div style="position: relative">
+<input id="profil-email" type="email" value="dian@alfatihahfarm.test" readonly="readonly" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 44px 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font: 400 15px/20px Inter, system-ui, sans-serif; color: #4B5563">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 14px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563">Email hanya bisa diubah oleh admin.</p>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" disabled="{{sibuk}}" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: {{bTombol}}; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">{{labelTombol}}</button>
+</div>
+</form>
+
+<div role="status" style="display: {{dToast}}; position: absolute; left: 16px; right: 16px; bottom: 122px; box-sizing: border-box; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1px solid #A7F3D0; border-radius: 12px; background: #ECFDF5; color: #047857; font-size: 14px; line-height: 20px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+Profil diperbarui.
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"normal","options":["normal","salah","menyimpan","berhasil"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { nama: null, telepon: null, hasil: null };
+
+  componentWillUnmount() { clearTimeout(this._jeda); }
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'normal';
+    const s = this.state || {};
+    const nama = s.nama ?? (keadaan === 'salah' ? '' : 'Dian Prasetyo');
+    const telepon = s.telepon ?? '0812 0000 1234';
+    const hasil = s.hasil ?? (keadaan === 'normal' ? null : keadaan);
+    const namaSalah = hasil === 'salah' && nama.trim() === '';
+    const sibuk = hasil === 'menyimpan';
+    return {
+      nama: nama,
+      telepon: telepon,
+      namaSalah: namaSalah,
+      gNama: namaSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dNamaSalah: namaSalah ? 'block' : 'none',
+      sibuk: sibuk,
+      bTombol: sibuk ? '#99394E' : '#B84A62',
+      labelTombol: sibuk ? 'Menyimpan…' : 'Simpan',
+      dToast: hasil === 'berhasil' ? 'flex' : 'none',
+      ubahNama: (e) => this.setState({ nama: e.target.value, hasil: 'ubah' }),
+      ubahTelepon: (e) => this.setState({ telepon: e.target.value, hasil: 'ubah' }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        if (nama.trim() === '') { this.setState({ hasil: 'salah' }); return; }
+        this.setState({ hasil: 'menyimpan' });
+        clearTimeout(this._jeda);
+        this._jeda = setTimeout(() => this.setState({ hasil: 'berhasil' }), 900);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

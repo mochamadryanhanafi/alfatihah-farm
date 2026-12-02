@@ -1,0 +1,96 @@
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+	import Icon from './Icon.svelte';
+
+	let {
+		variant = 'primary',
+		type = 'button',
+		href,
+		busy = false,
+		disabled = false,
+		block = false,
+		onclick,
+		children
+	}: {
+		variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+		type?: 'button' | 'submit';
+		href?: string;
+		/** Proses berjalan: tombol dikunci dan menampilkan indikator (cegah ketukan ganda). */
+		busy?: boolean;
+		disabled?: boolean;
+		block?: boolean;
+		onclick?: (e: MouseEvent) => void;
+		children: Snippet;
+	} = $props();
+</script>
+
+{#if href}
+	<a class="btn {variant}" class:block {href}>{@render children()}</a>
+{:else}
+	<button class="btn {variant}" class:block {type} disabled={disabled || busy} aria-busy={busy} {onclick}>
+		{#if busy}<span class="spin"><Icon name="loader-circle" size={18} /></span>{/if}
+		{@render children()}
+	</button>
+{/if}
+
+<style>
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		min-height: var(--size-control);
+		padding: 0 16px;
+		border: var(--border-width) solid transparent;
+		border-radius: var(--radius-control);
+		font: 600 14px/20px var(--font-sans);
+		text-decoration: none;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+	.block {
+		width: 100%;
+	}
+	.primary {
+		background: var(--color-brand-600);
+		color: var(--color-on-brand);
+	}
+	.primary:hover:not(:disabled) {
+		background: var(--color-brand-700);
+	}
+	.secondary {
+		background: var(--color-surface);
+		color: var(--color-text);
+		border-color: var(--color-input-border);
+	}
+	.ghost {
+		background: transparent;
+		color: var(--color-brand-700);
+	}
+	.danger {
+		background: var(--color-danger);
+		color: var(--color-on-brand);
+	}
+	.btn:focus-visible {
+		outline: 2px solid var(--color-brand-600);
+		outline-offset: 2px;
+	}
+	.btn:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+	.spin {
+		display: inline-flex;
+		animation: spin 0.9s linear infinite;
+	}
+	@keyframes spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.spin {
+			animation: none;
+		}
+	}
+</style>

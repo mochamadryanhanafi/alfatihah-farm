@@ -1,0 +1,81 @@
+{
+  "data": [
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005003",
+      "employee_name": "Fajar Nugroho",
+      "month": "2026-11",
+      "score": 100,
+      "score_tone": "success",
+      "task_completed_count": 2,
+      "task_total_count": 2,
+      "on_time_count": 2
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005004",
+      "employee_name": "Galih Ramadhan",
+      "month": "2026-11",
+      "score": 98,
+      "score_tone": "success",
+      "task_completed_count": 1,
+      "task_total_count": 1,
+      "on_time_count": 1
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005002",
+      "employee_name": "Eko Saputra",
+      "month": "2026-11",
+      "score": 78,
+      "score_tone": "warning",
+      "task_completed_count": 1,
+      "task_total_count": 2,
+      "on_time_count": 1
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005001",
+      "employee_name": "Dimas Aryanto",
+      "month": "2026-11",
+      "score": 71,
+      "score_tone": "warning",
+      "task_completed_count": 2,
+      "task_total_count": 7,
+      "on_time_count": 2
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000005005",
+      "employee_name": "Hendra Kusuma",
+      "month": "2026-11",
+      "score": 30,
+      "score_tone": "danger",
+      "task_completed_count": 0,
+      "task_total_count": 2,
+      "on_time_count": 0
+    },
+    {
+      "employee_id": "01930000-0000-7000-8000-000000050601",
+      "employee_name": "Rina Wati",
+      "month": "2026-11",
+      "score": 28,
+      "score_tone": "danger",
+      "task_completed_count": 0,
+      "task_total_count": 2,
+      "on_time_count": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 6
+  },
+  "summary": {
+    "scope": "team",
+    "month": "2026-11",
+    "available_months": [
+      "2026-10",
+      "2026-11"
+    ],
+    "total_task_count": 16,
+    "completion_percent": 38,
+    "on_time_percent": 100,
+    "average_score": 68
+  }
+}

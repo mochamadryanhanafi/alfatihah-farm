@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Catat Kematian AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Catat Kematian</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="d-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="d-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Hari ini, 13 Nov 2026<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="d-eartag" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Eartag</label>
+<div style="position: relative">
+<input id="d-eartag" type="text" placeholder="Ketik atau scan eartag" value="{{eartag}}" onChange="{{ ubahEartag }}" aria-invalid="{{eartagSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 52px 0 14px; border: {{gEartag}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-transform: uppercase">
+<button type="button" aria-label="Scan QR eartag" style="position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3"></path><path d="M16 4h3a1 1 0 0 1 1 1v3"></path><path d="M20 16v3a1 1 0 0 1-1 1h-3"></path><path d="M8 20H5a1 1 0 0 1-1-1v-3"></path><path d="M8 12h8"></path></svg>
+</button>
+</div>
+<p role="alert" style="display: {{dEartagSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Eartag wajib diisi dengan ternak yang masih ada di farm.</p>
+</div>
+
+<div style="display: {{dTernak}}; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #F9E5EA; border-radius: 14px; background: #FDF5F7">
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px; background: #F9E5EA; color: #99394E; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7l9 9-7 7-9-9V4Z"></path><path d="M8 8h.01"></path></svg></span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 600">Jantan · Garut · Kandang 1 · K2</p>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Bobot terakhir <strong style="font-weight: 600; color: #1F2937">26,4 kg</strong> · 29 Okt 2026</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="d-bobot" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Bobot saat mati</label>
+<div style="position: relative">
+<input id="d-bobot" type="text" inputmode="decimal" placeholder="0,0" value="{{bobot}}" onChange="{{ ubahBobot }}" aria-invalid="{{bobotSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 40px 0 14px; border: {{gBobot}}; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<span aria-hidden="true" style="position: absolute; right: 14px; top: 14px; font-size: 14px; line-height: 20px; color: #4B5563">kg</span>
+</div>
+<p role="alert" style="display: {{dBobotSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Bobot saat mati wajib diisi.</p>
+</div>
+
+<div style="display: {{dHarga}}; flex-direction: column; gap: 6px">
+<label for="d-harga" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Harga per kg</label>
+<div style="position: relative">
+<span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; font-size: 15px; line-height: 20px; color: #4B5563">Rp</span>
+<input id="d-harga" type="text" inputmode="numeric" value="{{harga}}" onChange="{{ ubahHarga }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 44px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">Terisi dari pengaturan. Estimasi kerugian <strong style="font-weight: 600; color: #1F2937">{{rugi}}</strong></p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="d-penyebab" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Penyebab</label>
+<input id="d-penyebab" type="text" placeholder="Contoh: kembung, diare" value="{{penyebab}}" onChange="{{ ubahPenyebab }}" aria-invalid="{{penyebabSalah}}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: {{gPenyebab}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+<p role="alert" style="display: {{dPenyebabSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Penyebab wajib diisi.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="d-petugas" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas</span>
+<button type="button" aria-labelledby="d-petugas" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer">Slamet<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Foto bukti <span style="font-weight: 400; color: #6B7280">(opsional, maks. 5 MB)</span></span>
+<button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 64px; box-sizing: border-box; border: 1px dashed #8A92A0; border-radius: 12px; background: #FFFFFF; color: #374151; font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+Ambil foto
+</button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="d-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="d-catatan" rows="3" style="width: 100%; height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan</button>
+</div>
+</form>
+
+<div aria-hidden="true" style="display: {{dTirai}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(17, 24, 39, 0.5)"></div>
+<div role="alertdialog" aria-modal="true" aria-labelledby="judul-mati" style="display: {{dDialog}}; position: absolute; left: 24px; right: 24px; top: 300px; box-sizing: border-box; padding: 20px; flex-direction: column; gap: 8px; border-radius: 20px; background: #FFFFFF">
+<h2 id="judul-mati" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Catat kematian {{eartagDialog}}?</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563">Status ternak menjadi Mati dan ternak keluar dari populasi. Catatan ini tidak bisa dibatalkan dari aplikasi.</p>
+<div style="margin-top: 12px; display: flex; gap: 12px">
+<button type="button" onClick="{{ batal }}" style="flex: 1 1 0; height: 48px; padding: 0 12px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Batal</button>
+<button type="button" onClick="{{ batal }}" style="flex: 1.3 1 0; height: 48px; padding: 0 12px; border: 0; border-radius: 12px; background: #B91C1C; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Catat Kematian</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","konfirmasi","salah"]},"peran":{"editor":"enum","default":"farm-manager","options":["farm-manager","abk","super-admin"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { eartag: null, bobot: null, harga: null, penyebab: null, periksa: null, dialog: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const peran = this.props.peran ?? 'farm-manager';
+    const s = this.state || {};
+    const terisi = keadaan === 'terisi' || keadaan === 'konfirmasi';
+    const eartag = (s.eartag ?? (terisi ? 'DMB-0098' : '')).toUpperCase();
+    const bobot = s.bobot ?? (terisi ? '26,4' : '');
+    const harga = s.harga ?? '90.000';
+    const penyebab = s.penyebab ?? (terisi ? 'Kembung' : '');
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const dialog = s.dialog ?? (keadaan === 'konfirmasi');
+    const ada = eartag === 'DMB-0098';
+    const angka = parseFloat(String(bobot).replace(',', '.'));
+    const hargaAngka = parseFloat(String(harga).replace(/\./g, '').replace(',', '.'));
+    const nilai = angka > 0 && hargaAngka > 0 ? Math.round(angka * hargaAngka) : 0;
+    const rupiah = 'Rp ' + String(nilai).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const eartagSalah = periksa && !ada;
+    const bobotSalah = periksa && !(angka > 0);
+    const penyebabSalah = periksa && penyebab.trim() === '';
+    const garis = (x) => (x ? '2px solid #B91C1C' : '1px solid #8A92A0');
+    return {
+      eartag: eartag, bobot: bobot, harga: harga, penyebab: penyebab,
+      eartagSalah: eartagSalah, gEartag: garis(eartagSalah), dEartagSalah: eartagSalah ? 'block' : 'none',
+      dTernak: ada ? 'flex' : 'none',
+      bobotSalah: bobotSalah, gBobot: garis(bobotSalah), dBobotSalah: bobotSalah ? 'block' : 'none',
+      dHarga: peran === 'abk' ? 'none' : 'flex',
+      rugi: rupiah,
+      penyebabSalah: penyebabSalah, gPenyebab: garis(penyebabSalah), dPenyebabSalah: penyebabSalah ? 'block' : 'none',
+      dTirai: dialog ? 'block' : 'none',
+      dDialog: dialog ? 'flex' : 'none',
+      eartagDialog: eartag || 'DMB-0098',
+      ubahEartag: (e) => this.setState({ eartag: e.target.value }),
+      ubahBobot: (e) => this.setState({ bobot: e.target.value }),
+      ubahHarga: (e) => this.setState({ harga: e.target.value }),
+      ubahPenyebab: (e) => this.setState({ penyebab: e.target.value }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        if (!ada || !(angka > 0) || penyebab.trim() === '') { this.setState({ periksa: true, dialog: false }); return; }
+        this.setState({ periksa: false, dialog: true });
+      },
+      batal: () => this.setState({ dialog: false }),
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

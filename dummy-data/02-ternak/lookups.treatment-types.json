@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010111",
+      "label": "Pengobatan",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010112",
+      "label": "Pemeriksaan",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010113",
+      "label": "Health Clearance",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010114",
+      "label": "Obat Cacing",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010115",
+      "label": "Potong Kuku",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010116",
+      "label": "Vitamin",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010117",
+      "label": "Vaksinasi",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 7
+  }
+}

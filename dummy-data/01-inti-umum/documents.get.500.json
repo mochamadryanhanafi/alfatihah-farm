@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "internal",
+    "message": "Server tidak dapat dihubungi. Aplikasi belum bisa terhubung ke server. Coba lagi beberapa saat lagi.",
+    "request_id": "01930000-0000-7000-8000-000000007938"
+  }
+}

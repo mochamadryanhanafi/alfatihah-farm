@@ -1,0 +1,24 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "invoice_id",
+        "code": "required",
+        "message": "Invoice wajib dipilih."
+      },
+      {
+        "field": "amount",
+        "code": "too_small",
+        "message": "Nominal wajib diisi, lebih dari 0."
+      },
+      {
+        "field": "payment_date",
+        "code": "out_of_range",
+        "message": "Tanggal bayar tidak boleh melewati hari ini."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049062"
+  }
+}

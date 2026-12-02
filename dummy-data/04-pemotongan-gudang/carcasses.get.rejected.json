@@ -1,0 +1,29 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000031008",
+    "number": "KARKAS-2026-11-0003",
+    "eartag": "DMB-0121",
+    "status": "rejected",
+    "slaughter_date": "2026-11-02",
+    "live_weight_g": 27000,
+    "carcass_weight_g": 13900,
+    "yield_percent": 51.5,
+    "location": null,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001032",
+      "eartag": "DMB-0121",
+      "sex": "jantan",
+      "breed_name": "Merino",
+      "supplier_name": "CV Sumber Ternak Makmur",
+      "entry_date": "2026-10-02",
+      "last_pen_name": "Kandang 2",
+      "last_block_name": "B2",
+      "entry_weight_g": 25000
+    },
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032007",
+      "number": "POTONG-2026-11-0001"
+    },
+    "storage": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "data": {
+    "photo_url": null,
+    "status": "active",
+    "position": null,
+    "has_login_account": false,
+    "id": "01930000-0000-7000-8000-000000050604",
+    "name": "Budi Santoso",
+    "placement": null,
+    "phone": null,
+    "join_date": "2026-11-13",
+    "notes": null,
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "record_transfer"
+    ]
+  }
+}

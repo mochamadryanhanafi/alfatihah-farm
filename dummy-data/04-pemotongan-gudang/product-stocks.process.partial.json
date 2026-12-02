@@ -1,0 +1,47 @@
+{
+  "data": {
+    "source": {
+      "id": "01930000-0000-7000-8000-000000030002",
+      "number": "00021",
+      "status": "near_expiry",
+      "qty": "1",
+      "weight_g": 8200
+    },
+    "input_weight_g": 10000,
+    "output_weight_g": 6800,
+    "shrinkage_weight_g": 3200,
+    "yield_percent": 68,
+    "outputs": [
+      {
+        "id": "01930000-0000-7000-8000-000000030017",
+        "number": "00030",
+        "product_name": "Daging Domba Potong",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 5200,
+        "expires_on": "2027-02-11",
+        "location": {
+          "id": "01930000-0000-7000-8000-000000033101",
+          "code": "R1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        }
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000030018",
+        "number": "00031",
+        "product_name": "Daging Domba Potong",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 1600,
+        "expires_on": "2027-02-11",
+        "location": {
+          "id": "01930000-0000-7000-8000-000000033122",
+          "code": "F1-B",
+          "warehouse_id": "01930000-0000-7000-8000-000000033001",
+          "warehouse_name": "Freezer 1"
+        }
+      }
+    ]
+  }
+}

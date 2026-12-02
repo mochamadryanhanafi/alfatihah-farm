@@ -1,0 +1,18 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "pen_count": 3,
+    "block_count": 12,
+    "capacity": 128,
+    "population": 44,
+    "utilization_pct": 34.4,
+    "utilization_warning_pct": 95,
+    "empty_block_count": 0,
+    "empty_block_capacity": 0
+  }
+}

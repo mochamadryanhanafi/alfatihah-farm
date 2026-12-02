@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "new_weight_g",
+        "code": "required",
+        "message": "Bobot baru wajib diisi dan harus lebih dari 0."
+      },
+      {
+        "field": "reason",
+        "code": "required",
+        "message": "Alasan koreksi wajib diisi."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

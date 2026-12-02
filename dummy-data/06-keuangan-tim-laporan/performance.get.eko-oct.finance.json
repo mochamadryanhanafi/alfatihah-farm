@@ -1,0 +1,40 @@
+{
+  "data": {
+    "employee_id": "01930000-0000-7000-8000-000000005002",
+    "employee_name": "Eko Saputra",
+    "month": "2026-10",
+    "score": 84,
+    "score_tone": "success",
+    "task_completed_count": 12,
+    "task_total_count": 15,
+    "on_time_count": 9,
+    "attendance_percent": 96,
+    "kpis": [
+      {
+        "key": "task_completion",
+        "weight": 40,
+        "value": 80,
+        "points": 32,
+        "basis_numerator": 12,
+        "basis_denominator": 15
+      },
+      {
+        "key": "punctuality",
+        "weight": 30,
+        "value": 75,
+        "points": 23,
+        "basis_numerator": 9,
+        "basis_denominator": 12
+      },
+      {
+        "key": "shift_attendance",
+        "weight": 30,
+        "value": 96,
+        "points": 29,
+        "basis_numerator": 26,
+        "basis_denominator": 27
+      }
+    ],
+    "allowed_actions": []
+  }
+}

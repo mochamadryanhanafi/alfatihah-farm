@@ -1,0 +1,31 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010311",
+    "entry_date": "2026-11-13",
+    "initial_weight_g": 26900,
+    "origin": "purchase",
+    "source_name": "CV Sumber Ternak Makmur",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010227",
+      "eartag": "DMB-0174",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    "placement": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "B2",
+      "is_quarantine_block": true
+    },
+    "quarantine_id": "01930000-0000-7000-8000-000000010521"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020907",
+      "number": "MUTASI-2026-11-0007",
+      "type": "animal",
+      "status": "recorded",
+      "date": "2026-11-11",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "source_block": null,
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000202",
+        "name": "A2",
+        "code": "K1-A2"
+      },
+      "livestock_count": 2,
+      "reason": "other",
+      "quarantine_reason": null,
+      "reason_note": "Penyesuaian kelompok bobot",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020904",
+      "number": "MUTASI-2026-11-0004",
+      "type": "animal",
+      "status": "recorded",
+      "date": "2026-11-06",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "source_block": null,
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000222",
+        "name": "A2",
+        "code": "K3-A2"
+      },
+      "livestock_count": 2,
+      "reason": "other",
+      "quarantine_reason": null,
+      "reason_note": "Selesai adaptasi",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "transfer_count": 10,
+    "count_by_type": {
+      "pen": 3,
+      "block": 5,
+      "animal": 2
+    },
+    "livestock_moved_count": 22
+  }
+}

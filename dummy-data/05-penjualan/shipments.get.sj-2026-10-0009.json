@@ -1,0 +1,67 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040909",
+    "number": "KIRIM-2026-10-0006",
+    "status": "completed",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040710",
+      "number": "SJ-2026-10-0009",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "meat_product",
+    "customer_name": "RM Sate Barokah",
+    "date": "2026-10-17",
+    "destination": "Jl. Contoh No. 11, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipped_qty": "1",
+    "shipped_weight_g": 17500,
+    "received_qty": "1",
+    "received_weight_g": 17500,
+    "qty_diff": "0",
+    "weight_diff_g": 0,
+    "has_variance": false,
+    "allowed_actions": [
+      "view_pdf"
+    ],
+    "variance": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041026",
+        "seq": 1,
+        "title": "Daging Paha",
+        "subtitle": "No. 00006 · Cold Storage Utama",
+        "unit": "pcs",
+        "shipped_qty": "1",
+        "shipped_weight_g": 17500,
+        "received_qty": "1",
+        "received_weight_g": 17500,
+        "is_different": false
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040516",
+      "number": "INV-2026-10-0014",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040120",
+      "number": "SO-2026-10-0014",
+      "status": "completed",
+      "can_open": true
+    },
+    "departed_at": "2026-10-17T06:00:00+07:00",
+    "received_at": "2026-10-17T08:30:00+07:00",
+    "recipient_name": "Bu Rini",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

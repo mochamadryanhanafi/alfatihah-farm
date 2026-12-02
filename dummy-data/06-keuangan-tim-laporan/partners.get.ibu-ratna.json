@@ -1,0 +1,21 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050301",
+    "name": "Ibu Ratna",
+    "status": "settled",
+    "scheme": "profit_sharing",
+    "pic_name": "Ratna",
+    "active_livestock_count": 0,
+    "pen_names": [],
+    "liability_amount": 0,
+    "position": {
+      "in_stock_count": 0,
+      "dead_count": 0,
+      "total_weight_g": 0,
+      "liability_amount": 0
+    },
+    "allowed_actions": [
+      "view_ledger"
+    ]
+  }
+}

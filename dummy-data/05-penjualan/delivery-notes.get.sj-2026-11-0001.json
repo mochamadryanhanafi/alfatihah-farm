@@ -1,0 +1,61 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040706",
+    "number": "SJ-2026-11-0001",
+    "status": "void",
+    "type": "live_animal",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "date": "2026-11-03",
+    "destination": "Jl. Contoh No. 17, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Pick-up",
+    "plate_number": "AD 5678 AB",
+    "shipment_status": null,
+    "line_count": 1,
+    "total_qty": "1",
+    "total_weight_g": 37000,
+    "shipment": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040818",
+        "seq": 1,
+        "source_type": "livestock",
+        "title": "DMB-0120 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 2 · K2-B1",
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 37000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "Bu Tini",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040510",
+      "number": "INV-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040113",
+      "number": "SO-2026-11-0001",
+      "status": "processing",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": "Salah isi tujuan pengiriman",
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

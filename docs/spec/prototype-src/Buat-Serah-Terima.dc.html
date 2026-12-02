@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Buat Serah Terima AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Tutup" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Serah Terima Shift</h1>
+</div>
+</header>
+
+<form onSubmit="{{ simpan }}" style="flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column">
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto; box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px">
+
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #4B5563">Hitung ternak secara fisik di kandang, lalu isi hasilnya.</p>
+
+<h2 style="margin: 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Shift</h2>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="h-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Hari ini<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-jam" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Jam serah terima</span>
+<button type="button" aria-labelledby="h-jam" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; cursor: pointer">14.00<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg></button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-shift" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Shift asal</span>
+<button type="button" aria-labelledby="h-shift" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Pagi<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-shift-berikut" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Shift berikutnya</span>
+<button type="button" aria-labelledby="h-shift-berikut" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Siang<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-dari" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas menyerahkan</span>
+<div aria-labelledby="h-dari" aria-readonly="true" style="display: flex; align-items: center; width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #D1D5DB; border-radius: 12px; background: #F3F4F6; font-size: 15px; line-height: 20px; color: #4B5563">Agus</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-kepada" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas menerima</span>
+<button type="button" aria-labelledby="h-kepada" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wPenerima}}; text-align: left; white-space: nowrap; cursor: pointer">{{penerima}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Hitung Fisik</h2>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-kandang" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang</span>
+<button type="button" aria-labelledby="h-kandang" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: {{gKandang}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wKandang}}; text-align: left; white-space: nowrap; cursor: pointer">{{kandang}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="h-blok" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Blok</span>
+<button type="button" aria-labelledby="h-blok" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Seluruh kandang<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+<p role="alert" style="display: {{dKandangSalah}}; margin: -8px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C">Kandang wajib dipilih.</p>
+<p style="margin: -8px 0 0; font-size: 12px; line-height: 16px; color: #6B7280">Pilih blok bila hitung fisik hanya untuk satu blok.</p>
+
+<div style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #EBC3CC; border-radius: 14px; background: #FDF5F7; display: flex; flex-direction: column; gap: 6px">
+<label for="h-fisik" style="font-size: 13px; line-height: 18px; font-weight: 600; color: #374151">Jumlah fisik (ekor)</label>
+<input id="h-fisik" type="text" inputmode="numeric" placeholder="0" value="{{fisik}}" onChange="{{ ubahFisik }}" aria-invalid="{{fisikSalah}}" style="width: 100%; height: 60px; box-sizing: border-box; padding: 0 14px; border: {{gFisik}}; border-radius: 12px; background: #FFFFFF; font: 700 28px/36px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+<p role="alert" style="display: {{dFisikSalah}}; margin: 0; font-size: 13px; line-height: 18px; color: #B91C1C">Jumlah fisik wajib diisi.</p>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #4B5563">Hitung langsung di kandang. Jumlah menurut sistem baru ditampilkan setelah disimpan agar hitungan tidak terpengaruh.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-sakit" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Sakit</label>
+<input id="h-sakit" type="text" inputmode="numeric" value="{{sakit}}" onChange="{{ ubahSakit }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-karantina" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Karantina</label>
+<input id="h-karantina" type="text" inputmode="numeric" value="{{karantina}}" onChange="{{ ubahKarantina }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-mati" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Mati</label>
+<input id="h-mati" type="text" inputmode="numeric" value="{{mati}}" onChange="{{ ubahMati }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+</div>
+
+<div role="radiogroup" aria-labelledby="h-pakan" style="display: flex; flex-direction: column; gap: 8px">
+<span id="h-pakan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status pakan</span>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ pakan }}" as="p" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ p.pilih }}" onClick="{{ p.ganti }}" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 4px; border: 1px solid {{ p.garis }}; border-radius: 12px; background: {{ p.latar }}; color: {{ p.warna }}; font: {{ p.tebal }} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{ p.nama }}</button>
+</sc-for>
+</div>
+</div>
+<div role="radiogroup" aria-labelledby="h-air" style="display: flex; flex-direction: column; gap: 8px">
+<span id="h-air" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Status air</span>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ air }}" as="p" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ p.pilih }}" onClick="{{ p.ganti }}" style="flex: 1 1 0; min-width: 0; height: 44px; padding: 0 4px; border: 1px solid {{ p.garis }}; border-radius: 12px; background: {{ p.latar }}; color: {{ p.warna }}; font: {{ p.tebal }} 14px/20px Inter, system-ui, sans-serif; cursor: pointer">{{ p.nama }}</button>
+</sc-for>
+</div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 13px; line-height: 20px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Catatan</h2>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-masalah" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Masalah <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="h-masalah" rows="3" placeholder="Misalnya ternak lepas, pagar rusak, ternak lemas" value="{{masalah}}" onChange="{{ ubahMasalah }}" style="width: 100%; height: 88px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-lanjut" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tindakan lanjutan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="h-lanjut" rows="2" placeholder="Apa yang harus dikerjakan shift berikutnya" value="{{lanjut}}" onChange="{{ ubahLanjut }}" style="width: 100%; height: 68px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="h-catatan" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Catatan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<textarea id="h-catatan" rows="2" style="width: 100%; height: 68px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; resize: none"></textarea>
+</div>
+
+</div>
+
+<div style="flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Serah Terima</button>
+</div>
+</form>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","salah"]},"tinggi":{"editor":null,"default":844},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { fisik: null, sakit: null, karantina: null, mati: null, pakan: null, air: null, periksa: null, masalah: null, lanjut: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const terisi = keadaan === 'terisi';
+    const fisik = s.fisik ?? (terisi ? '48' : '');
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const fisikSalah = periksa && String(fisik).trim() === '';
+    const kandangSalah = periksa && keadaan === 'salah';
+    const pakanAktif = s.pakan ?? (terisi ? 'Kurang' : 'Cukup');
+    const airAktif = s.air ?? 'Cukup';
+    const pilihan = (aktif, kunci) => ['Cukup', 'Kurang', 'Habis'].map((n) => {
+      const a = aktif === n;
+      return { nama: n, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: () => this.setState({ [kunci]: n }) };
+    });
+    return {
+      penerima: terisi ? 'Slamet' : 'Pilih petugas', wPenerima: terisi ? '#1F2937' : '#6B7280',
+      kandang: keadaan === 'salah' ? 'Pilih kandang' : 'Kandang 1', wKandang: keadaan === 'salah' ? '#6B7280' : '#1F2937',
+      gKandang: kandangSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dKandangSalah: kandangSalah ? 'block' : 'none',
+      fisik: fisik, fisikSalah: fisikSalah,
+      gFisik: fisikSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dFisikSalah: fisikSalah ? 'block' : 'none',
+      sakit: s.sakit ?? (terisi ? '2' : '0'),
+      karantina: s.karantina ?? (terisi ? '6' : '0'),
+      mati: s.mati ?? '0',
+      pakan: pilihan(pakanAktif, 'pakan'),
+      air: pilihan(airAktif, 'air'),
+      masalah: s.masalah ?? (terisi ? 'Pakan konsentrat tinggal sedikit.' : ''),
+      lanjut: s.lanjut ?? (terisi ? 'Ambil pakan dari gudang sebelum pemberian sore.' : ''),
+      ubahMasalah: (e) => this.setState({ masalah: e.target.value }),
+      ubahLanjut: (e) => this.setState({ lanjut: e.target.value }),
+      ubahFisik: (e) => this.setState({ fisik: e.target.value, periksa: false }),
+      ubahSakit: (e) => this.setState({ sakit: e.target.value }),
+      ubahKarantina: (e) => this.setState({ karantina: e.target.value }),
+      ubahMati: (e) => this.setState({ mati: e.target.value }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      },
+      tinggiAkar: (this.props.tinggi ?? 844) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

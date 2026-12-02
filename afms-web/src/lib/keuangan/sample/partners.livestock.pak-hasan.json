@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001001",
+      "eartag": "DMB-0090",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-02",
+      "last_weight_g": 26000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001002",
+      "eartag": "DMB-0091",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-02",
+      "last_weight_g": 31000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001003",
+      "eartag": "DMB-0092",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-02",
+      "last_weight_g": 36000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001004",
+      "eartag": "DMB-0093",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-09",
+      "last_weight_g": 41000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001009",
+      "eartag": "DMB-0098",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-09-16",
+      "last_weight_g": 44000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001010",
+      "eartag": "DMB-0099",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-09-23",
+      "last_weight_g": 27000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001011",
+      "eartag": "DMB-0100",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-09-23",
+      "last_weight_g": 32000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001012",
+      "eartag": "DMB-0101",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-10-01",
+      "last_weight_g": 37000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001013",
+      "eartag": "DMB-0102",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-09",
+      "last_weight_g": 42000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001014",
+      "eartag": "DMB-0103",
+      "pen_name": "Kandang 1",
+      "entry_date": "2026-09-16",
+      "last_weight_g": 47000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001021",
+      "eartag": "DMB-0110",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-10-08",
+      "last_weight_g": 38000
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001022",
+      "eartag": "DMB-0111",
+      "pen_name": "Kandang 3",
+      "entry_date": "2026-10-08",
+      "last_weight_g": 43000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 12
+  }
+}

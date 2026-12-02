@@ -1,0 +1,91 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000103",
+    "name": "Kandang 3",
+    "code": "K3",
+    "farm_name": "Alfatihah Farm Boyolali",
+    "capacity": 32,
+    "population": 12,
+    "utilization_pct": 37.5,
+    "block_count": 4,
+    "filled_block_count": 4,
+    "avg_weight_g": 36333,
+    "total_weight_g": 436000,
+    "sick_count": 0,
+    "quarantined_count": 0,
+    "unassigned_count": 0,
+    "blocks": [
+      {
+        "id": "01930000-0000-7000-8000-000000000221",
+        "name": "A1",
+        "code": "K3-A1",
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000103",
+          "name": "Kandang 3",
+          "code": "K3"
+        },
+        "is_quarantine": false,
+        "capacity": 8,
+        "population": 3,
+        "remaining": 5,
+        "fill_state": "filled",
+        "total_weight_g": 114000,
+        "sick_count": 0
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000000222",
+        "name": "A2",
+        "code": "K3-A2",
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000103",
+          "name": "Kandang 3",
+          "code": "K3"
+        },
+        "is_quarantine": false,
+        "capacity": 8,
+        "population": 3,
+        "remaining": 5,
+        "fill_state": "filled",
+        "total_weight_g": 107000,
+        "sick_count": 0
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000000223",
+        "name": "B1",
+        "code": "K3-B1",
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000103",
+          "name": "Kandang 3",
+          "code": "K3"
+        },
+        "is_quarantine": false,
+        "capacity": 8,
+        "population": 3,
+        "remaining": 5,
+        "fill_state": "filled",
+        "total_weight_g": 100000,
+        "sick_count": 0
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000000224",
+        "name": "B2",
+        "code": "K3-B2",
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000103",
+          "name": "Kandang 3",
+          "code": "K3"
+        },
+        "is_quarantine": false,
+        "capacity": 8,
+        "population": 3,
+        "remaining": 5,
+        "fill_state": "filled",
+        "total_weight_g": 115000,
+        "sick_count": 0
+      }
+    ],
+    "allowed_actions": [
+      "create_handover"
+    ]
+  }
+}

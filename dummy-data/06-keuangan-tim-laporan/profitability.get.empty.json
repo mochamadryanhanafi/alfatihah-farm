@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "revenue_amount": 0,
+    "cost_amount": 0,
+    "profit_amount": 0,
+    "margin_percent": null
+  }
+}

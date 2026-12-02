@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "date",
+        "code": "out_of_range",
+        "message": "Tanggal tidak boleh melewati hari ini."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039044"
+  }
+}

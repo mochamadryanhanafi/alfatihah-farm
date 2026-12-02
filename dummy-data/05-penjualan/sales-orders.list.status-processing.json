@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040104",
+      "number": "SO-2026-11-0010",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-12",
+      "sale_type": "aqiqah_service",
+      "total_qty": "4",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 600000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040105",
+      "number": "SO-2026-11-0009",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "order_date": "2026-11-12",
+      "sale_type": "meat_cut",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 20000,
+      "total_amount": 3200000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040113",
+      "number": "SO-2026-11-0001",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "order_date": "2026-11-02",
+      "sale_type": "live_animal",
+      "total_qty": "1",
+      "qty_unit": "ekor",
+      "total_weight_g": 37000,
+      "total_amount": 1850000,
+      "has_documents": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "order_count": 3,
+    "total_weight_g": 57000,
+    "total_amount": 5650000
+  }
+}

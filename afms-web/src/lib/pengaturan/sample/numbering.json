@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "style": "simple",
+  "formal_fixed_code": null,
+  "prefixes": { "sales_order": "SO", "weigh_note": "NT", "invoice": "INV", "receipt": "KW", "delivery_note": "SJ" },
+  "examples": {
+    "sales_order": "SO-2026-11-0013",
+    "weigh_note": "NT-2026-11-0008",
+    "invoice": "INV-2026-11-0010",
+    "receipt": "KW-2026-11-0004",
+    "delivery_note": "SJ-2026-11-0006"
+  }
+}

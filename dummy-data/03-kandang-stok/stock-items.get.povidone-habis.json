@@ -1,0 +1,33 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020106",
+    "code": "PKN-006",
+    "name": "Povidone Iodine",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020002",
+      "name": "Obat",
+      "kind": "medicine"
+    },
+    "unit": "botol",
+    "package_unit": null,
+    "package_size_qty": null,
+    "on_hand_qty": "0",
+    "min_qty": "2",
+    "stock_status": "out",
+    "status": "active",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000020204",
+      "name": "Apotek Ternak Sehat"
+    },
+    "avg_price": 38000,
+    "last_price": 38000,
+    "stock_value_amount": 0,
+    "version": 5,
+    "allowed_actions": [
+      "edit",
+      "adjust",
+      "record_usage",
+      "purchase"
+    ]
+  }
+}

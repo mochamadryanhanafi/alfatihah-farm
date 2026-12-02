@@ -1,0 +1,26 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050355",
+      "number": "KTR-2026-0005",
+      "status": "completed",
+      "scheme": "profit_sharing",
+      "share_ratio": {
+        "first": 50,
+        "second": 50
+      },
+      "start_date": "2026-02-01",
+      "end_date": "2026-07-31",
+      "livestock_count": 6,
+      "active_livestock_count": 0,
+      "pen_names": [
+        "Kandang 3"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000042401",
+    "number": "BAYAR-2026-11-0009",
+    "status": "posted",
+    "payment_date": "2026-11-13",
+    "method": "transfer",
+    "amount": 3200000,
+    "amount_in_words": "tiga juta dua ratus ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "bank_account": "BRI a.n. CV Alfatihah Farm",
+    "reference_number": "TRF-131126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": null,
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040605",
+      "number": "KW-2026-11-0006",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040505",
+      "number": "INV-2026-11-0006",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 2800000,
+      "paid_amount": 2800000,
+      "outstanding_amount": 0
+    },
+    "outcome": "overpaid",
+    "overpaid_amount": 400000,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "overpayment",
+      "message": "Kelebihan bayar Rp 400.000. Tetap dapat disimpan dan dicatat sebagai kelebihan bayar."
+    }
+  ]
+}

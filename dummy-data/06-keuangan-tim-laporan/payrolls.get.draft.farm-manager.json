@@ -1,0 +1,26 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050903",
+    "employee": {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "name": "Fajar Nugroho"
+    },
+    "month": "2026-10",
+    "status": "draft",
+    "performance_score": 97,
+    "total_amount": 3300000,
+    "base_salary_amount": 2400000,
+    "incentive_amount": 500000,
+    "overtime_amount": 400000,
+    "performance_bonus_amount": 0,
+    "deduction_amount": 0,
+    "approved_by_name": null,
+    "approved_at": null,
+    "paid_by_name": null,
+    "paid_date": null,
+    "payment_method": null,
+    "has_slip": false,
+    "version": 1,
+    "allowed_actions": []
+  }
+}

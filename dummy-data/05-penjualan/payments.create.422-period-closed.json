@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "period_closed",
+    "message": "Tanggal berada di periode yang sudah ditutup.",
+    "fields": [
+      {
+        "field": "payment_date",
+        "code": "not_allowed",
+        "message": "Tanggal berada di periode yang sudah ditutup."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049064"
+  }
+}

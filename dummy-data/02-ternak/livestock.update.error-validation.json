@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartag",
+        "code": "required",
+        "message": "Eartag wajib diisi."
+      },
+      {
+        "field": "sex",
+        "code": "required",
+        "message": "Kelamin wajib dipilih."
+      },
+      {
+        "field": "birth_date",
+        "code": "too_large",
+        "message": "Tanggal lahir tidak boleh melewati hari ini."
+      },
+      {
+        "field": "purchase_price_amount",
+        "code": "not_allowed",
+        "message": "Harga beli hanya untuk ternak asal Pembelian."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

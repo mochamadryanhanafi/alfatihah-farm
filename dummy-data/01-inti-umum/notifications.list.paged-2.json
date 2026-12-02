@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000007204",
+      "type": "livestock_sick",
+      "severity": "warning",
+      "title": "Ternak sakit: DMB-0167",
+      "message": "Gejala: nafsu makan turun.",
+      "is_read": false,
+      "created_at": "2026-11-25T09:12:00+07:00",
+      "target": {
+        "screen": "AFMS-111",
+        "id": "01930000-0000-7000-8000-000000007601",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007205",
+      "type": "feed_stock_low",
+      "severity": "warning",
+      "title": "Stok pakan menipis: CF",
+      "message": "Stok 300 kg di bawah minimum 500 kg.",
+      "is_read": false,
+      "created_at": "2026-11-25T06:00:00+07:00",
+      "target": {
+        "screen": "AFMS-302",
+        "id": "01930000-0000-7000-8000-000000007411",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007206",
+      "type": "handover_variance",
+      "severity": "warning",
+      "title": "Variance Serah Terima Shift: Kandang 2",
+      "message": "Expected vs actual berbeda 1 ekor.",
+      "is_read": true,
+      "created_at": "2026-11-24T14:05:00+07:00",
+      "target": {
+        "screen": "AFMS-209",
+        "id": "01930000-0000-7000-8000-000000007401",
+        "params": {}
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": "dummy-cursor-notif-6",
+    "has_more": true,
+    "total": 7
+  },
+  "summary": {
+    "unread_count": 5
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "input_weight_g",
+        "code": "too_large",
+        "message": "Berat diproses melebihi stok."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039047"
+  }
+}

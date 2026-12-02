@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Stok fisik Konsentrat sama dengan stok sistem (420 kg); tidak ada yang dikoreksi.",
+    "fields": [
+      {
+        "field": "physical_qty",
+        "code": "invalid",
+        "message": "Stok fisik Konsentrat sama dengan stok sistem (420 kg); tidak ada yang dikoreksi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029038"
+  }
+}

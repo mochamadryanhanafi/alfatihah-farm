@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020596",
+      "type": "purchase",
+      "source_type": "purchase",
+      "source_id": "01930000-0000-7000-8000-000000020610",
+      "source_number": null,
+      "date": "2026-11-11",
+      "qty": "500",
+      "unit": "kg",
+      "package_qty": "10",
+      "package_unit": "karung",
+      "supplier_name": "CV Pakan Sejahtera",
+      "invoice_no": "0457",
+      "actor_name": "Hadi Prasetyo",
+      "value_amount": 3000000,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020575",
+      "type": "adjustment",
+      "source_type": "adjustment",
+      "source_id": "01930000-0000-7000-8000-000000020701",
+      "source_number": null,
+      "date": "2026-11-08",
+      "qty": "-2.5",
+      "unit": "kg",
+      "before_qty": "87.5",
+      "after_qty": "85",
+      "note": "karung sobek",
+      "actor_name": "Hadi Prasetyo",
+      "value_amount": 15000,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020519",
+      "type": "purchase",
+      "source_type": "purchase",
+      "source_id": "01930000-0000-7000-8000-000000020604",
+      "source_number": null,
+      "date": "2026-11-03",
+      "qty": "250",
+      "unit": "kg",
+      "package_qty": "5",
+      "package_unit": "karung",
+      "supplier_name": "CV Pakan Sejahtera",
+      "invoice_no": "0431",
+      "actor_name": "Hadi Prasetyo",
+      "value_amount": 1500000,
+      "allowed_actions": [
+        "delete"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010212",
+    "eartag": "DMB-0152",
+    "sex": "female",
+    "breed_name": "Garut",
+    "status": "dead",
+    "condition": "healthy",
+    "is_quarantined": false,
+    "last_weight_g": 31800,
+    "exit_date": "2026-11-10",
+    "location": {
+      "pen_id": "01930000-0000-7000-8000-000000000101",
+      "pen_name": "Kandang 1",
+      "block_id": "01930000-0000-7000-8000-000000000204",
+      "block_code": "B2",
+      "is_quarantine_block": false
+    },
+    "photo_url": null,
+    "breed": {
+      "id": "01930000-0000-7000-8000-000000010101",
+      "name": "Garut"
+    },
+    "birth_date": "2026-04-25",
+    "eartag_color": "Biru",
+    "origin": "purchase",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003002",
+      "name": "CV Maju Berkah"
+    },
+    "partner": null,
+    "dam": null,
+    "entry_date": "2026-09-12",
+    "initial_weight_g": 24000,
+    "last_weighed_on": "2026-11-03",
+    "weight_gain_g": 7800,
+    "adg_g_per_day": 150,
+    "located_since": "2026-09-12",
+    "active_quarantine_id": null,
+    "notes": null,
+    "exit": {
+      "exit_id": "01930000-0000-7000-8000-000000010612",
+      "category": "dead",
+      "date": "2026-11-10",
+      "exit_weight_g": 32400,
+      "cause": "Pneumonia"
+    },
+    "version": 2,
+    "allowed_actions": []
+  }
+}

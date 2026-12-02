@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000021201",
+      "label": "Pagi",
+      "sublabel": "06.00–14.00",
+      "disabled": false,
+      "meta": {
+        "start_time": "06:00",
+        "end_time": "14:00"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000021202",
+      "label": "Siang",
+      "sublabel": "14.00–22.00",
+      "disabled": false,
+      "meta": {
+        "start_time": "14:00",
+        "end_time": "22:00"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000021203",
+      "label": "Malam",
+      "sublabel": "22.00–06.00",
+      "disabled": false,
+      "meta": {
+        "start_time": "22:00",
+        "end_time": "06:00"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

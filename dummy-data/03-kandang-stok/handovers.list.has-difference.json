@@ -1,0 +1,139 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000021014",
+      "number": "SERAH-TERIMA-2026-11-0014",
+      "date": "2026-11-13",
+      "handover_time": "14:05",
+      "from_shift": {
+        "id": "01930000-0000-7000-8000-000000021201",
+        "name": "Pagi",
+        "start_time": "06:00",
+        "end_time": "14:00"
+      },
+      "to_shift": {
+        "id": "01930000-0000-7000-8000-000000021202",
+        "name": "Siang",
+        "start_time": "14:00",
+        "end_time": "22:00"
+      },
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "block": null,
+      "system_count": 16,
+      "physical_count": 15,
+      "difference": -1,
+      "sick_count": 1,
+      "quarantine_count": 0,
+      "dead_count": 0,
+      "feed_status": "low",
+      "water_status": "sufficient",
+      "giver": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "receiver": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "created_at": "2026-11-13T14:10:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000021009",
+      "number": "SERAH-TERIMA-2026-11-0009",
+      "date": "2026-11-09",
+      "handover_time": "14:00",
+      "from_shift": {
+        "id": "01930000-0000-7000-8000-000000021201",
+        "name": "Pagi",
+        "start_time": "06:00",
+        "end_time": "14:00"
+      },
+      "to_shift": {
+        "id": "01930000-0000-7000-8000-000000021202",
+        "name": "Siang",
+        "start_time": "14:00",
+        "end_time": "22:00"
+      },
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "block": null,
+      "system_count": 18,
+      "physical_count": 19,
+      "difference": 1,
+      "sick_count": 0,
+      "quarantine_count": 0,
+      "dead_count": 0,
+      "feed_status": "sufficient",
+      "water_status": "sufficient",
+      "giver": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "receiver": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "created_at": "2026-11-09T14:05:00+07:00",
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000021005",
+      "number": "SERAH-TERIMA-2026-11-0005",
+      "date": "2026-11-04",
+      "handover_time": "22:00",
+      "from_shift": {
+        "id": "01930000-0000-7000-8000-000000021202",
+        "name": "Siang",
+        "start_time": "14:00",
+        "end_time": "22:00"
+      },
+      "to_shift": {
+        "id": "01930000-0000-7000-8000-000000021203",
+        "name": "Malam",
+        "start_time": "22:00",
+        "end_time": "06:00"
+      },
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": null,
+      "system_count": 16,
+      "physical_count": 15,
+      "difference": -1,
+      "sick_count": 0,
+      "quarantine_count": 0,
+      "dead_count": 0,
+      "feed_status": "sufficient",
+      "water_status": "low",
+      "giver": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "receiver": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "created_at": "2026-11-04T22:05:00+07:00",
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "today_count": 2,
+    "difference_count_this_month": 3
+  }
+}

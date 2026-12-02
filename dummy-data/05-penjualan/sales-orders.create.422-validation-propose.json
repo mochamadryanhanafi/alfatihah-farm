@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "customer_id",
+        "code": "required",
+        "message": "Customer wajib dipilih."
+      },
+      {
+        "field": "items",
+        "code": "required",
+        "message": "Tambahkan minimal satu item."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049013"
+  }
+}

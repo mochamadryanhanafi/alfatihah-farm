@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040005",
+    "name": "Pondok Aqiqah Sakinah",
+    "type": "reseller",
+    "company": null,
+    "phone": "0821-3333-0009",
+    "whatsapp": "0821-3333-0009",
+    "is_active": true,
+    "receivable_amount": 0,
+    "email": null,
+    "tax_id": null,
+    "address": "Jl. Contoh No. 21, Klaten",
+    "note": null,
+    "total_purchase_amount": 0,
+    "issued_invoice_count": 0,
+    "total_paid_amount": 0,
+    "overdue_amount": 0,
+    "average_order_amount": null,
+    "last_purchase_date": null,
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

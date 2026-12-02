@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail Mutasi AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: 48px 16px 0 6px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #1F2937; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 6-6 6 6 6"></path></svg>
+</button>
+<h1 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">Detail Mutasi</h1>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 46px; display: flex; flex-direction: column; gap: 12px">
+
+<div role="status" style="display: {{dLama}}; align-items: flex-start; gap: 10px; padding: 12px 14px; border: 1px solid #FDE68A; border-radius: 14px; background: #FFFBEB; color: #78350F; font-size: 13px; line-height: 18px">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><path d="M12 7.5v.01"></path></svg>
+<span><span style="font-weight: 600">Mutasi lama, status Dikirim.</span> Penerimaan dan penyelesaiannya dilakukan lewat web.</span>
+</div>
+
+<section style="box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #99394E">{{jenis}}</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: {{bStatus}}; color: {{wStatus}}; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{wStatus}}"></span>{{status}}</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #6B7280">Asal</span><span style="font-size: 17px; line-height: 22px; font-weight: 700">{{dari}}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{dariBlok}}</span></div>
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #6B7280">Tujuan</span><span style="font-size: 17px; line-height: 22px; font-weight: 700">{{ke}}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{keBlok}}</span></div>
+</div>
+<span style="font-size: 15px; line-height: 20px; font-weight: 600; font-variant-numeric: tabular-nums">{{jumlah}}</span>
+</section>
+
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ rincian }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF0F3"><span style="flex-shrink: 0; font-size: 14px; line-height: 20px; color: #4B5563">{{ r.label }}</span><span style="font-size: 15px; line-height: 20px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></div>
+</sc-for>
+</div>
+
+<h2 style="margin: 4px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Karantina</h2>
+<section style="box-sizing: border-box; padding: 12px 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 14px; line-height: 20px; font-weight: {{tKarantina}}; color: {{wKarantina}}; font-variant-numeric: tabular-nums">{{karantina}}</span>
+<span style="display: {{dEartagKarantina}}; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{eartagKarantina}}</span>
+</section>
+
+<div style="margin-top: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4B5563">Daftar Ternak</h2>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{hitung}}</span>
+</div>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{ ternak }}" as="t" hint-placeholder-count="3">
+<button type="button" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums">{{ t.eartag }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{ t.ket }}</span></span>
+<span style="flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="display: inline-flex; align-items: center; gap: 6px; height: 20px; padding: 0 8px; border-radius: 10px; background: {{ t.bKondisi }}; color: {{ t.wKondisi }}; font-size: 11px; line-height: 14px; font-weight: 600"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 3px; background: {{ t.wKondisi }}"></span>{{ t.kondisi }}</span><span style="font-size: 12px; line-height: 16px; color: #6B7280">{{ t.hasil }}</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 0 2px; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">{{pencatat}}</p>
+
+</main>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"biasa","options":["biasa","karantina","hewan","lama"]},"tinggi":{"editor":null,"default":1090},"$preview":{"width":390,"height":1090}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'biasa';
+    const SEHAT = ['#ECFDF5', '#047857'], SAKIT = ['#FEF2F2', '#B91C1C'];
+    const baris = (eartag, ket, kondisi, hasil) => {
+      const w = kondisi === 'Sakit' ? SAKIT : SEHAT;
+      return { eartag: eartag, ket: ket, kondisi: kondisi, bKondisi: w[0], wKondisi: w[1], hasil: hasil };
+    };
+    const DATA = {
+      biasa: {
+        jenis: 'Mutasi Blok', status: 'Tercatat', warna: ['#ECFDF5', '#047857'],
+        dari: 'Kandang 3', dariBlok: 'Blok B1 (K3-B1)', ke: 'Kandang 3', keBlok: 'Blok B2 (K3-B2)', jumlah: '5 ekor dipindahkan',
+        rincian: [
+          { label: 'No. mutasi', nilai: 'MUTASI-2026-11-0009' }, { label: 'Tanggal', nilai: '12 Nov 2026' },
+          { label: 'Alasan mutasi', nilai: 'Kapasitas' }, { label: 'PIC', nilai: 'Agus' }, { label: 'Catatan', nilai: 'Meratakan isi blok' }
+        ],
+        karantina: 'Mutasi ini tidak mengubah status karantina.', tKarantina: 400, wKarantina: '#4B5563', eartagKarantina: '',
+        hitung: '5 ekor',
+        ternak: [
+          baris('DMB-0201', 'Blok saat ini B2 · 28,4 kg', 'Sehat', 'Dipindahkan'), baris('DMB-0203', 'Blok saat ini B2 · 30,1 kg', 'Sehat', 'Dipindahkan'),
+          baris('DMB-0204', 'Blok saat ini B2 · 27,6 kg', 'Sehat', 'Dipindahkan'), baris('DMB-0207', 'Blok saat ini B2 · 31,9 kg', 'Sehat', 'Dipindahkan'),
+          baris('DMB-0210', 'Blok saat ini B2 · 29,3 kg', 'Sehat', 'Dipindahkan')
+        ],
+        pencatat: 'Dicatat oleh Agus · 12 Nov 2026 07.40'
+      },
+      karantina: {
+        jenis: 'Mutasi Hewan', status: 'Tercatat', warna: ['#ECFDF5', '#047857'],
+        dari: 'Kandang 2', dariBlok: 'Blok A1 (K2-A1)', ke: 'Kandang 1', keBlok: 'Blok K1 (K1-K1)', jumlah: '1 ekor dipindahkan',
+        rincian: [
+          { label: 'No. mutasi', nilai: 'MUTASI-2026-11-0007' }, { label: 'Tanggal', nilai: '5 Nov 2026' },
+          { label: 'Alasan mutasi', nilai: 'Karantina · Sakit' }, { label: 'PIC', nilai: 'Slamet' }, { label: 'Catatan', nilai: 'Lemah, dipisah dari kawanan' }
+        ],
+        karantina: '1 ekor mulai dikarantina', tKarantina: 600, wKarantina: '#B45309', eartagKarantina: 'DMB-0117',
+        hitung: '1 ekor',
+        ternak: [baris('DMB-0117', 'Blok saat ini K1 · 24,6 kg', 'Sakit', 'Dipindahkan')],
+        pencatat: 'Dicatat oleh Slamet · 5 Nov 2026 16.10'
+      },
+      hewan: {
+        jenis: 'Mutasi Hewan', status: 'Tercatat', warna: ['#ECFDF5', '#047857'],
+        dari: 'Kandang 1', dariBlok: 'Blok K2 (K1-K2)', ke: 'Kandang 1', keBlok: 'Blok A2 (K1-A2)', jumlah: '2 ekor dipindahkan',
+        rincian: [
+          { label: 'No. mutasi', nilai: 'MUTASI-2026-11-0002' }, { label: 'Tanggal', nilai: '1 Nov 2026' },
+          { label: 'Alasan mutasi', nilai: 'Lainnya · Selesai karantina' }, { label: 'PIC', nilai: 'Slamet' }, { label: 'Catatan', nilai: 'Sudah sehat, kembali ke kawanan' }
+        ],
+        karantina: '2 ekor selesai karantina', tKarantina: 600, wKarantina: '#047857', eartagKarantina: 'DMB-0131 · 6 hari, DMB-0134 · 9 hari',
+        hitung: '2 ekor',
+        ternak: [baris('DMB-0131', 'Blok saat ini A2 · 30,8 kg', 'Sehat', 'Dipindahkan'), baris('DMB-0134', 'Blok saat ini A2 · 32,5 kg', 'Sehat', 'Dipindahkan')],
+        pencatat: 'Dicatat oleh Slamet · 1 Nov 2026 08.20'
+      },
+      lama: {
+        jenis: 'Mutasi Kandang', status: 'Dikirim', warna: ['#F0F9FF', '#0369A1'],
+        dari: 'Kandang 1', dariBlok: 'Blok A2 (K1-A2)', ke: 'Kandang 3', keBlok: 'Blok B1 (K3-B1)', jumlah: '2 ekor dikirim',
+        rincian: [
+          { label: 'No. mutasi', nilai: 'MUTASI-2026-09-0004' }, { label: 'Tanggal', nilai: '28 Sep 2026' },
+          { label: 'Alasan mutasi', nilai: 'Kapasitas' }, { label: 'PIC', nilai: 'Dian Prasetyo' }, { label: 'Catatan', nilai: '-' }
+        ],
+        karantina: 'Mutasi ini tidak mengubah status karantina.', tKarantina: 400, wKarantina: '#4B5563', eartagKarantina: '',
+        hitung: '2 ekor',
+        ternak: [baris('DMB-0061', 'Blok saat ini A2 · 37,0 kg', 'Sehat', 'Dalam perjalanan'), baris('DMB-0064', 'Blok saat ini A2 · 35,4 kg', 'Sehat', 'Dalam perjalanan')],
+        pencatat: 'Dicatat oleh Dian Prasetyo · 28 Sep 2026 09.05'
+      }
+    };
+    const d = DATA[keadaan] ?? DATA.biasa;
+    return {
+      jenis: d.jenis, status: d.status, bStatus: d.warna[0], wStatus: d.warna[1],
+      dari: d.dari, dariBlok: d.dariBlok, ke: d.ke, keBlok: d.keBlok, jumlah: d.jumlah,
+      rincian: d.rincian,
+      karantina: d.karantina, tKarantina: d.tKarantina, wKarantina: d.wKarantina,
+      eartagKarantina: d.eartagKarantina, dEartagKarantina: d.eartagKarantina ? 'block' : 'none',
+      hitung: d.hitung, ternak: d.ternak, pencatat: d.pencatat,
+      dLama: keadaan === 'lama' ? 'flex' : 'none',
+      tinggiAkar: (this.props.tinggi ?? 1090) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

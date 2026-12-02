@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Catat Pemakaian AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #7C818B; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; right: 0; box-sizing: border-box; padding: 48px 16px 0 54px; height: 104px; display: flex; align-items: center; color: #E5E7EB; font-size: 20px; line-height: 28px; font-weight: 600">Vitamin B-Kompleks</div>
+
+<section role="dialog" aria-modal="true" aria-labelledby="judul-pakai" style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 8px 16px 46px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 20px 20px 0 0">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="margin-top: 4px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column">
+<h1 id="judul-pakai" style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Catat Pemakaian</h1>
+<span style="font-size: 13px; line-height: 18px; color: #4B5563">Vitamin B-Kompleks</span>
+</div>
+<button type="button" aria-label="Tutup" style="width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #4B5563; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg>
+</button>
+</div>
+
+<form onSubmit="{{ simpan }}" style="margin: 12px 0 0; display: flex; flex-direction: column; gap: 14px">
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-jumlah" style="font-size: 13px; line-height: 18px; font-weight: 600; color: #374151">Jumlah dipakai (ml)</label>
+<input id="k-jumlah" type="text" inputmode="decimal" placeholder="0" value="{{jumlah}}" onChange="{{ ubahJumlah }}" aria-invalid="{{jumlahSalah}}" style="width: 100%; height: 56px; box-sizing: border-box; padding: 0 14px; border: {{gJumlah}}; border-radius: 12px; background: #FFFFFF; font: 700 20px/26px Inter, system-ui, sans-serif; color: #1F2937; font-variant-numeric: tabular-nums">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-tanggal" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Tanggal</span>
+<button type="button" aria-labelledby="k-tanggal" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 56px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Hari ini<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16"></path><path d="M9 3v4"></path><path d="M15 3v4"></path></svg></button>
+</div>
+</div>
+<p style="display: {{dStok}}; margin: -6px 0 0; font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums">Stok tersedia: 180 ml</p>
+<p role="alert" style="display: {{dJumlahSalah}}; margin: -6px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C; font-variant-numeric: tabular-nums">{{pesanJumlah}}</p>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-kandang" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Kandang</span>
+<button type="button" onClick="{{ pilihKandang }}" aria-labelledby="k-kandang" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: {{gKandang}}; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: {{wKandang}}; text-align: left; white-space: nowrap; cursor: pointer">{{kandang}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="k-petugas" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Petugas</span>
+<button type="button" aria-labelledby="k-petugas" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; white-space: nowrap; cursor: pointer">Slamet<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</div>
+<p role="alert" style="display: {{dKandangSalah}}; margin: -6px 0 0; font-size: 13px; line-height: 18px; color: #B91C1C">Pilih kandang untuk alokasi pemakaian.</p>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="k-ket" style="font-size: 13px; line-height: 18px; font-weight: 500; color: #374151">Keterangan <span style="font-weight: 400; color: #6B7280">(opsional)</span></label>
+<input id="k-ket" type="text" placeholder="Misalnya pengobatan cacing blok A1" value="{{ket}}" onChange="{{ ubahKet }}" style="width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937">
+</div>
+
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: #6B7280">Untuk obat, vitamin, dan persediaan lain. Pemakaian pakan dicatat lewat Pemberian Pakan.</p>
+
+<button type="submit" style="width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Simpan Pemakaian</button>
+</form>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"keadaan":{"editor":"enum","default":"awal","options":["awal","terisi","lebih","salah"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { jumlah: null, kandang: null, ket: null, periksa: null };
+
+  renderVals() {
+    const keadaan = this.props.keadaan ?? 'awal';
+    const s = this.state || {};
+    const jumlah = s.jumlah ?? ({ terisi: '2', lebih: '200' }[keadaan] ?? '');
+    const kandang = s.kandang ?? (keadaan === 'terisi' || keadaan === 'lebih' ? 'Kandang 1' : '');
+    const periksa = s.periksa ?? (keadaan === 'salah');
+    const n = parseFloat(String(jumlah).replace(',', '.'));
+    const lebih = !isNaN(n) && n > 180;
+    const kosong = periksa && !(n > 0);
+    const kandangSalah = periksa && kandang === '';
+    const jumlahSalah = lebih || kosong;
+    return {
+      jumlah: jumlah, jumlahSalah: jumlahSalah,
+      gJumlah: jumlahSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dStok: jumlahSalah ? 'none' : 'block',
+      dJumlahSalah: jumlahSalah ? 'block' : 'none',
+      pesanJumlah: lebih ? 'Stok Vitamin B-Kompleks tidak cukup: tersedia 180 ml.' : 'Jumlah dipakai wajib diisi.',
+      kandang: kandang || 'Pilih kandang', wKandang: kandang ? '#1F2937' : '#6B7280',
+      gKandang: kandangSalah ? '2px solid #B91C1C' : '1px solid #8A92A0',
+      dKandangSalah: kandangSalah ? 'block' : 'none',
+      ket: s.ket ?? (keadaan === 'terisi' ? 'Suntik vitamin DMB-0143' : ''),
+      ubahJumlah: (e) => this.setState({ jumlah: e.target.value, periksa: false }),
+      ubahKet: (e) => this.setState({ ket: e.target.value }),
+      pilihKandang: () => this.setState({ kandang: 'Kandang 1', periksa: false }),
+      simpan: (e) => {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        this.setState({ periksa: true });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "data": {
+    "server_version": "1.9.0",
+    "server_time": "2026-11-25T14:30:00+07:00",
+    "app": {
+      "android": {
+        "min_version": "1.0.0",
+        "latest_version": "1.0.0",
+        "store_url": "https://play.google.com/store/apps/details?id=com.example.afms"
+      }
+    },
+    "maintenance": {
+      "is_active": false,
+      "ends_at": null
+    },
+    "web_url": "https://web.afms.test",
+    "privacy_policy_url": "https://web.afms.test/kebijakan-privasi"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "sample-period-2026-10", "period": "2026-10", "date_from": "2026-10-01", "date_to": "2026-10-31", "status": "closed",
+      "closed_at": "2026-11-03T09:15:00+07:00", "closed_by": { "id": "sample-user-1", "name": "Sarah Wulandari" },
+      "note": "Penutupan rutin bulanan.", "reopened_at": null, "reopened_by": null, "reopen_reason": null,
+      "pending_adjustment_count": 1, "version": 1, "allowed_actions": ["reopen"]
+    },
+    {
+      "id": "sample-period-2026-09", "period": "2026-09", "date_from": "2026-09-01", "date_to": "2026-09-30", "status": "open",
+      "closed_at": "2026-10-02T10:00:00+07:00", "closed_by": { "id": "sample-user-1", "name": "Sarah Wulandari" },
+      "note": null, "reopened_at": "2026-10-08T14:20:00+07:00", "reopened_by": { "id": "sample-user-1", "name": "Sarah Wulandari" },
+      "reopen_reason": "Koreksi nota pakan yang terlambat masuk.",
+      "pending_adjustment_count": 0, "version": 2, "allowed_actions": []
+    },
+    {
+      "id": "sample-period-2026-08", "period": "2026-08", "date_from": "2026-08-01", "date_to": "2026-08-31", "status": "closed",
+      "closed_at": "2026-09-02T09:05:00+07:00", "closed_by": { "id": "sample-user-1", "name": "Sarah Wulandari" },
+      "note": null, "reopened_at": null, "reopened_by": null, "reopen_reason": null,
+      "pending_adjustment_count": 0, "version": 1, "allowed_actions": []
+    }
+  ],
+  "page": { "next_cursor": null, "has_more": false, "total": 3 },
+  "summary": { "closed_count": 2, "last_closed_period": "2026-10", "pending_adjustment_count": 1 }
+}

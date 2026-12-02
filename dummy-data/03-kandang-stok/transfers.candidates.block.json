@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001006",
+      "eartag": "DMB-0095",
+      "sex": "male",
+      "weight_g": 29000,
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2",
+        "code": "K2-A2"
+      },
+      "health_status": "healthy",
+      "is_quarantined": false,
+      "quarantine_day": null
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001018",
+      "eartag": "DMB-0107",
+      "sex": "male",
+      "weight_g": 45000,
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2",
+        "code": "K2-A2"
+      },
+      "health_status": "healthy",
+      "is_quarantined": false,
+      "quarantine_day": null
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001030",
+      "eartag": "DMB-0119",
+      "sex": "male",
+      "weight_g": 39000,
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2",
+        "code": "K2-A2"
+      },
+      "health_status": "healthy",
+      "is_quarantined": false,
+      "quarantine_day": null
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001042",
+      "eartag": "DMB-0171",
+      "sex": "male",
+      "weight_g": 33000,
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2",
+        "code": "K2-A2"
+      },
+      "health_status": "healthy",
+      "is_quarantined": false,
+      "quarantine_day": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "source_population": 4,
+    "quarantined_count": 0
+  }
+}

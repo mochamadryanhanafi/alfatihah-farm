@@ -1,0 +1,43 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040902",
+      "number": "KIRIM-2026-11-0010",
+      "status": "in_transit",
+      "delivery_note": {
+        "id": "01930000-0000-7000-8000-000000040702",
+        "number": "SJ-2026-11-0005",
+        "status": "issued",
+        "can_open": true
+      },
+      "type": "live_animal",
+      "customer_name": "Yayasan Dompet Peduli",
+      "date": "2026-11-09",
+      "destination": "Jl. Contoh No. 12, Semarang",
+      "destination_city": "Semarang",
+      "driver_name": "Budi Santoso",
+      "vehicle": "Truk Canter",
+      "plate_number": "AD 1234 XY",
+      "shipped_qty": "7",
+      "shipped_weight_g": 280000,
+      "received_qty": null,
+      "received_weight_g": null,
+      "qty_diff": null,
+      "weight_diff_g": null,
+      "has_variance": false,
+      "allowed_actions": [
+        "receive"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "not_departed_count": 1,
+    "in_transit_count": 1,
+    "received_count": 7
+  }
+}

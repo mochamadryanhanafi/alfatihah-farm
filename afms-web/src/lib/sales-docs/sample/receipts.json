@@ -1,0 +1,1035 @@
+{
+ "data": [
+  {
+   "id": "01930000-0000-7000-8000-000000040601",
+   "number": "KW-2026-11-0010",
+   "status": "paid",
+   "payer_name": "PT Aqiqah Berkah Nusantara",
+   "date": "2026-11-12",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040501",
+    "number": "INV-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 600000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040602",
+   "number": "KW-2026-11-0009",
+   "status": "unpaid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-11-12",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040502",
+    "number": "INV-2026-11-0009",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "amount": 3200000,
+   "print_count": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040603",
+   "number": "KW-2026-11-0008",
+   "status": "paid",
+   "payer_name": "Catering Amanah",
+   "date": "2026-11-10",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040503",
+    "number": "INV-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 450000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040604",
+   "number": "KW-2026-11-0007",
+   "status": "down_payment",
+   "payer_name": "Yayasan Dompet Peduli",
+   "date": "2026-11-08",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040504",
+    "number": "INV-2026-11-0007",
+    "status": "partially_paid",
+    "can_open": true
+   },
+   "amount": 14000000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040605",
+   "number": "KW-2026-11-0006",
+   "status": "unpaid",
+   "payer_name": "CV Daging Segar Jogja",
+   "date": "2026-11-07",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040505",
+    "number": "INV-2026-11-0006",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "amount": 2800000,
+   "print_count": 0
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040606",
+   "number": "KW-2026-11-0005",
+   "status": "cancelled",
+   "payer_name": "Pak Hadi Wijaya",
+   "date": "2026-11-05",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040506",
+    "number": "INV-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "amount": 2750000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040607",
+   "number": "KW-2026-11-0004",
+   "status": "unpaid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-11-04",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040507",
+    "number": "INV-2026-11-0004",
+    "status": "overdue",
+    "can_open": true
+   },
+   "amount": 4200000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040609",
+   "number": "KW-2026-11-0002",
+   "status": "paid",
+   "payer_name": "Catering Amanah",
+   "date": "2026-11-04",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040509",
+    "number": "INV-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 12500000,
+   "print_count": 2
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040608",
+   "number": "KW-2026-11-0003",
+   "status": "paid",
+   "payer_name": "Toko Pupuk Subur",
+   "date": "2026-11-03",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040508",
+    "number": "INV-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1500000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040610",
+   "number": "KW-2026-11-0001",
+   "status": "paid",
+   "payer_name": "Bu Tini",
+   "date": "2026-11-02",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040510",
+    "number": "INV-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1850000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040611",
+   "number": "KW-2026-10-0027",
+   "status": "paid",
+   "payer_name": "CV Daging Segar Jogja",
+   "date": "2026-10-31",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040511",
+    "number": "INV-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 6400000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040612",
+   "number": "KW-2026-10-0024",
+   "status": "paid",
+   "payer_name": "Yayasan Dompet Peduli",
+   "date": "2026-10-30",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040512",
+    "number": "INV-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1500000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040613",
+   "number": "KW-2026-10-0022",
+   "status": "paid",
+   "payer_name": "Toko Pupuk Subur",
+   "date": "2026-10-29",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040513",
+    "number": "INV-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 1200000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040614",
+   "number": "KW-2026-10-0021",
+   "status": "paid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-10-28",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040514",
+    "number": "INV-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 3000000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040615",
+   "number": "KW-2026-10-0019",
+   "status": "down_payment",
+   "payer_name": "PT Aqiqah Berkah Nusantara",
+   "date": "2026-10-23",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040515",
+    "number": "INV-2026-10-0019",
+    "status": "overdue",
+    "can_open": true
+   },
+   "amount": 8600000,
+   "print_count": 1
+  },
+  {
+   "id": "01930000-0000-7000-8000-000000040616",
+   "number": "KW-2026-10-0014",
+   "status": "paid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-10-16",
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040516",
+    "number": "INV-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "amount": 2800000,
+   "print_count": 1
+  }
+ ],
+ "details": {
+  "01930000-0000-7000-8000-000000040616": {
+   "id": "01930000-0000-7000-8000-000000040616",
+   "number": "KW-2026-10-0014",
+   "status": "paid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-10-16",
+   "amount": 2800000,
+   "amount_in_words": "dua juta delapan ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0014 (Daging Paha)",
+   "paid_amount": 2800000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041113",
+     "number": "BAYAR-2026-10-0027",
+     "payment_date": "2026-10-20",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 2800000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040616",
+      "number": "KW-2026-10-0014",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040516",
+    "number": "INV-2026-10-0014",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040120",
+    "number": "SO-2026-10-0014",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 2800000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-10-23",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040615": {
+   "id": "01930000-0000-7000-8000-000000040615",
+   "number": "KW-2026-10-0019",
+   "status": "down_payment",
+   "payer_name": "PT Aqiqah Berkah Nusantara",
+   "date": "2026-10-23",
+   "amount": 8600000,
+   "amount_in_words": "delapan juta enam ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0019 (Jantan Muda)",
+   "paid_amount": 3000000,
+   "outstanding_amount": 5600000,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041112",
+     "number": "BAYAR-2026-10-0031",
+     "payment_date": "2026-10-23",
+     "method": "transfer",
+     "reference_number": "TRF-231026",
+     "amount": 3000000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040615",
+      "number": "KW-2026-10-0019",
+      "status": "down_payment",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040515",
+    "number": "INV-2026-10-0019",
+    "status": "overdue",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040118",
+    "number": "SO-2026-10-0019",
+    "status": "shipped",
+    "can_open": true
+   },
+   "invoice_total_amount": 8600000,
+   "invoice_shipping_amount": 100000,
+   "due_date": "2026-11-06",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040614": {
+   "id": "01930000-0000-7000-8000-000000040614",
+   "number": "KW-2026-10-0021",
+   "status": "paid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-10-28",
+   "amount": 3000000,
+   "amount_in_words": "tiga juta rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0021 (Daging Paha)",
+   "paid_amount": 3000000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041104",
+     "number": "BAYAR-2026-11-0007",
+     "payment_date": "2026-11-11",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 3000000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040614",
+      "number": "KW-2026-10-0021",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040514",
+    "number": "INV-2026-10-0021",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040117",
+    "number": "SO-2026-10-0021",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 3000000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-04",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040613": {
+   "id": "01930000-0000-7000-8000-000000040613",
+   "number": "KW-2026-10-0022",
+   "status": "paid",
+   "payer_name": "Toko Pupuk Subur",
+   "date": "2026-10-29",
+   "amount": 1200000,
+   "amount_in_words": "satu juta dua ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0022 (Pupuk Kandang (Kohe))",
+   "paid_amount": 1200000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041111",
+     "number": "BAYAR-2026-10-0033",
+     "payment_date": "2026-10-29",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 1200000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040613",
+      "number": "KW-2026-10-0022",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040513",
+    "number": "INV-2026-10-0022",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040116",
+    "number": "SO-2026-10-0022",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 1200000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-05",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040612": {
+   "id": "01930000-0000-7000-8000-000000040612",
+   "number": "KW-2026-10-0024",
+   "status": "paid",
+   "payer_name": "Yayasan Dompet Peduli",
+   "date": "2026-10-30",
+   "amount": 1500000,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0024 (Jasa Potong Aqiqah)",
+   "paid_amount": 1500000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041110",
+     "number": "BAYAR-2026-10-0035",
+     "payment_date": "2026-10-30",
+     "method": "transfer",
+     "reference_number": "TRF-301026",
+     "amount": 1500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040612",
+      "number": "KW-2026-10-0024",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040512",
+    "number": "INV-2026-10-0024",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040115",
+    "number": "SO-2026-10-0024",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 1500000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-06",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040611": {
+   "id": "01930000-0000-7000-8000-000000040611",
+   "number": "KW-2026-10-0027",
+   "status": "paid",
+   "payer_name": "CV Daging Segar Jogja",
+   "date": "2026-10-31",
+   "amount": 6400000,
+   "amount_in_words": "enam juta empat ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-10-0027 (Daging Paha)",
+   "paid_amount": 6400000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041108",
+     "number": "BAYAR-2026-11-0003",
+     "payment_date": "2026-11-05",
+     "method": "giro",
+     "reference_number": "GR-051126",
+     "amount": 6400000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040611",
+      "number": "KW-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040511",
+    "number": "INV-2026-10-0027",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040114",
+    "number": "SO-2026-10-0027",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 6400000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-14",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040610": {
+   "id": "01930000-0000-7000-8000-000000040610",
+   "number": "KW-2026-11-0001",
+   "status": "paid",
+   "payer_name": "Bu Tini",
+   "date": "2026-11-02",
+   "amount": 1850000,
+   "amount_in_words": "satu juta delapan ratus lima puluh ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0001 (Betina Muda)",
+   "paid_amount": 1850000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041106",
+     "number": "BAYAR-2026-11-0005",
+     "payment_date": "2026-11-09",
+     "method": "transfer",
+     "reference_number": "TRF-091126",
+     "amount": 1850000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040610",
+      "number": "KW-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040510",
+    "number": "INV-2026-11-0001",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040113",
+    "number": "SO-2026-11-0001",
+    "status": "processing",
+    "can_open": true
+   },
+   "invoice_total_amount": 1850000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-09",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040609": {
+   "id": "01930000-0000-7000-8000-000000040609",
+   "number": "KW-2026-11-0002",
+   "status": "paid",
+   "payer_name": "Catering Amanah",
+   "date": "2026-11-04",
+   "amount": 12500000,
+   "amount_in_words": "dua belas juta lima ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0002 (Betina Muda)",
+   "paid_amount": 12500000,
+   "outstanding_amount": 0,
+   "print_count": 2,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041103",
+     "number": "BAYAR-2026-11-0008",
+     "payment_date": "2026-11-12",
+     "method": "transfer",
+     "reference_number": "TRF-121126",
+     "amount": 12500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040609",
+      "number": "KW-2026-11-0002",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040509",
+    "number": "INV-2026-11-0002",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040112",
+    "number": "SO-2026-11-0002",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 12500000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-18",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040608": {
+   "id": "01930000-0000-7000-8000-000000040608",
+   "number": "KW-2026-11-0003",
+   "status": "paid",
+   "payer_name": "Toko Pupuk Subur",
+   "date": "2026-11-03",
+   "amount": 1500000,
+   "amount_in_words": "satu juta lima ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0003 (Pupuk Kandang (Kohe))",
+   "paid_amount": 1500000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041109",
+     "number": "BAYAR-2026-11-0001",
+     "payment_date": "2026-11-03",
+     "method": "cash",
+     "reference_number": null,
+     "amount": 1500000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040608",
+      "number": "KW-2026-11-0003",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040508",
+    "number": "INV-2026-11-0003",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040111",
+    "number": "SO-2026-11-0003",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 1500000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-10",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040607": {
+   "id": "01930000-0000-7000-8000-000000040607",
+   "number": "KW-2026-11-0004",
+   "status": "unpaid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-11-04",
+   "amount": 4200000,
+   "amount_in_words": "empat juta dua ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0004 (Jantan Muda)",
+   "paid_amount": 0,
+   "outstanding_amount": 4200000,
+   "print_count": 1,
+   "payments": [],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040507",
+    "number": "INV-2026-11-0004",
+    "status": "overdue",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040110",
+    "number": "SO-2026-11-0004",
+    "status": "shipped",
+    "can_open": true
+   },
+   "invoice_total_amount": 4200000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-10",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040606": {
+   "id": "01930000-0000-7000-8000-000000040606",
+   "number": "KW-2026-11-0005",
+   "status": "cancelled",
+   "payer_name": "Pak Hadi Wijaya",
+   "date": "2026-11-05",
+   "amount": 2750000,
+   "amount_in_words": "dua juta tujuh ratus lima puluh ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0005 (Daging Sandung)",
+   "paid_amount": 0,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040506",
+    "number": "INV-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040109",
+    "number": "SO-2026-11-0005",
+    "status": "cancelled",
+    "can_open": true
+   },
+   "invoice_total_amount": 2750000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-05",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040605": {
+   "id": "01930000-0000-7000-8000-000000040605",
+   "number": "KW-2026-11-0006",
+   "status": "unpaid",
+   "payer_name": "CV Daging Segar Jogja",
+   "date": "2026-11-07",
+   "amount": 2800000,
+   "amount_in_words": "dua juta delapan ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0006 (KARKAS-2026-11-0009)",
+   "paid_amount": 0,
+   "outstanding_amount": 2800000,
+   "print_count": 0,
+   "payments": [],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040505",
+    "number": "INV-2026-11-0006",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040108",
+    "number": "SO-2026-11-0006",
+    "status": "shipped",
+    "can_open": true
+   },
+   "invoice_total_amount": 2800000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-21",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040604": {
+   "id": "01930000-0000-7000-8000-000000040604",
+   "number": "KW-2026-11-0007",
+   "status": "down_payment",
+   "payer_name": "Yayasan Dompet Peduli",
+   "date": "2026-11-08",
+   "amount": 14000000,
+   "amount_in_words": "empat belas juta rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0007 (Jantan Muda)",
+   "paid_amount": 8300000,
+   "outstanding_amount": 5700000,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041105",
+     "number": "BAYAR-2026-11-0006",
+     "payment_date": "2026-11-10",
+     "method": "transfer",
+     "reference_number": "TRF-101126",
+     "amount": 8300000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040604",
+      "number": "KW-2026-11-0007",
+      "status": "down_payment",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040504",
+    "number": "INV-2026-11-0007",
+    "status": "partially_paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040107",
+    "number": "SO-2026-11-0007",
+    "status": "shipped",
+    "can_open": true
+   },
+   "invoice_total_amount": 14000000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-12-08",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040603": {
+   "id": "01930000-0000-7000-8000-000000040603",
+   "number": "KW-2026-11-0008",
+   "status": "paid",
+   "payer_name": "Catering Amanah",
+   "date": "2026-11-10",
+   "amount": 450000,
+   "amount_in_words": "empat ratus lima puluh ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0008 (Jasa Potong Aqiqah)",
+   "paid_amount": 450000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041102",
+     "number": "BAYAR-2026-11-0010",
+     "payment_date": "2026-11-10",
+     "method": "transfer",
+     "reference_number": "TRF-101126",
+     "amount": 450000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040503",
+    "number": "INV-2026-11-0008",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040106",
+    "number": "SO-2026-11-0008",
+    "status": "completed",
+    "can_open": true
+   },
+   "invoice_total_amount": 450000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-17",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040602": {
+   "id": "01930000-0000-7000-8000-000000040602",
+   "number": "KW-2026-11-0009",
+   "status": "unpaid",
+   "payer_name": "RM Sate Barokah",
+   "date": "2026-11-12",
+   "amount": 3200000,
+   "amount_in_words": "tiga juta dua ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0009 (Daging Paha)",
+   "paid_amount": 0,
+   "outstanding_amount": 3200000,
+   "print_count": 0,
+   "payments": [],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040502",
+    "number": "INV-2026-11-0009",
+    "status": "unpaid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040105",
+    "number": "SO-2026-11-0009",
+    "status": "processing",
+    "can_open": true
+   },
+   "invoice_total_amount": 3200000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-19",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf",
+    "record_payment"
+   ]
+  },
+  "01930000-0000-7000-8000-000000040601": {
+   "id": "01930000-0000-7000-8000-000000040601",
+   "number": "KW-2026-11-0010",
+   "status": "paid",
+   "payer_name": "PT Aqiqah Berkah Nusantara",
+   "date": "2026-11-12",
+   "amount": 600000,
+   "amount_in_words": "enam ratus ribu rupiah",
+   "purpose": "Pembayaran Invoice INV-2026-11-0010 (Jasa Potong Aqiqah)",
+   "paid_amount": 600000,
+   "outstanding_amount": 0,
+   "print_count": 1,
+   "payments": [
+    {
+     "id": "01930000-0000-7000-8000-000000041101",
+     "number": "BAYAR-2026-11-0011",
+     "payment_date": "2026-11-12",
+     "method": "qris",
+     "reference_number": "QR-121126",
+     "amount": 600000,
+     "receipt": {
+      "id": "01930000-0000-7000-8000-000000040601",
+      "number": "KW-2026-11-0010",
+      "status": "paid",
+      "can_open": true
+     },
+     "can_open": true
+    }
+   ],
+   "invoice": {
+    "id": "01930000-0000-7000-8000-000000040501",
+    "number": "INV-2026-11-0010",
+    "status": "paid",
+    "can_open": true
+   },
+   "sales_order": {
+    "id": "01930000-0000-7000-8000-000000040104",
+    "number": "SO-2026-11-0010",
+    "status": "processing",
+    "can_open": true
+   },
+   "invoice_total_amount": 600000,
+   "invoice_shipping_amount": 0,
+   "due_date": "2026-11-19",
+   "kind": "auto_from_sales_order",
+   "receiver": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari"
+   },
+   "allowed_actions": [
+    "view_pdf"
+   ]
+  }
+ }
+}

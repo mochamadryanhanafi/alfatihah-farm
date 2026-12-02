@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "cash",
+      "label": "Tunai",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "transfer",
+      "label": "Transfer Bank",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "qris",
+      "label": "QRIS",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "giro",
+      "label": "Giro/Cek",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "other",
+      "label": "Lainnya",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050709",
+    "number": "TUGAS-2026-11-0009",
+    "title": "Cek air minum pagi",
+    "description": null,
+    "status": "rejected",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050783",
+      "name": "Pakan & Minum"
+    },
+    "date": "2026-11-13",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas"
+    },
+    "started_at": "2026-11-13T07:15:00+07:00",
+    "completed_at": null,
+    "is_on_time": null,
+    "source": "template",
+    "template": {
+      "id": "01930000-0000-7000-8000-000000050753",
+      "name": "Cek air minum pagi"
+    },
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto",
+        "shift": "morning",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": null,
+    "verification": null,
+    "rejection": {
+      "by_name": "Hadi Prasetyo",
+      "at": "2026-11-13T10:42:00+07:00",
+      "note": "Air minum di blok A1 masih keruh, mohon ulangi dan foto ulang."
+    },
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-12T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      },
+      {
+        "event": "started",
+        "at": "2026-11-13T07:15:00+07:00",
+        "actor_name": "Dimas Aryanto",
+        "note": null
+      },
+      {
+        "event": "completed",
+        "at": "2026-11-13T07:40:00+07:00",
+        "actor_name": "Dimas Aryanto"
+      },
+      {
+        "event": "rejected",
+        "at": "2026-11-13T10:42:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": "Air minum di blok A1 masih keruh, mohon ulangi dan foto ulang."
+      }
+    ],
+    "version": 4,
+    "allowed_actions": [
+      "edit",
+      "start",
+      "complete",
+      "cancel"
+    ]
+  }
+}

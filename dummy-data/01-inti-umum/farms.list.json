@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000000001",
+      "name": "Alfatihah Farm Boyolali",
+      "short_name": "Boyolali",
+      "location": "Boyolali, Jawa Tengah",
+      "role_label": "Super Admin"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000000002",
+      "name": "Alfatihah Farm Cabang Contoh",
+      "short_name": "Cabang",
+      "location": "Lokasi contoh (diisi dari data)",
+      "role_label": "Super Admin"
+    }
+  ]
+}

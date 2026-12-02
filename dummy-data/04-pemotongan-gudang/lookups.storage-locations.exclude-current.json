@@ -1,0 +1,105 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000033111",
+      "label": "C1-A",
+      "sublabel": "Chiller Cadangan",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006002",
+        "zone_name": "Rak 1",
+        "stock_weight_g": 19700,
+        "capacity_weight_g": 100000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033112",
+      "label": "C1-B",
+      "sublabel": "Chiller Cadangan",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006002",
+        "zone_name": "Rak 1",
+        "stock_weight_g": 8600,
+        "capacity_weight_g": 100000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033102",
+      "label": "R1-B",
+      "sublabel": "Cold Storage Utama",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "zone_name": "Rak 1",
+        "stock_weight_g": 43400,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033103",
+      "label": "R2-A",
+      "sublabel": "Cold Storage Utama",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "zone_name": "Rak 2",
+        "stock_weight_g": 40000,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033104",
+      "label": "R2-B",
+      "sublabel": "Cold Storage Utama",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "zone_name": "Rak 2",
+        "stock_weight_g": 0,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033121",
+      "label": "F1-A",
+      "sublabel": "Freezer 1",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000033001",
+        "zone_name": "Rak F1",
+        "stock_weight_g": 48000,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033122",
+      "label": "F1-B",
+      "sublabel": "Freezer 1",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000033001",
+        "zone_name": "Rak F1",
+        "stock_weight_g": 0,
+        "capacity_weight_g": 125000
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000033123",
+      "label": "F1-C",
+      "sublabel": "Freezer 1",
+      "disabled": false,
+      "meta": {
+        "warehouse_id": "01930000-0000-7000-8000-000000033001",
+        "zone_name": "Rak F1",
+        "stock_weight_g": 12400,
+        "capacity_weight_g": 125000
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 8
+  }
+}

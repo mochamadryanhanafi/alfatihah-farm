@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "name": "Hewan hidup",
+      "pen_id": null,
+      "product_group": "live_animal",
+      "head_count": null,
+      "revenue_amount": 22000000,
+      "cost_amount": 18340000,
+      "profit_amount": 3660000,
+      "margin_percent": 16.6
+    },
+    {
+      "name": "Karkas",
+      "pen_id": null,
+      "product_group": "carcass",
+      "head_count": null,
+      "revenue_amount": 8000000,
+      "cost_amount": 6670000,
+      "profit_amount": 1330000,
+      "margin_percent": 16.6
+    },
+    {
+      "name": "Daging potong",
+      "pen_id": null,
+      "product_group": "meat_cut",
+      "head_count": null,
+      "revenue_amount": 6000000,
+      "cost_amount": 5000000,
+      "profit_amount": 1000000,
+      "margin_percent": 16.7
+    },
+    {
+      "name": "Jasa aqiqah & pupuk",
+      "pen_id": null,
+      "product_group": "service",
+      "head_count": null,
+      "revenue_amount": 5450000,
+      "cost_amount": 3340000,
+      "profit_amount": 2110000,
+      "margin_percent": 38.7
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "revenue_amount": 41450000,
+    "cost_amount": 33350000,
+    "profit_amount": 8100000,
+    "margin_percent": 19.5
+  }
+}

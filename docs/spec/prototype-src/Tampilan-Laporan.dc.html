@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tampilan Laporan AFMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: {{lebarAkar}}; height: {{tinggiAkar}}; box-sizing: border-box; display: flex; flex-direction: column; background: #F8F9FB; font-family: Inter, system-ui, sans-serif; color: #1F2937; overflow: hidden">
+
+<header style="flex-shrink: 0; box-sizing: border-box; padding: {{padKepala}}; background: #FFFFFF; border-bottom: 1px solid #E5E7EB">
+<div style="height: 56px; display: flex; align-items: center; gap: 2px">
+<button type="button" aria-label="Kembali" style="flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: #1F2937; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"></path></svg>
+</button>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{judul}}</h1>
+<span style="font-size: 12px; line-height: 16px; color: #4B5563; font-variant-numeric: tabular-nums">Periode {{periodeLabel}}</span>
+</div>
+<button type="button" aria-label="Bagikan laporan" onClick="{{ bukaBagikan }}" style="display: {{dBagiIkon}}; flex-shrink: 0; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: #1F2937; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>
+</button>
+<button type="button" aria-label="{{labelSaring}}" onClick="{{ bukaSaring }}" style="position: relative; flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: #1F2937; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 8v5l-4 2v-7z"></path></svg>
+<span aria-hidden="true" style="display: {{dTitik}}; position: absolute; right: 8px; top: 8px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #FFFFFF; border-radius: 5px; background: #B84A62"></span>
+</button>
+</div>
+<div role="group" aria-label="Periode" style="margin: 0 -8px 0 -6px; padding: 0 16px 12px; display: flex; gap: 8px; overflow-x: auto">
+<sc-for list="{{ periodeChip }}" as="c" hint-placeholder-count="6">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="flex-shrink: 0; height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1 1 0; min-height: 0; overflow-y: auto">
+<main style="box-sizing: border-box; padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: {{dSaringAktif}}; align-items: center; gap: 8px">
+<button type="button" onClick="{{ resetSaring }}" aria-label="Hapus saringan status" style="height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 14px; border: 1px solid #B84A62; border-radius: 18px; background: #FDF5F7; color: #99394E; font: 600 13px/18px Inter, system-ui, sans-serif; cursor: pointer"><span>Status: {{statusLabel}}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button>
+</div>
+
+<section aria-label="Ringkasan" style="box-sizing: border-box; padding: 14px; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; display: grid; grid-template-columns: {{kpiKolom}}; gap: 12px">
+<sc-for list="{{ kpi }}" as="k" hint-placeholder-count="5">
+<div style="min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 11px; line-height: 16px; color: #4B5563">{{ k.label }}</span>
+<span style="font-size: 15px; line-height: 22px; font-weight: 700; color: {{ k.warna }}; font-variant-numeric: tabular-nums; white-space: nowrap">{{ k.nilai }}</span>
+<span style="display: {{ k.dSub }}; font-size: 11px; line-height: 16px; color: #4B5563">{{ k.sub }}</span>
+</div>
+</sc-for>
+</section>
+
+<div role="status" style="display: {{dPotong}}; box-sizing: border-box; padding: 10px 12px; border: 1px solid #FDE68A; border-radius: 12px; background: #FFFBEB; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.01"></path></svg>
+<span style="font-size: 13px; line-height: 18px; color: #1F2937">{{potongTeks}}</span>
+</div>
+
+<div style="display: {{dTabel}}; border: 1px solid #E5E7EB; border-radius: 14px; background: #FFFFFF; overflow-x: auto; overflow-y: hidden">
+<div role="table" aria-label="{{judul}}" style="width: {{lebarTabel}}; min-width: 100%">
+<div role="row" style="display: flex; background: #F3F4F6; border-bottom: 1px solid #E5E7EB">
+<div role="columnheader" style="position: sticky; left: 0; z-index: 1; flex-shrink: 0; width: {{lebar0}}; box-sizing: border-box; padding: 11px 10px 11px 14px; background: #F3F4F6; border-right: 1px solid #D1D5DB; font-size: 12px; line-height: 18px; font-weight: 600; color: #374151">{{kepala0}}</div>
+<sc-for list="{{ kepala }}" as="h" hint-placeholder-count="8">
+<div role="columnheader" style="flex-shrink: 0; width: {{ h.lebar }}; box-sizing: border-box; padding: 11px 10px; text-align: {{ h.rata }}; font-size: 12px; line-height: 18px; font-weight: 600; color: #374151; white-space: nowrap">{{ h.label }}</div>
+</sc-for>
+</div>
+<sc-for list="{{ baris }}" as="b" hint-placeholder-count="8">
+<div role="row" style="display: flex; border-bottom: 1px solid #EEF0F3">
+<div role="cell" style="position: sticky; left: 0; z-index: 1; flex-shrink: 0; width: {{ b.lebar0 }}; box-sizing: border-box; padding: 13px 10px 13px 14px; background: #FFFFFF; border-right: 1px solid #E5E7EB; font-size: 13px; line-height: 18px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap">{{ b.k }}</div>
+<sc-for list="{{ b.sel }}" as="s" hint-placeholder-count="8">
+<div role="cell" style="flex-shrink: 0; width: {{ s.lebar }}; box-sizing: border-box; padding: 13px 10px; text-align: {{ s.rata }}; font-size: 13px; line-height: 18px; font-weight: {{ s.tebal }}; color: {{ s.warna }}; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ s.teks }}</div>
+</sc-for>
+</div>
+</sc-for>
+<div role="row" style="display: flex; background: #F9FAFB; border-top: 1px solid #D1D5DB">
+<div role="cell" style="position: sticky; left: 0; z-index: 1; flex-shrink: 0; width: {{lebar0}}; box-sizing: border-box; padding: 13px 10px 13px 14px; background: #F9FAFB; border-right: 1px solid #D1D5DB; font-size: 13px; line-height: 18px; font-weight: 700">Total</div>
+<sc-for list="{{ total }}" as="s" hint-placeholder-count="8">
+<div role="cell" style="flex-shrink: 0; width: {{ s.lebar }}; box-sizing: border-box; padding: 13px 10px; text-align: {{ s.rata }}; font-size: 13px; line-height: 18px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap">{{ s.teks }}</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display: {{dKaki}}; flex-direction: column; gap: 2px; text-align: center">
+<span style="font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{hitung}}</span>
+<span style="display: {{dPetunjuk}}; font-size: 12px; line-height: 16px; color: #6B7280">Geser tabel ke samping untuk kolom lain. Putar layar untuk tampilan lebih lebar.</span>
+</div>
+
+<div style="display: {{dKosong}}; margin-top: 32px; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<svg aria-hidden="true" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 9h16"></path><path d="M9 9v11"></path></svg>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 22px; font-weight: 600">Tidak ada data pada periode atau saringan ini</p>
+<p style="margin: 0; max-width: 290px; font-size: 14px; line-height: 20px; color: #4B5563">Pilih periode lain atau ubah saringan.</p>
+</div>
+
+</main>
+</div>
+
+<div style="display: {{dBilah}}; flex-shrink: 0; box-sizing: border-box; padding: 12px 16px 46px; background: #FFFFFF; border-top: 1px solid #E5E7EB">
+<button type="button" onClick="{{ bukaBagikan }}" style="width: 100%; height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 16px/22px Inter, system-ui, sans-serif; cursor: pointer">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"></path><path d="m7 8 5-5 5 5"></path><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg>
+<span>Bagikan</span>
+</button>
+</div>
+
+<div onClick="{{ tutup }}" style="display: {{dLapis}}; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 5; background: rgba(17,24,39,0.5)"></div>
+
+<section role="dialog" aria-label="Saring laporan" style="display: {{dSaring}}; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; box-sizing: border-box; padding: 8px 16px 34px; border-radius: 20px 20px 0 0; background: #FFFFFF; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Saring Laporan</h2>
+<button type="button" aria-label="Tutup" onClick="{{ tutup }}" style="width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: #1F2937; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button>
+</div>
+<div style="display: flex; gap: 12px">
+<label style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Tanggal Mulai</span><span style="height: 48px; box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums">{{tglMulai}}</span></label>
+<label style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px; line-height: 20px; font-weight: 500">Tanggal Akhir</span><span style="height: 48px; box-sizing: border-box; display: flex; align-items: center; padding: 0 14px; border: 1px solid #8A92A0; border-radius: 12px; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums">{{tglAkhir}}</span></label>
+</div>
+<sc-for list="{{ pilihan }}" as="p" hint-placeholder-count="2">
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">{{ p.label }}</span>
+<button type="button" style="height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 12px 0 14px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; font: 400 15px/20px Inter, system-ui, sans-serif; color: #1F2937; text-align: left; cursor: pointer"><span>{{ p.nilai }}</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+</div>
+</sc-for>
+<div style="display: {{dStatusChip}}; margin-top: 14px; flex-direction: column; gap: 8px">
+<span style="font-size: 14px; line-height: 20px; font-weight: 500">Status</span>
+<div role="group" aria-label="Status" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ statusChip }}" as="c" hint-placeholder-count="8">
+<button type="button" onClick="{{ c.ganti }}" aria-pressed="{{ c.pilih }}" style="height: 36px; padding: 0 14px; border: 1px solid {{ c.garis }}; border-radius: 18px; background: {{ c.latar }}; color: {{ c.warna }}; font: {{ c.tebal }} 13px/18px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">{{ c.nama }}</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; line-height: 16px; color: #6B7280">Bawaan: hanya invoice terbit. Draft dan batal muncul lewat pilihan status.</span>
+</div>
+<div style="margin-top: 20px; display: flex; gap: 12px">
+<button type="button" onClick="{{ resetSaring }}" style="flex: 1 1 0; height: 48px; border: 1px solid #8A92A0; border-radius: 12px; background: #FFFFFF; color: #1F2937; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Reset Filter</button>
+<button type="button" onClick="{{ tutup }}" style="flex: 1 1 0; height: 48px; border: 0; border-radius: 12px; background: #B84A62; color: #FFFFFF; font: 600 15px/20px Inter, system-ui, sans-serif; cursor: pointer">Tampilkan</button>
+</div>
+</section>
+
+<section role="dialog" aria-label="Bagikan laporan" style="display: {{dBagikan}}; position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; box-sizing: border-box; padding: 8px 16px 34px; border-radius: 20px 20px 0 0; background: #FFFFFF; flex-direction: column">
+<div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 2px; background: #D1D5DB"></div>
+<div style="height: 56px; display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600">Bagikan Laporan</h2>
+<button type="button" aria-label="Tutup" onClick="{{ tutup }}" style="width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 22px; background: transparent; color: #1F2937; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"></path><path d="M18 6 6 18"></path></svg></button>
+</div>
+<p style="margin: 0 0 8px; font-size: 13px; line-height: 18px; color: #4B5563; font-variant-numeric: tabular-nums">{{judul}} · {{periodeLabel}} · {{bagiBaris}}</p>
+<div style="border: 1px solid #E5E7EB; border-radius: 14px; overflow: hidden">
+<sc-for list="{{ format }}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{ f.pilih }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; box-sizing: border-box; padding: 10px 10px 10px 14px; border: 0; border-bottom: 1px solid #EEF0F3; background: #FFFFFF; text-align: left; font-family: inherit; color: #1F2937; cursor: pointer">
+<span aria-hidden="true" style="flex-shrink: 0; width: 44px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: {{ f.latar }}; color: {{ f.warna }}; font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em">{{ f.kode }}</span>
+<span style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">{{ f.nama }}</span><span style="font-size: 13px; line-height: 18px; color: #4B5563">{{ f.ket }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0"><path d="m9 6 6 6-6 6"></path></svg>
+</button>
+</sc-for>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"laporan":{"editor":"enum","default":"invoice","options":["invoice","timbang"]},"periode":{"editor":"enum","default":"bulan","options":["hari","minggu","bulan"]},"status":{"editor":"enum","default":"none","options":["none","all","draft","issued","partial","paid","overdue","cancelled"]},"lapisan":{"editor":"enum","default":"none","options":["none","saring","bagikan"]},"ekspor":{"editor":"enum","default":"ya","options":["ya","tidak"]},"arah":{"editor":"enum","default":"tegak","options":["tegak","lanskap"]},"tinggi":{"editor":null,"default":1080},"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  state = { periode: null, status: null, lapisan: null };
+
+  renderVals() {
+    const s = this.state || {};
+    const timbang = (this.props.laporan ?? 'invoice') === 'timbang';
+    const periode = timbang ? 'tahun' : (s.periode ?? this.props.periode ?? 'bulan');
+    const status = timbang ? 'none' : (s.status ?? this.props.status ?? 'none');
+    const lapisan = s.lapisan ?? this.props.lapisan ?? 'none';
+    const lanskap = (this.props.arah ?? 'tegak') === 'lanskap';
+    const ekspor = (this.props.ekspor ?? 'ya') === 'ya';
+    const ribu = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const rp = (n) => 'Rp ' + ribu(Math.round(n));
+    const desimal = (n, d) => { const p = Math.abs(n).toFixed(d).split('.'); return (n < 0 ? '−' : '') + ribu(p[0]) + (d > 0 ? ',' + p[1] : ''); };
+    const px = (n) => n + 'px';
+    const chip = (a, nama, ganti) => ({ nama: nama, pilih: a, garis: a ? '#B84A62' : '#D1D5DB', latar: a ? '#FDF5F7' : '#FFFFFF', warna: a ? '#99394E' : '#374151', tebal: a ? 600 : 500, ganti: ganti });
+    const sel = (teks, kolom, warna, tebal) => ({ teks: teks, lebar: px(kolom[1]), rata: kolom[2], warna: warna || '#1F2937', tebal: tebal || 400 });
+    const PERIODE = { hari: ['Hari Ini', '13 Nov 2026', '13/11/2026', '13/11/2026'], minggu: ['Minggu Ini', '9–13 Nov 2026', '09/11/2026', '13/11/2026'], bulan: ['Bulan Ini', '1–13 Nov 2026', '01/11/2026', '13/11/2026'], tahun: ['Tahun Ini', '1 Jan–13 Nov 2026', '01/01/2026', '13/11/2026'], semua: ['Semua', '', '', ''] };
+
+    let judul, kolom, baris, total, kpi, hitung, potongTeks = '', bagiBaris, batasPdf, pilihan;
+
+    if (timbang) {
+      judul = 'Laporan Log Penimbangan';
+      kolom = [['Tanggal', 104, 'left'], ['Eartag', 92, 'left'], ['Animal ID', 96, 'left'], ['Kandang', 96, 'left'], ['Blok', 76, 'left'], ['Bobot (kg)', 96, 'right'], ['Bobot Sebelumnya (kg)', 168, 'right'], ['Tanggal Sebelumnya', 148, 'left'], ['Selisih (kg)', 100, 'right'], ['ADG (kg/hari)', 116, 'right'], ['Sesi Timbang', 236, 'left'], ['Operator', 92, 'left'], ['Catatan', 176, 'left'], ['Tipe', 76, 'left'], ['Tidak Wajar', 100, 'right'], ['Alat', 150, 'left']];
+      const T = [
+        ['0098', 'A1', 34.2, 30.6, 'Agus', ''], ['0101', 'A1', 29.8, 26.9, 'Agus', ''], ['0104', 'A1', 31.5, 28.4, 'Agus', ''],
+        ['0107', 'A1', 27.3, 28.1, 'Agus', 'Bobot turun, timbang ulang'], ['0110', 'A1', 33.0, 29.7, 'Agus', ''], ['0113', 'A1', 30.4, 27.2, 'Agus', ''],
+        ['0116', 'A2', 28.9, 25.8, 'Slamet', ''], ['0119', 'A2', 32.6, 29.0, 'Slamet', ''], ['0122', 'A2', 26.7, 23.9, 'Slamet', ''],
+        ['0125', 'A2', 35.1, 31.2, 'Slamet', ''], ['0128', 'A2', 30.0, 27.1, 'Slamet', ''], ['0131', 'A2', 29.2, 26.0, 'Slamet', '']
+      ];
+      baris = T.map((t) => {
+        const selisih = Math.round((t[2] - t[3]) * 10) / 10;
+        const turun = selisih < 0;
+        return { k: '5 Jan 2026', lebar0: px(kolom[0][1]), sel: [
+          sel('DMB-' + t[0], kolom[1]), sel('AFM-' + t[0], kolom[2]), sel('Kandang 2', kolom[3]), sel('Blok ' + t[1], kolom[4]),
+          sel(desimal(t[2], 1), kolom[5]), sel(desimal(t[3], 1), kolom[6]), sel('5 Des 2025', kolom[7]),
+          sel(desimal(selisih, 1), kolom[8], turun ? '#B91C1C' : '#1F2937', turun ? 600 : 400), sel(desimal(selisih / 31, 3), kolom[9], turun ? '#B91C1C' : '#1F2937', turun ? 600 : 400),
+          sel('ST-2026-01 — Timbang Januari', kolom[10]), sel(t[4], kolom[11]), sel(t[5] || '—', kolom[12]), sel('Rutin', kolom[13]), sel(turun ? '1' : '0', kolom[14]), sel('Timbangan Digital 1', kolom[15])
+        ] };
+      });
+      const kosong = (i) => sel('', kolom[i]);
+      total = [kosong(1), kosong(2), kosong(3), kosong(4), sel('47.251,2', kolom[5]), kosong(6), kosong(7), sel('3.412,6', kolom[8]), kosong(9), kosong(10), kosong(11), kosong(12), kosong(13), sel('23', kolom[14]), kosong(15)];
+      kpi = [['Jumlah Penimbangan', '1.284', ''], ['Rata-rata Bobot', '36,8 kg', ''], ['Total Selisih', '3.412,6 kg', ''], ['Tidak Wajar', '23', 'perlu verifikasi']];
+      hitung = '500 dari 1.284 baris ditampilkan';
+      potongTeks = 'Menampilkan 500 baris pertama dari 1.284 baris. Baris total mencakup seluruh data. Bagikan sebagai Excel atau CSV untuk data lengkap.';
+      bagiBaris = '1.284 baris';
+      batasPdf = '400';
+      pilihan = [{ label: 'Kandang', nilai: 'Semua' }, { label: 'Blok', nilai: 'Semua' }, { label: 'Sesi Timbang', nilai: 'Semua' }, { label: 'Tipe', nilai: 'Semua' }, { label: 'Tidak Wajar', nilai: 'Semua' }];
+    } else {
+      judul = 'Laporan Invoice';
+      kolom = [['No. Invoice', 142, 'left'], ['Tanggal', 100, 'left'], ['Jatuh Tempo', 100, 'left'], ['Customer', 172, 'left'], ['PO Customer', 112, 'left'], ['Subtotal', 118, 'right'], ['Diskon', 84, 'right'], ['Pajak', 84, 'right'], ['Total', 118, 'right'], ['Terbayar', 118, 'right'], ['Sisa', 118, 'right'], ['Status', 136, 'left']];
+      const RAW = [
+        ['INV-2026-11-0001', '2 Nov 2026', '9 Nov 2026', 'Warung Bu Tini', '—', 1850000, 1850000, 'paid', 2, false],
+        ['INV-2026-11-0002', '4 Nov 2026', '18 Nov 2026', 'Catering Amanah', '—', 12500000, 12500000, 'paid', 4, false],
+        ['INV-2026-11-0003', '4 Nov 2026', '4 Nov 2026', 'Yayasan Dompet Peduli', '—', 8250000, 8250000, 'paid', 4, false],
+        ['INV-2026-11-0004', '4 Nov 2026', '10 Nov 2026', 'RM Sate Barokah', '—', 4200000, 0, 'issued', 4, true],
+        ['INV-2026-11-0005', '5 Nov 2026', '5 Nov 2026', 'Bapak Hendra', '—', 2750000, 0, 'cancelled', 5, false],
+        ['INV-2026-11-0006', '7 Nov 2026', '21 Nov 2026', 'CV Daging Segar Jogja', '—', 2800000, 0, 'issued', 7, false],
+        ['INV-2026-11-0007', '8 Nov 2026', '8 Des 2026', 'Yayasan Dompet Peduli', '—', 14000000, 8300000, 'partial', 8, false],
+        ['INV-2026-11-0008', '9 Nov 2026', '23 Nov 2026', 'CV Daging Segar Jogja', '—', 6400000, 6400000, 'paid', 9, false],
+        ['INV-2026-11-0009', '12 Nov 2026', '19 Nov 2026', 'RM Sate Barokah', '—', 3200000, 0, 'issued', 12, false],
+        ['INV-2026-11-0010', '12 Nov 2026', '26 Nov 2026', 'Catering Amanah', 'PO-CA-1126', 9700000, 9700000, 'paid', 12, false],
+        ['INV-2026-11-0011', '12 Nov 2026', '12 Nov 2026', 'Warung Bu Tini', '—', 1850000, 1850000, 'paid', 12, false]
+      ];
+      const NAMA = { draft: 'Draft', issued: 'Belum Lunas', partial: 'Dibayar Sebagian', paid: 'Lunas', overdue: 'Jatuh Tempo', cancelled: 'Dibatalkan' };
+      const WARNA = { draft: '#374151', issued: '#0369A1', partial: '#B45309', paid: '#047857', overdue: '#B91C1C', cancelled: '#6B7280' };
+      const dari = periode === 'hari' ? 13 : (periode === 'minggu' ? 9 : 1);
+      const lolos = RAW.filter((r) => r[8] >= dari).filter((r) => {
+        if (status === 'none') { return r[7] === 'issued' || r[7] === 'partial' || r[7] === 'paid'; }
+        if (status === 'all') { return true; }
+        if (status === 'overdue') { return r[9]; }
+        return r[7] === status;
+      });
+      let jTotal = 0, jBayar = 0, jSisa = 0, jTelat = 0, nTelat = 0;
+      baris = lolos.map((r) => {
+        const sisa = r[7] === 'cancelled' || r[7] === 'draft' ? 0 : r[5] - r[6];
+        const st = r[9] ? 'overdue' : r[7];
+        jTotal += r[5]; jBayar += r[6]; jSisa += sisa;
+        if (r[9]) { jTelat += sisa; nTelat += 1; }
+        return { k: r[0], lebar0: px(kolom[0][1]), sel: [
+          sel(r[1], kolom[1]), sel(r[2], kolom[2], r[9] ? '#B91C1C' : '#1F2937', r[9] ? 600 : 400), sel(r[3], kolom[3]), sel(r[4], kolom[4]),
+          sel(rp(r[5]), kolom[5]), sel(rp(0), kolom[6]), sel(rp(0), kolom[7]), sel(rp(r[5]), kolom[8]), sel(rp(r[6]), kolom[9]),
+          sel(rp(sisa), kolom[10], sisa > 0 ? '#1F2937' : '#6B7280', sisa > 0 ? 600 : 400), sel(NAMA[st], kolom[11], WARNA[st], 600)
+        ] };
+      });
+      total = [sel('', kolom[1]), sel('', kolom[2]), sel('', kolom[3]), sel('', kolom[4]), sel(rp(jTotal), kolom[5]), sel(rp(0), kolom[6]), sel(rp(0), kolom[7]), sel(rp(jTotal), kolom[8]), sel(rp(jBayar), kolom[9]), sel(rp(jSisa), kolom[10]), sel('', kolom[11])];
+      kpi = [['Jumlah Invoice', String(baris.length), ''], ['Total Tagihan', rp(jTotal), ''], ['Terbayar', rp(jBayar), ''], ['Sisa Piutang', rp(jSisa), ''], ['Jatuh Tempo', rp(jTelat), nTelat + ' invoice', nTelat > 0 ? '#B91C1C' : '#1F2937']];
+      hitung = baris.length + ' baris data';
+      bagiBaris = baris.length + ' baris';
+      batasPdf = '3.000';
+      pilihan = [{ label: 'Customer', nilai: 'Semua' }];
+    }
+
+    const ada = baris.length > 0;
+    const NAMA_STATUS = { none: 'Semua', all: 'Semua (termasuk draft & batal)', draft: 'Draft', issued: 'Belum Lunas', partial: 'Dibayar Sebagian', paid: 'Lunas', overdue: 'Jatuh Tempo', cancelled: 'Dibatalkan' };
+    const periodeChip = ['hari', 'minggu', 'bulan', 'tahun', 'semua'].map((k) => chip(periode === k, PERIODE[k][0], () => { if (!timbang && PERIODE[k][1] !== '' && k !== 'tahun') { this.setState({ periode: k }); } })).concat([chip(false, 'Pilih Tanggal', () => {})]);
+    const statusChip = Object.keys(NAMA_STATUS).map((k) => chip(status === k, NAMA_STATUS[k], () => this.setState({ status: k })));
+    const format = [
+      { kode: 'PDF', nama: 'PDF', ket: 'Siap dibaca dan dicetak. Maksimal ' + batasPdf + ' baris.', latar: '#FEF2F2', warna: '#B91C1C' },
+      { kode: 'XLSX', nama: 'Excel', ket: 'Seluruh baris, bisa diolah lagi.', latar: '#ECFDF5', warna: '#047857' },
+      { kode: 'CSV', nama: 'CSV', ket: 'Seluruh baris, teks polos.', latar: '#F3F4F6', warna: '#374151' }
+    ].map((f) => Object.assign(f, { pilih: () => this.setState({ lapisan: 'none' }) }));
+
+    return {
+      judul: judul,
+      periodeLabel: PERIODE[periode][1],
+      periodeChip: periodeChip,
+      labelSaring: status === 'none' ? 'Saring laporan' : 'Saring laporan, satu saringan aktif',
+      dTitik: status === 'none' ? 'none' : 'block',
+      dSaringAktif: status === 'none' ? 'none' : 'flex',
+      statusLabel: NAMA_STATUS[status],
+      kpi: kpi.map((k) => ({ label: k[0], nilai: k[1], sub: k[2], dSub: k[2] ? 'block' : 'none', warna: k[3] || '#1F2937' })),
+      kpiKolom: lanskap ? 'repeat(' + kpi.length + ', minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
+      dPotong: potongTeks ? 'flex' : 'none',
+      potongTeks: potongTeks,
+      dTabel: ada ? 'block' : 'none',
+      dKaki: ada ? 'flex' : 'none',
+      dKosong: ada ? 'none' : 'flex',
+      lebarTabel: px(kolom.reduce((a, k) => a + k[1], 0)),
+      lebar0: px(kolom[0][1]),
+      kepala0: kolom[0][0],
+      kepala: kolom.slice(1).map((k) => ({ label: k[0], lebar: px(k[1]), rata: k[2] })),
+      baris: baris,
+      total: total,
+      hitung: hitung,
+      dPetunjuk: lanskap ? 'none' : 'block',
+      dBilah: ekspor && !lanskap ? 'block' : 'none',
+      dBagiIkon: ekspor && lanskap ? 'flex' : 'none',
+      bukaBagikan: () => this.setState({ lapisan: 'bagikan' }),
+      bukaSaring: () => this.setState({ lapisan: 'saring' }),
+      tutup: () => this.setState({ lapisan: 'none' }),
+      resetSaring: () => this.setState({ status: 'none' }),
+      dLapis: lapisan === 'none' ? 'none' : 'block',
+      dSaring: lapisan === 'saring' ? 'flex' : 'none',
+      dBagikan: lapisan === 'bagikan' ? 'flex' : 'none',
+      tglMulai: PERIODE[periode][2],
+      tglAkhir: PERIODE[periode][3],
+      pilihan: pilihan,
+      dStatusChip: timbang ? 'none' : 'flex',
+      statusChip: statusChip,
+      bagiBaris: bagiBaris,
+      format: format,
+      padKepala: lanskap ? '8px 8px 0 6px' : '48px 8px 0 6px',
+      lebarAkar: lanskap ? '844px' : '390px',
+      tinggiAkar: (this.props.tinggi ?? 1080) + 'px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "title",
+        "code": "required",
+        "message": "Nama tugas wajib diisi."
+      },
+      {
+        "field": "block_id",
+        "code": "invalid",
+        "message": "Pilih kandang dahulu."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059052"
+  }
+}

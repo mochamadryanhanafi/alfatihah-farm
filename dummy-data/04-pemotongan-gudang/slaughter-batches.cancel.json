@@ -1,0 +1,75 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000032005",
+    "number": "POTONG-2026-11-0006",
+    "status": "cancelled",
+    "slaughter_date": "2026-11-14",
+    "reason": "sale",
+    "head_count": 3,
+    "slaughtered_count": 0,
+    "note": "Pesanan Bu Tini (3 ekor)",
+    "pending_count": 3,
+    "total_live_weight_g": 0,
+    "total_carcass_weight_g": 0,
+    "avg_carcass_weight_g": null,
+    "shrinkage_weight_g": null,
+    "yield_percent": null,
+    "receivable_carcass_count": 0,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-12T15:30:00+07:00",
+    "completed_at": null,
+    "completion_note": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000035018",
+        "livestock_id": "01930000-0000-7000-8000-000000001010",
+        "eartag": "DMB-0099",
+        "status": "scheduled",
+        "pen_name": "Kandang 3",
+        "block_name": "A2",
+        "last_weight_g": 27000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": []
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035019",
+        "livestock_id": "01930000-0000-7000-8000-000000001011",
+        "eartag": "DMB-0100",
+        "status": "scheduled",
+        "pen_name": "Kandang 3",
+        "block_name": "B1",
+        "last_weight_g": 32000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": []
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035020",
+        "livestock_id": "01930000-0000-7000-8000-000000001012",
+        "eartag": "DMB-0101",
+        "status": "scheduled",
+        "pen_name": "Kandang 3",
+        "block_name": "B2",
+        "last_weight_g": 37000,
+        "live_weight_g": null,
+        "carcass_weight_g": null,
+        "yield_percent": null,
+        "carcass": null,
+        "version": 1,
+        "allowed_actions": []
+      }
+    ],
+    "version": 3,
+    "allowed_actions": []
+  }
+}
