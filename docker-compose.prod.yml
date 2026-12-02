@@ -1,0 +1,137 @@
+# AFMS — PRODUKSI di VPS: PostgreSQL + API (Go) + Caddy (TLS otomatis, opsional).
+# Web TIDAK ada di sini: web = Cloudflare Workers (`bun run deploy` di afms-web/).
+#
+# Pakai (lihat deploy/DEPLOY-VPS.md untuk urutan lengkap):
+#   cp .env.prod.example .env.prod   # isi semua nilai, jangan di-commit
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy up -d --build
+#   docker compose -f docker-compose.prod.yml --env-file .env.prod --profile tools run --rm bootstrap
+#
+# Beda dengan docker-compose.yml (dev): tanpa seed/akun contoh, AFMS_ENV=prod, PostgreSQL tidak dibuka ke host,
+# migrasi dijalankan eksplisit sebelum API start, web tidak ikut.
+name: afms-prod
+
+x-api-env: &api-env
+  AFMS_ENV: prod
+  AFMS_ADDR: ":8080"
+  # sslmode=disable: PostgreSQL hanya terjangkau lewat jaringan internal Docker (tidak dipublikasikan ke host).
+  # API akan mencatat peringatan untuk ini; itu disengaja pada topologi ini.
+  AFMS_DATABASE_URL: postgres://${DB_USER:-afms}:${DB_PASSWORD:?DB_PASSWORD kosong}@db:5432/${DB_NAME:-afms}?sslmode=disable
+  AFMS_FILE_SIGNING_KEY: ${AFMS_FILE_SIGNING_KEY:?AFMS_FILE_SIGNING_KEY kosong}
+  AFMS_PUBLIC_BASE_URL: ${AFMS_PUBLIC_BASE_URL:?AFMS_PUBLIC_BASE_URL kosong (https://api.domainanda.id)}
+  AFMS_WEB_URL: ${AFMS_WEB_URL:-}
+  AFMS_UPLOAD_DIR: /data/uploads
+  AFMS_EDGE_SECRET: ${AFMS_EDGE_SECRET:?AFMS_EDGE_SECRET kosong}
+  AFMS_TRUSTED_PROXIES: ${AFMS_TRUSTED_PROXIES:-172.28.0.0/24}
+  AFMS_MIN_APP_VERSION: ${AFMS_MIN_APP_VERSION:-}
+  AFMS_MAINTENANCE: ${AFMS_MAINTENANCE:-false}
+  TZ: Asia/Jakarta
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-afms}
+      POSTGRES_USER: ${DB_USER:-afms}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD kosong}
+      TZ: Asia/Jakarta
+      PGTZ: Asia/Jakarta
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    # Tidak ada `ports:` — basis data tidak boleh terjangkau dari luar VPS.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-afms} -d ${DB_NAME:-afms}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+  # Satu kali per rilis: menerapkan migrasi lalu keluar. API baru start setelah ini sukses.
+  migrate:
+    build:
+      context: ./afms-api
+    image: afms-api:prod
+    command: ["migrate"]
+    environment: *api-env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+
+  api:
+    build:
+      context: ./afms-api
+    image: afms-api:prod
+    environment: *api-env
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks: [internal]
+    # Hanya loopback host (untuk uji asap `curl 127.0.0.1:8080` atau proxy/tunnel di host). Publik lewat Caddy.
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: always
+
+  # Reverse proxy + sertifikat TLS otomatis (Let's Encrypt). Butuh DNS API_DOMAIN → IP VPS dan port 80/443 terbuka.
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2-alpine
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?API_DOMAIN kosong}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [internal]
+    restart: always
+
+  # Sekali jalan: akun admin pertama (docker compose ... --profile tools run --rm bootstrap).
+  bootstrap:
+    profiles: ["tools"]
+    build:
+      context: ./afms-api
+    image: afms-api:prod
+    command: ["bootstrap"]
+    environment:
+      <<: *api-env
+      AFMS_BOOTSTRAP_FARM_NAME: ${AFMS_BOOTSTRAP_FARM_NAME:-}
+      AFMS_BOOTSTRAP_FARM_SHORT_NAME: ${AFMS_BOOTSTRAP_FARM_SHORT_NAME:-}
+      AFMS_BOOTSTRAP_ADMIN_NAME: ${AFMS_BOOTSTRAP_ADMIN_NAME:-}
+      AFMS_BOOTSTRAP_ADMIN_EMAIL: ${AFMS_BOOTSTRAP_ADMIN_EMAIL:-}
+      AFMS_BOOTSTRAP_ADMIN_PASSWORD: ${AFMS_BOOTSTRAP_ADMIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+
+networks:
+  internal:
+    ipam:
+      config:
+        # Subnet tetap agar AFMS_TRUSTED_PROXIES (alamat Caddy) bisa ditulis. Ubah bersama AFMS_TRUSTED_PROXIES
+        # bila bentrok dengan jaringan lain di VPS.
+        - subnet: 172.28.0.0/24
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:

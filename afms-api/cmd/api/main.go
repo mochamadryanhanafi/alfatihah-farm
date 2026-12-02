@@ -19,8 +19,15 @@ func main() {
 	slog.SetDefault(slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo})))
 
 	cfg := config.Load()
-	if len(os.Args) > 1 && os.Args[1] == "migrate" {
+	cmd := ""
+	if len(os.Args) > 1 {
+		cmd = os.Args[1]
+	}
+	if cmd == "migrate" || cmd == "bootstrap" {
 		cfg.AutoMigrate = true
+	}
+	if cmd == "bootstrap" {
+		os.Exit(runBootstrap(cfg))
 	}
 	for _, w := range productionWarnings(cfg, os.Getenv) {
 		slog.Warn("konfigurasi produksi berisiko", "peringatan", w)

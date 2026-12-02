@@ -1,0 +1,16 @@
+# Caddy: TLS otomatis + proxy ke API. API_DOMAIN dibaca dari lingkungan kontainer (docker-compose.prod.yml).
+{$API_DOMAIN} {
+	encode zstd gzip
+
+	# Selaras dengan batas multipart API (12 MiB) + sedikit ruang.
+	request_body {
+		max_size 14MB
+	}
+
+	# Caddy menimpa X-Forwarded-For dari luar dengan alamat klien sebenarnya; API mempercayainya
+	# hanya dari subnet Caddy (AFMS_TRUSTED_PROXIES).
+	reverse_proxy api:8080 {
+		health_uri /v1/health
+		health_interval 15s
+	}
+}

@@ -1,0 +1,110 @@
+# Deploy AFMS ke VPS
+
+Topologi: **web** di Cloudflare Workers · **API Go + PostgreSQL** di VPS (Docker) · **Caddy** di VPS untuk HTTPS · aplikasi Android memanggil API langsung lewat HTTPS.
+
+```
+Android ──HTTPS──▶ Caddy ──▶ API ──▶ PostgreSQL
+Browser ─▶ Worker (web) ──HTTPS──▶ Caddy ──▶ API
+```
+
+> **Status jujur:** paket ini ditulis dan sebagian diuji (perintah `bootstrap` lolos uji terhadap PostgreSQL asli; skrip lolos pemeriksaan sintaks). **Compose produksi, Caddy, backup/restore, dan deploy Worker belum pernah dijalankan di server sungguhan.** Jalankan dulu di VPS uji dan laporkan galat yang muncul.
+
+## 0. Prasyarat
+- VPS Linux (disarankan ≥ 2 vCPU, 2 GB RAM, 20 GB disk) dengan Docker Engine + plugin Compose.
+- Dua nama domain: API (mis. `api.domainanda.id`) dan web. DNS A record API → IP VPS.
+- Port **80 dan 443** terbuka; **5432 tidak** dibuka.
+- Akun Cloudflare + `wrangler login` di mesin Anda untuk deploy web.
+
+## 1. Siapkan berkas
+```bash
+git clone <repo> /opt/afms && cd /opt/afms
+cp .env.prod.example .env.prod
+chmod 600 .env.prod
+```
+Isi `.env.prod`. Rahasia, satu perintah per nilai:
+```bash
+openssl rand -hex 32   # DB_PASSWORD
+openssl rand -hex 32   # AFMS_FILE_SIGNING_KEY  (jangan diganti setelah dipakai)
+openssl rand -hex 32   # AFMS_EDGE_SECRET       (sama dengan secret Worker, langkah 5)
+```
+Wajib diisi: `DB_PASSWORD`, `API_DOMAIN`, `AFMS_PUBLIC_BASE_URL` (https), `AFMS_FILE_SIGNING_KEY`, `AFMS_EDGE_SECRET`, dan isian `AFMS_BOOTSTRAP_*`. Compose menolak start bila yang wajib kosong.
+
+Periksa sebelum jalan:
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy config >/dev/null && echo OK
+```
+
+## 2. Jalankan
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy up -d --build
+docker compose -f docker-compose.prod.yml --env-file .env.prod ps
+```
+Urutannya otomatis: PostgreSQL sehat → `migrate` (sekali) → `api` → `caddy`. Bila `migrate` gagal, API tidak start; lihat `docker compose ... logs migrate`.
+
+## 3. Buat akun admin pertama
+Produksi **tidak punya akun contoh**. Perintah ini membuat 1 farm, peran Super Admin, dan 1 akun, dari `AFMS_BOOTSTRAP_*`:
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod --profile tools run --rm bootstrap
+```
+- Aman diulang: tidak membuat ganda dan **tidak menimpa kata sandi** akun yang sudah ada (ganti lewat aplikasi/web).
+- Setelah berhasil, **hapus nilai `AFMS_BOOTSTRAP_ADMIN_PASSWORD` dari `.env.prod`**.
+- Peran lain (Farm Manager, ABK, Finance, …) dibuat admin lewat web; izin tiap peran adalah keputusan produk, jadi tidak diisi otomatis.
+
+## 4. Uji asap (wajib sebelum dipakai)
+```bash
+curl -fsS https://API_DOMAIN/v1/health                         # {"status":"ok"}
+curl -fsS https://API_DOMAIN/v1/meta                           # versi server
+curl -sS -X POST https://API_DOMAIN/v1/auth/login -H 'content-type: application/json' \
+  -d '{"email":"EMAIL_ADMIN","password":"SANDI_ADMIN"}'        # harus mengembalikan access_token
+curl -sI https://API_DOMAIN/v1/health | grep -i strict-transport # HSTS ada
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs api | grep -i peringatan
+```
+Peringatan yang **wajar**: `sslmode=disable` (PostgreSQL hanya di jaringan internal Docker). Peringatan lain berarti ada yang belum diisi.
+
+Pastikan juga: `nc -zv IP_VPS 5432` dari luar **gagal** (basis data tidak terbuka).
+
+## 5. Web (Cloudflare Workers)
+1. Di `afms-web/wrangler.jsonc` ganti `AFMS_API_BASE_URL` dari `https://api.example.com` ke alamat API Anda.
+2. ```bash
+   cd afms-web
+   bunx wrangler secret put AFMS_EDGE_SECRET    # tempel nilai yang SAMA dengan .env.prod
+   bun run deploy
+   ```
+3. Login di web dengan akun admin langkah 3. Isi `AFMS_WEB_URL` di `.env.prod` dengan alamat web, lalu `up -d` ulang.
+
+## 6. Backup (jangan dilewati)
+```bash
+./deploy/backup.sh                       # dump basis data + arsip unggahan ke ./backups, hapus > 14 hari
+```
+Jadwalkan harian: `15 2 * * * cd /opt/afms && ./deploy/backup.sh >> backups/backup.log 2>&1`
+**Salin `backups/` ke tempat lain** (rclone/rsync). Backup di VPS yang sama tidak melindungi bila VPS hilang.
+**Uji pulih** minimal sekali di VPS uji: `./deploy/restore.sh backups/afms-db-….dump`. Backup yang belum pernah dipulihkan belum terbukti.
+
+## 7. Rilis berikutnya
+```bash
+git pull
+docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy up -d --build
+```
+`migrate` jalan lagi otomatis sebelum API baru. **Backup dulu** sebelum rilis yang menyertakan migrasi baru.
+
+## 8. Yang masih perlu Anda putuskan / pantau
+| Hal | Keadaan |
+|---|---|
+| Backup di luar VPS | Perlu Anda atur (skrip hanya membuat berkas lokal) |
+| Pemantauan uptime/alarm | Belum ada; pasang pemantau eksternal ke `/v1/health` |
+| Log | JSON ke stdout (`docker compose logs`); rotasi pakai pengaturan Docker (`max-size`) |
+| Penyimpanan unggahan | Volume Docker lokal; ikut backup. Cloudflare R2 belum dibuat |
+| Ukuran server | Belum diukur; belum ada uji beban |
+| Cloudflare di depan API (proxy oranye) | Tidak diatur di paket ini; IP klien akan perlu `CF-Connecting-IP` + rentang Cloudflare di `AFMS_TRUSTED_PROXIES` |
+| Cloudflare Tunnel sebagai pengganti Caddy | Tidak disertakan; API terbuka di `127.0.0.1:8080` bila ingin dipakai, tetapi IP klien/pembatas laju perlu disesuaikan |
+| Izin peran `management`/`cold-storage`/`auditor` | Keputusan produk terbuka |
+
+## 9. Pemecahan masalah singkat
+| Gejala | Cek |
+|---|---|
+| `up` gagal: variabel kosong | Isi nilai yang disebut pesan di `.env.prod` |
+| `migrate` gagal | `logs migrate`; pastikan `db` sehat |
+| Caddy tidak mendapat sertifikat | DNS belum mengarah ke VPS / port 80 tertutup |
+| Login 429 untuk semua orang | IP klien tidak terbaca: periksa `AFMS_TRUSTED_PROXIES` sama dengan subnet di compose |
+| URL unduhan tidak terbuka | `AFMS_PUBLIC_BASE_URL` salah/bukan https |
+| Web: galat 502/gagal terhubung | `AFMS_API_BASE_URL` di Worker; `AFMS_EDGE_SECRET` harus sama di kedua sisi |
