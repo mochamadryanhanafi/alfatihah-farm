@@ -17,4 +17,6 @@ COPY --from=build /app/build ./build
 COPY --from=build /app/package.json ./
 USER node
 EXPOSE 3000
-CMD ["node", "build"]
+# ORIGIN kosong (mis. WEB_ORIGIN belum diisi di compose) membuat adapter-node crash ("Invalid ORIGIN: ''"):
+# hapus bila kosong supaya adapter memakai header Host.
+CMD ["sh", "-c", "[ -n \"$ORIGIN\" ] || unset ORIGIN; exec node build"]
