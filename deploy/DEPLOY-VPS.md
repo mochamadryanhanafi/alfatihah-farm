@@ -96,7 +96,13 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy u
 | Penyimpanan unggahan | Volume Docker lokal; ikut backup. Cloudflare R2 belum dibuat |
 | Ukuran server | Belum diukur; belum ada uji beban |
 | Cloudflare di depan API (proxy oranye) | Tidak diatur di paket ini; IP klien akan perlu `CF-Connecting-IP` + rentang Cloudflare di `AFMS_TRUSTED_PROXIES` |
-| Cloudflare Tunnel sebagai pengganti Caddy | Tidak disertakan; API terbuka di `127.0.0.1:8080` bila ingin dipakai, tetapi IP klien/pembatas laju perlu disesuaikan |
+| Cloudflare Tunnel sebagai pengganti Caddy | Ada (profil `tunnel`, lihat bawah). Belum pernah dijalankan; tag image `cloudflared` perlu diperiksa |
+
+### Jalur Tunnel (bila port 80/443 sudah dipakai proyek lain)
+1. Dasbor Cloudflare → Zero Trust → Networks → Tunnels → buat tunnel → salin **token** ke `CLOUDFLARE_TUNNEL_TOKEN` di `.env.prod`.
+2. Di tunnel itu tambah *Public hostname*: `api.domainanda.id` → Service `HTTP` `api:8080`.
+3. Jalankan dengan `--profile tunnel` (bukan `caddy`): `$C --profile tunnel up -d --build`.
+4. `AFMS_PUBLIC_BASE_URL` tetap `https://api.domainanda.id`. IP klien dibaca dari `CF-Connecting-IP` karena `cloudflared` ada di subnet tepercaya.
 | Izin peran `management`/`cold-storage`/`auditor` | Keputusan produk terbuka |
 
 ## 9. Pemecahan masalah singkat

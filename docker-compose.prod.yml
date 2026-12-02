@@ -74,7 +74,8 @@ services:
     networks: [internal]
     # Hanya loopback host (untuk uji asap `curl 127.0.0.1:8080` atau proxy/tunnel di host). Publik lewat Caddy.
     ports:
-      - "127.0.0.1:${API_PORT:-8080}:8080"
+      # API_BIND=0.0.0.0 membuka API ke internet lewat HTTP polos: HANYA untuk uji sementara.
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/v1/health"]
       interval: 15s
@@ -88,7 +89,9 @@ services:
     profiles: ["caddy"]
     image: caddy:2-alpine
     environment:
-      API_DOMAIN: ${API_DOMAIN:?API_DOMAIN kosong}
+      # Compose menginterpolasi seluruh berkas walau profil `caddy` mati, jadi jangan pakai `:?` di sini.
+      # Kosong = Caddy gagal start dengan pesan jelas (hanya bila profil ini dinyalakan).
+      API_DOMAIN: ${API_DOMAIN:-}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -96,6 +99,49 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [internal]
+    restart: always
+
+  # Web dengan adapter Node (profil `webnode`) — UJI SEMENTARA lewat http://IP, tanpa Cloudflare Workers.
+  # Produksi utama tetap Cloudflare Workers. Dengan HTTP polos, cookie `Secure` dimatikan lewat
+  # AFMS_INSECURE_COOKIES=true: JANGAN dipakai bila sudah HTTPS.
+  web:
+    profiles: ["webnode"]
+    build:
+      context: ./afms-web
+      dockerfile: Dockerfile.node
+    image: afms-web:node
+    environment:
+      AFMS_API_BASE_URL: http://api:8080
+      AFMS_EDGE_SECRET: ${AFMS_EDGE_SECRET:-}
+      AFMS_INSECURE_COOKIES: ${AFMS_INSECURE_COOKIES:-false}
+      # Alamat web yang dibuka di browser, mis. http://IP_VPS:3000 (dipakai SvelteKit untuk pemeriksaan asal/CSRF).
+      ORIGIN: ${WEB_ORIGIN:-}
+      # Unggahan foto/bukti (API membatasi 12 MiB); bawaan adapter hanya 512 KB.
+      BODY_SIZE_LIMIT: 14M
+      TZ: Asia/Jakarta
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [internal]
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-3000}:3000"
+    restart: always
+
+  # Alternatif Caddy: Cloudflare Tunnel (`--profile tunnel`). Koneksi KELUAR ke Cloudflare, jadi tidak butuh port
+  # 80/443 di server — cocok bila port itu sudah dipakai proyek lain. Hostname publik (mis. api.domainanda.id) →
+  # `http://api:8080` diatur di dasbor Cloudflare Zero Trust (Networks → Tunnels → Public hostname).
+  # Pilih SALAH SATU: `caddy` atau `tunnel`, jangan keduanya.
+  tunnel:
+    profiles: ["tunnel"]
+    # Periksa tag terbaru di https://hub.docker.com/r/cloudflare/cloudflared/tags bila tag ini tidak ditemukan.
+    image: cloudflare/cloudflared:2025.11.1
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
     depends_on:
       api:
         condition: service_healthy

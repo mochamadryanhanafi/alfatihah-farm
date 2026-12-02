@@ -9,8 +9,17 @@ export const COOKIE = {
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60;
 
+/**
+ * Cookie `Secure` WAJIB di produksi (HTTPS). Hanya untuk uji sementara lewat http://IP, setel
+ * AFMS_INSECURE_COOKIES=true — tanpa itu browser membuang cookie Secure dari HTTP dan login tampak berhasil
+ * tetapi sesi tidak tersimpan. Jangan dipakai di produksi.
+ */
+function insecureCookies(): boolean {
+	return (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.AFMS_INSECURE_COOKIES === 'true';
+}
+
 function base(secureHint: boolean) {
-	return { path: '/', httpOnly: true, sameSite: 'lax' as const, secure: secureHint };
+	return { path: '/', httpOnly: true, sameSite: 'lax' as const, secure: secureHint && !insecureCookies() };
 }
 
 /**
