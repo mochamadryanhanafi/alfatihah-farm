@@ -122,7 +122,12 @@ services:
       ORIGIN: ${WEB_ORIGIN:-}
       # Unggahan foto/bukti (API membatasi 12 MiB); bawaan adapter hanya 512 KB.
       BODY_SIZE_LIMIT: 14M
+      # Menu Pengaturan → Data Contoh mengekspor folder ini (baca-saja). Bila folder dummy-data tidak ada di server,
+      # Docker membuat folder kosong dan menu menampilkan "tidak tersedia".
+      AFMS_DUMMY_DATA_DIR: /app/dummy-data
       TZ: Asia/Jakarta
+    volumes:
+      - ./dummy-data:/app/dummy-data:ro
     depends_on:
       api:
         condition: service_healthy

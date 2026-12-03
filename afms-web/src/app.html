@@ -3,6 +3,20 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// crypto.randomUUID hanya ada di konteks aman (HTTPS / localhost). Pada uji lewat http://IP fungsi ini
+			// tidak ada dan seluruh formulir (kunci idempotensi) gagal. Pengganti: UUID v4 dari getRandomValues,
+			// yang tersedia di semua konteks. Tidak berpengaruh bila randomUUID sudah ada (HTTPS).
+			if (typeof crypto !== 'undefined' && typeof crypto.randomUUID !== 'function') {
+				crypto.randomUUID = function () {
+					var b = crypto.getRandomValues(new Uint8Array(16));
+					b[6] = (b[6] & 0x0f) | 0x40;
+					b[8] = (b[8] & 0x3f) | 0x80;
+					var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+					return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+				};
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
