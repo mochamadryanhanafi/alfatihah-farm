@@ -119,3 +119,64 @@ export async function collectDummy(event: Pick<RequestEvent, 'platform'>, group:
 	for (const f of chosen) entries.push({ name: safeZipName(`dummy-data/${f.rel}`), data: await readFile(f.abs), mtime: f.mtime });
 	return entries;
 }
+
+export const UPLOAD_LIMITS = { maxEntries: 5000, maxEntryBytes: 10 * 1024 * 1024, maxTotalBytes: 100 * 1024 * 1024 };
+export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
+const ALLOWED_EXT = new Set(['json', 'md', 'txt', 'js']);
+
+export class UploadError extends Error {}
+
+/** Normalisasi & validasi nama entri: tanpa `..`, tanpa segmen berawalan titik, ekstensi daftar putih; awalan `dummy-data/` dibuang. */
+export function normalizeUpload(entries: readonly ZipEntry[]): ZipEntry[] {
+	const files = entries.filter((e) => !e.name.startsWith('__MACOSX/') && !e.name.split('/').pop()!.startsWith('._'));
+	const strip = files.length > 0 && files.every((e) => e.name.replace(/\\/g, '/').startsWith('dummy-data/'));
+	const seen = new Set<string>();
+	const out: ZipEntry[] = [];
+	for (const e of files) {
+		let name: string;
+		try {
+			name = safeZipName(strip ? e.name.replace(/\\/g, '/').slice('dummy-data/'.length) : e.name);
+		} catch {
+			throw new UploadError(`Nama berkas tidak sah: ${e.name}`);
+		}
+		if (/^[A-Za-z]:/.test(name) || name.split('/').some((s) => s.startsWith('.'))) throw new UploadError(`Nama berkas tidak sah: ${e.name}`);
+		const ext = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : '';
+		if (!ALLOWED_EXT.has(ext)) throw new UploadError(`Jenis berkas tidak diizinkan (hanya .json .md .txt .js): ${name}`);
+		if (seen.has(name.toLowerCase())) throw new UploadError(`Nama berkas ganda: ${name}`);
+		seen.add(name.toLowerCase());
+		out.push({ name, data: e.data });
+	}
+	if (out.length === 0) throw new UploadError('ZIP tidak berisi berkas data contoh.');
+	if (!out.some((e) => e.name.toLowerCase().endsWith('.json'))) throw new UploadError('ZIP tidak berisi berkas .json.');
+	return out;
+}
+
+/**
+ * Ganti SELURUH isi folder data contoh dengan `entries` (sudah tervalidasi lewat `normalizeUpload`).
+ * Folder itu sendiri tidak dihapus (bisa berupa titik mount Docker). Mengembalikan jumlah berkas ditulis.
+ */
+export async function replaceDummy(event: Pick<RequestEvent, 'platform'>, entries: readonly ZipEntry[]): Promise<number> {
+	const dir = await dummyDir(event);
+	if (!dir) throw new UploadError('Folder data contoh tidak tersedia di server ini.');
+	const { mkdir, readdir, rm, writeFile } = await import('node:fs/promises');
+	const { dirname, join, resolve, sep } = await import('node:path');
+	const root = resolve(dir);
+	const targets = entries.map((e) => {
+		const abs = resolve(join(root, e.name));
+		if (!abs.startsWith(root + sep)) throw new UploadError(`Nama berkas tidak sah: ${e.name}`);
+		return { abs, data: e.data };
+	});
+	try {
+		for (const it of await readdir(root)) await rm(join(root, it), { recursive: true, force: true });
+		for (const t of targets) {
+			await mkdir(dirname(t.abs), { recursive: true });
+			await writeFile(t.abs, t.data);
+		}
+	} catch (e) {
+		const code = (e as { code?: string }).code;
+		if (code === 'EACCES' || code === 'EPERM' || code === 'EROFS')
+			throw new UploadError('Folder data contoh tidak dapat ditulis oleh server (hanya-baca atau izin folder salah).');
+		throw e;
+	}
+	return targets.length;
+}

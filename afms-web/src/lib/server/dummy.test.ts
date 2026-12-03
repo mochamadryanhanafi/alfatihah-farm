@@ -92,3 +92,69 @@ describe('data contoh', () => {
 	});
 	it('summarize kosong → tidak tersedia', () => expect(summarize([]).available).toBe(false));
 });
+
+import { readFileSync } from 'node:fs';
+import { normalizeUpload, replaceDummy, UPLOAD_LIMITS, UploadError } from './dummy';
+import { readZip as parseZip, ZipError } from './zip';
+
+describe('unggah ZIP', () => {
+	const enc = new TextEncoder();
+	const L = UPLOAD_LIMITS;
+
+	it('readZip bulat-pulang dengan buildZip', () => {
+		const z = buildZip([{ name: 'dummy-data/a.json', data: enc.encode('{"k":"' + 'x'.repeat(2000) + '"}') }, { name: 'dummy-data/b.md', data: enc.encode('hai') }]);
+		const r = parseZip(z, L);
+		expect(r.map((e) => e.name)).toEqual(['dummy-data/a.json', 'dummy-data/b.md']);
+		expect(new TextDecoder().decode(r[1].data)).toBe('hai');
+	});
+	it('menolak: bukan ZIP, terlalu banyak entri, terlalu besar, CRC rusak', () => {
+		expect(() => parseZip(enc.encode('bukan zip sama sekali, hanya teks biasa'), L)).toThrow(ZipError);
+		const z = buildZip([{ name: 'a.json', data: enc.encode('{}') }, { name: 'b.json', data: enc.encode('{}') }]);
+		expect(() => parseZip(z, { ...L, maxEntries: 1 })).toThrow(/banyak/);
+		const big = buildZip([{ name: 'a.json', data: new Uint8Array(5000) }]);
+		expect(() => parseZip(big, { ...L, maxEntryBytes: 1000 })).toThrow(/besar/);
+		expect(() => parseZip(big, { ...L, maxTotalBytes: 1000 })).toThrow(/besar/);
+		// ubah satu byte isi (data tak termampatkan → metode simpan) → CRC tidak cocok
+		const raw = buildZip([{ name: 'a.json', data: enc.encode('{"a":1}') }]);
+		raw[30 + 'a.json'.length + 2] ^= 0xff;
+		expect(() => parseZip(raw, L)).toThrow(/CRC/);
+	});
+	it('zip-bomb: ukuran dideklarasikan kecil tetapi isi besar → ditolak', () => {
+		const z = buildZip([{ name: 'a.json', data: new Uint8Array(200000) }]);
+		const v = new DataView(z.buffer, z.byteOffset, z.byteLength);
+		// kecilkan ukuran asli di header lokal & direktori pusat
+		v.setUint32(22, 10, true);
+		let end = z.length - 22;
+		while (v.getUint32(end, true) !== 0x06054b50) end--;
+		v.setUint32(v.getUint32(end + 16, true) + 24, 10, true);
+		expect(() => parseZip(z, L)).toThrow(ZipError);
+	});
+	it('normalizeUpload: buang awalan, tolak jalur & jenis berbahaya, ganda, tanpa json', () => {
+		const e = (name: string) => ({ name, data: enc.encode('{}') });
+		expect(normalizeUpload([e('dummy-data/01/a.json'), e('dummy-data/README.md')]).map((x) => x.name)).toEqual(['01/a.json', 'README.md']);
+		expect(normalizeUpload([e('01/a.json'), e('__MACOSX/01/._a.json')]).map((x) => x.name)).toEqual(['01/a.json']);
+		for (const bad of ['../x.json', 'a/../../x.json', 'C:/x.json', '.git/x.json', 'a/.env.json', 'run.sh', 'a.exe', 'noext'])
+			expect(() => normalizeUpload([e('ok.json'), e(bad)])).toThrow(UploadError);
+		// jalur absolut dinormalkan jadi relatif (tetap di dalam folder)
+		expect(normalizeUpload([e('/etc/x.json')]).map((x) => x.name)).toEqual(['etc/x.json']);
+		expect(() => normalizeUpload([e('A.json'), e('a.JSON')])).toThrow(/ganda/);
+		expect(() => normalizeUpload([e('r.md')])).toThrow(/json/);
+		expect(() => normalizeUpload([])).toThrow(UploadError);
+	});
+	it('replaceDummy: mengganti seluruh isi, folder induk tetap ada', async () => {
+		const d = mkdtempSync(join(tmpdir(), 'afms-up-'));
+		try {
+			mkdirSync(join(d, 'lama'));
+			writeFileSync(join(d, 'lama', 'x.json'), '{}');
+			writeFileSync(join(d, 'sisa.json'), '{}');
+			const ev = { platform: { env: { AFMS_DUMMY_DATA_DIR: d } } } as never;
+			const n = await replaceDummy(ev, normalizeUpload([{ name: 'dummy-data/02/baru.json', data: enc.encode('{"ok":true}') }, { name: 'dummy-data/README.md', data: enc.encode('r') }]));
+			expect(n).toBe(2);
+			expect(readFileSync(join(d, '02', 'baru.json'), 'utf8')).toBe('{"ok":true}');
+			const l = await listDummy(ev);
+			expect(l.folders.map((f) => f.name)).toEqual(['02', '_root']);
+		} finally {
+			rmSync(d, { recursive: true, force: true });
+		}
+	});
+});

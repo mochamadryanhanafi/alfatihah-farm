@@ -1,6 +1,6 @@
 // Pembuat berkas ZIP minimal (tanpa dependensi): entri dikompres DEFLATE, CRC-32 dari node:zlib.
 // Hanya untuk sisi server Node. Batas ZIP32 (4 GiB / 65.535 entri) dijaga: melebihinya melempar galat.
-import { deflateRawSync } from 'node:zlib';
+import { deflateRawSync, inflateRawSync } from 'node:zlib';
 
 const TABLE = new Uint32Array(256).map((_, n) => {
 	let c = n;
@@ -108,6 +108,77 @@ export function buildZip(entries: readonly ZipEntry[]): Uint8Array {
 	for (const p of parts) {
 		out.set(p, pos);
 		pos += p.length;
+	}
+	return out;
+}
+
+export interface ReadLimits {
+	maxEntries: number;
+	maxEntryBytes: number;
+	maxTotalBytes: number;
+}
+
+export class ZipError extends Error {}
+
+/**
+ * Baca ZIP dari memori. Hanya entri berkas (folder dilewati), metode simpan/deflate, tanpa enkripsi, tanpa Zip64.
+ * Batas dicek dari ukuran yang dideklarasikan SEBELUM mengembang dan ditegakkan lagi saat mengembang (anti zip-bomb);
+ * CRC-32 dan ukuran diverifikasi. Nama entri dikembalikan apa adanya (validasi jalur dilakukan pemanggil).
+ */
+export function readZip(buf: Uint8Array, limits: ReadLimits): ZipEntry[] {
+	if (buf.length < 22) throw new ZipError('Berkas bukan ZIP yang sah.');
+	const v = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+	let end = buf.length - 22;
+	const stop = Math.max(0, buf.length - 22 - 0xffff);
+	while (end >= stop && v.getUint32(end, true) !== 0x06054b50) end--;
+	if (end < stop) throw new ZipError('Berkas bukan ZIP yang sah.');
+	const count = v.getUint16(end + 10, true);
+	const cdSize = v.getUint32(end + 12, true);
+	let p = v.getUint32(end + 16, true);
+	if (count === 0xffff || cdSize === 0xffffffff || p === 0xffffffff) throw new ZipError('ZIP64 tidak didukung.');
+	if (count > limits.maxEntries) throw new ZipError(`Terlalu banyak entri (maks ${limits.maxEntries}).`);
+	if (p + cdSize > end) throw new ZipError('Direktori ZIP rusak.');
+
+	const dec = new TextDecoder('utf-8', { fatal: true });
+	const out: ZipEntry[] = [];
+	let total = 0;
+	for (let i = 0; i < count; i++) {
+		if (p + 46 > buf.length || v.getUint32(p, true) !== 0x02014b50) throw new ZipError('Direktori ZIP rusak.');
+		const flags = v.getUint16(p + 8, true);
+		const method = v.getUint16(p + 10, true);
+		const crc = v.getUint32(p + 16, true);
+		const csize = v.getUint32(p + 20, true);
+		const usize = v.getUint32(p + 24, true);
+		const nlen = v.getUint16(p + 28, true);
+		const xlen = v.getUint16(p + 30, true);
+		const clen = v.getUint16(p + 32, true);
+		const lho = v.getUint32(p + 42, true);
+		let name: string;
+		try {
+			name = dec.decode(buf.subarray(p + 46, p + 46 + nlen));
+		} catch {
+			throw new ZipError('Nama berkas dalam ZIP bukan UTF-8.');
+		}
+		p += 46 + nlen + xlen + clen;
+		if (name.endsWith('/')) continue;
+		if (flags & 1) throw new ZipError('ZIP terenkripsi tidak didukung.');
+		if (method !== 0 && method !== 8) throw new ZipError(`Metode kompresi tidak didukung: ${name}`);
+		if (csize === 0xffffffff || usize === 0xffffffff) throw new ZipError('ZIP64 tidak didukung.');
+		if (usize > limits.maxEntryBytes) throw new ZipError(`Berkas terlalu besar: ${name}`);
+		total += usize;
+		if (total > limits.maxTotalBytes) throw new ZipError('Isi ZIP terlalu besar.');
+		if (lho + 30 > buf.length || v.getUint32(lho, true) !== 0x04034b50) throw new ZipError('Header berkas ZIP rusak.');
+		const start = lho + 30 + v.getUint16(lho + 26, true) + v.getUint16(lho + 28, true);
+		if (start + csize > buf.length) throw new ZipError('ZIP terpotong.');
+		const body = buf.subarray(start, start + csize);
+		let data: Uint8Array;
+		try {
+			data = method === 8 ? inflateRawSync(body, { maxOutputLength: usize + 1 }) : body;
+		} catch {
+			throw new ZipError(`Data rusak atau melebihi ukuran yang dideklarasikan: ${name}`);
+		}
+		if (data.length !== usize || crc32(data) !== crc) throw new ZipError(`Isi berkas tidak cocok (CRC): ${name}`);
+		out.push({ name, data: new Uint8Array(data) });
 	}
 	return out;
 }

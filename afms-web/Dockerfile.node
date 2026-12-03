@@ -15,6 +15,8 @@ WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=build /app/build ./build
 COPY --from=build /app/package.json ./
+# Folder data contoh (menu Pengaturan → Data Contoh): milik user node agar named volume yang dipasang di sini bisa ditulis.
+RUN mkdir -p /app/dummy-data && chown node:node /app/dummy-data
 USER node
 EXPOSE 3000
 # ORIGIN kosong (mis. WEB_ORIGIN belum diisi di compose) membuat adapter-node crash ("Invalid ORIGIN: ''"):
