@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Mutasi tidak dapat diproses.",
+    "fields": [
+      {
+        "field": "dest_block_id",
+        "code": "not_allowed",
+        "message": "Blok K1 adalah blok karantina — pilih alasan Karantina (Sakit / Melahirkan) agar ternak tercatat di halaman Karantina."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029007"
+  }
+}

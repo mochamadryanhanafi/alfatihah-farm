@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050750",
+      "label": "Cek stok obat dan vitamin",
+      "sublabel": "Stok & Opname",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050785",
+        "name": "Stok & Opname"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050751",
+      "label": "Pemberian pakan pagi",
+      "sublabel": "Pakan & Minum",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050783",
+        "name": "Pakan & Minum"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050752",
+      "label": "Pemberian pakan sore",
+      "sublabel": "Pakan & Minum",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050783",
+        "name": "Pakan & Minum"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050753",
+      "label": "Cek air minum pagi",
+      "sublabel": "Pakan & Minum",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050783",
+        "name": "Pakan & Minum"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050754",
+      "label": "Periksa ternak karantina",
+      "sublabel": "Kesehatan",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050784",
+        "name": "Kesehatan"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050755",
+      "label": "Kebersihan kandang harian",
+      "sublabel": "Kebersihan",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050781",
+        "name": "Kebersihan"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050756",
+      "label": "Bersihkan kandang",
+      "sublabel": "Kebersihan",
+      "disabled": false,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050781",
+        "name": "Kebersihan"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 7
+  }
+}

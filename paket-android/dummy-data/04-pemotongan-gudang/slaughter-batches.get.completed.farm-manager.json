@@ -1,0 +1,102 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000032003",
+    "number": "POTONG-2026-11-0003",
+    "status": "completed",
+    "slaughter_date": "2026-11-09",
+    "reason": "sale",
+    "head_count": 4,
+    "slaughtered_count": 4,
+    "note": "Pesanan CV Daging Segar Jogja",
+    "pending_count": 0,
+    "total_live_weight_g": 152000,
+    "total_carcass_weight_g": 76700,
+    "avg_carcass_weight_g": 19175,
+    "shrinkage_weight_g": 75300,
+    "yield_percent": 50.5,
+    "receivable_carcass_count": 2,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-08T10:15:00+07:00",
+    "completed_at": "2026-11-09T16:30:00+07:00",
+    "completion_note": "Karkas menunggu diterima ke cold storage",
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000035012",
+        "livestock_id": "01930000-0000-7000-8000-000000001025",
+        "eartag": "DMB-0114",
+        "status": "slaughtered",
+        "pen_name": "Kandang 1",
+        "block_name": "A1",
+        "last_weight_g": 36000,
+        "live_weight_g": 36000,
+        "carcass_weight_g": 18200,
+        "yield_percent": 50.6,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031001",
+          "number": "KARKAS-2026-11-0005"
+        },
+        "version": 2,
+        "allowed_actions": []
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035013",
+        "livestock_id": "01930000-0000-7000-8000-000000001026",
+        "eartag": "DMB-0115",
+        "status": "slaughtered",
+        "pen_name": "Kandang 1",
+        "block_name": "A2",
+        "last_weight_g": 41000,
+        "live_weight_g": 41000,
+        "carcass_weight_g": 20600,
+        "yield_percent": 50.2,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031002",
+          "number": "KARKAS-2026-11-0006"
+        },
+        "version": 2,
+        "allowed_actions": []
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035014",
+        "livestock_id": "01930000-0000-7000-8000-000000001027",
+        "eartag": "DMB-0116",
+        "status": "slaughtered",
+        "pen_name": "Kandang 1",
+        "block_name": "B1",
+        "last_weight_g": 46000,
+        "live_weight_g": 46000,
+        "carcass_weight_g": 23500,
+        "yield_percent": 51.1,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031003",
+          "number": "KARKAS-2026-11-0007"
+        },
+        "version": 2,
+        "allowed_actions": []
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035015",
+        "livestock_id": "01930000-0000-7000-8000-000000001028",
+        "eartag": "DMB-0117",
+        "status": "slaughtered",
+        "pen_name": "Kandang 1",
+        "block_name": "B2",
+        "last_weight_g": 29000,
+        "live_weight_g": 29000,
+        "carcass_weight_g": 14400,
+        "yield_percent": 49.7,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031004",
+          "number": "KARKAS-2026-11-0008"
+        },
+        "version": 2,
+        "allowed_actions": []
+      }
+    ],
+    "version": 6,
+    "allowed_actions": []
+  }
+}

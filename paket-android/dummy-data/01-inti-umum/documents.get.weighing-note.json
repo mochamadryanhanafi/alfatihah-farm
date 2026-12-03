@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "weighing-note",
+    "id": "01930000-0000-7000-8000-000000007111",
+    "status": "ready",
+    "number": "NT-2026-10-0019",
+    "file_name": "Nota-Timbang-NT-2026-10-0019.pdf",
+    "page_count": 1,
+    "content_type": "application/pdf",
+    "size": 61204,
+    "url": "https://files.afms.test/signed/weighing-note/01930000-0000-7000-8000-000000007111.pdf?sig=dummy-signature",
+    "url_expires_at": "2026-11-25T14:35:00+07:00"
+  }
+}

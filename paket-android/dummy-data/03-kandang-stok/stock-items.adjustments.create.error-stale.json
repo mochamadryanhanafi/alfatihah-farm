@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "stale_version",
+    "message": "Stok sistem sudah berubah. Muat ulang lalu hitung kembali selisihnya.",
+    "request_id": "01930000-0000-7000-8000-000000029039"
+  }
+}

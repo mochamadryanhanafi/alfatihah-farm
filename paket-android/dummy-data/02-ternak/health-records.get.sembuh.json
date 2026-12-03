@@ -1,0 +1,50 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010414",
+    "date": "2026-11-04",
+    "treatment_type": {
+      "id": "01930000-0000-7000-8000-000000010111",
+      "name": "Pengobatan"
+    },
+    "complaint": "Diare",
+    "action": "Suntik antibiotik",
+    "medicine": {
+      "id": "01930000-0000-7000-8000-000000010122",
+      "name": "Oxytetracycline"
+    },
+    "dose": "3 ml",
+    "result_notes": "Sembuh setelah dua hari.",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001016",
+      "eartag": "DMB-0105",
+      "sex": "female",
+      "breed_name": "Dorper",
+      "status": "active",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000204",
+        "block_code": "B2",
+        "is_quarantine_block": false
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas Aryanto"
+    },
+    "status_after": "active",
+    "is_recovered": true,
+    "quarantine": null,
+    "recovered_at": "2026-11-08T09:20:00+07:00",
+    "recovered_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "recorded_by": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "created_at": "2026-11-04T13:31:00+07:00",
+    "allowed_actions": []
+  }
+}

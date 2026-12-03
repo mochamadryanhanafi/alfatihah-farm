@@ -1,0 +1,390 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020910",
+      "number": "MUTASI-2026-11-0010",
+      "type": "block",
+      "status": "recorded",
+      "date": "2026-11-13",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000203",
+        "name": "B1",
+        "code": "K1-B1"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000201",
+        "name": "A1",
+        "code": "K1-A1"
+      },
+      "livestock_count": 2,
+      "reason": "separation",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020909",
+      "number": "MUTASI-2026-11-0009",
+      "type": "pen",
+      "status": "recorded",
+      "date": "2026-11-12",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000211",
+        "name": "A1",
+        "code": "K2-A1"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000221",
+        "name": "A1",
+        "code": "K3-A1"
+      },
+      "livestock_count": 2,
+      "reason": "separation",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020908",
+      "number": "MUTASI-2026-11-0008",
+      "type": "block",
+      "status": "recorded",
+      "date": "2026-11-12",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000223",
+        "name": "B1",
+        "code": "K3-B1"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000224",
+        "name": "B2",
+        "code": "K3-B2"
+      },
+      "livestock_count": 2,
+      "reason": "capacity",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020907",
+      "number": "MUTASI-2026-11-0007",
+      "type": "animal",
+      "status": "recorded",
+      "date": "2026-11-11",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "source_block": null,
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000202",
+        "name": "A2",
+        "code": "K1-A2"
+      },
+      "livestock_count": 2,
+      "reason": "other",
+      "quarantine_reason": null,
+      "reason_note": "Penyesuaian kelompok bobot",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020906",
+      "number": "MUTASI-2026-11-0006",
+      "type": "pen",
+      "status": "recorded",
+      "date": "2026-11-10",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000203",
+        "name": "B1",
+        "code": "K1-B1"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000214",
+        "name": "B2",
+        "code": "K2-B2"
+      },
+      "livestock_count": 2,
+      "reason": "capacity",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020905",
+      "number": "MUTASI-2026-11-0005",
+      "type": "block",
+      "status": "recorded",
+      "date": "2026-11-09",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2",
+        "code": "K2-A2"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000211",
+        "name": "A1",
+        "code": "K2-A1"
+      },
+      "livestock_count": 3,
+      "reason": "separation",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020904",
+      "number": "MUTASI-2026-11-0004",
+      "type": "animal",
+      "status": "recorded",
+      "date": "2026-11-06",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "source_block": null,
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000222",
+        "name": "A2",
+        "code": "K3-A2"
+      },
+      "livestock_count": 2,
+      "reason": "other",
+      "quarantine_reason": null,
+      "reason_note": "Selesai adaptasi",
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020903",
+      "number": "MUTASI-2026-11-0003",
+      "type": "block",
+      "status": "recorded",
+      "date": "2026-11-05",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000214",
+        "name": "B2",
+        "code": "K2-B2"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000213",
+        "name": "B1",
+        "code": "K2-B1"
+      },
+      "livestock_count": 2,
+      "reason": "capacity",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020902",
+      "number": "MUTASI-2026-11-0002",
+      "type": "block",
+      "status": "recorded",
+      "date": "2026-11-03",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000202",
+        "name": "A2",
+        "code": "K1-A2"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000201",
+        "name": "A1",
+        "code": "K1-A1"
+      },
+      "livestock_count": 2,
+      "reason": "separation",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000012",
+        "name": "Dimas Aryanto"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020901",
+      "number": "MUTASI-2026-11-0001",
+      "type": "pen",
+      "status": "recorded",
+      "date": "2026-11-02",
+      "source_pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "source_block": {
+        "id": "01930000-0000-7000-8000-000000000223",
+        "name": "B1",
+        "code": "K3-B1"
+      },
+      "dest_pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "dest_block": {
+        "id": "01930000-0000-7000-8000-000000000204",
+        "name": "B2",
+        "code": "K1-B2"
+      },
+      "livestock_count": 3,
+      "reason": "capacity",
+      "quarantine_reason": null,
+      "reason_note": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "quarantine_effect": "none",
+      "quarantine_count": 0,
+      "allowed_actions": []
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  },
+  "summary": {
+    "transfer_count": 10,
+    "count_by_type": {
+      "pen": 3,
+      "block": 5,
+      "animal": 2
+    },
+    "livestock_moved_count": 22
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "out_of_range",
+    "message": "PDF maksimal 400 baris. Persempit periode atau bagikan sebagai Excel atau CSV.",
+    "request_id": "01930000-0000-7000-8000-000000059092"
+  }
+}

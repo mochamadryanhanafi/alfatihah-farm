@@ -1,0 +1,52 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040418",
+    "number": "NT-2026-10-0009",
+    "status": "draft",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "date": "2026-10-09",
+    "sales_order": null,
+    "head_count": 2,
+    "total_weight_g": null,
+    "average_weight_g": null,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0102",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001013",
+          "eartag": "DMB-0102",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": null
+      },
+      {
+        "seq": 2,
+        "eartag": "AF-0077",
+        "livestock": null,
+        "is_registered": false,
+        "category_name": null,
+        "weight_g": null
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 17, Boyolali",
+    "customer_po": null,
+    "checker_name": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": null,
+    "receipt": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

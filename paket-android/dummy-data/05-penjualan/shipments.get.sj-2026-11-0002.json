@@ -1,0 +1,128 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040905",
+    "number": "KIRIM-2026-11-0004",
+    "status": "received",
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040705",
+      "number": "SJ-2026-11-0002",
+      "status": "issued",
+      "can_open": true
+    },
+    "type": "live_animal",
+    "customer_name": "Catering Amanah",
+    "date": "2026-11-05",
+    "destination": "Jl. Contoh No. 16, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Budi Santoso",
+    "vehicle": "Truk Canter",
+    "plate_number": "AD 1234 XY",
+    "shipped_qty": "6",
+    "shipped_weight_g": 250000,
+    "received_qty": "6",
+    "received_weight_g": 250000,
+    "qty_diff": "0",
+    "weight_diff_g": 0,
+    "has_variance": false,
+    "allowed_actions": [
+      "complete",
+      "view_pdf"
+    ],
+    "variance": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000041012",
+        "seq": 1,
+        "title": "DMB-0114 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 1 · K1-A1",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 42000,
+        "received_qty": "1",
+        "received_weight_g": 42000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041013",
+        "seq": 2,
+        "title": "DMB-0115 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-A2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 41000,
+        "received_qty": "1",
+        "received_weight_g": 41000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041014",
+        "seq": 3,
+        "title": "DMB-0116 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 1 · K1-B1",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 42500,
+        "received_qty": "1",
+        "received_weight_g": 42500,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041015",
+        "seq": 4,
+        "title": "DMB-0117 · Betina Muda",
+        "subtitle": "Garut · Betina · Kandang 1 · K1-B2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 40500,
+        "received_qty": "1",
+        "received_weight_g": 40500,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041016",
+        "seq": 5,
+        "title": "DMB-0118 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A1",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 43000,
+        "received_qty": "1",
+        "received_weight_g": 43000,
+        "is_different": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000041017",
+        "seq": 6,
+        "title": "DMB-0119 · Jantan Muda",
+        "subtitle": "Garut · Jantan · Kandang 2 · K2-A2",
+        "unit": "ekor",
+        "shipped_qty": "1",
+        "shipped_weight_g": 41000,
+        "received_qty": "1",
+        "received_weight_g": 41000,
+        "is_different": false
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040509",
+      "number": "INV-2026-11-0002",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040112",
+      "number": "SO-2026-11-0002",
+      "status": "completed",
+      "can_open": true
+    },
+    "departed_at": "2026-11-05T06:30:00+07:00",
+    "received_at": "2026-11-05T10:00:00+07:00",
+    "recipient_name": "Bu Dewi",
+    "receive_note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null
+  }
+}

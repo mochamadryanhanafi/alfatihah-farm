@@ -1,0 +1,106 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010501",
+    "status": "cleared",
+    "source": "health_record",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001012",
+      "eartag": "DMB-0101",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "active",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "quarantine_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "B2",
+      "is_quarantine_block": true
+    },
+    "origin_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000223",
+      "block_code": "B1",
+      "is_quarantine_block": false
+    },
+    "start_date": "2026-11-09",
+    "end_date": "2026-11-13",
+    "duration_days": 4,
+    "complaint": "Nafsu makan turun",
+    "last_health_record": {
+      "id": "01930000-0000-7000-8000-000000010434",
+      "date": "2026-11-12",
+      "treatment_type": {
+        "id": "01930000-0000-7000-8000-000000010112",
+        "name": "Pemeriksaan"
+      },
+      "action": "Cek suhu dan nafsu makan",
+      "medicine": null,
+      "dose": null,
+      "result_notes": "Suhu 39,8 °C."
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas Aryanto"
+    },
+    "is_health_cleared": true,
+    "destination": "origin_block",
+    "end_transfer": {
+      "id": "01930000-0000-7000-8000-000000013301",
+      "number": "MUTASI-2026-11-0016"
+    },
+    "end_notes": null,
+    "health_records": [
+      {
+        "id": "01930000-0000-7000-8000-000000010434",
+        "date": "2026-11-12",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010112",
+          "name": "Pemeriksaan"
+        },
+        "complaint": "Nafsu makan turun",
+        "action": "Cek suhu dan nafsu makan",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Suhu 39,8 °C.",
+        "officer": {
+          "id": "01930000-0000-7000-8000-000000005001",
+          "name": "Dimas Aryanto"
+        },
+        "status_after": "quarantine",
+        "is_recovered": false
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000010426",
+        "date": "2026-11-09",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010111",
+          "name": "Pengobatan"
+        },
+        "complaint": "Nafsu makan turun",
+        "action": "Suntik vitamin",
+        "medicine": {
+          "id": "01930000-0000-7000-8000-000000010121",
+          "name": "B-Kompleks"
+        },
+        "dose": "2 ml",
+        "result_notes": "Dipantau ulang besok pagi.",
+        "officer": {
+          "id": "01930000-0000-7000-8000-000000005001",
+          "name": "Dimas Aryanto"
+        },
+        "status_after": "quarantine",
+        "is_recovered": false
+      }
+    ],
+    "allowed_actions": []
+  }
+}

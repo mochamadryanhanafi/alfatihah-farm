@@ -1,0 +1,18 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "capacity_weight_g": 0,
+    "stock_weight_g": 0,
+    "utilization_percent": 0,
+    "stock_count": 0,
+    "near_expiry_count": 0,
+    "expired_count": 0,
+    "unplaced_stock_count": 0,
+    "pending_batches": []
+  }
+}

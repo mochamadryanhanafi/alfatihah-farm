@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "photo_upload_id",
+        "code": "required",
+        "message": "Foto bukti wajib diisi sebelum tugas dapat diselesaikan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059041"
+  }
+}

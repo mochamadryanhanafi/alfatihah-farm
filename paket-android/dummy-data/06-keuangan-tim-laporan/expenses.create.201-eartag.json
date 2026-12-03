@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050126",
+    "number": "BIAYA-2026-11-0026",
+    "date": "2026-11-13",
+    "status": "posted",
+    "source": "manual",
+    "source_ref": null,
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050003",
+      "name": "Obat-obatan"
+    },
+    "group": "medical",
+    "amount": 150000,
+    "description": "Vitamin untuk ternak DMB-0094",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003003",
+      "name": "CV Pakan Nusantara"
+    },
+    "allocation": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001005",
+        "eartag": "DMB-0094"
+      },
+      "partner": {
+        "id": "01930000-0000-7000-8000-000000004001",
+        "name": "Pak Yusuf"
+      },
+      "product": null
+    },
+    "void_reason": null,
+    "voided_at": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-13T10:42:00+07:00",
+    "updated_at": "2026-11-13T10:42:00+07:00",
+    "version": 1,
+    "allowed_actions": [
+      "edit"
+    ]
+  }
+}

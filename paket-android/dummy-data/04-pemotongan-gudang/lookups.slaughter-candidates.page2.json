@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000001024",
+      "label": "DMB-0113",
+      "sublabel": "Jantan · Texel · Kandang 3 · B2",
+      "disabled": false,
+      "meta": {
+        "last_weight_g": 31000,
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "block_id": "01930000-0000-7000-8000-000000000224"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 21
+  },
+  "summary": {
+    "available_total": 21
+  }
+}

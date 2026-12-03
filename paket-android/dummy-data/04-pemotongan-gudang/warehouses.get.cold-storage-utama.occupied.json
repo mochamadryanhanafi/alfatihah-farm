@@ -1,0 +1,118 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000006001",
+    "code": "CS-1",
+    "name": "Cold Storage Utama",
+    "type": "cold_storage",
+    "location_count": 4,
+    "capacity_weight_g": 500000,
+    "stock_weight_g": 144700,
+    "utilization_percent": 28.9,
+    "stock_count": 7,
+    "near_expiry_count": 2,
+    "expired_count": 1,
+    "zones": [
+      {
+        "name": "Rak 1",
+        "location_count": 2,
+        "stock_weight_g": 104700,
+        "locations": [
+          {
+            "id": "01930000-0000-7000-8000-000000033101",
+            "code": "R1-A",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 61300,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030002",
+                "number": "00021",
+                "product_name": "Karkas Domba",
+                "weight_g": 18200,
+                "expires_on": "2026-11-14",
+                "days_to_expiry": 1,
+                "status": "near_expiry"
+              },
+              {
+                "id": "01930000-0000-7000-8000-000000030003",
+                "number": "00022",
+                "product_name": "Karkas Domba",
+                "weight_g": 20600,
+                "expires_on": "2026-11-14",
+                "days_to_expiry": 1,
+                "status": "near_expiry"
+              },
+              {
+                "id": "01930000-0000-7000-8000-000000030004",
+                "number": "00023",
+                "product_name": "Jeroan",
+                "weight_g": 22500,
+                "expires_on": "2026-11-23",
+                "days_to_expiry": 10,
+                "status": "available"
+              }
+            ]
+          },
+          {
+            "id": "01930000-0000-7000-8000-000000033102",
+            "code": "R1-B",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 43400,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030001",
+                "number": "00014",
+                "product_name": "Jeroan",
+                "weight_g": 18000,
+                "expires_on": "2026-11-12",
+                "days_to_expiry": -1,
+                "status": "expired"
+              },
+              {
+                "id": "01930000-0000-7000-8000-000000030005",
+                "number": "00018",
+                "product_name": "Kepala Domba",
+                "weight_g": 13000,
+                "expires_on": "2026-12-09",
+                "days_to_expiry": 26,
+                "status": "available"
+              },
+              {
+                "id": "01930000-0000-7000-8000-000000030006",
+                "number": "00019",
+                "product_name": "Kaki Domba",
+                "weight_g": 12400,
+                "expires_on": "2026-12-09",
+                "days_to_expiry": 26,
+                "status": "available"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Rak 2",
+        "location_count": 1,
+        "stock_weight_g": 40000,
+        "locations": [
+          {
+            "id": "01930000-0000-7000-8000-000000033103",
+            "code": "R2-A",
+            "capacity_weight_g": 125000,
+            "stock_weight_g": 40000,
+            "stocks": [
+              {
+                "id": "01930000-0000-7000-8000-000000030009",
+                "number": "00016",
+                "product_name": "Daging Domba Potong",
+                "weight_g": 40000,
+                "expires_on": "2027-02-07",
+                "days_to_expiry": 86,
+                "status": "reserved"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020604",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020814",
+      "source_number": null,
+      "date": "2026-11-11",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "note": "Suntik vitamin DMB-0142",
+      "actor_name": "Dimas Aryanto",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020585",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020811",
+      "source_number": null,
+      "date": "2026-11-09",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "note": null,
+      "actor_name": "Dimas Aryanto",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020565",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020808",
+      "source_number": null,
+      "date": "2026-11-07",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "note": null,
+      "actor_name": "Dimas Aryanto",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020546",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020805",
+      "source_number": null,
+      "date": "2026-11-05",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3",
+        "code": "K3"
+      },
+      "note": null,
+      "actor_name": "Dimas Aryanto",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020528",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020803",
+      "source_number": null,
+      "date": "2026-11-03",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "note": null,
+      "actor_name": "Hadi Prasetyo",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020508",
+      "type": "usage",
+      "source_type": "usage",
+      "source_id": "01930000-0000-7000-8000-000000020801",
+      "source_number": null,
+      "date": "2026-11-01",
+      "qty": "-4",
+      "unit": "ml",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1",
+        "code": "K1"
+      },
+      "note": "Suntik vitamin rutin",
+      "actor_name": "Dimas Aryanto",
+      "value_amount": 1400,
+      "allowed_actions": [
+        "delete"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 6
+  }
+}

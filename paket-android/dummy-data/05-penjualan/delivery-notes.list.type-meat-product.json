@@ -1,0 +1,114 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040701",
+      "number": "SJ-2026-11-0006",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-11-13",
+      "destination": "Jl. Contoh No. 11, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "not_departed",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 20000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040703",
+      "number": "SJ-2026-11-0004",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "date": "2026-11-08",
+      "destination": "Jl. Contoh No. 14, Yogyakarta",
+      "destination_city": "Yogyakarta",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "received",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 20000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040707",
+      "number": "SJ-2026-10-0020",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "date": "2026-10-31",
+      "destination": "Jl. Contoh No. 14, Yogyakarta",
+      "destination_city": "Yogyakarta",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "completed",
+      "line_count": 2,
+      "total_qty": "2",
+      "total_weight_g": 40000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040708",
+      "number": "SJ-2026-10-0017",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-10-28",
+      "destination": "Jl. Contoh No. 11, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "completed",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 18750
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040710",
+      "number": "SJ-2026-10-0009",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-10-17",
+      "destination": "Jl. Contoh No. 11, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "completed",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 17500
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000006001",
+      "label": "Cold Storage Utama",
+      "sublabel": "CS-1",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000006002",
+      "label": "Chiller Cadangan",
+      "sublabel": "CS-2",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000012",
+    "name": "Dimas Aryanto",
+    "display_name": "Dimas",
+    "email": "abk@afms.test",
+    "phone": "0812 0000 0012",
+    "language": "id",
+    "version": 2,
+    "farms": [
+      {
+        "id": "01930000-0000-7000-8000-000000000001",
+        "name": "Alfatihah Farm Boyolali",
+        "short_name": "Boyolali",
+        "location": "Boyolali, Jawa Tengah",
+        "role_code": "abk",
+        "role_label": "ABK / Anak Kandang",
+        "permissions": [
+          "dashboard.view",
+          "livestock.view",
+          "weighing.*",
+          "health.view",
+          "health.manage",
+          "mortality.view",
+          "mortality.manage",
+          "farm.view",
+          "transfer.view",
+          "transfer.manage",
+          "transfer.receive",
+          "handover.*",
+          "feed.*",
+          "scan.use",
+          "exit.view",
+          "exit.manage",
+          "employee.view",
+          "task.view",
+          "task.manage",
+          "performance.view"
+        ],
+        "can_manage_on_web": false,
+        "employee": {
+          "id": "01930000-0000-7000-8000-000000005001",
+          "name": "Dimas Aryanto",
+          "pen": {
+            "id": "01930000-0000-7000-8000-000000000101",
+            "name": "Kandang 1"
+          },
+          "block": {
+            "id": "01930000-0000-7000-8000-000000000201",
+            "name": "A1",
+            "code": "K1-A1"
+          },
+          "shift": "morning"
+        }
+      }
+    ]
+  }
+}

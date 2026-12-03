@@ -1,0 +1,34 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "delivery_date",
+        "code": "required",
+        "message": "Tanggal kirim wajib diisi."
+      },
+      {
+        "field": "pic_id",
+        "code": "required",
+        "message": "PIC wajib dipilih."
+      },
+      {
+        "field": "items.0.item_id",
+        "code": "required",
+        "message": "Item wajib dipilih."
+      },
+      {
+        "field": "items.0.qty",
+        "code": "required",
+        "message": "Jumlah wajib diisi."
+      },
+      {
+        "field": "items.0.unit_price",
+        "code": "required",
+        "message": "Harga satuan wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029053"
+  }
+}

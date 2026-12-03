@@ -1,0 +1,166 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050123",
+      "number": "BIAYA-2026-11-0023",
+      "date": "2026-11-10",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "feed-tx-48",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050002",
+        "name": "Pakan"
+      },
+      "group": "feed",
+      "amount": 8000000,
+      "description": "Pembelian CF (Complete Feed) 2.000 kg",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-10T08:32:00+07:00",
+      "updated_at": "2026-11-10T08:32:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050113",
+      "number": "BIAYA-2026-11-0013",
+      "date": "2026-11-03",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "feed-tx-41",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050002",
+        "name": "Pakan"
+      },
+      "group": "feed",
+      "amount": 2250000,
+      "description": "Pembelian Pollard 500 kg",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-03T08:22:00+07:00",
+      "updated_at": "2026-11-03T08:22:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050104",
+      "number": "BIAYA-2026-11-0004",
+      "date": "2026-11-01",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050002",
+        "name": "Pakan"
+      },
+      "group": "feed",
+      "amount": 540000,
+      "description": "Pakan hijauan 300 kg",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003004",
+        "name": "CV Pakan Sejahtera"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-01T08:13:00+07:00",
+      "updated_at": "2026-11-01T08:13:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "total_amount": 10790000,
+    "row_count": 3,
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "groups": [
+      {
+        "group": "feed",
+        "total_amount": 10790000,
+        "count": 3,
+        "share_percent": 32.4
+      },
+      {
+        "group": "purchase",
+        "total_amount": 7350000,
+        "count": 4,
+        "share_percent": 22
+      },
+      {
+        "group": "labor",
+        "total_amount": 7050000,
+        "count": 2,
+        "share_percent": 21.1
+      },
+      {
+        "group": "operational",
+        "total_amount": 4890000,
+        "count": 6,
+        "share_percent": 14.7
+      },
+      {
+        "group": "slaughter",
+        "total_amount": 1090000,
+        "count": 3,
+        "share_percent": 3.3
+      },
+      {
+        "group": "medical",
+        "total_amount": 1080000,
+        "count": 2,
+        "share_percent": 3.2
+      },
+      {
+        "group": "transport",
+        "total_amount": 750000,
+        "count": 2,
+        "share_percent": 2.2
+      },
+      {
+        "group": "other",
+        "total_amount": 350000,
+        "count": 1,
+        "share_percent": 1
+      }
+    ]
+  }
+}

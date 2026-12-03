@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040601",
+    "number": "KW-2026-11-0010",
+    "status": "paid",
+    "payer_name": "PT Aqiqah Berkah Nusantara",
+    "date": "2026-11-12",
+    "amount": 600000,
+    "amount_in_words": "enam ratus ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-11-0010 (Jasa Potong Aqiqah)",
+    "paid_amount": 600000,
+    "outstanding_amount": 0,
+    "print_count": 1,
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041101",
+        "number": "BAYAR-2026-11-0011",
+        "payment_date": "2026-11-12",
+        "method": "qris",
+        "reference_number": "QR-121126",
+        "amount": 600000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040601",
+          "number": "KW-2026-11-0010",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040501",
+      "number": "INV-2026-11-0010",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040104",
+      "number": "SO-2026-11-0010",
+      "status": "processing",
+      "can_open": true
+    },
+    "invoice_total_amount": 600000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-19",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

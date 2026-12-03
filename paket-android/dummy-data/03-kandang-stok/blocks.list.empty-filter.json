@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "block_count": 12,
+    "empty_block_count": 0,
+    "empty_block_capacity": 0
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "label": "CV Daging Segar Jogja",
+      "sublabel": "Corporate",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "label": "PT Aqiqah Berkah Nusantara",
+      "sublabel": "Corporate",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "label": "Bu Tini",
+      "sublabel": "Retail",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "label": "Pak Hadi Wijaya",
+      "sublabel": "Retail",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002005",
+      "label": "Pak Dian",
+      "sublabel": "Retail",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002006",
+      "label": "Bu Sarah",
+      "sublabel": "Retail",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 6
+  }
+}

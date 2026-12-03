@@ -1,0 +1,87 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010131",
+      "label": "Nafsu makan turun",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010132",
+      "label": "Diare",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010133",
+      "label": "Kembung",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010134",
+      "label": "Batuk",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010135",
+      "label": "Batuk ringan",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010136",
+      "label": "Demam",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010137",
+      "label": "Mata berair",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010138",
+      "label": "Pincang kaki depan",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010139",
+      "label": "Luka kecil di kaki",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010140",
+      "label": "Luka kuku",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010141",
+      "label": "Kembung ringan",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010142",
+      "label": "Pilek",
+      "sublabel": null,
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010143",
+      "label": "Cacingan",
+      "sublabel": null,
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 13
+  }
+}

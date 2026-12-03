@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "carcass_weight_g",
+        "code": "out_of_range",
+        "message": "Bobot karkas tidak boleh melebihi bobot hidup."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039011"
+  }
+}

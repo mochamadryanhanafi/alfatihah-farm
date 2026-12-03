@@ -1,0 +1,40 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000005001",
+    "name": "Dimas Aryanto",
+    "photo_url": "https://files.example.test/employees/01930000-0000-7000-8000-000000005001.jpg?sig=dummy-5m",
+    "status": "active",
+    "position": {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "name": "ABK kandang"
+    },
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000201",
+        "name": "A1"
+      },
+      "shift": "morning",
+      "since_date": "2026-11-10"
+    },
+    "has_login_account": true,
+    "join_date": "2026-09-02",
+    "monthly_performance": {
+      "month": "2026-11",
+      "task_count": 7,
+      "completed_count": 2,
+      "on_time_count": 2,
+      "performance_score": 71
+    },
+    "salary": {
+      "base_salary_amount": 2400000,
+      "incentive_amount": 600000,
+      "deduction_amount": 50000
+    },
+    "version": 4,
+    "allowed_actions": []
+  }
+}

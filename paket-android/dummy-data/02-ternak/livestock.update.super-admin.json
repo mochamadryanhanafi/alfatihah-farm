@@ -1,0 +1,53 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000001037",
+    "eartag": "DMB-0142",
+    "sex": "female",
+    "breed_name": "Garut",
+    "status": "active",
+    "condition": "healthy",
+    "is_quarantined": false,
+    "last_weight_g": 30000,
+    "exit_date": null,
+    "location": {
+      "pen_id": "01930000-0000-7000-8000-000000000101",
+      "pen_name": "Kandang 1",
+      "block_id": "01930000-0000-7000-8000-000000000201",
+      "block_code": "A1",
+      "is_quarantine_block": false
+    },
+    "photo_url": null,
+    "breed": {
+      "id": "01930000-0000-7000-8000-000000010101",
+      "name": "Garut"
+    },
+    "birth_date": "2026-02-24",
+    "eartag_color": "Putih",
+    "origin": "purchase",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003001",
+      "name": "CV Sumber Ternak Makmur"
+    },
+    "partner": null,
+    "dam": null,
+    "entry_date": "2026-08-31",
+    "initial_weight_g": 18000,
+    "last_weighed_on": "2026-11-13",
+    "weight_gain_g": 12000,
+    "adg_g_per_day": 162.2,
+    "located_since": "2026-09-14",
+    "active_quarantine_id": null,
+    "notes": null,
+    "purchase_price_amount": 1900000,
+    "accumulated_cost_amount": 1755000,
+    "exit": null,
+    "version": 5,
+    "allowed_actions": [
+      "weigh",
+      "record_health",
+      "transfer",
+      "edit",
+      "record_mortality"
+    ]
+  }
+}

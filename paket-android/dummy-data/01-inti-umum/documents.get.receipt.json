@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "receipt",
+    "id": "01930000-0000-7000-8000-000000007121",
+    "status": "ready",
+    "number": "KW-2026-11-0002",
+    "file_name": "Kwitansi-KW-2026-11-0002.pdf",
+    "page_count": 1,
+    "content_type": "application/pdf",
+    "size": 52980,
+    "url": "https://files.afms.test/signed/receipt/01930000-0000-7000-8000-000000007121.pdf?sig=dummy-signature",
+    "url_expires_at": "2026-11-25T14:35:00+07:00"
+  }
+}

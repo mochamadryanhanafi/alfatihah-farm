@@ -1,0 +1,32 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "feed_used_qty": "93",
+    "feed_unit": "kg",
+    "feed_used_by_item": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000020102",
+        "name": "Rumput Odot",
+        "qty": "54"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020101",
+        "name": "Konsentrat",
+        "qty": "33"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020103",
+        "name": "Silase Jagung",
+        "qty": "6"
+      }
+    ],
+    "usage_value_amount": 250200,
+    "stock_value_amount": 5517000,
+    "below_minimum_count": 2
+  }
+}

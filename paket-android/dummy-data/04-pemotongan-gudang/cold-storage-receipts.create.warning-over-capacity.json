@@ -1,0 +1,26 @@
+{
+  "data": {
+    "carcass_count": 2,
+    "total_weight_g": 37900,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033112",
+      "code": "C1-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000006002",
+      "warehouse_name": "Chiller Cadangan"
+    },
+    "product_stocks": [
+      {
+        "id": "01930000-0000-7000-8000-000000030014",
+        "number": "00027",
+        "weight_g": 37900,
+        "expires_on": "2026-11-14"
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "code": "location_over_capacity",
+      "message": "Isi lokasi melebihi kapasitas rak."
+    }
+  ]
+}

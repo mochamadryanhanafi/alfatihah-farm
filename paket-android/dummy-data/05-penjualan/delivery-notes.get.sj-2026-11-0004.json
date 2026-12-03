@@ -1,0 +1,68 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040703",
+    "number": "SJ-2026-11-0004",
+    "status": "issued",
+    "type": "meat_product",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "date": "2026-11-08",
+    "destination": "Jl. Contoh No. 14, Yogyakarta",
+    "destination_city": "Yogyakarta",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipment_status": "received",
+    "line_count": 1,
+    "total_qty": "1",
+    "total_weight_g": 20000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040903",
+      "number": "KIRIM-2026-11-0009",
+      "status": "received",
+      "can_open": true,
+      "departed_at": "2026-11-08T05:30:00+07:00",
+      "received_at": "2026-11-08T08:20:00+07:00"
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040809",
+        "seq": 1,
+        "source_type": "carcass",
+        "title": "KARKAS-2026-11-0009",
+        "subtitle": "Karkas · DMB-0092",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Daging Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "CV Daging Segar Jogja",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040505",
+      "number": "INV-2026-11-0006",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040108",
+      "number": "SO-2026-11-0006",
+      "status": "shipped",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

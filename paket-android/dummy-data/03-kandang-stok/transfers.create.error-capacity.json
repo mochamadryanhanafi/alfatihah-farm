@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "out_of_range",
+    "message": "Mutasi tidak dapat diproses.",
+    "fields": [
+      {
+        "field": "dest_block_id",
+        "code": "too_large",
+        "message": "Blok A1 (K2-A1) tidak cukup: sisa 8 ekor."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029009"
+  }
+}

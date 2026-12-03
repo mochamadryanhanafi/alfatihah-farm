@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "received_on",
+        "code": "out_of_range",
+        "message": "Tanggal terima tidak boleh melewati hari ini."
+      },
+      {
+        "field": "expires_on",
+        "code": "out_of_range",
+        "message": "Kedaluwarsa tidak boleh sebelum tanggal terima."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039069"
+  }
+}

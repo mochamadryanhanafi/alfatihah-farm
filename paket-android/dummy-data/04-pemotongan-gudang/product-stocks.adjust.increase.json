@@ -1,0 +1,74 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030006",
+    "number": "00019",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034004",
+      "code": "PRD-KKI",
+      "name": "Kaki Domba",
+      "category_name": "By-product"
+    },
+    "status": "available",
+    "qty": "6",
+    "unit": "set",
+    "weight_g": 12700,
+    "initial_weight_g": 12400,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033102",
+      "code": "R1-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "fefo_rank": 1,
+    "production_date": "2026-11-09",
+    "received_on": "2026-11-09",
+    "expires_on": "2026-12-09",
+    "days_to_expiry": 26,
+    "age_days": 4,
+    "cost_per_kg_price": 25000,
+    "stock_value_amount": 317500,
+    "slaughter_batch": null,
+    "note": null,
+    "source_carcasses": [],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036062",
+        "type": "adjustment",
+        "occurred_at": "2026-11-13T10:42:00+07:00",
+        "qty_delta": "0",
+        "weight_delta_g": 300,
+        "balance_qty": "6",
+        "balance_weight_g": 12700,
+        "from_location": null,
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Selisih timbang ulang"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036061",
+        "type": "receipt",
+        "occurred_at": "2026-11-09T14:45:00+07:00",
+        "qty_delta": "6",
+        "weight_delta_g": 12400,
+        "balance_qty": "6",
+        "balance_weight_g": 12400,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033102",
+          "code": "R1-B",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 2,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

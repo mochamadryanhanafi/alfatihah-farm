@@ -1,0 +1,51 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000001024",
+    "eartag": "DMB-0113",
+    "sex": "male",
+    "breed_name": "Dorper",
+    "status": "active",
+    "condition": "sick",
+    "is_quarantined": true,
+    "last_weight_g": 31000,
+    "exit_date": null,
+    "location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "B2",
+      "is_quarantine_block": true
+    },
+    "photo_url": null,
+    "breed": {
+      "id": "01930000-0000-7000-8000-000000010103",
+      "name": "Dorper"
+    },
+    "birth_date": "2026-04-02",
+    "eartag_color": "Merah",
+    "origin": "purchase",
+    "supplier": {
+      "id": "01930000-0000-7000-8000-000000003002",
+      "name": "CV Maju Berkah"
+    },
+    "partner": null,
+    "dam": null,
+    "entry_date": "2026-09-28",
+    "initial_weight_g": 25000,
+    "last_weighed_on": "2026-11-10",
+    "weight_gain_g": 6000,
+    "adg_g_per_day": 139.5,
+    "located_since": "2026-11-07",
+    "active_quarantine_id": "01930000-0000-7000-8000-000000010502",
+    "notes": null,
+    "exit": null,
+    "version": 3,
+    "allowed_actions": [
+      "weigh",
+      "record_health",
+      "transfer",
+      "edit",
+      "record_mortality"
+    ]
+  }
+}

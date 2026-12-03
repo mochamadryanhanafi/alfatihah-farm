@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "key": "master_data",
+      "is_allowed": true,
+      "url": "https://web.afms.test/master"
+    },
+    {
+      "key": "users_access",
+      "is_allowed": true,
+      "url": "https://web.afms.test/pengguna"
+    },
+    {
+      "key": "audit_trail",
+      "is_allowed": true,
+      "url": "https://web.afms.test/audit-trail"
+    },
+    {
+      "key": "import_excel",
+      "is_allowed": true,
+      "url": "https://web.afms.test/import"
+    },
+    {
+      "key": "period_close",
+      "is_allowed": true,
+      "url": "https://web.afms.test/tutup-periode"
+    },
+    {
+      "key": "document_templates",
+      "is_allowed": true,
+      "url": "https://web.afms.test/template-dokumen"
+    },
+    {
+      "key": "system_settings",
+      "is_allowed": true,
+      "url": "https://web.afms.test/pengaturan"
+    }
+  ]
+}

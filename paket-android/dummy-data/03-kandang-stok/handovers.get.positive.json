@@ -1,0 +1,51 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000021009",
+    "number": "SERAH-TERIMA-2026-11-0009",
+    "date": "2026-11-09",
+    "handover_time": "14:00",
+    "from_shift": {
+      "id": "01930000-0000-7000-8000-000000021201",
+      "name": "Pagi",
+      "start_time": "06:00",
+      "end_time": "14:00"
+    },
+    "to_shift": {
+      "id": "01930000-0000-7000-8000-000000021202",
+      "name": "Siang",
+      "start_time": "14:00",
+      "end_time": "22:00"
+    },
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1",
+      "code": "K1"
+    },
+    "block": null,
+    "system_count": 18,
+    "physical_count": 19,
+    "difference": 1,
+    "sick_count": 0,
+    "quarantine_count": 0,
+    "dead_count": 0,
+    "feed_status": "sufficient",
+    "water_status": "sufficient",
+    "giver": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-09T14:05:00+07:00",
+    "allowed_actions": [],
+    "issue": "Hitung fisik lebih satu dari catatan sistem.",
+    "follow_up": "Periksa eartag ternak yang baru dipindahkan.",
+    "notes": null,
+    "variance": {
+      "id": "01930000-0000-7000-8000-000000021102",
+      "number": "SELISIH-2026-11-0002"
+    }
+  }
+}

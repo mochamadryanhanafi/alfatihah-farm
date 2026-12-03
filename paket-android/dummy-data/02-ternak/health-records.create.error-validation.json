@@ -1,0 +1,24 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartags",
+        "code": "required",
+        "message": "Tambahkan minimal satu ternak."
+      },
+      {
+        "field": "treatment_type_id",
+        "code": "required",
+        "message": "Jenis penanganan wajib dipilih."
+      },
+      {
+        "field": "quarantine_block_id",
+        "code": "required",
+        "message": "Blok karantina wajib dipilih."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

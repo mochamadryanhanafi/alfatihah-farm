@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Lokasi rak tidak ditemukan.",
+    "fields": [
+      {
+        "field": "outputs.0.location_id",
+        "code": "not_found",
+        "message": "Lokasi rak tidak ditemukan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039053"
+  }
+}

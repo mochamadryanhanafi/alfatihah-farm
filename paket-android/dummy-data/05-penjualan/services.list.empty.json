@@ -1,0 +1,27 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "aqiqah_this_month": {
+      "amount": 0,
+      "order_count": 0,
+      "qty": "0",
+      "unit": "ekor"
+    },
+    "fertilizer_this_month": {
+      "amount": 0,
+      "order_count": 0,
+      "qty": "0",
+      "unit": "karung"
+    },
+    "filtered": {
+      "order_count": 0,
+      "qty": "0",
+      "amount": 0
+    }
+  }
+}

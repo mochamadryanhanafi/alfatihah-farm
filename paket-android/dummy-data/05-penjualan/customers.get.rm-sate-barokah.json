@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040001",
+    "name": "RM Sate Barokah",
+    "type": "reseller",
+    "company": null,
+    "phone": "0821-3333-0002",
+    "whatsapp": null,
+    "is_active": true,
+    "receivable_amount": 7400000,
+    "email": null,
+    "tax_id": null,
+    "address": "Jl. Contoh No. 11, Boyolali",
+    "note": null,
+    "total_purchase_amount": 13200000,
+    "issued_invoice_count": 4,
+    "total_paid_amount": 5800000,
+    "overdue_amount": 4200000,
+    "average_order_amount": 3300000,
+    "last_purchase_date": "2026-11-12",
+    "version": 4,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

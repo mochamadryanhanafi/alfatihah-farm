@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "active_count": 7,
+    "linked_account_count": 1,
+    "inactive_count": 1
+  }
+}

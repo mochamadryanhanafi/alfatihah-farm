@@ -1,0 +1,89 @@
+{
+  "data": [
+    {
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040101",
+        "number": "SO-2026-11-0013",
+        "status": "draft",
+        "can_open": true
+      },
+      "customer_name": "Bu Tini",
+      "order_date": "2026-11-13",
+      "kind": "fertilizer",
+      "service_name": "Pupuk Kandang (Kohe)",
+      "qty": "20",
+      "unit": "karung",
+      "unit_price": 15000,
+      "subtotal_amount": 300000,
+      "invoice": null
+    },
+    {
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040111",
+        "number": "SO-2026-11-0003",
+        "status": "completed",
+        "can_open": true
+      },
+      "customer_name": "Toko Pupuk Subur",
+      "order_date": "2026-11-03",
+      "kind": "fertilizer",
+      "service_name": "Pupuk Kandang (Kohe)",
+      "qty": "100",
+      "unit": "karung",
+      "unit_price": 15000,
+      "subtotal_amount": 1500000,
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040508",
+        "number": "INV-2026-11-0003",
+        "status": "paid",
+        "can_open": true
+      }
+    },
+    {
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040116",
+        "number": "SO-2026-10-0022",
+        "status": "completed",
+        "can_open": true
+      },
+      "customer_name": "Toko Pupuk Subur",
+      "order_date": "2026-10-29",
+      "kind": "fertilizer",
+      "service_name": "Pupuk Kandang (Kohe)",
+      "qty": "80",
+      "unit": "karung",
+      "unit_price": 15000,
+      "subtotal_amount": 1200000,
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040513",
+        "number": "INV-2026-10-0022",
+        "status": "paid",
+        "can_open": true
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "aqiqah_this_month": {
+      "amount": 1350000,
+      "order_count": 3,
+      "qty": "9",
+      "unit": "ekor"
+    },
+    "fertilizer_this_month": {
+      "amount": 1800000,
+      "order_count": 2,
+      "qty": "120",
+      "unit": "karung"
+    },
+    "filtered": {
+      "order_count": 3,
+      "qty": "200",
+      "amount": 3000000
+    }
+  }
+}

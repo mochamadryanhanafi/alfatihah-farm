@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "state_conflict",
+    "message": "Status tugas sudah berubah. Muat ulang untuk melihat keadaan terbaru.",
+    "request_id": "01930000-0000-7000-8000-000000059049"
+  }
+}

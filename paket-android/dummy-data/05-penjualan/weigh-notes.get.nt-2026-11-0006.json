@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040405",
+    "number": "NT-2026-11-0006",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "date": "2026-11-07",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040108",
+      "number": "SO-2026-11-0006",
+      "status": "shipped",
+      "can_open": true
+    },
+    "head_count": 0,
+    "total_weight_g": 0,
+    "average_weight_g": null,
+    "lines": [],
+    "customer_address": "Jl. Contoh No. 14, Yogyakarta",
+    "customer_po": null,
+    "checker_name": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040505",
+      "number": "INV-2026-11-0006",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040605",
+      "number": "KW-2026-11-0006",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

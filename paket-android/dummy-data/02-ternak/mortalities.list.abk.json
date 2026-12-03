@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010705",
+      "number": "MATI-2026-11-0003",
+      "date": "2026-11-10",
+      "death_weight_g": 32400,
+      "cause": "Pneumonia",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000010212",
+        "eartag": "DMB-0152",
+        "sex": "female",
+        "breed_name": "Garut",
+        "status": "dead",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000101",
+          "pen_name": "Kandang 1",
+          "block_id": "01930000-0000-7000-8000-000000000204",
+          "block_code": "B2",
+          "is_quarantine_block": false
+        }
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      },
+      "status": "reported"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010704",
+      "number": "MATI-2026-11-0002",
+      "date": "2026-11-08",
+      "death_weight_g": 27000,
+      "cause": "Kembung",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000010211",
+        "eartag": "DMB-0150",
+        "sex": "male",
+        "breed_name": "Ekor Gemuk",
+        "status": "dead",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000103",
+          "pen_name": "Kandang 3",
+          "block_id": "01930000-0000-7000-8000-000000000224",
+          "block_code": "B2",
+          "is_quarantine_block": true
+        }
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005004",
+        "name": "Galih Ramadhan"
+      },
+      "status": "reported"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010703",
+      "number": "MATI-2026-11-0001",
+      "date": "2026-11-02",
+      "death_weight_g": 30100,
+      "cause": "Diare",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000010210",
+        "eartag": "DMB-0148",
+        "sex": "female",
+        "breed_name": "Garut",
+        "status": "dead",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000102",
+          "pen_name": "Kandang 2",
+          "block_id": "01930000-0000-7000-8000-000000000213",
+          "block_code": "B1",
+          "is_quarantine_block": false
+        }
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko Saputra"
+      },
+      "status": "approved"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "dead_count": 3,
+    "pending_approval_count": 2
+  }
+}

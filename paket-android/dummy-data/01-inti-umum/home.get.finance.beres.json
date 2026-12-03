@@ -1,0 +1,67 @@
+{
+  "data": {
+    "variant": "finance",
+    "unread_notification_count": 2,
+    "finance_summary": {
+      "period": "this_month",
+      "revenue_amount": 136000000,
+      "expense_amount": 87200000,
+      "profit_amount": 48800000,
+      "margin_percent": 35.9,
+      "receivable_amount": 11700000
+    },
+    "attention": {
+      "total": 0,
+      "items": []
+    },
+    "quick_actions": [
+      "sales_order",
+      "payment",
+      "expense",
+      "customers"
+    ],
+    "overdue_invoices": {
+      "count": 0,
+      "outstanding_amount": 0,
+      "items": []
+    },
+    "recent_payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000007151",
+        "number": "PAY-2026-11-0009",
+        "customer_name": "Bu Tini",
+        "amount": 1850000,
+        "paid_on": "2026-11-24",
+        "method": "transfer",
+        "invoice_number": "INV-2026-11-0002"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000007152",
+        "number": "PAY-2026-11-0008",
+        "customer_name": "CV Daging Segar Jogja",
+        "amount": 12500000,
+        "paid_on": "2026-11-23",
+        "method": "transfer",
+        "invoice_number": "INV-2026-11-0001"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000007153",
+        "number": "PAY-2026-11-0007",
+        "customer_name": "Pak Hadi Wijaya",
+        "amount": 750000,
+        "paid_on": "2026-11-21",
+        "method": "cash",
+        "invoice_number": "INV-2026-11-0003"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000007154",
+        "number": "PAY-2026-11-0006",
+        "customer_name": "Bu Sarah",
+        "amount": 2400000,
+        "paid_on": "2026-11-20",
+        "method": "qris",
+        "invoice_number": "INV-2026-10-0021"
+      }
+    ]
+  }
+}

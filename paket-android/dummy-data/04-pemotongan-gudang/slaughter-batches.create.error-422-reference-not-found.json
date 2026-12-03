@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Ternak tidak ditemukan.",
+    "fields": [
+      {
+        "field": "livestock_ids.0",
+        "code": "not_found",
+        "message": "Ternak tidak ditemukan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039005"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "data": {
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032007",
+      "number": "POTONG-2026-11-0001",
+      "slaughter_date": "2026-11-02"
+    },
+    "default_product_type": {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "code": "PRD-KRK",
+      "name": "Karkas Domba",
+      "unit": "ekor",
+      "shelf_life_days": 5
+    },
+    "default_expires_on": "2026-11-07",
+    "carcasses": [],
+    "total_weight_g": 0,
+    "allowed_actions": []
+  }
+}

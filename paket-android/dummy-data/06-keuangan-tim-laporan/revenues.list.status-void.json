@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050205",
+      "number": "REV-2026-11-0006",
+      "date": "2026-11-05",
+      "status": "void",
+      "party_name": "Pak Hadi Wijaya",
+      "category_name": "Penjualan karkas",
+      "description": null,
+      "total_amount": 2750000,
+      "source": "invoice",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040506",
+        "number": "INV-2026-11-0005"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "total_amount": 41450000,
+    "posted_count": 10
+  }
+}

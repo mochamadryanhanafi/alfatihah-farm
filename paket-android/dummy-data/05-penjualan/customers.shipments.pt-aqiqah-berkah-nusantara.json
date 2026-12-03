@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040908",
+      "number": "KIRIM-2026-10-0012",
+      "delivery_note_number": "SJ-2026-10-0015",
+      "status": "received",
+      "date": "2026-10-24",
+      "destination_city": "Solo",
+      "shipped_qty": "4",
+      "shipped_weight_g": 170000,
+      "weight_diff_g": 0,
+      "can_open": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

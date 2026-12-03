@@ -1,0 +1,78 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040506",
+    "number": "INV-2026-11-0005",
+    "status": "cancelled",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "can_open": true
+    },
+    "invoice_date": "2026-11-05",
+    "due_date": "2026-11-05",
+    "term_days": 0,
+    "is_overdue": false,
+    "overdue_days": 0,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Daging Sandung",
+        "subtitle": "No. 00024 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 22000,
+        "price_unit": "kg",
+        "unit_price": 125000,
+        "subtotal_amount": 2750000
+      }
+    ],
+    "subtotal_amount": 2750000,
+    "extra_costs": [],
+    "total_amount": 2750000,
+    "paid_amount": 0,
+    "outstanding_amount": 0,
+    "overpaid_amount": 0,
+    "amount_in_words": "dua juta tujuh ratus lima puluh ribu rupiah",
+    "payments": [],
+    "ship_date": null,
+    "ship_address": null,
+    "sale_type": "meat_cut",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040109",
+      "number": "SO-2026-11-0005",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040406",
+      "number": "NT-2026-11-0005",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040606",
+      "number": "KW-2026-11-0005",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "delivery_note": null,
+    "shipment": null,
+    "issued_at": "2026-11-05T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": {
+      "by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "at": "2026-11-06T15:10:00+07:00",
+      "reason": "Order dibatalkan oleh customer sebelum pengiriman"
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

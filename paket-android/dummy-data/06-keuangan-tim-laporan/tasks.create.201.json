@@ -1,0 +1,69 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050717",
+    "number": "TUGAS-2026-11-0017",
+    "title": "Bersihkan kandang",
+    "description": "Bawa sekop dan sarung tangan",
+    "status": "not_started",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050781",
+      "name": "Kebersihan"
+    },
+    "date": "2026-11-14",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "name": "Kandang 2"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko"
+    },
+    "started_at": null,
+    "completed_at": null,
+    "is_on_time": null,
+    "source": "template",
+    "template": {
+      "id": "01930000-0000-7000-8000-000000050756",
+      "name": "Bersihkan kandang"
+    },
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko Saputra",
+        "shift": "afternoon",
+        "role": "primary"
+      },
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra Kusuma",
+        "shift": "morning",
+        "role": "assistant"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": null,
+    "verification": null,
+    "rejection": null,
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-13T10:42:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      }
+    ],
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "start",
+      "complete",
+      "cancel"
+    ]
+  }
+}

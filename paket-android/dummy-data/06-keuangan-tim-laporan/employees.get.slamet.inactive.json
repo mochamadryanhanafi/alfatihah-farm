@@ -1,0 +1,44 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050603",
+    "name": "Slamet Riyadi",
+    "photo_url": null,
+    "status": "inactive",
+    "position": {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "name": "ABK kandang"
+    },
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000223",
+        "name": "B1"
+      },
+      "shift": "night",
+      "since_date": "2026-10-20"
+    },
+    "has_login_account": false,
+    "phone": "081200000108",
+    "join_date": "2026-09-02",
+    "notes": "Nonaktif sejak 2026-11-01 (mengundurkan diri).",
+    "monthly_performance": {
+      "month": "2026-11",
+      "task_count": 0,
+      "completed_count": 0,
+      "on_time_count": 0,
+      "performance_score": null
+    },
+    "salary": {
+      "base_salary_amount": 2400000,
+      "incentive_amount": 0,
+      "deduction_amount": 0
+    },
+    "version": 3,
+    "allowed_actions": [
+      "edit"
+    ]
+  }
+}

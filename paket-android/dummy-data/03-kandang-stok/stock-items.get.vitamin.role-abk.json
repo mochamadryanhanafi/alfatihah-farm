@@ -1,0 +1,28 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020107",
+    "code": "PKN-007",
+    "name": "Vitamin B-Kompleks",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020003",
+      "name": "Vitamin",
+      "kind": "vitamin"
+    },
+    "unit": "ml",
+    "package_unit": "botol",
+    "package_size_qty": "100",
+    "on_hand_qty": "180",
+    "min_qty": "100",
+    "stock_status": "safe",
+    "status": "active",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000020204",
+      "name": "Apotek Ternak Sehat"
+    },
+    "version": 11,
+    "allowed_actions": [
+      "adjust",
+      "record_usage"
+    ]
+  }
+}

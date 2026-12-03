@@ -1,0 +1,540 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050124",
+      "number": "BIAYA-2026-11-0024",
+      "date": "2026-11-11",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050009",
+        "name": "Listrik & Air"
+      },
+      "group": "operational",
+      "amount": 1840000,
+      "description": "Tagihan listrik Oktober",
+      "supplier": null,
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-11T08:33:00+07:00",
+      "updated_at": "2026-11-11T08:33:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050123",
+      "number": "BIAYA-2026-11-0023",
+      "date": "2026-11-10",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "feed-tx-48",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050002",
+        "name": "Pakan"
+      },
+      "group": "feed",
+      "amount": 8000000,
+      "description": "Pembelian CF (Complete Feed) 2.000 kg",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-10T08:32:00+07:00",
+      "updated_at": "2026-11-10T08:32:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050122",
+      "number": "BIAYA-2026-11-0022",
+      "date": "2026-11-09",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050007",
+        "name": "Transportasi"
+      },
+      "group": "transport",
+      "amount": 350000,
+      "description": "Antar pesanan PT Aqiqah Berkah Nusantara",
+      "supplier": null,
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-09T08:31:00+07:00",
+      "updated_at": "2026-11-09T08:31:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050121",
+      "number": "BIAYA-2026-11-0021",
+      "date": "2026-11-08",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050010",
+        "name": "Maintenance"
+      },
+      "group": "operational",
+      "amount": 750000,
+      "description": "Perbaikan pagar kandang",
+      "supplier": null,
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000101",
+          "name": "Kandang 1"
+        },
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-08T08:30:00+07:00",
+      "updated_at": "2026-11-08T08:30:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050120",
+      "number": "BIAYA-2026-11-0020",
+      "date": "2026-11-07",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "feed-tx-45",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050003",
+        "name": "Obat-obatan"
+      },
+      "group": "medical",
+      "amount": 600000,
+      "description": "Pembelian Obat Cacing 10 botol",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-07T08:29:00+07:00",
+      "updated_at": "2026-11-07T08:29:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050119",
+      "number": "BIAYA-2026-11-0019",
+      "date": "2026-11-05",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050006",
+        "name": "Packaging"
+      },
+      "group": "slaughter",
+      "amount": 420000,
+      "description": "Plastik vakum dan label",
+      "supplier": null,
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-05T08:28:00+07:00",
+      "updated_at": "2026-11-05T08:28:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050118",
+      "number": "BIAYA-2026-11-0018",
+      "date": "2026-11-04",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "slaughter-12",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050005",
+        "name": "Jasa Pemotongan"
+      },
+      "group": "slaughter",
+      "amount": 450000,
+      "description": "Jasa potong POTONG-2026-11-0002: 3 ekor × Rp 150.000",
+      "supplier": null,
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-04T08:27:00+07:00",
+      "updated_at": "2026-11-04T08:27:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050117",
+      "number": "BIAYA-2026-11-0017",
+      "date": "2026-11-03",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "payroll-21",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050008",
+        "name": "Gaji ABK / Karyawan"
+      },
+      "group": "labor",
+      "amount": 3200000,
+      "description": "Gaji Tim Kandang Galih Oktober 2026",
+      "supplier": null,
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000101",
+          "name": "Kandang 1"
+        },
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-03T08:26:00+07:00",
+      "updated_at": "2026-11-03T08:26:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050116",
+      "number": "BIAYA-2026-11-0016",
+      "date": "2026-11-03",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "payroll-22",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050008",
+        "name": "Gaji ABK / Karyawan"
+      },
+      "group": "labor",
+      "amount": 3850000,
+      "description": "Gaji Tim Kandang Dimas Oktober 2026",
+      "supplier": null,
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000102",
+          "name": "Kandang 2"
+        },
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-03T08:25:00+07:00",
+      "updated_at": "2026-11-03T08:25:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050114",
+      "number": "BIAYA-2026-11-0014",
+      "date": "2026-11-03",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050011",
+        "name": "Operasional Kandang"
+      },
+      "group": "operational",
+      "amount": 830000,
+      "description": "Sekam dan alat kebersihan",
+      "supplier": null,
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000102",
+          "name": "Kandang 2"
+        },
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-03T08:23:00+07:00",
+      "updated_at": "2026-11-03T08:23:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050113",
+      "number": "BIAYA-2026-11-0013",
+      "date": "2026-11-03",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "feed-tx-41",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050002",
+        "name": "Pakan"
+      },
+      "group": "feed",
+      "amount": 2250000,
+      "description": "Pembelian Pollard 500 kg",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003003",
+        "name": "CV Pakan Nusantara"
+      },
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-03T08:22:00+07:00",
+      "updated_at": "2026-11-03T08:22:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050112",
+      "number": "BIAYA-2026-11-0012",
+      "date": "2026-11-02",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "animal-purchase-121",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050001",
+        "name": "Pembelian Ternak"
+      },
+      "group": "purchase",
+      "amount": 1900000,
+      "description": "Pembelian ternak DMB-0121",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003002",
+        "name": "CV Maju Berkah"
+      },
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000102",
+          "name": "Kandang 2"
+        },
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001032",
+          "eartag": "DMB-0121"
+        },
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-02T08:21:00+07:00",
+      "updated_at": "2026-11-02T08:21:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050111",
+      "number": "BIAYA-2026-11-0011",
+      "date": "2026-11-02",
+      "status": "posted",
+      "source": "system",
+      "source_ref": "animal-purchase-112",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050001",
+        "name": "Pembelian Ternak"
+      },
+      "group": "purchase",
+      "amount": 1750000,
+      "description": "Pembelian ternak DMB-0112",
+      "supplier": {
+        "id": "01930000-0000-7000-8000-000000003001",
+        "name": "CV Sumber Ternak Makmur"
+      },
+      "allocation": {
+        "pen": {
+          "id": "01930000-0000-7000-8000-000000000103",
+          "name": "Kandang 3"
+        },
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001023",
+          "eartag": "DMB-0112"
+        },
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": null,
+      "created_at": "2026-11-02T08:20:00+07:00",
+      "updated_at": "2026-11-02T08:20:00+07:00",
+      "version": 1,
+      "allowed_actions": []
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050110",
+      "number": "BIAYA-2026-11-0010",
+      "date": "2026-11-01",
+      "status": "posted",
+      "source": "manual",
+      "source_ref": null,
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050012",
+        "name": "Biaya Lain-lain"
+      },
+      "group": "other",
+      "amount": 350000,
+      "description": "Perizinan dan retribusi",
+      "supplier": null,
+      "allocation": {
+        "pen": null,
+        "livestock": null,
+        "partner": null,
+        "product": null
+      },
+      "void_reason": null,
+      "voided_at": null,
+      "created_by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      },
+      "created_at": "2026-11-01T08:19:00+07:00",
+      "updated_at": "2026-11-01T08:19:00+07:00",
+      "version": 1,
+      "allowed_actions": [
+        "edit"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJpZCI6IjAxOTMwMDAwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDA1MDExMCJ9",
+    "has_more": true,
+    "total": 23
+  },
+  "summary": {
+    "total_amount": 33350000,
+    "row_count": 24,
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "groups": [
+      {
+        "group": "feed",
+        "total_amount": 10790000,
+        "count": 3,
+        "share_percent": 32.4
+      },
+      {
+        "group": "purchase",
+        "total_amount": 7350000,
+        "count": 4,
+        "share_percent": 22
+      },
+      {
+        "group": "labor",
+        "total_amount": 7050000,
+        "count": 2,
+        "share_percent": 21.1
+      },
+      {
+        "group": "operational",
+        "total_amount": 4890000,
+        "count": 6,
+        "share_percent": 14.7
+      },
+      {
+        "group": "slaughter",
+        "total_amount": 1090000,
+        "count": 3,
+        "share_percent": 3.3
+      },
+      {
+        "group": "medical",
+        "total_amount": 1080000,
+        "count": 2,
+        "share_percent": 3.2
+      },
+      {
+        "group": "transport",
+        "total_amount": 750000,
+        "count": 2,
+        "share_percent": 2.2
+      },
+      {
+        "group": "other",
+        "total_amount": 350000,
+        "count": 1,
+        "share_percent": 1
+      }
+    ]
+  }
+}

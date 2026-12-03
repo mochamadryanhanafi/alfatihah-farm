@@ -1,0 +1,73 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030012",
+    "number": "00010",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "code": "PRD-KRK",
+      "name": "Karkas Domba",
+      "category_name": "Karkas"
+    },
+    "status": "expired",
+    "qty": "1",
+    "unit": "ekor",
+    "weight_g": 19700,
+    "initial_weight_g": 19700,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033111",
+      "code": "C1-A",
+      "warehouse_id": "01930000-0000-7000-8000-000000006002",
+      "warehouse_name": "Chiller Cadangan"
+    },
+    "fefo_rank": 1,
+    "production_date": "2026-11-02",
+    "received_on": "2026-11-03",
+    "expires_on": "2026-11-07",
+    "days_to_expiry": -6,
+    "age_days": 10,
+    "cost_per_kg_price": 88000,
+    "stock_value_amount": 1733600,
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032007",
+      "number": "POTONG-2026-11-0001"
+    },
+    "note": null,
+    "source_carcasses": [
+      {
+        "id": "01930000-0000-7000-8000-000000031006",
+        "number": "KARKAS-2026-11-0001",
+        "eartag": "DMB-0119",
+        "slaughter_date": "2026-11-02",
+        "supplier_name": "CV Maju Berkah",
+        "carcass_weight_g": 19700
+      }
+    ],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036121",
+        "type": "receipt",
+        "occurred_at": "2026-11-03T10:30:00+07:00",
+        "qty_delta": "1",
+        "weight_delta_g": 19700,
+        "balance_qty": "1",
+        "balance_weight_g": 19700,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033111",
+          "code": "C1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006002",
+          "warehouse_name": "Chiller Cadangan"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 1,
+    "allowed_actions": [
+      "move",
+      "adjust",
+      "process"
+    ]
+  }
+}

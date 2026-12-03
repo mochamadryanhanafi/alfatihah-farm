@@ -1,0 +1,20 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000001024",
+    "eartag": "DMB-0113",
+    "sex": "male",
+    "breed_name": "Dorper",
+    "status": "active",
+    "location": {
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "pen_name": "Kandang 3",
+      "block_id": "01930000-0000-7000-8000-000000000224",
+      "block_code": "B2",
+      "is_quarantine_block": true
+    },
+    "condition": "sick",
+    "is_quarantined": true,
+    "last_weight_g": 31000,
+    "last_weighed_on": "2026-11-10"
+  }
+}

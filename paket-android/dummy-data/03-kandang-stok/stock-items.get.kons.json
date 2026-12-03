@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020101",
+    "code": "PKN-001",
+    "name": "Konsentrat",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020001",
+      "name": "Pakan",
+      "kind": "feed"
+    },
+    "unit": "kg",
+    "package_unit": "karung",
+    "package_size_qty": "50",
+    "on_hand_qty": "420",
+    "min_qty": "100",
+    "stock_status": "safe",
+    "status": "active",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000003004",
+      "name": "CV Pakan Sejahtera"
+    },
+    "avg_price": 6000,
+    "last_price": 6000,
+    "stock_value_amount": 2520000,
+    "version": 7,
+    "allowed_actions": [
+      "edit",
+      "adjust",
+      "purchase"
+    ]
+  }
+}

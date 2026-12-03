@@ -1,0 +1,60 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000041107",
+    "number": "BAYAR-2026-11-0004",
+    "status": "void",
+    "payment_date": "2026-11-06",
+    "method": "qris",
+    "amount": 2750000,
+    "amount_in_words": "dua juta tujuh ratus lima puluh ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "can_open": true
+    },
+    "bank_account": null,
+    "reference_number": "QR-061126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": {
+      "upload_id": "01930000-0000-7000-8000-000000041207",
+      "file_name": "qris-061126.png",
+      "content_type": "image/png",
+      "size": 1258291,
+      "url": "https://files.afms.test/payment-proof/qris-061126.png?sig=dummy&exp=300"
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040606",
+      "number": "KW-2026-11-0005",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040506",
+      "number": "INV-2026-11-0005",
+      "status": "cancelled",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 2750000,
+      "paid_amount": 0,
+      "outstanding_amount": 0
+    },
+    "outcome": "full",
+    "overpaid_amount": 0,
+    "void": {
+      "reason": "Invoice dibatalkan, pembayaran dikembalikan ke customer",
+      "at": "2026-11-06T15:20:00+07:00",
+      "by": {
+        "id": "01930000-0000-7000-8000-000000000013",
+        "name": "Sarah Wulandari"
+      }
+    },
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  }
+}

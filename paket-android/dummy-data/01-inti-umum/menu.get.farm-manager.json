@@ -1,0 +1,88 @@
+{
+  "data": {
+    "groups": [
+      {
+        "key": "livestock",
+        "items": [
+          "livestock_master",
+          "livestock_intake",
+          "weighing",
+          "health",
+          "quarantine",
+          "livestock_exit",
+          "mortality"
+        ]
+      },
+      {
+        "key": "pens",
+        "items": [
+          "pens",
+          "transfers",
+          "handovers"
+        ]
+      },
+      {
+        "key": "stock",
+        "items": [
+          "stock",
+          "feeding"
+        ]
+      },
+      {
+        "key": "team",
+        "items": [
+          "employees",
+          "tasks",
+          "employee_transfers",
+          "performance",
+          "payroll"
+        ]
+      },
+      {
+        "key": "slaughter_storage",
+        "items": [
+          "slaughter",
+          "carcasses",
+          "cold_storage",
+          "meat_products"
+        ]
+      },
+      {
+        "key": "sales",
+        "items": [
+          "customers"
+        ]
+      },
+      {
+        "key": "partner_finance",
+        "items": [
+          "partners"
+        ]
+      }
+    ],
+    "frequent": [
+      "weighing",
+      "feeding",
+      "pens",
+      "tasks"
+    ],
+    "quick_actions": {
+      "has_scan": true,
+      "actions": [
+        "weigh",
+        "health",
+        "feeding",
+        "transfer",
+        "handover",
+        "mortality",
+        "livestock_intake",
+        "purchase",
+        "tasks"
+      ]
+    },
+    "bottom_nav": {
+      "center": "actions",
+      "slot4": "reports"
+    }
+  }
+}

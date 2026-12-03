@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "customer_count": 10,
+    "receivable_amount": 21500000
+  }
+}

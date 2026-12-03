@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000036021",
+      "type": "receipt",
+      "occurred_at": "2026-11-09T14:20:00+07:00",
+      "qty_delta": "1",
+      "weight_delta_g": 18200,
+      "balance_qty": "1",
+      "balance_weight_g": 18200,
+      "from_location": null,
+      "to_location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "actor_name": "Yusuf Maulana",
+      "note": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

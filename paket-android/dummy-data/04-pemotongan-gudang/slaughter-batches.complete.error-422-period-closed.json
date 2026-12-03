@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "period_closed",
+    "message": "Periode akuntansi untuk tanggal tersebut sudah ditutup.",
+    "request_id": "01930000-0000-7000-8000-000000039022"
+  }
+}

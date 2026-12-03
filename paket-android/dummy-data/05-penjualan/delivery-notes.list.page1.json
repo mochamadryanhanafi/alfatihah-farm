@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040701",
+      "number": "SJ-2026-11-0006",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-11-13",
+      "destination": "Jl. Contoh No. 11, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "not_departed",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 20000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040702",
+      "number": "SJ-2026-11-0005",
+      "status": "issued",
+      "type": "live_animal",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "date": "2026-11-09",
+      "destination": "Jl. Contoh No. 12, Semarang",
+      "destination_city": "Semarang",
+      "driver_name": "Budi Santoso",
+      "vehicle": "Truk Canter",
+      "plate_number": "AD 1234 XY",
+      "shipment_status": "in_transit",
+      "line_count": 7,
+      "total_qty": "7",
+      "total_weight_g": 280000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040703",
+      "number": "SJ-2026-11-0004",
+      "status": "issued",
+      "type": "meat_product",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "date": "2026-11-08",
+      "destination": "Jl. Contoh No. 14, Yogyakarta",
+      "destination_city": "Yogyakarta",
+      "driver_name": "Rahmat",
+      "vehicle": "Mobil Chiller",
+      "plate_number": "AD 9012 CD",
+      "shipment_status": "received",
+      "line_count": 1,
+      "total_qty": "1",
+      "total_weight_g": 20000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040704",
+      "number": "SJ-2026-11-0003",
+      "status": "issued",
+      "type": "live_animal",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-11-05",
+      "destination": "Jl. Contoh No. 11, Boyolali",
+      "destination_city": "Boyolali",
+      "driver_name": "Budi Santoso",
+      "vehicle": "Pick-up",
+      "plate_number": "AD 5678 AB",
+      "shipment_status": "completed",
+      "line_count": 2,
+      "total_qty": "2",
+      "total_weight_g": 84000
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjo0fQ",
+    "has_more": true,
+    "total": 10
+  }
+}

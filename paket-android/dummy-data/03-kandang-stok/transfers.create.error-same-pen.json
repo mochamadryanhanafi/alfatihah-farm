@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "dest_pen_id",
+        "code": "not_allowed",
+        "message": "Mutasi Kandang harus ke kandang lain."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029006"
+  }
+}

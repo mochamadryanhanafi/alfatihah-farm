@@ -1,0 +1,15 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "total_amount": 0,
+    "row_count": 0,
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "groups": []
+  }
+}

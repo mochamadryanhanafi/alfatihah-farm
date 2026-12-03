@@ -1,0 +1,99 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040113",
+    "number": "SO-2026-11-0001",
+    "status": "processing",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "order_date": "2026-11-02",
+    "sale_type": "live_animal",
+    "price_basis": "per_kg",
+    "base_price": 50000,
+    "total_qty": "1",
+    "qty_unit": "ekor",
+    "total_weight_g": 37000,
+    "has_weight_override": true,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040227",
+        "type": "livestock",
+        "title": "DMB-0120",
+        "subtitle": "Betina Muda · Garut · Kandang 2",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001031",
+          "eartag": "DMB-0120",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 37000,
+        "last_weight_g": 38000,
+        "is_weight_overridden": true,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "header",
+        "subtotal_amount": 1850000,
+        "expires_on": null
+      }
+    ],
+    "subtotal_amount": 1850000,
+    "extra_costs": [],
+    "total_amount": 1850000,
+    "has_documents": true,
+    "submitted_at": "2026-11-02T10:15:00+07:00",
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": {
+        "id": "01930000-0000-7000-8000-000000040410",
+        "number": "NT-2026-11-0001",
+        "status": "completed",
+        "can_open": true,
+        "head_count": 1,
+        "total_weight_g": 37000
+      },
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040510",
+        "number": "INV-2026-11-0001",
+        "status": "paid",
+        "can_open": true,
+        "total_amount": 1850000
+      },
+      "receipt": {
+        "id": "01930000-0000-7000-8000-000000040610",
+        "number": "KW-2026-11-0001",
+        "status": "paid",
+        "can_open": true,
+        "amount": 1850000
+      },
+      "delivery_note": {
+        "id": "01930000-0000-7000-8000-000000040706",
+        "number": "SJ-2026-11-0001",
+        "status": "void",
+        "can_open": true,
+        "date": "2026-11-03"
+      },
+      "shipment": null,
+      "completion_state": "not_delivered"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-02T09:40:00+07:00",
+    "updated_at": "2026-11-02T10:15:00+07:00",
+    "version": 4,
+    "allowed_actions": [
+      "create_delivery_note"
+    ]
+  }
+}

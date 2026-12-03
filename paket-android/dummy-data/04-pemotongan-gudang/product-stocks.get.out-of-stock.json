@@ -1,0 +1,89 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000030011",
+    "number": "00017",
+    "product_type": {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "code": "PRD-KRK",
+      "name": "Karkas Domba",
+      "category_name": "Karkas"
+    },
+    "status": "out_of_stock",
+    "qty": "0",
+    "unit": "ekor",
+    "weight_g": 0,
+    "initial_weight_g": 17700,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033101",
+      "code": "R1-A",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "fefo_rank": null,
+    "production_date": "2026-11-05",
+    "received_on": "2026-11-05",
+    "expires_on": "2026-11-10",
+    "days_to_expiry": -3,
+    "age_days": 8,
+    "cost_per_kg_price": 95000,
+    "stock_value_amount": 0,
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032006",
+      "number": "POTONG-2026-11-0002"
+    },
+    "note": null,
+    "source_carcasses": [
+      {
+        "id": "01930000-0000-7000-8000-000000031005",
+        "number": "KARKAS-2026-11-0004",
+        "eartag": "DMB-0118",
+        "slaughter_date": "2026-11-05",
+        "supplier_name": "CV Sumber Ternak Makmur",
+        "carcass_weight_g": 17700
+      }
+    ],
+    "recent_movements": [
+      {
+        "id": "01930000-0000-7000-8000-000000036112",
+        "type": "process_out",
+        "occurred_at": "2026-11-06T11:30:00+07:00",
+        "qty_delta": "-1",
+        "weight_delta_g": -17700,
+        "balance_qty": "0",
+        "balance_weight_g": 0,
+        "from_location": {
+          "id": "01930000-0000-7000-8000-000000033101",
+          "code": "R1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "to_location": null,
+        "actor_name": "Yusuf Maulana",
+        "note": "Diproses menjadi Daging Domba Potong"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000036111",
+        "type": "receipt",
+        "occurred_at": "2026-11-05T14:20:00+07:00",
+        "qty_delta": "1",
+        "weight_delta_g": 17700,
+        "balance_qty": "1",
+        "balance_weight_g": 17700,
+        "from_location": null,
+        "to_location": {
+          "id": "01930000-0000-7000-8000-000000033101",
+          "code": "R1-A",
+          "warehouse_id": "01930000-0000-7000-8000-000000006001",
+          "warehouse_name": "Cold Storage Utama"
+        },
+        "actor_name": "Yusuf Maulana",
+        "note": null
+      }
+    ],
+    "shipments": [],
+    "version": 2,
+    "allowed_actions": [
+      "adjust"
+    ]
+  }
+}

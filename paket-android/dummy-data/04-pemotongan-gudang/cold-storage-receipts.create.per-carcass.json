@@ -1,0 +1,26 @@
+{
+  "data": {
+    "carcass_count": 2,
+    "total_weight_g": 37900,
+    "location": {
+      "id": "01930000-0000-7000-8000-000000033104",
+      "code": "R2-B",
+      "warehouse_id": "01930000-0000-7000-8000-000000006001",
+      "warehouse_name": "Cold Storage Utama"
+    },
+    "product_stocks": [
+      {
+        "id": "01930000-0000-7000-8000-000000030014",
+        "number": "00027",
+        "weight_g": 23500,
+        "expires_on": "2026-11-14"
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000030015",
+        "number": "00028",
+        "weight_g": 14400,
+        "expires_on": "2026-11-14"
+      }
+    ]
+  }
+}

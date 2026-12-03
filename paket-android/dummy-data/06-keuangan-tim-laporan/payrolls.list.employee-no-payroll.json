@@ -1,0 +1,20 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "month": null,
+    "available_months": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "total_amount": 0,
+    "employee_count": 0,
+    "approved_count": 0,
+    "paid_count": 0
+  }
+}

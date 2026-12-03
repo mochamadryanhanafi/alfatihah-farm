@@ -1,0 +1,409 @@
+{
+  "data": {
+    "id": "invoices",
+    "title": "Laporan Invoice",
+    "group": "sales_finance",
+    "period_from": "2026-11-01",
+    "period_to": "2026-11-13",
+    "kpis": [
+      {
+        "key": "invoice_count",
+        "label": "Jumlah Invoice",
+        "type": "integer",
+        "value": 9,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "total_amount",
+        "label": "Total Tagihan",
+        "type": "money",
+        "value": 41100000,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "paid_amount",
+        "label": "Terbayar",
+        "type": "money",
+        "value": 25200000,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "outstanding_amount",
+        "label": "Sisa Piutang",
+        "type": "money",
+        "value": 15900000,
+        "sub": null,
+        "tone": null
+      },
+      {
+        "key": "overdue_amount",
+        "label": "Jatuh Tempo",
+        "type": "money",
+        "value": 4200000,
+        "sub": "1 invoice",
+        "tone": "danger"
+      }
+    ],
+    "columns": [
+      {
+        "key": "number",
+        "label": "No. Invoice",
+        "type": "text",
+        "width": 142
+      },
+      {
+        "key": "date",
+        "label": "Tanggal",
+        "type": "date",
+        "width": 100
+      },
+      {
+        "key": "due_date",
+        "label": "Jatuh Tempo",
+        "type": "date",
+        "width": 100
+      },
+      {
+        "key": "customer",
+        "label": "Customer",
+        "type": "text",
+        "width": 172
+      },
+      {
+        "key": "po_number",
+        "label": "PO Customer",
+        "type": "text",
+        "width": 112
+      },
+      {
+        "key": "subtotal",
+        "label": "Subtotal",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "discount",
+        "label": "Diskon",
+        "type": "money",
+        "width": 84
+      },
+      {
+        "key": "tax",
+        "label": "Pajak",
+        "type": "money",
+        "width": 84
+      },
+      {
+        "key": "total",
+        "label": "Total",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "paid",
+        "label": "Terbayar",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "outstanding",
+        "label": "Sisa",
+        "type": "money",
+        "width": 118
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "status",
+        "width": 136,
+        "options": [
+          {
+            "value": "draft",
+            "label": "Draft",
+            "tone": "neutral"
+          },
+          {
+            "value": "issued",
+            "label": "Belum Lunas",
+            "tone": "info"
+          },
+          {
+            "value": "partial",
+            "label": "Dibayar Sebagian",
+            "tone": "warning"
+          },
+          {
+            "value": "paid",
+            "label": "Lunas",
+            "tone": "success"
+          },
+          {
+            "value": "overdue",
+            "label": "Jatuh Tempo",
+            "tone": "danger"
+          },
+          {
+            "value": "cancelled",
+            "label": "Dibatalkan",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "cells": [
+          "INV-2026-11-0001",
+          "2026-11-02",
+          "2026-11-09",
+          "Bu Tini",
+          null,
+          1850000,
+          0,
+          0,
+          1850000,
+          1850000,
+          0,
+          "paid"
+        ],
+        "tones": {
+          "outstanding": "neutral"
+        }
+      },
+      {
+        "cells": [
+          "INV-2026-11-0002",
+          "2026-11-04",
+          "2026-11-18",
+          "Catering Amanah",
+          null,
+          12500000,
+          0,
+          0,
+          12500000,
+          12500000,
+          0,
+          "paid"
+        ],
+        "tones": {
+          "outstanding": "neutral"
+        }
+      },
+      {
+        "cells": [
+          "INV-2026-11-0003",
+          "2026-11-03",
+          "2026-11-10",
+          "Toko Pupuk Subur",
+          null,
+          1500000,
+          0,
+          0,
+          1500000,
+          1500000,
+          0,
+          "paid"
+        ],
+        "tones": {
+          "outstanding": "neutral"
+        }
+      },
+      {
+        "cells": [
+          "INV-2026-11-0004",
+          "2026-11-04",
+          "2026-11-10",
+          "RM Sate Barokah",
+          null,
+          4200000,
+          0,
+          0,
+          4200000,
+          0,
+          4200000,
+          "overdue"
+        ],
+        "tones": {
+          "due_date": "danger"
+        }
+      },
+      {
+        "cells": [
+          "INV-2026-11-0006",
+          "2026-11-07",
+          "2026-11-21",
+          "CV Daging Segar Jogja",
+          null,
+          2800000,
+          0,
+          0,
+          2800000,
+          0,
+          2800000,
+          "issued"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "INV-2026-11-0007",
+          "2026-11-08",
+          "2026-12-08",
+          "Yayasan Dompet Peduli",
+          null,
+          14000000,
+          0,
+          0,
+          14000000,
+          8300000,
+          5700000,
+          "partial"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "INV-2026-11-0008",
+          "2026-11-10",
+          "2026-11-17",
+          "Catering Amanah",
+          null,
+          450000,
+          0,
+          0,
+          450000,
+          450000,
+          0,
+          "paid"
+        ],
+        "tones": {
+          "outstanding": "neutral"
+        }
+      },
+      {
+        "cells": [
+          "INV-2026-11-0009",
+          "2026-11-12",
+          "2026-11-19",
+          "RM Sate Barokah",
+          null,
+          3200000,
+          0,
+          0,
+          3200000,
+          0,
+          3200000,
+          "issued"
+        ],
+        "tones": {}
+      },
+      {
+        "cells": [
+          "INV-2026-11-0010",
+          "2026-11-12",
+          "2026-11-19",
+          "PT Aqiqah Berkah Nusantara",
+          null,
+          600000,
+          0,
+          0,
+          600000,
+          600000,
+          0,
+          "paid"
+        ],
+        "tones": {
+          "outstanding": "neutral"
+        }
+      }
+    ],
+    "totals": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      41100000,
+      0,
+      0,
+      41100000,
+      25200000,
+      15900000,
+      null
+    ],
+    "row_count": 9,
+    "total_row_count": 9,
+    "is_truncated": false,
+    "filters": [
+      {
+        "key": "customer_id",
+        "label": "Customer",
+        "type": "lookup",
+        "lookup": "customers",
+        "options": [],
+        "default": null,
+        "depends_on": null,
+        "help": null
+      },
+      {
+        "key": "status",
+        "label": "Status",
+        "type": "select",
+        "lookup": null,
+        "default": null,
+        "depends_on": null,
+        "options": [
+          {
+            "value": "all",
+            "label": "Semua (termasuk draft & batal)"
+          },
+          {
+            "value": "draft",
+            "label": "Draft"
+          },
+          {
+            "value": "issued",
+            "label": "Belum Lunas"
+          },
+          {
+            "value": "partial",
+            "label": "Dibayar Sebagian"
+          },
+          {
+            "value": "paid",
+            "label": "Lunas"
+          },
+          {
+            "value": "overdue",
+            "label": "Jatuh Tempo"
+          },
+          {
+            "value": "cancelled",
+            "label": "Dibatalkan"
+          }
+        ],
+        "help": "Bawaan: hanya invoice terbit. Draft dan batal muncul lewat pilihan status."
+      }
+    ],
+    "active_filters": [],
+    "export": {
+      "formats": [
+        {
+          "format": "pdf",
+          "max_rows": 3000
+        },
+        {
+          "format": "xlsx",
+          "max_rows": null
+        },
+        {
+          "format": "csv",
+          "max_rows": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040401",
+      "number": "NT-2026-11-0010",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "date": "2026-11-12",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040104",
+        "number": "SO-2026-11-0010",
+        "status": "processing",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040402",
+      "number": "NT-2026-11-0009",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-11-12",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040105",
+        "number": "SO-2026-11-0009",
+        "status": "processing",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040403",
+      "number": "NT-2026-11-0008",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040003",
+        "name": "Catering Amanah",
+        "can_open": true
+      },
+      "date": "2026-11-10",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040106",
+        "number": "SO-2026-11-0008",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040404",
+      "number": "NT-2026-11-0007",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "date": "2026-11-08",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040107",
+        "number": "SO-2026-11-0007",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 7,
+      "total_weight_g": 280000,
+      "average_weight_g": 40000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040405",
+      "number": "NT-2026-11-0006",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "date": "2026-11-07",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040108",
+        "number": "SO-2026-11-0006",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040407",
+      "number": "NT-2026-11-0004",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-11-04",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040110",
+        "number": "SO-2026-11-0004",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 2,
+      "total_weight_g": 84000,
+      "average_weight_g": 42000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040409",
+      "number": "NT-2026-11-0002",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040003",
+        "name": "Catering Amanah",
+        "can_open": true
+      },
+      "date": "2026-11-04",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040112",
+        "number": "SO-2026-11-0002",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 6,
+      "total_weight_g": 250000,
+      "average_weight_g": 41667
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040408",
+      "number": "NT-2026-11-0003",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040004",
+        "name": "Toko Pupuk Subur",
+        "can_open": true
+      },
+      "date": "2026-11-03",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040111",
+        "number": "SO-2026-11-0003",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040410",
+      "number": "NT-2026-11-0001",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "date": "2026-11-02",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040113",
+        "number": "SO-2026-11-0001",
+        "status": "processing",
+        "can_open": true
+      },
+      "head_count": 1,
+      "total_weight_g": 37000,
+      "average_weight_g": 37000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040411",
+      "number": "NT-2026-10-0027",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "date": "2026-10-31",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040114",
+        "number": "SO-2026-10-0027",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040412",
+      "number": "NT-2026-10-0024",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "date": "2026-10-30",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040115",
+        "number": "SO-2026-10-0024",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040413",
+      "number": "NT-2026-10-0022",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040004",
+        "name": "Toko Pupuk Subur",
+        "can_open": true
+      },
+      "date": "2026-10-29",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040116",
+        "number": "SO-2026-10-0022",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040414",
+      "number": "NT-2026-10-0021",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-10-28",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040117",
+        "number": "SO-2026-10-0021",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040415",
+      "number": "NT-2026-10-0019",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "date": "2026-10-23",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040118",
+        "number": "SO-2026-10-0019",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 4,
+      "total_weight_g": 170000,
+      "average_weight_g": 42500
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040417",
+      "number": "NT-2026-10-0014",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "date": "2026-10-16",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040120",
+        "number": "SO-2026-10-0014",
+        "status": "completed",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 15
+  },
+  "summary": {
+    "note_count": 15,
+    "head_count": 20,
+    "total_weight_g": 821000,
+    "average_weight_g": 41050
+  }
+}

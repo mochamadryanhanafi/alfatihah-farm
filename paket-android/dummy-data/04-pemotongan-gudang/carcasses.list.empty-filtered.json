@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "in_stock_count": 9,
+    "in_stock_weight_g": 176600,
+    "not_stored_count": 6
+  }
+}

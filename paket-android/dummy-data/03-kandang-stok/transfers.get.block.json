@@ -1,0 +1,85 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020905",
+    "number": "MUTASI-2026-11-0005",
+    "type": "block",
+    "status": "recorded",
+    "date": "2026-11-09",
+    "source_pen": {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "name": "Kandang 2",
+      "code": "K2"
+    },
+    "source_block": {
+      "id": "01930000-0000-7000-8000-000000000212",
+      "name": "A2",
+      "code": "K2-A2"
+    },
+    "dest_pen": {
+      "id": "01930000-0000-7000-8000-000000000102",
+      "name": "Kandang 2",
+      "code": "K2"
+    },
+    "dest_block": {
+      "id": "01930000-0000-7000-8000-000000000211",
+      "name": "A1",
+      "code": "K2-A1"
+    },
+    "livestock_count": 3,
+    "reason": "separation",
+    "quarantine_reason": null,
+    "reason_note": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "quarantine_effect": "none",
+    "quarantine_count": 0,
+    "allowed_actions": [],
+    "notes": "Pemisahan kelompok bobot ringan.",
+    "quarantine_items": [],
+    "items": [
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001017",
+        "eartag": "DMB-0106",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000211",
+          "name": "A1",
+          "code": "K2-A1"
+        },
+        "weight_g": 40000,
+        "health_status": "healthy",
+        "result": "moved"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001029",
+        "eartag": "DMB-0118",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000211",
+          "name": "A1",
+          "code": "K2-A1"
+        },
+        "weight_g": 34000,
+        "health_status": "healthy",
+        "result": "moved"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001041",
+        "eartag": "DMB-0170",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000211",
+          "name": "A1",
+          "code": "K2-A1"
+        },
+        "weight_g": 28000,
+        "health_status": "healthy",
+        "result": "moved"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "created_at": "2026-11-09T07:40:00+07:00"
+  }
+}

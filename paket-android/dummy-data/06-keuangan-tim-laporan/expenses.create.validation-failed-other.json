@@ -1,0 +1,24 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "amount",
+        "code": "too_large",
+        "message": "Nominal terlalu besar."
+      },
+      {
+        "field": "description",
+        "code": "too_long",
+        "message": "Keterangan maksimal 200 karakter."
+      },
+      {
+        "field": "supplier_id",
+        "code": "not_found",
+        "message": "Supplier tidak ditemukan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059005"
+  }
+}

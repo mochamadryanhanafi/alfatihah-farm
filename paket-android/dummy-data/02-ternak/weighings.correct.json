@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000013103",
+    "date": "2026-11-13",
+    "type": "routine",
+    "weight_g": 30900,
+    "previous_weight_g": 28600,
+    "delta_weight_g": 2300,
+    "delta_percent": 8,
+    "is_unusual": false,
+    "correction_state": "corrected",
+    "correction": {
+      "replaces_id": "01930000-0000-7000-8000-000000012350",
+      "previous_weight_g": 30000,
+      "reason": "Salah baca angka timbangan",
+      "corrected_by": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "corrected_at": "2026-11-13T10:42:00+07:00"
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005004",
+      "name": "Galih Ramadhan"
+    },
+    "notes": null,
+    "created_at": "2026-11-13T10:42:00+07:00",
+    "allowed_actions": [
+      "correct"
+    ]
+  }
+}

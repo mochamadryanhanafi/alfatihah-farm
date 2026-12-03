@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "bad_request",
+    "message": "Permintaan tidak dapat diproses.",
+    "fields": [
+      {
+        "field": "last_price",
+        "code": "not_allowed",
+        "message": "Harga terakhir mengikuti pembelian terbaru."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029034"
+  }
+}

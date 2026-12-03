@@ -1,0 +1,36 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050124",
+    "number": "BIAYA-2026-11-0024",
+    "date": "2026-11-11",
+    "status": "posted",
+    "source": "manual",
+    "source_ref": null,
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050009",
+      "name": "Listrik & Air"
+    },
+    "group": "operational",
+    "amount": 1840000,
+    "description": "Tagihan listrik Oktober",
+    "supplier": null,
+    "allocation": {
+      "pen": null,
+      "livestock": null,
+      "partner": null,
+      "product": null
+    },
+    "void_reason": null,
+    "voided_at": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-11T08:33:00+07:00",
+    "updated_at": "2026-11-11T08:33:00+07:00",
+    "version": 1,
+    "allowed_actions": [
+      "edit"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040701",
+    "number": "SJ-2026-11-0006",
+    "status": "issued",
+    "type": "meat_product",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "date": "2026-11-13",
+    "destination": "Jl. Contoh No. 11, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipment_status": "in_transit",
+    "line_count": 1,
+    "total_qty": "1",
+    "total_weight_g": 20000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040901",
+      "number": "KIRIM-2026-11-0011",
+      "status": "in_transit",
+      "can_open": true,
+      "departed_at": "2026-11-13T13:20:00+07:00",
+      "received_at": null
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040801",
+        "seq": 1,
+        "source_type": "product",
+        "title": "Daging Paha",
+        "subtitle": "No. 00012 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "note": null
+      }
+    ],
+    "purpose": "Pembelian Daging Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "RM Sate Barokah",
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040502",
+      "number": "INV-2026-11-0009",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040105",
+      "number": "SO-2026-11-0009",
+      "status": "processing",
+      "can_open": true
+    },
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

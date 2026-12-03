@@ -1,0 +1,354 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040101",
+      "number": "SO-2026-11-0013",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "fertilizer",
+      "total_qty": "20",
+      "qty_unit": null,
+      "total_weight_g": 0,
+      "total_amount": 300000,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040102",
+      "number": "SO-2026-11-0012",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "live_animal",
+      "total_qty": "3",
+      "qty_unit": "ekor",
+      "total_weight_g": 105500,
+      "total_amount": 5872500,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040103",
+      "number": "SO-2026-11-0011",
+      "status": "proposed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "aqiqah_service",
+      "total_qty": "2",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 300000,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040104",
+      "number": "SO-2026-11-0010",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-12",
+      "sale_type": "aqiqah_service",
+      "total_qty": "4",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 600000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040105",
+      "number": "SO-2026-11-0009",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "order_date": "2026-11-12",
+      "sale_type": "meat_cut",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 20000,
+      "total_amount": 3200000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040106",
+      "number": "SO-2026-11-0008",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040003",
+        "name": "Catering Amanah",
+        "can_open": true
+      },
+      "order_date": "2026-11-10",
+      "sale_type": "aqiqah_service",
+      "total_qty": "3",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 450000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040107",
+      "number": "SO-2026-11-0007",
+      "status": "shipped",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "order_date": "2026-11-08",
+      "sale_type": "live_animal",
+      "total_qty": "7",
+      "qty_unit": "ekor",
+      "total_weight_g": 280000,
+      "total_amount": 14000000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040108",
+      "number": "SO-2026-11-0006",
+      "status": "shipped",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "order_date": "2026-11-07",
+      "sale_type": "carcass",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 20000,
+      "total_amount": 2800000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040109",
+      "number": "SO-2026-11-0005",
+      "status": "cancelled",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "order_date": "2026-11-05",
+      "sale_type": "meat_cut",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 22000,
+      "total_amount": 2750000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "order_date": "2026-11-04",
+      "sale_type": "live_animal",
+      "total_qty": "2",
+      "qty_unit": "ekor",
+      "total_weight_g": 84000,
+      "total_amount": 4200000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040111",
+      "number": "SO-2026-11-0003",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040004",
+        "name": "Toko Pupuk Subur",
+        "can_open": true
+      },
+      "order_date": "2026-11-03",
+      "sale_type": "fertilizer",
+      "total_qty": "100",
+      "qty_unit": null,
+      "total_weight_g": 0,
+      "total_amount": 1500000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040112",
+      "number": "SO-2026-11-0002",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040003",
+        "name": "Catering Amanah",
+        "can_open": true
+      },
+      "order_date": "2026-11-04",
+      "sale_type": "live_animal",
+      "total_qty": "6",
+      "qty_unit": "ekor",
+      "total_weight_g": 250000,
+      "total_amount": 12500000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040113",
+      "number": "SO-2026-11-0001",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "order_date": "2026-11-02",
+      "sale_type": "live_animal",
+      "total_qty": "1",
+      "qty_unit": "ekor",
+      "total_weight_g": 37000,
+      "total_amount": 1850000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040114",
+      "number": "SO-2026-10-0027",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002001",
+        "name": "CV Daging Segar Jogja",
+        "can_open": true
+      },
+      "order_date": "2026-10-31",
+      "sale_type": "meat_cut",
+      "total_qty": "2",
+      "qty_unit": null,
+      "total_weight_g": 40000,
+      "total_amount": 6400000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040115",
+      "number": "SO-2026-10-0024",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "order_date": "2026-10-30",
+      "sale_type": "aqiqah_service",
+      "total_qty": "10",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 1500000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040116",
+      "number": "SO-2026-10-0022",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040004",
+        "name": "Toko Pupuk Subur",
+        "can_open": true
+      },
+      "order_date": "2026-10-29",
+      "sale_type": "fertilizer",
+      "total_qty": "80",
+      "qty_unit": null,
+      "total_weight_g": 0,
+      "total_amount": 1200000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040117",
+      "number": "SO-2026-10-0021",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "order_date": "2026-10-28",
+      "sale_type": "meat_cut",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 18750,
+      "total_amount": 3000000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-10-23",
+      "sale_type": "live_animal",
+      "total_qty": "4",
+      "qty_unit": "ekor",
+      "total_weight_g": 170000,
+      "total_amount": 8600000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040119",
+      "number": "SO-2026-10-0016",
+      "status": "cancelled",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "order_date": "2026-10-18",
+      "sale_type": "live_animal",
+      "total_qty": "1",
+      "qty_unit": "ekor",
+      "total_weight_g": 38000,
+      "total_amount": 1900000,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040120",
+      "number": "SO-2026-10-0014",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040001",
+        "name": "RM Sate Barokah",
+        "can_open": true
+      },
+      "order_date": "2026-10-16",
+      "sale_type": "meat_cut",
+      "total_qty": "1",
+      "qty_unit": null,
+      "total_weight_g": 17500,
+      "total_amount": 2800000,
+      "has_documents": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 20
+  },
+  "summary": {
+    "order_count": 20,
+    "total_weight_g": 1042750,
+    "total_amount": 71072500
+  }
+}

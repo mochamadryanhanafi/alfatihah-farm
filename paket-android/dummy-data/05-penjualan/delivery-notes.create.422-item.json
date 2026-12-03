@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "items.0.invoice_item_id",
+        "code": "not_allowed",
+        "message": "Item tidak ada di invoice ini."
+      },
+      {
+        "field": "items.1.weight_g",
+        "code": "too_small",
+        "message": "Bobot tidak boleh kurang dari 0."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049045"
+  }
+}

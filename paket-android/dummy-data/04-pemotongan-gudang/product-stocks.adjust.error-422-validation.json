@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "weight_delta_g",
+        "code": "required",
+        "message": "Isi selisih jumlah atau berat yang disesuaikan."
+      },
+      {
+        "field": "reason",
+        "code": "required",
+        "message": "Catatan / alasan penyesuaian wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039041"
+  }
+}

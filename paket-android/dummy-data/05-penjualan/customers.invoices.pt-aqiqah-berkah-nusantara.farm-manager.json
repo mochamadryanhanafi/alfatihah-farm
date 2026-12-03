@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "number": "INV-2026-11-0010",
+      "status": "paid",
+      "invoice_date": "2026-11-12",
+      "due_date": "2026-11-19",
+      "can_open": false
+    },
+    {
+      "number": "INV-2026-10-0019",
+      "status": "overdue",
+      "invoice_date": "2026-10-23",
+      "due_date": "2026-11-06",
+      "can_open": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

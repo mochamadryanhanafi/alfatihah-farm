@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040101",
+      "number": "SO-2026-11-0013",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "fertilizer",
+      "total_qty": "20",
+      "qty_unit": null,
+      "total_weight_g": 0,
+      "total_amount": 300000,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040102",
+      "number": "SO-2026-11-0012",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "live_animal",
+      "total_qty": "3",
+      "qty_unit": "ekor",
+      "total_weight_g": 105500,
+      "total_amount": 5872500,
+      "has_documents": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "order_count": 2,
+    "total_weight_g": 105500,
+    "total_amount": 6172500
+  }
+}

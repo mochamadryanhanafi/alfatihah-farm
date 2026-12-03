@@ -1,0 +1,136 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040515",
+    "number": "INV-2026-10-0019",
+    "status": "overdue",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "invoice_date": "2026-10-23",
+    "due_date": "2026-11-06",
+    "term_days": 14,
+    "is_overdue": true,
+    "overdue_days": 7,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Jantan Muda · DMB-0094",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2100000
+      },
+      {
+        "seq": 2,
+        "title": "Jantan Muda · DMB-0095",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43500,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2175000
+      },
+      {
+        "seq": 3,
+        "title": "Jantan Muda · DMB-0097",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 41500,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2075000
+      },
+      {
+        "seq": 4,
+        "title": "Jantan Muda · DMB-0104",
+        "subtitle": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43000,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "subtotal_amount": 2150000
+      }
+    ],
+    "subtotal_amount": 8500000,
+    "extra_costs": [
+      {
+        "kind": "shipping",
+        "amount": 100000,
+        "note": "antar ke lokasi"
+      }
+    ],
+    "total_amount": 8600000,
+    "paid_amount": 3000000,
+    "outstanding_amount": 5600000,
+    "overpaid_amount": 0,
+    "amount_in_words": "delapan juta enam ratus ribu rupiah",
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041112",
+        "number": "BAYAR-2026-10-0031",
+        "payment_date": "2026-10-23",
+        "method": "transfer",
+        "reference_number": "TRF-231026",
+        "amount": 3000000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040615",
+          "number": "KW-2026-10-0019",
+          "status": "down_payment",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "ship_date": "2026-10-24",
+    "ship_address": "Jl. Contoh No. 10, Solo",
+    "sale_type": "live_animal",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040415",
+      "number": "NT-2026-10-0019",
+      "status": "completed",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040615",
+      "number": "KW-2026-10-0019",
+      "status": "down_payment",
+      "can_open": true
+    },
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040709",
+      "number": "SJ-2026-10-0015",
+      "status": "issued",
+      "can_open": true
+    },
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040908",
+      "number": "KIRIM-2026-10-0012",
+      "status": "received",
+      "can_open": true
+    },
+    "issued_at": "2026-10-23T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

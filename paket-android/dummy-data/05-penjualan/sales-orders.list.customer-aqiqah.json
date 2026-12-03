@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040102",
+      "number": "SO-2026-11-0012",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-13",
+      "sale_type": "live_animal",
+      "total_qty": "3",
+      "qty_unit": "ekor",
+      "total_weight_g": 105500,
+      "total_amount": 5872500,
+      "has_documents": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040104",
+      "number": "SO-2026-11-0010",
+      "status": "processing",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-11-12",
+      "sale_type": "aqiqah_service",
+      "total_qty": "4",
+      "qty_unit": "ekor",
+      "total_weight_g": 0,
+      "total_amount": 600000,
+      "has_documents": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040118",
+      "number": "SO-2026-10-0019",
+      "status": "shipped",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "order_date": "2026-10-23",
+      "sale_type": "live_animal",
+      "total_qty": "4",
+      "qty_unit": "ekor",
+      "total_weight_g": 170000,
+      "total_amount": 8600000,
+      "has_documents": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "order_count": 3,
+    "total_weight_g": 275500,
+    "total_amount": 15072500
+  }
+}

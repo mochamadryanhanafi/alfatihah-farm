@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020001",
+      "label": "Pakan",
+      "sublabel": null,
+      "disabled": false,
+      "meta": {
+        "kind": "feed"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020002",
+      "label": "Obat",
+      "sublabel": null,
+      "disabled": false,
+      "meta": {
+        "kind": "medicine"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020003",
+      "label": "Vitamin",
+      "sublabel": null,
+      "disabled": false,
+      "meta": {
+        "kind": "vitamin"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020004",
+      "label": "Suplemen / Mineral",
+      "sublabel": null,
+      "disabled": false,
+      "meta": {
+        "kind": "supplement"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000020005",
+      "label": "Lainnya",
+      "sublabel": null,
+      "disabled": false,
+      "meta": {
+        "kind": "other"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  }
+}

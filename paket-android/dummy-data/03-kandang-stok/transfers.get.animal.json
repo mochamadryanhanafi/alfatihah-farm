@@ -1,0 +1,69 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020904",
+    "number": "MUTASI-2026-11-0004",
+    "type": "animal",
+    "status": "recorded",
+    "date": "2026-11-06",
+    "source_pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3",
+      "code": "K3"
+    },
+    "source_block": null,
+    "dest_pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3",
+      "code": "K3"
+    },
+    "dest_block": {
+      "id": "01930000-0000-7000-8000-000000000222",
+      "name": "A2",
+      "code": "K3-A2"
+    },
+    "livestock_count": 2,
+    "reason": "other",
+    "quarantine_reason": null,
+    "reason_note": "Selesai adaptasi",
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "quarantine_effect": "none",
+    "quarantine_count": 0,
+    "allowed_actions": [],
+    "notes": null,
+    "quarantine_items": [],
+    "items": [
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001022",
+        "eartag": "DMB-0111",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000222",
+          "name": "A2",
+          "code": "K3-A2"
+        },
+        "weight_g": 43000,
+        "health_status": "healthy",
+        "result": "moved"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001034",
+        "eartag": "DMB-0123",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000222",
+          "name": "A2",
+          "code": "K3-A2"
+        },
+        "weight_g": 37000,
+        "health_status": "healthy",
+        "result": "moved"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-06T09:10:00+07:00"
+  }
+}

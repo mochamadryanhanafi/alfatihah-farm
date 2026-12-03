@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000030012",
+      "number": "00010",
+      "product_type": {
+        "id": "01930000-0000-7000-8000-000000034001",
+        "code": "PRD-KRK",
+        "name": "Karkas Domba",
+        "category_name": "Karkas"
+      },
+      "status": "expired",
+      "qty": "1",
+      "unit": "ekor",
+      "weight_g": 19700,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033111",
+        "code": "C1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006002",
+        "warehouse_name": "Chiller Cadangan"
+      },
+      "received_on": "2026-11-03",
+      "expires_on": "2026-11-07",
+      "days_to_expiry": -6,
+      "age_days": 10
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000030001",
+      "number": "00014",
+      "product_type": {
+        "id": "01930000-0000-7000-8000-000000034005",
+        "code": "PRD-JRN",
+        "name": "Jeroan",
+        "category_name": "By-product"
+      },
+      "status": "expired",
+      "qty": "1",
+      "unit": "pack",
+      "weight_g": 18000,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033102",
+        "code": "R1-B",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "received_on": "2026-11-05",
+      "expires_on": "2026-11-12",
+      "days_to_expiry": -1,
+      "age_days": 8
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "stock_count": 2,
+    "total_qty": "2",
+    "total_weight_g": 37700
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "insufficient_stock",
+    "message": "Stok Vitamin B-Kompleks tidak cukup: tersedia 180 ml.",
+    "fields": [
+      {
+        "field": "qty",
+        "code": "too_large",
+        "message": "Stok Vitamin B-Kompleks tidak cukup: tersedia 180 ml."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029042"
+  }
+}

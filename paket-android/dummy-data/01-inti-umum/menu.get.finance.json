@@ -1,0 +1,70 @@
+{
+  "data": {
+    "groups": [
+      {
+        "key": "livestock",
+        "items": [
+          "livestock_master",
+          "livestock_intake"
+        ]
+      },
+      {
+        "key": "team",
+        "items": [
+          "employees",
+          "employee_transfers",
+          "performance",
+          "payroll"
+        ]
+      },
+      {
+        "key": "slaughter_storage",
+        "items": [
+          "cold_storage",
+          "meat_products"
+        ]
+      },
+      {
+        "key": "sales",
+        "items": [
+          "customers",
+          "sales_orders",
+          "services",
+          "weighing_notes",
+          "invoices",
+          "receipts",
+          "delivery_notes",
+          "payments",
+          "shipments"
+        ]
+      },
+      {
+        "key": "partner_finance",
+        "items": [
+          "partners",
+          "expenses",
+          "revenues",
+          "profitability"
+        ]
+      }
+    ],
+    "frequent": [
+      "sales_orders",
+      "invoices",
+      "payments",
+      "expenses"
+    ],
+    "quick_actions": {
+      "has_scan": true,
+      "actions": [
+        "sales_order",
+        "payment",
+        "expense"
+      ]
+    },
+    "bottom_nav": {
+      "center": "actions",
+      "slot4": "reports"
+    }
+  }
+}

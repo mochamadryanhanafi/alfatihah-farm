@@ -1,0 +1,47 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000041110",
+    "number": "BAYAR-2026-10-0035",
+    "status": "posted",
+    "payment_date": "2026-10-30",
+    "method": "transfer",
+    "amount": 1500000,
+    "amount_in_words": "satu juta lima ratus ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040002",
+      "name": "Yayasan Dompet Peduli",
+      "can_open": true
+    },
+    "bank_account": "BRI a.n. CV Alfatihah Farm",
+    "reference_number": "TRF-301026",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": null,
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040612",
+      "number": "KW-2026-10-0024",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040512",
+      "number": "INV-2026-10-0024",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 1500000,
+      "paid_amount": 1500000,
+      "outstanding_amount": 0
+    },
+    "outcome": "full",
+    "overpaid_amount": 0,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  }
+}

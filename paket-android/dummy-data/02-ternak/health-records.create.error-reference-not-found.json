@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "reference_not_found",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartags.1",
+        "code": "not_found",
+        "message": "Ternak tidak ditemukan."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

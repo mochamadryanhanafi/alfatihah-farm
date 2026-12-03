@@ -1,0 +1,108 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040511",
+    "number": "INV-2026-10-0027",
+    "status": "paid",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "invoice_date": "2026-10-31",
+    "due_date": "2026-11-14",
+    "term_days": 14,
+    "is_overdue": false,
+    "overdue_days": 0,
+    "items": [
+      {
+        "seq": 1,
+        "title": "Daging Paha",
+        "subtitle": "No. 00008 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "price_unit": "kg",
+        "unit_price": 160000,
+        "subtotal_amount": 3200000
+      },
+      {
+        "seq": 2,
+        "title": "Daging Paha",
+        "subtitle": "No. 00009 · Cold Storage Utama",
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 20000,
+        "price_unit": "kg",
+        "unit_price": 160000,
+        "subtotal_amount": 3200000
+      }
+    ],
+    "subtotal_amount": 6400000,
+    "extra_costs": [],
+    "total_amount": 6400000,
+    "paid_amount": 6400000,
+    "outstanding_amount": 0,
+    "overpaid_amount": 0,
+    "amount_in_words": "enam juta empat ratus ribu rupiah",
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041108",
+        "number": "BAYAR-2026-11-0003",
+        "payment_date": "2026-11-05",
+        "method": "giro",
+        "reference_number": "GR-051126",
+        "amount": 6400000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040611",
+          "number": "KW-2026-10-0027",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "ship_date": "2026-10-31",
+    "ship_address": "Jl. Contoh No. 14, Yogyakarta",
+    "sale_type": "meat_cut",
+    "customer_po": null,
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040114",
+      "number": "SO-2026-10-0027",
+      "status": "completed",
+      "can_open": true
+    },
+    "weigh_note": {
+      "id": "01930000-0000-7000-8000-000000040411",
+      "number": "NT-2026-10-0027",
+      "status": "completed",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040611",
+      "number": "KW-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+    },
+    "delivery_note": {
+      "id": "01930000-0000-7000-8000-000000040707",
+      "number": "SJ-2026-10-0020",
+      "status": "issued",
+      "can_open": true
+    },
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000040906",
+      "number": "KIRIM-2026-10-0016",
+      "status": "completed",
+      "can_open": true
+    },
+    "issued_at": "2026-10-31T10:15:00+07:00",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "cancellation": null,
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

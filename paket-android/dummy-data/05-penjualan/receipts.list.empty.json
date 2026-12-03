@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "receipt_count": 0,
+    "total_amount": 0,
+    "paid_amount": 0
+  }
+}

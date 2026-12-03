@@ -1,0 +1,47 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000041108",
+    "number": "BAYAR-2026-11-0003",
+    "status": "posted",
+    "payment_date": "2026-11-05",
+    "method": "giro",
+    "amount": 6400000,
+    "amount_in_words": "enam juta empat ratus ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "name": "CV Daging Segar Jogja",
+      "can_open": true
+    },
+    "bank_account": "BCA a.n. CV Alfatihah Farm",
+    "reference_number": "GR-051126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": null,
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040611",
+      "number": "KW-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040511",
+      "number": "INV-2026-10-0027",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 6400000,
+      "paid_amount": 6400000,
+      "outstanding_amount": 0
+    },
+    "outcome": "full",
+    "overpaid_amount": 0,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  }
+}

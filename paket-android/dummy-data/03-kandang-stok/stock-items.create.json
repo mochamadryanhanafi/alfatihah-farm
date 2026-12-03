@@ -1,0 +1,32 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020112",
+    "code": "PKN-012",
+    "name": "Tepung Ikan",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000020001",
+      "name": "Pakan",
+      "kind": "feed"
+    },
+    "unit": "kg",
+    "package_unit": "karung",
+    "package_size_qty": "25",
+    "on_hand_qty": "0",
+    "min_qty": "50",
+    "stock_status": "out",
+    "status": "active",
+    "default_supplier": {
+      "id": "01930000-0000-7000-8000-000000003003",
+      "name": "CV Pakan Nusantara"
+    },
+    "avg_price": 0,
+    "last_price": 9000,
+    "stock_value_amount": 0,
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "adjust",
+      "purchase"
+    ]
+  }
+}

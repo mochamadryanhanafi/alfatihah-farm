@@ -1,0 +1,66 @@
+{
+  "data": {
+    "sale_type": "live_animal",
+    "item_count": 3,
+    "total_qty": "3",
+    "qty_unit": "ekor",
+    "total_weight_g": 105500,
+    "items": [
+      {
+        "index": 0,
+        "type": "livestock",
+        "title": "DMB-0142",
+        "subtitle": "Betina Muda · Garut · Kandang 1",
+        "weight_g": 30500,
+        "last_weight_g": 30000,
+        "is_weight_overridden": true,
+        "price_unit": "kg",
+        "unit_price": 45000,
+        "price_source": "default",
+        "subtotal_amount": 1372500
+      },
+      {
+        "index": 1,
+        "type": "livestock",
+        "title": "DMB-0167",
+        "subtitle": "Jantan Muda · Garut · Kandang 1",
+        "weight_g": 35000,
+        "last_weight_g": 35000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 1750000
+      },
+      {
+        "index": 2,
+        "type": "livestock",
+        "title": "DMB-0168",
+        "subtitle": "Jantan Tanduk · Garut · Kandang 1",
+        "weight_g": 40000,
+        "last_weight_g": 40000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 65000,
+        "price_source": "default",
+        "subtotal_amount": 2600000
+      }
+    ],
+    "subtotal_amount": 5722500,
+    "extra_costs": [
+      {
+        "kind": "shipping",
+        "amount": 150000,
+        "note": null
+      }
+    ],
+    "extra_cost_total_amount": 150000,
+    "total_amount": 5872500
+  },
+  "warnings": [
+    {
+      "code": "weight_overridden",
+      "message": "Bobot terakhir 30,0 kg · berbeda, dicatat sebagai Timbang Jual"
+    }
+  ]
+}

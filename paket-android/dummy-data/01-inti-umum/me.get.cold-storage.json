@@ -1,0 +1,28 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000014",
+    "name": "Yusuf Maulana",
+    "display_name": "Yusuf",
+    "email": "coldstorage@afms.test",
+    "phone": "0812 0000 0014",
+    "language": "id",
+    "version": 1,
+    "farms": [
+      {
+        "id": "01930000-0000-7000-8000-000000000001",
+        "name": "Alfatihah Farm Boyolali",
+        "short_name": "Boyolali",
+        "location": "Boyolali, Jawa Tengah",
+        "role_code": "cold_storage",
+        "role_label": "Tim Cold Storage",
+        "permissions": [
+          "dashboard.view",
+          "inventory.*",
+          "shipment.*"
+        ],
+        "can_manage_on_web": true,
+        "employee": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040109",
+    "number": "SO-2026-11-0005",
+    "status": "cancelled",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "name": "Pak Hadi Wijaya",
+      "can_open": true
+    },
+    "order_date": "2026-11-05",
+    "sale_type": "meat_cut",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "1",
+    "qty_unit": null,
+    "total_weight_g": 22000,
+    "has_weight_override": false,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040217",
+        "type": "product_weight",
+        "title": "Daging Sandung",
+        "subtitle": "No. 00024 · Cold Storage Utama",
+        "livestock": null,
+        "stock_id": "01930000-0000-7000-8000-000000030008",
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "pcs",
+        "weight_g": 22000,
+        "last_weight_g": null,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 125000,
+        "price_source": "default",
+        "subtotal_amount": 2750000,
+        "expires_on": "2026-12-02"
+      }
+    ],
+    "subtotal_amount": 2750000,
+    "extra_costs": [],
+    "total_amount": 2750000,
+    "has_documents": true,
+    "submitted_at": "2026-11-05T10:15:00+07:00",
+    "cancelled_at": "2026-11-06T15:10:00+07:00",
+    "document_flow": {
+      "weigh_note": {
+        "id": "01930000-0000-7000-8000-000000040406",
+        "number": "NT-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true,
+        "head_count": 0,
+        "total_weight_g": 0
+      },
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040506",
+        "number": "INV-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true,
+        "total_amount": 2750000
+      },
+      "receipt": {
+        "id": "01930000-0000-7000-8000-000000040606",
+        "number": "KW-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true,
+        "amount": 2750000
+      },
+      "delivery_note": null,
+      "shipment": null,
+      "completion_state": "cancelled"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-11-05T09:40:00+07:00",
+    "updated_at": "2026-11-05T10:15:00+07:00",
+    "version": 5,
+    "allowed_actions": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010703",
+    "number": "MATI-2026-11-0001",
+    "date": "2026-11-02",
+    "death_weight_g": 30100,
+    "cause": "Diare",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010210",
+      "eartag": "DMB-0148",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "dead",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000213",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "name": "Eko Saputra"
+    },
+    "status": "approved",
+    "loss_amount": 2709000,
+    "price_per_kg_amount": 90000,
+    "notes": "Ditemukan pagi hari, sudah lemas sejak kemarin sore.",
+    "photo_url": "https://files.afms.test/signed/mortalities/01930000-0000-7000-8000-000000010703.jpg?exp=300&sig=dummy",
+    "exit_id": "01930000-0000-7000-8000-000000010603",
+    "reported_by": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "created_at": "2026-11-02T06:48:00+07:00",
+    "approved_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "approved_at": "2026-11-03T09:12:00+07:00",
+    "allowed_actions": []
+  }
+}

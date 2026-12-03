@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "service_id": "01930000-0000-7000-8000-000000041301",
+      "kind": "aqiqah",
+      "name": "Jasa Potong Aqiqah",
+      "unit": "ekor",
+      "default_price": 150000
+    },
+    {
+      "service_id": "01930000-0000-7000-8000-000000041302",
+      "kind": "fertilizer",
+      "name": "Pupuk Kandang (Kohe)",
+      "unit": "karung",
+      "default_price": 15000
+    }
+  ]
+}

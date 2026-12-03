@@ -1,0 +1,73 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050713",
+      "number": "TUGAS-2026-11-0013",
+      "title": "Periksa kaki dan kuku ternak",
+      "status": "overdue",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050784",
+        "name": "Kesehatan"
+      },
+      "date": "2026-11-10",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000212",
+        "name": "A2"
+      },
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra"
+      },
+      "started_at": "2026-11-10T13:00:00+07:00",
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "complete",
+        "cancel"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050701",
+      "number": "TUGAS-2026-11-0001",
+      "title": "Cek stok obat dan vitamin",
+      "status": "overdue",
+      "category": {
+        "id": "01930000-0000-7000-8000-000000050785",
+        "name": "Stok & Opname"
+      },
+      "date": "2026-11-12",
+      "pen": null,
+      "block": null,
+      "pic": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas"
+      },
+      "started_at": null,
+      "completed_at": null,
+      "is_on_time": null,
+      "allowed_actions": [
+        "edit",
+        "start",
+        "complete",
+        "cancel"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "total_count": 15,
+    "done_count": 6,
+    "overdue_count": 2,
+    "not_done_count": 7,
+    "mine_open_count": 0
+  }
+}

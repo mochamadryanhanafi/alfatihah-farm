@@ -1,0 +1,184 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040118",
+    "number": "SO-2026-10-0019",
+    "status": "shipped",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "order_date": "2026-10-23",
+    "sale_type": "live_animal",
+    "price_basis": "per_kg",
+    "base_price": null,
+    "total_qty": "4",
+    "qty_unit": "ekor",
+    "total_weight_g": 170000,
+    "has_weight_override": true,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000040233",
+        "type": "livestock",
+        "title": "DMB-0094",
+        "subtitle": "Jantan Muda · Garut · Kandang 2",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001005",
+          "eartag": "DMB-0094",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 42000,
+        "last_weight_g": 43200,
+        "is_weight_overridden": true,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 2100000,
+        "expires_on": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040234",
+        "type": "livestock",
+        "title": "DMB-0095",
+        "subtitle": "Jantan Muda · Garut · Kandang 2",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001006",
+          "eartag": "DMB-0095",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43500,
+        "last_weight_g": 43500,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 2175000,
+        "expires_on": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040235",
+        "type": "livestock",
+        "title": "DMB-0097",
+        "subtitle": "Jantan Muda · Garut · Kandang 2",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001008",
+          "eartag": "DMB-0097",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 41500,
+        "last_weight_g": 41500,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 2075000,
+        "expires_on": null
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000040236",
+        "type": "livestock",
+        "title": "DMB-0104",
+        "subtitle": "Jantan Muda · Garut · Kandang 1",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001015",
+          "eartag": "DMB-0104",
+          "can_open": true
+        },
+        "stock_id": null,
+        "product_id": null,
+        "carcass_id": null,
+        "service_id": null,
+        "qty": "1",
+        "unit": "ekor",
+        "weight_g": 43000,
+        "last_weight_g": 43000,
+        "is_weight_overridden": false,
+        "price_unit": "kg",
+        "unit_price": 50000,
+        "price_source": "default",
+        "subtotal_amount": 2150000,
+        "expires_on": null
+      }
+    ],
+    "subtotal_amount": 8500000,
+    "extra_costs": [
+      {
+        "kind": "shipping",
+        "amount": 100000,
+        "note": "antar ke lokasi"
+      }
+    ],
+    "total_amount": 8600000,
+    "has_documents": true,
+    "submitted_at": "2026-10-23T10:15:00+07:00",
+    "cancelled_at": null,
+    "document_flow": {
+      "weigh_note": {
+        "id": "01930000-0000-7000-8000-000000040415",
+        "number": "NT-2026-10-0019",
+        "status": "completed",
+        "can_open": true,
+        "head_count": 4,
+        "total_weight_g": 170000
+      },
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040515",
+        "number": "INV-2026-10-0019",
+        "status": "overdue",
+        "can_open": true,
+        "total_amount": 8600000
+      },
+      "receipt": {
+        "id": "01930000-0000-7000-8000-000000040615",
+        "number": "KW-2026-10-0019",
+        "status": "down_payment",
+        "can_open": true,
+        "amount": 8600000
+      },
+      "delivery_note": {
+        "id": "01930000-0000-7000-8000-000000040709",
+        "number": "SJ-2026-10-0015",
+        "status": "issued",
+        "can_open": true,
+        "date": "2026-10-24"
+      },
+      "shipment": {
+        "id": "01930000-0000-7000-8000-000000040908",
+        "number": "KIRIM-2026-10-0012",
+        "status": "received",
+        "can_open": true,
+        "date": "2026-10-24"
+      },
+      "completion_state": "invoice_unpaid"
+    },
+    "customer_po": null,
+    "sales_batch_number": null,
+    "note": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "created_at": "2026-10-23T09:40:00+07:00",
+    "updated_at": "2026-10-23T10:15:00+07:00",
+    "version": 6,
+    "allowed_actions": []
+  }
+}

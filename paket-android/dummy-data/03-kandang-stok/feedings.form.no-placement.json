@@ -1,0 +1,54 @@
+{
+  "data": {
+    "default_time_slot": "evening",
+    "default_date": "2026-11-13",
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "default_pen": null,
+    "default_purpose": "Pakan harian",
+    "items": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000020104",
+        "name": "Ampas Tahu",
+        "unit": "kg",
+        "on_hand_qty": "35",
+        "package_unit": null,
+        "package_size_qty": null
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020109",
+        "name": "Dedak Padi",
+        "unit": "kg",
+        "on_hand_qty": "250",
+        "package_unit": "karung",
+        "package_size_qty": "50"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020101",
+        "name": "Konsentrat",
+        "unit": "kg",
+        "on_hand_qty": "420",
+        "package_unit": "karung",
+        "package_size_qty": "50"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020102",
+        "name": "Rumput Odot",
+        "unit": "kg",
+        "on_hand_qty": "180",
+        "package_unit": null,
+        "package_size_qty": null
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020103",
+        "name": "Silase Jagung",
+        "unit": "kg",
+        "on_hand_qty": "640",
+        "package_unit": null,
+        "package_size_qty": null
+      }
+    ]
+  }
+}

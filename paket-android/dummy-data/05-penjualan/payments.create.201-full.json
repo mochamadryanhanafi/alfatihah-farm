@@ -1,0 +1,53 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000042401",
+    "number": "BAYAR-2026-11-0009",
+    "status": "posted",
+    "payment_date": "2026-11-13",
+    "method": "transfer",
+    "amount": 5600000,
+    "amount_in_words": "lima juta enam ratus ribu rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "name": "PT Aqiqah Berkah Nusantara",
+      "can_open": true
+    },
+    "bank_account": "BRI a.n. CV Alfatihah Farm",
+    "reference_number": "TRF-131126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": {
+      "upload_id": "01930000-0000-7000-8000-000000041299",
+      "file_name": "bukti-transfer-131126.jpg",
+      "content_type": "image/jpeg",
+      "size": 1258291,
+      "url": "https://files.afms.test/payment-proof/bukti-transfer-131126.jpg?sig=dummy&exp=300"
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040615",
+      "number": "KW-2026-10-0019",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040515",
+      "number": "INV-2026-10-0019",
+      "status": "paid",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 8600000,
+      "paid_amount": 8600000,
+      "outstanding_amount": 0
+    },
+    "outcome": "full",
+    "overpaid_amount": 0,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf"
+    ]
+  }
+}

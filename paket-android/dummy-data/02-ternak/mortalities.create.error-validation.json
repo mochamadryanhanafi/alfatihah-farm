@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "eartag",
+        "code": "required",
+        "message": "Eartag wajib diisi dengan ternak yang masih ada di farm."
+      },
+      {
+        "field": "death_weight_g",
+        "code": "required",
+        "message": "Bobot saat mati wajib diisi."
+      },
+      {
+        "field": "cause",
+        "code": "required",
+        "message": "Penyebab wajib diisi."
+      },
+      {
+        "field": "officer_id",
+        "code": "required",
+        "message": "Petugas wajib dipilih."
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

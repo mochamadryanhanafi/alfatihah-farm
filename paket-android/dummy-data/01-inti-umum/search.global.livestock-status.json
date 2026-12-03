@@ -1,0 +1,67 @@
+{
+  "data": {
+    "query": "dmb-00",
+    "total": 12,
+    "scopes": [
+      "livestock",
+      "customer",
+      "invoice",
+      "partner",
+      "meat_product",
+      "carcass"
+    ],
+    "groups": [
+      {
+        "type": "livestock",
+        "total": 12,
+        "items": [
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000007702",
+            "eartag": "DMB-0014",
+            "code": "AF-DMB-000014",
+            "sex": "male",
+            "breed_name": "Ekor Gemuk",
+            "status": "sold_alive"
+          },
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000007701",
+            "eartag": "DMB-0075",
+            "code": "AF-DMB-000075",
+            "sex": "male",
+            "breed_name": "Ekor Gemuk",
+            "status": "dead"
+          },
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000001001",
+            "eartag": "DMB-0090",
+            "code": "AF-DMB-000090",
+            "sex": "female",
+            "breed_name": "Garut",
+            "status": "active"
+          },
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000001002",
+            "eartag": "DMB-0091",
+            "code": "AF-DMB-000091",
+            "sex": "male",
+            "breed_name": "Garut",
+            "status": "active"
+          },
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000001003",
+            "eartag": "DMB-0092",
+            "code": "AF-DMB-000092",
+            "sex": "male",
+            "breed_name": "Garut",
+            "status": "active"
+          }
+        ]
+      }
+    ]
+  }
+}

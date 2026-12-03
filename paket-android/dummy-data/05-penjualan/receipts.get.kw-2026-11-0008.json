@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040603",
+    "number": "KW-2026-11-0008",
+    "status": "paid",
+    "payer_name": "Catering Amanah",
+    "date": "2026-11-10",
+    "amount": 450000,
+    "amount_in_words": "empat ratus lima puluh ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-11-0008 (Jasa Potong Aqiqah)",
+    "paid_amount": 450000,
+    "outstanding_amount": 0,
+    "print_count": 1,
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041102",
+        "number": "BAYAR-2026-11-0010",
+        "payment_date": "2026-11-10",
+        "method": "transfer",
+        "reference_number": "TRF-101126",
+        "amount": 450000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040603",
+          "number": "KW-2026-11-0008",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040503",
+      "number": "INV-2026-11-0008",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040106",
+      "number": "SO-2026-11-0008",
+      "status": "completed",
+      "can_open": true
+    },
+    "invoice_total_amount": 450000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-17",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

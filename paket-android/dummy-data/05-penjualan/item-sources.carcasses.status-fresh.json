@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "carcass_id": "01930000-0000-7000-8000-000000031002",
+      "number": "KARKAS-2026-11-0012",
+      "status": "fresh",
+      "eartag": "DMB-0098",
+      "weight_g": 21400,
+      "slaughtered_on": "2026-11-12",
+      "default_price": 140000,
+      "price_unit": "kg"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

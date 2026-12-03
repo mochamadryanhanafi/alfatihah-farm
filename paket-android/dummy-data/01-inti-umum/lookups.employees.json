@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "label": "Dimas Aryanto",
+      "sublabel": "Kandang 1",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005002",
+      "label": "Eko Saputra",
+      "sublabel": "Kandang 2",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005003",
+      "label": "Fajar Nugroho",
+      "sublabel": "Kandang 3",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005004",
+      "label": "Galih Ramadhan",
+      "sublabel": "Kandang 1",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000005005",
+      "label": "Hendra Kusuma",
+      "sublabel": "Kandang 2",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 5
+  }
+}

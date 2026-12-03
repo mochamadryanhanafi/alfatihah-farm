@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040504",
+      "number": "INV-2026-11-0007",
+      "status": "partially_paid",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000040002",
+        "name": "Yayasan Dompet Peduli",
+        "can_open": true
+      },
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-12-08",
+      "is_overdue": false,
+      "customer_po": null,
+      "total_amount": 14000000,
+      "paid_amount": 8300000,
+      "outstanding_amount": 5700000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "invoice_count": 1,
+    "total_amount": 14000000,
+    "paid_amount": 8300000,
+    "outstanding_amount": 5700000
+  }
+}

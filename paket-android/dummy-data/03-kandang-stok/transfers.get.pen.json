@@ -1,0 +1,85 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020901",
+    "number": "MUTASI-2026-11-0001",
+    "type": "pen",
+    "status": "recorded",
+    "date": "2026-11-02",
+    "source_pen": {
+      "id": "01930000-0000-7000-8000-000000000103",
+      "name": "Kandang 3",
+      "code": "K3"
+    },
+    "source_block": {
+      "id": "01930000-0000-7000-8000-000000000223",
+      "name": "B1",
+      "code": "K3-B1"
+    },
+    "dest_pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1",
+      "code": "K1"
+    },
+    "dest_block": {
+      "id": "01930000-0000-7000-8000-000000000204",
+      "name": "B2",
+      "code": "K1-B2"
+    },
+    "livestock_count": 3,
+    "reason": "capacity",
+    "quarantine_reason": null,
+    "reason_note": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "quarantine_effect": "none",
+    "quarantine_count": 0,
+    "allowed_actions": [],
+    "notes": null,
+    "quarantine_items": [],
+    "items": [
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001016",
+        "eartag": "DMB-0105",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000204",
+          "name": "B2",
+          "code": "K1-B2"
+        },
+        "weight_g": 35000,
+        "health_status": "healthy",
+        "result": "moved"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001028",
+        "eartag": "DMB-0117",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000204",
+          "name": "B2",
+          "code": "K1-B2"
+        },
+        "weight_g": 29000,
+        "health_status": "healthy",
+        "result": "moved"
+      },
+      {
+        "livestock_id": "01930000-0000-7000-8000-000000001040",
+        "eartag": "DMB-0169",
+        "current_block": {
+          "id": "01930000-0000-7000-8000-000000000204",
+          "name": "B2",
+          "code": "K1-B2"
+        },
+        "weight_g": 45000,
+        "health_status": "healthy",
+        "result": "moved"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-02T07:40:00+07:00"
+  }
+}

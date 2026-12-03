@@ -1,0 +1,63 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050704",
+    "number": "TUGAS-2026-11-0004",
+    "title": "Timbang Blok A1",
+    "description": null,
+    "status": "not_started",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050782",
+      "name": "Penimbangan"
+    },
+    "date": "2026-11-13",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1"
+    },
+    "block": {
+      "id": "01930000-0000-7000-8000-000000000201",
+      "name": "A1"
+    },
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas"
+    },
+    "started_at": null,
+    "completed_at": null,
+    "is_on_time": null,
+    "source": "custom",
+    "template": null,
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto",
+        "shift": "morning",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": null,
+    "verification": null,
+    "rejection": null,
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-12T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      }
+    ],
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "start",
+      "complete",
+      "cancel"
+    ]
+  }
+}

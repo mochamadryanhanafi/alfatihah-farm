@@ -1,0 +1,10 @@
+{
+  "data": {
+    "url": "https://files.example.test/exports/laporan-log-penimbangan-2026-01-01_2026-11-13.csv?sig=dummy-5m",
+    "filename": "laporan-log-penimbangan-2026-01-01_2026-11-13.csv",
+    "content_type": "text/csv",
+    "size": 211408,
+    "row_count": 1284,
+    "expires_at": "2026-11-13T10:47:00+07:00"
+  }
+}

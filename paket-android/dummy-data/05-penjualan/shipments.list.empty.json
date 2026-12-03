@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "not_departed_count": 0,
+    "in_transit_count": 0,
+    "received_count": 0
+  }
+}

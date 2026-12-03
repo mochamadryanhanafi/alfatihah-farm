@@ -1,0 +1,40 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040605",
+    "number": "KW-2026-11-0006",
+    "status": "unpaid",
+    "payer_name": "CV Daging Segar Jogja",
+    "date": "2026-11-07",
+    "amount": 2800000,
+    "amount_in_words": "dua juta delapan ratus ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-11-0006 (KARKAS-2026-11-0009)",
+    "paid_amount": 0,
+    "outstanding_amount": 2800000,
+    "print_count": 0,
+    "payments": [],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040505",
+      "number": "INV-2026-11-0006",
+      "status": "unpaid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040108",
+      "number": "SO-2026-11-0006",
+      "status": "shipped",
+      "can_open": true
+    },
+    "invoice_total_amount": 2800000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-21",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf",
+      "record_payment"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010204",
+      "label": "DMB-0146",
+      "sublabel": "Jantan · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 28770,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010205",
+      "label": "DMB-0147",
+      "sublabel": "Betina · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 26660,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010206",
+      "label": "DMB-0149",
+      "sublabel": "Jantan · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 31250,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010207",
+      "label": "DMB-0151",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 26040,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010208",
+      "label": "DMB-0153",
+      "sublabel": "Jantan · Garut · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 30630,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010209",
+      "label": "DMB-0154",
+      "sublabel": "Jantan · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 30120,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001038",
+      "label": "DMB-0167",
+      "sublabel": "Jantan · Garut · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 35000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001039",
+      "label": "DMB-0168",
+      "sublabel": "Jantan · Ekor Gemuk · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 40000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001040",
+      "label": "DMB-0169",
+      "sublabel": "Betina · Dorper · Kandang 1",
+      "disabled": false,
+      "last_weight_g": 45000,
+      "pen_name": "Kandang 1"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001041",
+      "label": "DMB-0170",
+      "sublabel": "Jantan · Garut · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 28000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001042",
+      "label": "DMB-0171",
+      "sublabel": "Jantan · Garut · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 33000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001043",
+      "label": "DMB-0172",
+      "sublabel": "Betina · Ekor Gemuk · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 38000,
+      "pen_name": "Kandang 2"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001044",
+      "label": "DMB-0173",
+      "sublabel": "Jantan · Dorper · Kandang 2",
+      "disabled": false,
+      "last_weight_g": 43000,
+      "pen_name": "Kandang 2"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 53
+  }
+}

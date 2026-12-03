@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000031002",
+      "number": "KARKAS-2026-11-0006",
+      "eartag": "DMB-0115",
+      "status": "stored",
+      "slaughter_date": "2026-11-09",
+      "live_weight_g": 41000,
+      "carcass_weight_g": 20600,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031001",
+      "number": "KARKAS-2026-11-0005",
+      "eartag": "DMB-0114",
+      "status": "stored",
+      "slaughter_date": "2026-11-09",
+      "live_weight_g": 36000,
+      "carcass_weight_g": 18200,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033101",
+        "code": "R1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000031006",
+      "number": "KARKAS-2026-11-0001",
+      "eartag": "DMB-0119",
+      "status": "stored",
+      "slaughter_date": "2026-11-02",
+      "live_weight_g": 39000,
+      "carcass_weight_g": 19700,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033111",
+        "code": "C1-A",
+        "warehouse_id": "01930000-0000-7000-8000-000000006002",
+        "warehouse_name": "Chiller Cadangan"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "in_stock_count": 9,
+    "in_stock_weight_g": 176600,
+    "not_stored_count": 6
+  }
+}

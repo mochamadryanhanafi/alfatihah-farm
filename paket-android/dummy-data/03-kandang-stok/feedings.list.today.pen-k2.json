@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000020338",
+      "number": "PAKAN-2026-11-0038",
+      "date": "2026-11-13",
+      "time_slot": "morning",
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2",
+        "code": "K2"
+      },
+      "block": null,
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000000011",
+        "name": "Hadi Prasetyo"
+      },
+      "purpose": "Pakan harian",
+      "notes": null,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000020489",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020101",
+            "name": "Konsentrat",
+            "unit": "kg"
+          },
+          "qty": "12",
+          "unit": "kg"
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000020490",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020102",
+            "name": "Rumput Odot",
+            "unit": "kg"
+          },
+          "qty": "20",
+          "unit": "kg"
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000020491",
+          "item": {
+            "id": "01930000-0000-7000-8000-000000020103",
+            "name": "Silase Jagung",
+            "unit": "kg"
+          },
+          "qty": "6",
+          "unit": "kg"
+        }
+      ],
+      "item_count": 3,
+      "total_qty": "38",
+      "unit": "kg"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "total_qty": "38",
+    "unit": "kg",
+    "by_item": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000020102",
+        "name": "Rumput Odot",
+        "qty": "20"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020101",
+        "name": "Konsentrat",
+        "qty": "12"
+      },
+      {
+        "item_id": "01930000-0000-7000-8000-000000020103",
+        "name": "Silase Jagung",
+        "qty": "6"
+      }
+    ],
+    "total_value_amount": 97000
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040506",
+      "number": "INV-2026-11-0005",
+      "status": "cancelled",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "invoice_date": "2026-11-05",
+      "due_date": "2026-11-05",
+      "is_overdue": false,
+      "customer_po": null,
+      "total_amount": 2750000,
+      "paid_amount": 0,
+      "outstanding_amount": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "invoice_count": 1,
+    "total_amount": 0,
+    "paid_amount": 0,
+    "outstanding_amount": 0
+  }
+}

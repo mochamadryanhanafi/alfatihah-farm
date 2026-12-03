@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050001",
+      "label": "Pembelian Ternak",
+      "sublabel": "Pembelian Ternak",
+      "disabled": false,
+      "group": "purchase"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050002",
+      "label": "Pakan",
+      "sublabel": "Pakan",
+      "disabled": false,
+      "group": "feed"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050003",
+      "label": "Obat-obatan",
+      "sublabel": "Obat & Vaksin",
+      "disabled": false,
+      "group": "medical"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050004",
+      "label": "Vaksin",
+      "sublabel": "Obat & Vaksin",
+      "disabled": false,
+      "group": "medical"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050005",
+      "label": "Jasa Pemotongan",
+      "sublabel": "Pemotongan",
+      "disabled": false,
+      "group": "slaughter"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050006",
+      "label": "Packaging",
+      "sublabel": "Pemotongan",
+      "disabled": false,
+      "group": "slaughter"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050007",
+      "label": "Transportasi",
+      "sublabel": "Transport",
+      "disabled": false,
+      "group": "transport"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050008",
+      "label": "Gaji ABK / Karyawan",
+      "sublabel": "Tenaga Kerja/ABK",
+      "disabled": false,
+      "group": "labor"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050009",
+      "label": "Listrik & Air",
+      "sublabel": "Operasional",
+      "disabled": false,
+      "group": "operational"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050010",
+      "label": "Maintenance",
+      "sublabel": "Operasional",
+      "disabled": false,
+      "group": "operational"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050011",
+      "label": "Operasional Kandang",
+      "sublabel": "Operasional",
+      "disabled": false,
+      "group": "operational"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050012",
+      "label": "Biaya Lain-lain",
+      "sublabel": "Lainnya",
+      "disabled": false,
+      "group": "other"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 12
+  }
+}

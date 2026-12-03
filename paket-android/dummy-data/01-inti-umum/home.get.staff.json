@@ -1,0 +1,109 @@
+{
+  "data": {
+    "variant": "staff",
+    "unread_notification_count": 3,
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000101",
+        "name": "Kandang 1"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000201",
+        "name": "A1",
+        "code": "K1-A1"
+      },
+      "shift": "morning"
+    },
+    "attention": {
+      "total": 0,
+      "items": []
+    },
+    "quick_actions": [
+      "weigh",
+      "health",
+      "feeding",
+      "transfer",
+      "handover",
+      "scan_qr"
+    ],
+    "livestock_summary": {
+      "scope": "own_pen",
+      "scope_pen_name": "Kandang 1",
+      "active_count": 16,
+      "pen_count": 1,
+      "sick_count": 2,
+      "quarantined_count": 1,
+      "unweighed_count": 3
+    },
+    "tasks_today": {
+      "scope": "mine",
+      "done_count": 2,
+      "total_count": 5,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000007311",
+          "title": "Bersihkan Kandang 1",
+          "pen_name": "Kandang 1",
+          "assignee_name": "Dimas Aryanto",
+          "due_at": "2026-11-25T10:00:00+07:00",
+          "status": "in_progress",
+          "is_overdue": false
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007312",
+          "title": "Timbang Blok A1",
+          "pen_name": "Kandang 1",
+          "assignee_name": "Dimas Aryanto",
+          "due_at": "2026-11-25T15:00:00+07:00",
+          "status": "not_started",
+          "is_overdue": false
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007313",
+          "title": "Pemberian pakan sore",
+          "pen_name": "Kandang 1",
+          "assignee_name": "Dimas Aryanto",
+          "due_at": "2026-11-25T16:00:00+07:00",
+          "status": "not_started",
+          "is_overdue": false
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007314",
+          "title": "Pemberian pakan pagi",
+          "pen_name": "Kandang 1",
+          "assignee_name": "Dimas Aryanto",
+          "due_at": "2026-11-25T07:00:00+07:00",
+          "status": "completed",
+          "is_overdue": false
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007315",
+          "title": "Cek air minum",
+          "pen_name": "Kandang 1",
+          "assignee_name": "Dimas Aryanto",
+          "due_at": "2026-11-25T10:00:00+07:00",
+          "status": "completed",
+          "is_overdue": false
+        }
+      ]
+    },
+    "stock_alerts": [
+      {
+        "item_id": "01930000-0000-7000-8000-000000007411",
+        "item_name": "CF",
+        "remaining_qty": "300",
+        "unit": "kg"
+      }
+    ],
+    "last_handover": {
+      "id": "01930000-0000-7000-8000-000000007402",
+      "pen_name": "Kandang 1",
+      "from_shift": "night",
+      "to_shift": "morning",
+      "handed_over_at": "2026-11-25T06:00:00+07:00",
+      "from_name": "Galih Ramadhan",
+      "to_name": "Dimas Aryanto",
+      "variance_count": 0
+    }
+  }
+}

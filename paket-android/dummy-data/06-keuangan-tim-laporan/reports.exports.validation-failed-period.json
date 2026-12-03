@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "from",
+        "code": "required",
+        "message": "Tanggal Mulai dan Tanggal Akhir wajib diisi."
+      },
+      {
+        "field": "filters.pen_id",
+        "code": "invalid",
+        "message": "Saringan tidak dikenal."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059094"
+  }
+}

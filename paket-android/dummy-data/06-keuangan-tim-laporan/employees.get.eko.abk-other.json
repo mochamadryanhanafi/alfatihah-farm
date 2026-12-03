@@ -1,0 +1,34 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000005002",
+    "name": "Eko Saputra",
+    "photo_url": null,
+    "status": "active",
+    "position": {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "name": "ABK kandang"
+    },
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000102",
+        "name": "Kandang 2"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000213",
+        "name": "B1"
+      },
+      "shift": "afternoon",
+      "since_date": "2026-11-02"
+    },
+    "has_login_account": false,
+    "join_date": "2026-09-15",
+    "monthly_performance": {
+      "month": "2026-11",
+      "task_count": 2,
+      "completed_count": 1,
+      "on_time_count": 1
+    },
+    "version": 2,
+    "allowed_actions": []
+  }
+}

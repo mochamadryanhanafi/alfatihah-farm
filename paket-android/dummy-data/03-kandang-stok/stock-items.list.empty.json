@@ -1,0 +1,16 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "feed_used_qty": "0",
+    "feed_unit": "kg",
+    "feed_used_by_item": [],
+    "usage_value_amount": 0,
+    "stock_value_amount": 0,
+    "below_minimum_count": 0
+  }
+}

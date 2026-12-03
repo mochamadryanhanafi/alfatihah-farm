@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040418",
+      "number": "NT-2026-10-0009",
+      "status": "draft",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002003",
+        "name": "Bu Tini",
+        "can_open": true
+      },
+      "date": "2026-10-09",
+      "sales_order": null,
+      "head_count": 2,
+      "total_weight_g": null,
+      "average_weight_g": null
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "note_count": 1,
+    "head_count": 2,
+    "total_weight_g": 0,
+    "average_weight_g": 0
+  }
+}

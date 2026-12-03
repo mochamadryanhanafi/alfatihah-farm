@@ -1,0 +1,75 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000050903",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 97,
+      "total_amount": 3300000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": [
+        "approve"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050905",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra Kusuma"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 70,
+      "total_amount": 4000000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": [
+        "approve"
+      ]
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050906",
+      "employee": {
+        "id": "01930000-0000-7000-8000-000000050602",
+        "name": "Joko Prasetyo"
+      },
+      "month": "2026-10",
+      "status": "draft",
+      "performance_score": 85,
+      "total_amount": 3100000,
+      "has_slip": false,
+      "approved_at": null,
+      "paid_date": null,
+      "payment_method": null,
+      "allowed_actions": [
+        "approve"
+      ]
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "month": "2026-10",
+    "available_months": [
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "total_amount": 24150000,
+    "employee_count": 7,
+    "approved_count": 2,
+    "paid_count": 2
+  }
+}

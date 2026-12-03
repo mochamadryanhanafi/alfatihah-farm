@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040401",
+      "number": "NT-2026-11-0010",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "date": "2026-11-12",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040104",
+        "number": "SO-2026-11-0010",
+        "status": "processing",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040415",
+      "number": "NT-2026-10-0019",
+      "status": "completed",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002002",
+        "name": "PT Aqiqah Berkah Nusantara",
+        "can_open": true
+      },
+      "date": "2026-10-23",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040118",
+        "number": "SO-2026-10-0019",
+        "status": "shipped",
+        "can_open": true
+      },
+      "head_count": 4,
+      "total_weight_g": 170000,
+      "average_weight_g": 42500
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "note_count": 2,
+    "head_count": 4,
+    "total_weight_g": 170000,
+    "average_weight_g": 42500
+  }
+}

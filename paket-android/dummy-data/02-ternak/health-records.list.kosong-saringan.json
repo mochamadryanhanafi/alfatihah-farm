@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "quarantined_count": 6,
+    "sick_count": 4,
+    "treatment_count": 31,
+    "recovered_count": 5
+  }
+}

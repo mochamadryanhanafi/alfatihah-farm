@@ -1,0 +1,73 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000032004",
+    "number": "POTONG-2026-11-0007",
+    "status": "carcass_recorded",
+    "slaughter_date": "2026-11-13",
+    "reason": "sale",
+    "head_count": 2,
+    "slaughtered_count": 2,
+    "note": null,
+    "pending_count": 0,
+    "total_live_weight_g": 89000,
+    "total_carcass_weight_g": 45200,
+    "avg_carcass_weight_g": 22600,
+    "shrinkage_weight_g": 43800,
+    "yield_percent": 50.8,
+    "receivable_carcass_count": 2,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000010",
+      "name": "Rahmat Hidayat"
+    },
+    "created_at": "2026-11-13T06:50:00+07:00",
+    "completed_at": null,
+    "completion_note": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000035016",
+        "livestock_id": "01930000-0000-7000-8000-000000001035",
+        "eartag": "DMB-0124",
+        "status": "slaughtered",
+        "pen_name": "Kandang 3",
+        "block_name": "B1",
+        "last_weight_g": 42000,
+        "live_weight_g": 42000,
+        "carcass_weight_g": 21400,
+        "yield_percent": 51,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031011",
+          "number": "KARKAS-2026-11-0011"
+        },
+        "version": 2,
+        "allowed_actions": [
+          "edit_weight"
+        ]
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000035017",
+        "livestock_id": "01930000-0000-7000-8000-000000001036",
+        "eartag": "DMB-0125",
+        "status": "slaughtered",
+        "pen_name": "Kandang 3",
+        "block_name": "B2",
+        "last_weight_g": 47000,
+        "live_weight_g": 47000,
+        "carcass_weight_g": 23800,
+        "yield_percent": 50.6,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031012",
+          "number": "KARKAS-2026-11-0012"
+        },
+        "version": 2,
+        "allowed_actions": [
+          "edit_weight"
+        ]
+      }
+    ],
+    "version": 4,
+    "allowed_actions": [
+      "record_weight",
+      "complete"
+    ]
+  }
+}

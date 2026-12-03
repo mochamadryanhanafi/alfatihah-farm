@@ -1,0 +1,40 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040607",
+    "number": "KW-2026-11-0004",
+    "status": "unpaid",
+    "payer_name": "RM Sate Barokah",
+    "date": "2026-11-04",
+    "amount": 4200000,
+    "amount_in_words": "empat juta dua ratus ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-11-0004 (Jantan Muda)",
+    "paid_amount": 0,
+    "outstanding_amount": 4200000,
+    "print_count": 1,
+    "payments": [],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040110",
+      "number": "SO-2026-11-0004",
+      "status": "shipped",
+      "can_open": true
+    },
+    "invoice_total_amount": 4200000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-10",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf",
+      "record_payment"
+    ]
+  }
+}

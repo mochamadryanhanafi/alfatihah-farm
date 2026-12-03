@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000042401",
+    "number": "BAYAR-2026-11-0009",
+    "status": "posted",
+    "payment_date": "2026-11-13",
+    "method": "qris",
+    "amount": 2000000,
+    "amount_in_words": "dua juta rupiah",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "name": "RM Sate Barokah",
+      "can_open": true
+    },
+    "bank_account": null,
+    "reference_number": "QR-131126",
+    "note": null,
+    "received_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "proof": null,
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040607",
+      "number": "KW-2026-11-0004",
+      "status": "down_payment",
+      "can_open": true
+    },
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040507",
+      "number": "INV-2026-11-0004",
+      "status": "overdue",
+      "can_open": true
+    },
+    "invoice_summary": {
+      "total_amount": 4200000,
+      "paid_amount": 2000000,
+      "outstanding_amount": 2200000
+    },
+    "outcome": "partial",
+    "overpaid_amount": 0,
+    "void": null,
+    "allowed_actions": [
+      "view_receipt_pdf",
+      "record_next_payment"
+    ]
+  }
+}

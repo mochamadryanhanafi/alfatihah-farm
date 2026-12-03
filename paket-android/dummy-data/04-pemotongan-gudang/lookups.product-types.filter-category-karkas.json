@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "label": "Karkas Domba",
+      "sublabel": "PRD-KRK · Karkas",
+      "disabled": false,
+      "meta": {
+        "code": "PRD-KRK",
+        "category_name": "Karkas",
+        "unit": "ekor",
+        "shelf_life_days": 5,
+        "is_default_carcass_product": true
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

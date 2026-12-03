@@ -1,0 +1,13 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "partner_count": 0,
+    "livestock_in_stock_count": 0,
+    "liability_amount": 0
+  }
+}

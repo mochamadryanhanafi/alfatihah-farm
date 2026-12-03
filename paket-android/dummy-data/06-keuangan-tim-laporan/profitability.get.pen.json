@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "name": "Kandang 1",
+      "pen_id": "01930000-0000-7000-8000-000000000101",
+      "product_group": null,
+      "head_count": 16,
+      "revenue_amount": 14000000,
+      "cost_amount": 6010000,
+      "profit_amount": 7990000,
+      "margin_percent": 57.1
+    },
+    {
+      "name": "Kandang 2",
+      "pen_id": "01930000-0000-7000-8000-000000000102",
+      "product_group": null,
+      "head_count": 16,
+      "revenue_amount": 11000000,
+      "cost_amount": 8480000,
+      "profit_amount": 2520000,
+      "margin_percent": 22.9
+    },
+    {
+      "name": "Kandang 3",
+      "pen_id": "01930000-0000-7000-8000-000000000103",
+      "product_group": null,
+      "head_count": 12,
+      "revenue_amount": 7000000,
+      "cost_amount": 2650000,
+      "profit_amount": 4350000,
+      "margin_percent": 62.1
+    },
+    {
+      "name": "Tanpa kandang (umum)",
+      "pen_id": null,
+      "product_group": null,
+      "head_count": null,
+      "revenue_amount": 9450000,
+      "cost_amount": 16210000,
+      "profit_amount": -6760000,
+      "margin_percent": -71.5
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "revenue_amount": 41450000,
+    "cost_amount": 33350000,
+    "profit_amount": 8100000,
+    "margin_percent": 19.5
+  }
+}

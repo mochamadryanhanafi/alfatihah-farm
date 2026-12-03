@@ -1,0 +1,24 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000004002",
+    "name": "Pak Hasan",
+    "status": "active",
+    "scheme": "profit_sharing",
+    "pic_name": "Hasan",
+    "active_livestock_count": 12,
+    "pen_names": [
+      "Kandang 1",
+      "Kandang 3"
+    ],
+    "liability_amount": 41200000,
+    "position": {
+      "in_stock_count": 12,
+      "dead_count": 2,
+      "total_weight_g": 444000,
+      "liability_amount": 41200000
+    },
+    "allowed_actions": [
+      "view_ledger"
+    ]
+  }
+}

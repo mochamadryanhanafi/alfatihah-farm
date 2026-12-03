@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040002",
+    "name": "Yayasan Dompet Peduli",
+    "type": "institution",
+    "company": "Yayasan Dompet Peduli",
+    "phone": "0821-3333-0003",
+    "whatsapp": "0821-3333-0003",
+    "is_active": true,
+    "receivable_amount": 5700000,
+    "email": null,
+    "tax_id": null,
+    "address": "Jl. Contoh No. 12, Semarang",
+    "note": null,
+    "total_purchase_amount": 15500000,
+    "issued_invoice_count": 2,
+    "total_paid_amount": 9800000,
+    "overdue_amount": 0,
+    "average_order_amount": 7750000,
+    "last_purchase_date": "2026-11-08",
+    "version": 4,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

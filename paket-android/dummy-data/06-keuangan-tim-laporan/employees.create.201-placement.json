@@ -1,0 +1,33 @@
+{
+  "data": {
+    "photo_url": null,
+    "status": "active",
+    "position": {
+      "id": "01930000-0000-7000-8000-000000050501",
+      "name": "ABK kandang"
+    },
+    "has_login_account": false,
+    "id": "01930000-0000-7000-8000-000000050605",
+    "name": "Wahyu Hidayat",
+    "placement": {
+      "pen": {
+        "id": "01930000-0000-7000-8000-000000000103",
+        "name": "Kandang 3"
+      },
+      "block": {
+        "id": "01930000-0000-7000-8000-000000000224",
+        "name": "B2"
+      },
+      "shift": "morning",
+      "since_date": "2026-11-13"
+    },
+    "phone": "081200000109",
+    "join_date": "2026-11-13",
+    "notes": null,
+    "version": 1,
+    "allowed_actions": [
+      "edit",
+      "record_transfer"
+    ]
+  }
+}

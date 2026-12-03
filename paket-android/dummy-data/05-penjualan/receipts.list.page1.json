@@ -1,0 +1,134 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040601",
+      "number": "KW-2026-11-0010",
+      "status": "paid",
+      "payer_name": "PT Aqiqah Berkah Nusantara",
+      "date": "2026-11-12",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040501",
+        "number": "INV-2026-11-0010",
+        "status": "paid",
+        "can_open": true
+      },
+      "amount": 600000,
+      "print_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040602",
+      "number": "KW-2026-11-0009",
+      "status": "unpaid",
+      "payer_name": "RM Sate Barokah",
+      "date": "2026-11-12",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040502",
+        "number": "INV-2026-11-0009",
+        "status": "unpaid",
+        "can_open": true
+      },
+      "amount": 3200000,
+      "print_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040603",
+      "number": "KW-2026-11-0008",
+      "status": "paid",
+      "payer_name": "Catering Amanah",
+      "date": "2026-11-10",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040503",
+        "number": "INV-2026-11-0008",
+        "status": "paid",
+        "can_open": true
+      },
+      "amount": 450000,
+      "print_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040604",
+      "number": "KW-2026-11-0007",
+      "status": "down_payment",
+      "payer_name": "Yayasan Dompet Peduli",
+      "date": "2026-11-08",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040504",
+        "number": "INV-2026-11-0007",
+        "status": "partially_paid",
+        "can_open": true
+      },
+      "amount": 14000000,
+      "print_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040605",
+      "number": "KW-2026-11-0006",
+      "status": "unpaid",
+      "payer_name": "CV Daging Segar Jogja",
+      "date": "2026-11-07",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040505",
+        "number": "INV-2026-11-0006",
+        "status": "unpaid",
+        "can_open": true
+      },
+      "amount": 2800000,
+      "print_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040606",
+      "number": "KW-2026-11-0005",
+      "status": "cancelled",
+      "payer_name": "Pak Hadi Wijaya",
+      "date": "2026-11-05",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040506",
+        "number": "INV-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true
+      },
+      "amount": 2750000,
+      "print_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040607",
+      "number": "KW-2026-11-0004",
+      "status": "unpaid",
+      "payer_name": "RM Sate Barokah",
+      "date": "2026-11-04",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040507",
+        "number": "INV-2026-11-0004",
+        "status": "overdue",
+        "can_open": true
+      },
+      "amount": 4200000,
+      "print_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040609",
+      "number": "KW-2026-11-0002",
+      "status": "paid",
+      "payer_name": "Catering Amanah",
+      "date": "2026-11-04",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040509",
+        "number": "INV-2026-11-0002",
+        "status": "paid",
+        "can_open": true
+      },
+      "amount": 12500000,
+      "print_count": 2
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjo4fQ",
+    "has_more": true,
+    "total": 16
+  },
+  "summary": {
+    "receipt_count": 16,
+    "total_amount": 64600000,
+    "paid_amount": 31800000
+  }
+}

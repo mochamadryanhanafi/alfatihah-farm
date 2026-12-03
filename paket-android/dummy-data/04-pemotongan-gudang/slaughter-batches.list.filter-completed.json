@@ -1,0 +1,50 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003",
+      "status": "completed",
+      "slaughter_date": "2026-11-09",
+      "reason": "sale",
+      "head_count": 4,
+      "slaughtered_count": 4
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032006",
+      "number": "POTONG-2026-11-0002",
+      "status": "completed",
+      "slaughter_date": "2026-11-05",
+      "reason": "sick",
+      "head_count": 1,
+      "slaughtered_count": 1
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032007",
+      "number": "POTONG-2026-11-0001",
+      "status": "completed",
+      "slaughter_date": "2026-11-02",
+      "reason": "sale",
+      "head_count": 3,
+      "slaughtered_count": 3
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000032008",
+      "number": "POTONG-2026-10-0008",
+      "status": "completed",
+      "slaughter_date": "2026-10-28",
+      "reason": "sale",
+      "head_count": 2,
+      "slaughtered_count": 2
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 4
+  },
+  "summary": {
+    "active_batch_count": 3,
+    "scheduled_today_count": 2,
+    "slaughtered_this_month_count": 12
+  }
+}

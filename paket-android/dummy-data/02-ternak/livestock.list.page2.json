@@ -1,0 +1,374 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000001021",
+      "eartag": "DMB-0110",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 38000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000221",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001022",
+      "eartag": "DMB-0111",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 43000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000222",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001023",
+      "eartag": "DMB-0112",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 26000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001024",
+      "eartag": "DMB-0113",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "active",
+      "condition": "sick",
+      "is_quarantined": true,
+      "last_weight_g": 31000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001025",
+      "eartag": "DMB-0114",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "nursing",
+      "is_quarantined": false,
+      "last_weight_g": 36000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000201",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001026",
+      "eartag": "DMB-0115",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 41000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000202",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001027",
+      "eartag": "DMB-0116",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 46000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000203",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001028",
+      "eartag": "DMB-0117",
+      "sex": "female",
+      "breed_name": "Dorper",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 29000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000204",
+        "block_code": "B2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001029",
+      "eartag": "DMB-0118",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 34000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000211",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001030",
+      "eartag": "DMB-0119",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "sick",
+      "is_quarantined": false,
+      "last_weight_g": 39000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000212",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001031",
+      "eartag": "DMB-0120",
+      "sex": "female",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 44000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000213",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001032",
+      "eartag": "DMB-0121",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 27000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000214",
+        "block_code": "B2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001033",
+      "eartag": "DMB-0122",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 32000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000221",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001034",
+      "eartag": "DMB-0123",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 37000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000222",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001035",
+      "eartag": "DMB-0124",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 42000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001036",
+      "eartag": "DMB-0125",
+      "sex": "male",
+      "breed_name": "Dorper",
+      "status": "active",
+      "condition": "weak",
+      "is_quarantined": true,
+      "last_weight_g": 47000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000001037",
+      "eartag": "DMB-0142",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "healthy",
+      "is_quarantined": false,
+      "last_weight_g": 30000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000201",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010201",
+      "eartag": "DMB-0143",
+      "sex": "female",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "adapting",
+      "is_quarantined": true,
+      "last_weight_g": 26500,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010202",
+      "eartag": "DMB-0144",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "active",
+      "condition": "adapting",
+      "is_quarantined": true,
+      "last_weight_g": 28000,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010203",
+      "eartag": "DMB-0145",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "condition": "adapting",
+      "is_quarantined": true,
+      "last_weight_g": 27400,
+      "exit_date": null,
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjo0MH0",
+    "has_more": true,
+    "total": 53
+  },
+  "summary": {
+    "sick_count": 4,
+    "quarantined_count": 6,
+    "total_weight_g": 1861370
+  }
+}

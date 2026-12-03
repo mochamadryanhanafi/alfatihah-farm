@@ -1,0 +1,26 @@
+{
+  "data": {
+    "query": "014",
+    "total": 1,
+    "scopes": [
+      "livestock"
+    ],
+    "groups": [
+      {
+        "type": "livestock",
+        "total": 1,
+        "items": [
+          {
+            "type": "livestock",
+            "id": "01930000-0000-7000-8000-000000001037",
+            "eartag": "DMB-0142",
+            "code": "AF-DMB-000142",
+            "sex": "female",
+            "breed_name": "Garut",
+            "status": "active"
+          }
+        ]
+      }
+    ]
+  }
+}

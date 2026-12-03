@@ -1,0 +1,33 @@
+{
+  "data": {
+    "created_count": 1,
+    "records": [
+      {
+        "id": "01930000-0000-7000-8000-000000013203",
+        "date": "2026-11-13",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001007",
+          "eartag": "DMB-0096",
+          "sex": "female",
+          "breed_name": "Ekor Gemuk",
+          "status": "active",
+          "location": {
+            "pen_id": "01930000-0000-7000-8000-000000000102",
+            "pen_name": "Kandang 2",
+            "block_id": "01930000-0000-7000-8000-000000000213",
+            "block_code": "B1",
+            "is_quarantine_block": false
+          }
+        },
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010116",
+          "name": "Vitamin"
+        },
+        "status_after": "active",
+        "is_recovered": false,
+        "quarantine": null
+      }
+    ],
+    "transfer": null
+  }
+}

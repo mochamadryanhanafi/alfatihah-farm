@@ -1,0 +1,59 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000042302",
+    "number": "SJ-2026-11-0007",
+    "status": "issued",
+    "type": "meat_product",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002005",
+      "name": "Pak Dian",
+      "can_open": true
+    },
+    "date": "2026-11-13",
+    "destination": "Jl. Contoh No. 19, Boyolali",
+    "destination_city": "Boyolali",
+    "driver_name": "Rahmat",
+    "vehicle": "Mobil Chiller",
+    "plate_number": "AD 9012 CD",
+    "shipment_status": "not_departed",
+    "line_count": 1,
+    "total_qty": "2",
+    "total_weight_g": 15000,
+    "shipment": {
+      "id": "01930000-0000-7000-8000-000000042303",
+      "number": null,
+      "status": "not_departed",
+      "can_open": true,
+      "departed_at": null,
+      "received_at": null
+    },
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000042311",
+        "seq": 1,
+        "source_type": "manual",
+        "title": "Baris 1",
+        "subtitle": null,
+        "qty": "2",
+        "unit": "paket",
+        "weight_g": 15000,
+        "note": "Daging iga kemasan 1 kg"
+      }
+    ],
+    "purpose": "Pembelian Daging Domba",
+    "origin_unit": "Alfatihah Farm",
+    "destination_unit": "Pak Dian",
+    "invoice": null,
+    "sales_order": null,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": "Titipan untuk acara keluarga.",
+    "void_reason": null,
+    "allowed_actions": [
+      "view_pdf",
+      "depart"
+    ]
+  }
+}

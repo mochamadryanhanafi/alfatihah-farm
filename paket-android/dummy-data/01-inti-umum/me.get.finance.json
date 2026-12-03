@@ -1,0 +1,46 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000000013",
+    "name": "Sarah Wulandari",
+    "display_name": "Bu Sarah",
+    "email": "finance@afms.test",
+    "phone": "0812 0000 0013",
+    "language": "id",
+    "version": 3,
+    "farms": [
+      {
+        "id": "01930000-0000-7000-8000-000000000001",
+        "name": "Alfatihah Farm Boyolali",
+        "short_name": "Boyolali",
+        "location": "Boyolali, Jawa Tengah",
+        "role_code": "finance",
+        "role_label": "Finance / Admin",
+        "permissions": [
+          "dashboard.view",
+          "livestock.view",
+          "customer.*",
+          "sales.*",
+          "invoice.*",
+          "payment.*",
+          "shipment.*",
+          "partner.*",
+          "settlement.*",
+          "finance.*",
+          "period.manage",
+          "report.*",
+          "variance.view",
+          "variance.manage",
+          "master.view",
+          "batch.view",
+          "inventory.view",
+          "scan.use",
+          "employee.view",
+          "performance.view",
+          "payroll.*"
+        ],
+        "can_manage_on_web": true,
+        "employee": null
+      }
+    ]
+  }
+}

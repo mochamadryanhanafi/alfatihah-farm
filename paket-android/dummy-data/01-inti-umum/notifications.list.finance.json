@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000007201",
+      "type": "invoice_overdue",
+      "severity": "warning",
+      "title": "Invoice jatuh tempo: INV-2026-10-0019",
+      "message": "PT Aqiqah Berkah Nusantara · sisa Rp 5.600.000 · terlambat 19 hari.",
+      "is_read": false,
+      "created_at": "2026-11-25T13:00:00+07:00",
+      "target": {
+        "screen": "AFMS-510",
+        "id": "01930000-0000-7000-8000-000000007101",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007202",
+      "type": "invoice_overdue",
+      "severity": "warning",
+      "title": "Invoice jatuh tempo: INV-2026-11-0004",
+      "message": "CV Daging Segar Jogja · sisa Rp 4.200.000 · terlambat 15 hari.",
+      "is_read": false,
+      "created_at": "2026-11-25T12:59:00+07:00",
+      "target": {
+        "screen": "AFMS-510",
+        "id": "01930000-0000-7000-8000-000000007102",
+        "params": {}
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000007206",
+      "type": "handover_variance",
+      "severity": "warning",
+      "title": "Variance Serah Terima Shift: Kandang 2",
+      "message": "Expected vs actual berbeda 1 ekor.",
+      "is_read": true,
+      "created_at": "2026-11-24T14:05:00+07:00"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "unread_count": 2
+  }
+}

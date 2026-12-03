@@ -1,0 +1,9 @@
+{
+  "data": {
+    "access_token": "dummy-access-token-refreshed-0001",
+    "refresh_token": "dummy-refresh-token-refreshed-0001",
+    "token_type": "Bearer",
+    "expires_in": 900,
+    "refresh_expires_at": "2026-12-25T14:30:00+07:00"
+  }
+}

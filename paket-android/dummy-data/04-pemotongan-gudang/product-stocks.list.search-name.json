@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000030006",
+      "number": "00019",
+      "product_type": {
+        "id": "01930000-0000-7000-8000-000000034004",
+        "code": "PRD-KKI",
+        "name": "Kaki Domba",
+        "category_name": "By-product"
+      },
+      "status": "available",
+      "qty": "6",
+      "unit": "set",
+      "weight_g": 12400,
+      "location": {
+        "id": "01930000-0000-7000-8000-000000033102",
+        "code": "R1-B",
+        "warehouse_id": "01930000-0000-7000-8000-000000006001",
+        "warehouse_name": "Cold Storage Utama"
+      },
+      "received_on": "2026-11-09",
+      "expires_on": "2026-12-09",
+      "days_to_expiry": 26,
+      "age_days": 4
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "stock_count": 12,
+    "total_qty": "30",
+    "total_weight_g": 242400,
+    "aging": [
+      {
+        "bucket": "d0_7",
+        "weight_g": 156700,
+        "stock_count": 9
+      },
+      {
+        "bucket": "d8_30",
+        "weight_g": 85700,
+        "stock_count": 3
+      },
+      {
+        "bucket": "d31_90",
+        "weight_g": 0,
+        "stock_count": 0
+      },
+      {
+        "bucket": "d90_plus",
+        "weight_g": 0,
+        "stock_count": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "data": {
+    "url": "https://files.example.test/exports/laporan-invoice-2026-11-01_2026-11-13.pdf?sig=dummy-5m",
+    "filename": "laporan-invoice-2026-11-01_2026-11-13.pdf",
+    "content_type": "application/pdf",
+    "size": 84211,
+    "row_count": 9,
+    "expires_at": "2026-11-13T10:47:00+07:00"
+  }
+}

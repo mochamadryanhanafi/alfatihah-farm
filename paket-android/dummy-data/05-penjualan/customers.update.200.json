@@ -1,0 +1,27 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000002005",
+    "name": "Pak Dian",
+    "type": "retail",
+    "company": null,
+    "phone": "0821-3333-0010",
+    "whatsapp": "0821-3333-0010",
+    "is_active": true,
+    "receivable_amount": 0,
+    "email": "customer10@example.test",
+    "tax_id": null,
+    "address": "Jl. Contoh No. 19, Boyolali",
+    "note": "Pembeli rutin kambing kurban.",
+    "total_purchase_amount": 0,
+    "issued_invoice_count": 0,
+    "total_paid_amount": 0,
+    "overdue_amount": 0,
+    "average_order_amount": null,
+    "last_purchase_date": null,
+    "version": 2,
+    "allowed_actions": [
+      "edit",
+      "create_sales_order"
+    ]
+  }
+}

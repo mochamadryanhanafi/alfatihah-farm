@@ -1,0 +1,23 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040004",
+      "name": "Toko Pupuk Subur",
+      "type": "other",
+      "company": null,
+      "phone": "0821-3333-0008",
+      "whatsapp": null,
+      "is_active": false,
+      "receivable_amount": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "customer_count": 10,
+    "receivable_amount": 21500000
+  }
+}

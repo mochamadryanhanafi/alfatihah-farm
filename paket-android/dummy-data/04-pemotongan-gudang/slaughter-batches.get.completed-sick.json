@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000032006",
+    "number": "POTONG-2026-11-0002",
+    "status": "completed",
+    "slaughter_date": "2026-11-05",
+    "reason": "sick",
+    "head_count": 1,
+    "slaughtered_count": 1,
+    "note": "Ternak sakit kaki, dipotong atas rekomendasi dokter hewan",
+    "pending_count": 0,
+    "total_live_weight_g": 34000,
+    "total_carcass_weight_g": 17700,
+    "avg_carcass_weight_g": 17700,
+    "shrinkage_weight_g": 16300,
+    "yield_percent": 52.1,
+    "receivable_carcass_count": 0,
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "created_at": "2026-11-04T08:40:00+07:00",
+    "completed_at": "2026-11-05T14:00:00+07:00",
+    "completion_note": null,
+    "items": [
+      {
+        "id": "01930000-0000-7000-8000-000000035021",
+        "livestock_id": "01930000-0000-7000-8000-000000001029",
+        "eartag": "DMB-0118",
+        "status": "slaughtered",
+        "pen_name": "Kandang 2",
+        "block_name": "A1",
+        "last_weight_g": 34000,
+        "live_weight_g": 34000,
+        "carcass_weight_g": 17700,
+        "yield_percent": 52.1,
+        "carcass": {
+          "id": "01930000-0000-7000-8000-000000031005",
+          "number": "KARKAS-2026-11-0004"
+        },
+        "version": 2,
+        "allowed_actions": []
+      }
+    ],
+    "version": 4,
+    "allowed_actions": []
+  }
+}

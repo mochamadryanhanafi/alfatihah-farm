@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "insufficient_stock",
+    "message": "Penyesuaian membuat stok menjadi negatif.",
+    "request_id": "01930000-0000-7000-8000-000000039042"
+  }
+}

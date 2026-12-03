@@ -1,0 +1,48 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010613",
+    "number": "KELUAR-2026-11-0011",
+    "category": "farm_transfer",
+    "date": "2026-11-10",
+    "exit_weight_g": null,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010224",
+      "eartag": "DMB-0166",
+      "sex": "male",
+      "breed_name": "Garut",
+      "status": "exited",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000203",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "origin_location": {
+      "pen_id": "01930000-0000-7000-8000-000000000101",
+      "pen_name": "Kandang 1",
+      "block_id": "01930000-0000-7000-8000-000000000203",
+      "block_code": "B1",
+      "is_quarantine_block": false
+    },
+    "source": {
+      "type": "manual",
+      "id": null,
+      "number": null,
+      "customer_name": null,
+      "can_open": false
+    },
+    "last_weight_g": 40500,
+    "customer": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000000010",
+      "name": "Rahmat Hidayat"
+    },
+    "cause": null,
+    "destination": "Farm cabang (pindah farm)",
+    "notes": null,
+    "recorded_at": "2026-11-10T09:30:00+07:00",
+    "allowed_actions": []
+  }
+}

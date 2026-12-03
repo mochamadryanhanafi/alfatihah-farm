@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "items.0.input_unit",
+        "code": "not_allowed",
+        "message": "Item ini tidak punya satuan kemasan."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000029055"
+  }
+}

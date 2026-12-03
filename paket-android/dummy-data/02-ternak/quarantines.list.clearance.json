@@ -1,0 +1,386 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000010511",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001027",
+        "eartag": "DMB-0116",
+        "sex": "male",
+        "breed_name": "Ekor Gemuk",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000101",
+          "pen_name": "Kandang 1",
+          "block_id": "01930000-0000-7000-8000-000000000203",
+          "block_code": "B1",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000203",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-11-06",
+      "end_date": "2026-11-12",
+      "duration_days": 6,
+      "complaint": "Nafsu makan turun",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010435",
+        "date": "2026-11-12",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010509",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001022",
+        "eartag": "DMB-0111",
+        "sex": "female",
+        "breed_name": "Garut",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000103",
+          "pen_name": "Kandang 3",
+          "block_id": "01930000-0000-7000-8000-000000000222",
+          "block_code": "A2",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000222",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-11-04",
+      "end_date": "2026-11-10",
+      "duration_days": 6,
+      "complaint": "Demam",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010429",
+        "date": "2026-11-10",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010510",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001018",
+        "eartag": "DMB-0107",
+        "sex": "male",
+        "breed_name": "Garut",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000102",
+          "pen_name": "Kandang 2",
+          "block_id": "01930000-0000-7000-8000-000000000212",
+          "block_code": "A2",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000102",
+        "pen_name": "Kandang 2",
+        "block_id": "01930000-0000-7000-8000-000000000212",
+        "block_code": "A2",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-11-03",
+      "end_date": "2026-11-09",
+      "duration_days": 6,
+      "complaint": "Luka kuku",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010427",
+        "date": "2026-11-09",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005005",
+        "name": "Hendra Kusuma"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010507",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001003",
+        "eartag": "DMB-0092",
+        "sex": "male",
+        "breed_name": "Ekor Gemuk",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000101",
+          "pen_name": "Kandang 1",
+          "block_id": "01930000-0000-7000-8000-000000000203",
+          "block_code": "B1",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000101",
+        "pen_name": "Kandang 1",
+        "block_id": "01930000-0000-7000-8000-000000000203",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-11-03",
+      "end_date": "2026-11-06",
+      "duration_days": 3,
+      "complaint": "Kembung",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010418",
+        "date": "2026-11-06",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010508",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001008",
+        "eartag": "DMB-0097",
+        "sex": "male",
+        "breed_name": "Dorper",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000102",
+          "pen_name": "Kandang 2",
+          "block_id": "01930000-0000-7000-8000-000000000214",
+          "block_code": "B2",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000221",
+        "block_code": "A1",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-11-02",
+      "end_date": "2026-11-07",
+      "duration_days": 5,
+      "complaint": "Batuk",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010424",
+        "date": "2026-11-07",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005002",
+        "name": "Eko Saputra"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010513",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001035",
+        "eartag": "DMB-0124",
+        "sex": "male",
+        "breed_name": "Ekor Gemuk",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000103",
+          "pen_name": "Kandang 3",
+          "block_id": "01930000-0000-7000-8000-000000000223",
+          "block_code": "B1",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-10-21",
+      "end_date": "2026-10-30",
+      "duration_days": 9,
+      "complaint": "Batuk",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010406",
+        "date": "2026-10-30",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      }
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000010512",
+      "status": "cleared",
+      "source": "health_record",
+      "livestock": {
+        "id": "01930000-0000-7000-8000-000000001011",
+        "eartag": "DMB-0100",
+        "sex": "male",
+        "breed_name": "Ekor Gemuk",
+        "status": "active",
+        "location": {
+          "pen_id": "01930000-0000-7000-8000-000000000103",
+          "pen_name": "Kandang 3",
+          "block_id": "01930000-0000-7000-8000-000000000223",
+          "block_code": "B1",
+          "is_quarantine_block": false
+        }
+      },
+      "quarantine_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      },
+      "origin_location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      },
+      "start_date": "2026-10-14",
+      "end_date": "2026-10-20",
+      "duration_days": 6,
+      "complaint": "Diare",
+      "last_health_record": {
+        "id": "01930000-0000-7000-8000-000000010403",
+        "date": "2026-10-20",
+        "treatment_type": {
+          "id": "01930000-0000-7000-8000-000000010113",
+          "name": "Health Clearance"
+        },
+        "action": "Pemeriksaan akhir karantina",
+        "medicine": null,
+        "dose": null,
+        "result_notes": "Cleared"
+      },
+      "officer": {
+        "id": "01930000-0000-7000-8000-000000005003",
+        "name": "Fajar Nugroho"
+      }
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 7
+  },
+  "summary": {
+    "quarantined_count": 6,
+    "recovered_count": 5,
+    "dead_count": 1,
+    "avg_duration_days": 5.6
+  }
+}

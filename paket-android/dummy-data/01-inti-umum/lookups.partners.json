@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000004001",
+      "label": "Pak Yusuf",
+      "sublabel": "Titip ternak",
+      "disabled": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000004002",
+      "label": "Pak Hasan",
+      "sublabel": "Bagi hasil",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

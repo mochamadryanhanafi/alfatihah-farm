@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040606",
+      "number": "KW-2026-11-0005",
+      "status": "cancelled",
+      "payer_name": "Pak Hadi Wijaya",
+      "date": "2026-11-05",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040506",
+        "number": "INV-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true
+      },
+      "amount": 2750000,
+      "print_count": 1
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "receipt_count": 1,
+    "total_amount": 0,
+    "paid_amount": 0
+  }
+}

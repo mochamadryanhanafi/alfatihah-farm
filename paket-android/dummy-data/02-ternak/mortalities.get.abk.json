@@ -1,0 +1,39 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010704",
+    "number": "MATI-2026-11-0002",
+    "date": "2026-11-08",
+    "death_weight_g": 27000,
+    "cause": "Kembung",
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000010211",
+      "eartag": "DMB-0150",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "dead",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000224",
+        "block_code": "B2",
+        "is_quarantine_block": true
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005004",
+      "name": "Galih Ramadhan"
+    },
+    "status": "reported",
+    "notes": "Sempat dikarantina sejak 4 Nov 2026.",
+    "photo_url": "https://files.afms.test/signed/mortalities/01930000-0000-7000-8000-000000010704.jpg?exp=300&sig=dummy",
+    "exit_id": "01930000-0000-7000-8000-000000010609",
+    "reported_by": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "created_at": "2026-11-08T06:49:00+07:00",
+    "approved_by": null,
+    "approved_at": null,
+    "allowed_actions": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "data": {
+    "query": "DMB-9999",
+    "total": 0,
+    "scopes": [
+      "livestock",
+      "customer",
+      "invoice",
+      "partner",
+      "meat_product",
+      "carcass"
+    ],
+    "groups": []
+  }
+}

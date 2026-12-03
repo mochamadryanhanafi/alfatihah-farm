@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000041107",
+      "number": "BAYAR-2026-11-0004",
+      "status": "void",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "payment_date": "2026-11-06",
+      "method": "qris",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040506",
+        "number": "INV-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true
+      },
+      "amount": 2750000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  },
+  "summary": {
+    "transaction_count": 0,
+    "received_amount": 0
+  }
+}

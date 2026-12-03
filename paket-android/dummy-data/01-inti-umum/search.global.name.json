@@ -1,0 +1,50 @@
+{
+  "data": {
+    "query": "pak",
+    "total": 4,
+    "scopes": [
+      "livestock",
+      "customer",
+      "invoice",
+      "partner",
+      "meat_product",
+      "carcass"
+    ],
+    "groups": [
+      {
+        "type": "customer",
+        "total": 2,
+        "items": [
+          {
+            "type": "customer",
+            "id": "01930000-0000-7000-8000-000000002004",
+            "name": "Pak Hadi Wijaya",
+            "customer_type": "retail"
+          },
+          {
+            "type": "customer",
+            "id": "01930000-0000-7000-8000-000000002005",
+            "name": "Pak Dian",
+            "customer_type": "retail"
+          }
+        ]
+      },
+      {
+        "type": "partner",
+        "total": 2,
+        "items": [
+          {
+            "type": "partner",
+            "id": "01930000-0000-7000-8000-000000004001",
+            "name": "Pak Yusuf"
+          },
+          {
+            "type": "partner",
+            "id": "01930000-0000-7000-8000-000000004002",
+            "name": "Pak Hasan"
+          }
+        ]
+      }
+    ]
+  }
+}

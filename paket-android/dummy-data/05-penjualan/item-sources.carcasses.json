@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "carcass_id": "01930000-0000-7000-8000-000000031002",
+      "number": "KARKAS-2026-11-0012",
+      "status": "fresh",
+      "eartag": "DMB-0098",
+      "weight_g": 21400,
+      "slaughtered_on": "2026-11-12",
+      "default_price": 140000,
+      "price_unit": "kg"
+    },
+    {
+      "carcass_id": "01930000-0000-7000-8000-000000031003",
+      "number": "KARKAS-2026-11-0011",
+      "status": "stored",
+      "eartag": "DMB-0099",
+      "weight_g": 19800,
+      "slaughtered_on": "2026-11-10",
+      "default_price": 140000,
+      "price_unit": "kg"
+    },
+    {
+      "carcass_id": "01930000-0000-7000-8000-000000031004",
+      "number": "KARKAS-2026-11-0010",
+      "status": "stored",
+      "eartag": "DMB-0100",
+      "weight_g": 22600,
+      "slaughtered_on": "2026-11-06",
+      "default_price": 140000,
+      "price_unit": "kg"
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

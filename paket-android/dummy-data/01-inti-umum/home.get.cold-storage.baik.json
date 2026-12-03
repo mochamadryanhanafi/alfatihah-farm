@@ -1,0 +1,64 @@
+{
+  "data": {
+    "variant": "cold_storage",
+    "unread_notification_count": 0,
+    "attention": {
+      "total": 0,
+      "items": []
+    },
+    "cold_storage_summary": {
+      "stock_weight_g": 312400,
+      "utilization_percent": 20.8,
+      "stocked_product_count": 14,
+      "near_expiry_count": 2
+    },
+    "quick_actions": [
+      "manual_receipt",
+      "cold_storage",
+      "meat_products",
+      "shipments"
+    ],
+    "warehouses": [
+      {
+        "id": "01930000-0000-7000-8000-000000006001",
+        "name": "Cold Storage Utama",
+        "stock_weight_g": 148600,
+        "capacity_weight_g": 500000
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000006002",
+        "name": "Chiller Cadangan",
+        "stock_weight_g": 163800,
+        "capacity_weight_g": 1000000
+      }
+    ],
+    "shipments_today": {
+      "total_count": 3,
+      "not_departed_count": 1,
+      "in_transit_count": 1,
+      "items": [
+        {
+          "id": "01930000-0000-7000-8000-000000007521",
+          "delivery_note_number": "SJ-2026-11-0021",
+          "status": "not_departed",
+          "customer_name": "CV Daging Segar Jogja",
+          "destination_city": "Yogyakarta"
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007522",
+          "delivery_note_number": "SJ-2026-11-0020",
+          "status": "in_transit",
+          "customer_name": "PT Aqiqah Berkah Nusantara",
+          "destination_city": "Surakarta"
+        },
+        {
+          "id": "01930000-0000-7000-8000-000000007523",
+          "delivery_note_number": "SJ-2026-11-0019",
+          "status": "received",
+          "customer_name": "Pak Hadi Wijaya",
+          "destination_city": "Boyolali"
+        }
+      ]
+    }
+  }
+}

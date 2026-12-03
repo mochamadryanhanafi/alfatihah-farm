@@ -1,0 +1,29 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020816",
+    "item": {
+      "id": "01930000-0000-7000-8000-000000020107",
+      "name": "Vitamin B-Kompleks",
+      "unit": "ml"
+    },
+    "date": "2026-11-13",
+    "qty": "2",
+    "unit": "ml",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1",
+      "code": "K1"
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000000012",
+      "name": "Dimas Aryanto"
+    },
+    "notes": null,
+    "value_amount": 700,
+    "item_state": {
+      "on_hand_qty": "178",
+      "stock_status": "safe",
+      "version": 12
+    }
+  }
+}

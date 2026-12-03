@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000036086",
+      "type": "adjustment",
+      "occurred_at": "2026-11-09T08:50:00+07:00",
+      "qty_delta": "0",
+      "weight_delta_g": -500,
+      "balance_qty": "1",
+      "balance_weight_g": 48000,
+      "from_location": null,
+      "to_location": null,
+      "actor_name": "Yusuf Maulana",
+      "note": "Susut penyimpanan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000036085",
+      "type": "adjustment",
+      "occurred_at": "2026-11-06T10:05:00+07:00",
+      "qty_delta": "0",
+      "weight_delta_g": -300,
+      "balance_qty": "1",
+      "balance_weight_g": 48500,
+      "from_location": null,
+      "to_location": null,
+      "actor_name": "Yusuf Maulana",
+      "note": "Susut penyimpanan"
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000036084",
+      "type": "adjustment",
+      "occurred_at": "2026-11-02T09:30:00+07:00",
+      "qty_delta": "0",
+      "weight_delta_g": -700,
+      "balance_qty": "1",
+      "balance_weight_g": 48800,
+      "from_location": null,
+      "to_location": null,
+      "actor_name": "Yusuf Maulana",
+      "note": "Selisih timbang ulang"
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjozfQ",
+    "has_more": true,
+    "total": 6
+  }
+}

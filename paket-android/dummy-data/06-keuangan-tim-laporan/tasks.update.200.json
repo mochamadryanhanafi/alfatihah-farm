@@ -1,0 +1,63 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000050705",
+    "number": "TUGAS-2026-11-0005",
+    "title": "Pemberian pakan sore",
+    "description": "Pindah ke besok karena pakan datang siang.",
+    "status": "not_started",
+    "category": {
+      "id": "01930000-0000-7000-8000-000000050783",
+      "name": "Pakan & Minum"
+    },
+    "date": "2026-11-14",
+    "pen": {
+      "id": "01930000-0000-7000-8000-000000000101",
+      "name": "Kandang 1"
+    },
+    "block": null,
+    "pic": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas"
+    },
+    "started_at": null,
+    "completed_at": null,
+    "is_on_time": null,
+    "source": "template",
+    "template": {
+      "id": "01930000-0000-7000-8000-000000050752",
+      "name": "Pemberian pakan sore"
+    },
+    "assignees": [
+      {
+        "employee_id": "01930000-0000-7000-8000-000000005001",
+        "name": "Dimas Aryanto",
+        "shift": "morning",
+        "role": "primary"
+      }
+    ],
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "completion_note": null,
+    "proof_photo_url": null,
+    "verification": null,
+    "rejection": null,
+    "cancellation": null,
+    "history": [
+      {
+        "event": "created",
+        "at": "2026-11-12T16:30:00+07:00",
+        "actor_name": "Hadi Prasetyo",
+        "note": null
+      }
+    ],
+    "version": 2,
+    "allowed_actions": [
+      "edit",
+      "start",
+      "complete",
+      "cancel"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "data": [
+    {
+      "id": "morning",
+      "label": "Pagi",
+      "sublabel": "06.00–14.00",
+      "disabled": false
+    },
+    {
+      "id": "afternoon",
+      "label": "Siang",
+      "sublabel": "14.00–22.00",
+      "disabled": false
+    },
+    {
+      "id": "night",
+      "label": "Malam",
+      "sublabel": "22.00–06.00",
+      "disabled": false
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  }
+}

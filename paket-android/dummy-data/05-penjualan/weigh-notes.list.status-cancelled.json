@@ -1,0 +1,55 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040406",
+      "number": "NT-2026-11-0005",
+      "status": "cancelled",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "date": "2026-11-05",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040109",
+        "number": "SO-2026-11-0005",
+        "status": "cancelled",
+        "can_open": true
+      },
+      "head_count": 0,
+      "total_weight_g": 0,
+      "average_weight_g": null
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040416",
+      "number": "NT-2026-10-0016",
+      "status": "cancelled",
+      "customer": {
+        "id": "01930000-0000-7000-8000-000000002004",
+        "name": "Pak Hadi Wijaya",
+        "can_open": true
+      },
+      "date": "2026-10-18",
+      "sales_order": {
+        "id": "01930000-0000-7000-8000-000000040119",
+        "number": "SO-2026-10-0016",
+        "status": "cancelled",
+        "can_open": true
+      },
+      "head_count": 1,
+      "total_weight_g": 38000,
+      "average_weight_g": 38000
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  },
+  "summary": {
+    "note_count": 2,
+    "head_count": 1,
+    "total_weight_g": 38000,
+    "average_weight_g": 38000
+  }
+}

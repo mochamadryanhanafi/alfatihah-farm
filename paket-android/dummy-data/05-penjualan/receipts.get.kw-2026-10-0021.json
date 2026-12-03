@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040614",
+    "number": "KW-2026-10-0021",
+    "status": "paid",
+    "payer_name": "RM Sate Barokah",
+    "date": "2026-10-28",
+    "amount": 3000000,
+    "amount_in_words": "tiga juta rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-10-0021 (Daging Paha)",
+    "paid_amount": 3000000,
+    "outstanding_amount": 0,
+    "print_count": 1,
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041104",
+        "number": "BAYAR-2026-11-0007",
+        "payment_date": "2026-11-11",
+        "method": "cash",
+        "reference_number": null,
+        "amount": 3000000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040614",
+          "number": "KW-2026-10-0021",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040514",
+      "number": "INV-2026-10-0021",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040117",
+      "number": "SO-2026-10-0021",
+      "status": "completed",
+      "can_open": true
+    },
+    "invoice_total_amount": 3000000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-04",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

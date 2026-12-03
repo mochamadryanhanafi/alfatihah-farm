@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Kunci permintaan sudah dipakai untuk isian yang berbeda.",
+    "fields": [
+      {
+        "field": "Idempotency-Key",
+        "code": "invalid",
+        "message": "idempotency_key_reused"
+      }
+    ],
+    "request_id": "0193a1c2-7b1e-7c3a-9f0e-2a6d5b1c4e77"
+  }
+}

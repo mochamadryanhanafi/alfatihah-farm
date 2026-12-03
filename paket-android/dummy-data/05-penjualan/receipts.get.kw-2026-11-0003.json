@@ -1,0 +1,55 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040608",
+    "number": "KW-2026-11-0003",
+    "status": "paid",
+    "payer_name": "Toko Pupuk Subur",
+    "date": "2026-11-03",
+    "amount": 1500000,
+    "amount_in_words": "satu juta lima ratus ribu rupiah",
+    "purpose": "Pembayaran Invoice INV-2026-11-0003 (Pupuk Kandang (Kohe))",
+    "paid_amount": 1500000,
+    "outstanding_amount": 0,
+    "print_count": 1,
+    "payments": [
+      {
+        "id": "01930000-0000-7000-8000-000000041109",
+        "number": "BAYAR-2026-11-0001",
+        "payment_date": "2026-11-03",
+        "method": "cash",
+        "reference_number": null,
+        "amount": 1500000,
+        "receipt": {
+          "id": "01930000-0000-7000-8000-000000040608",
+          "number": "KW-2026-11-0003",
+          "status": "paid",
+          "can_open": true
+        },
+        "can_open": true
+      }
+    ],
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040508",
+      "number": "INV-2026-11-0003",
+      "status": "paid",
+      "can_open": true
+    },
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040111",
+      "number": "SO-2026-11-0003",
+      "status": "completed",
+      "can_open": true
+    },
+    "invoice_total_amount": 1500000,
+    "invoice_shipping_amount": 0,
+    "due_date": "2026-11-10",
+    "kind": "auto_from_sales_order",
+    "receiver": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

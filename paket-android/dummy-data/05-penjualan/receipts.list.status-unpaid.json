@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000040602",
+      "number": "KW-2026-11-0009",
+      "status": "unpaid",
+      "payer_name": "RM Sate Barokah",
+      "date": "2026-11-12",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040502",
+        "number": "INV-2026-11-0009",
+        "status": "unpaid",
+        "can_open": true
+      },
+      "amount": 3200000,
+      "print_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040605",
+      "number": "KW-2026-11-0006",
+      "status": "unpaid",
+      "payer_name": "CV Daging Segar Jogja",
+      "date": "2026-11-07",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040505",
+        "number": "INV-2026-11-0006",
+        "status": "unpaid",
+        "can_open": true
+      },
+      "amount": 2800000,
+      "print_count": 0
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040607",
+      "number": "KW-2026-11-0004",
+      "status": "unpaid",
+      "payer_name": "RM Sate Barokah",
+      "date": "2026-11-04",
+      "invoice": {
+        "id": "01930000-0000-7000-8000-000000040507",
+        "number": "INV-2026-11-0004",
+        "status": "overdue",
+        "can_open": true
+      },
+      "amount": 4200000,
+      "print_count": 1
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "receipt_count": 3,
+    "total_amount": 10200000,
+    "paid_amount": 0
+  }
+}

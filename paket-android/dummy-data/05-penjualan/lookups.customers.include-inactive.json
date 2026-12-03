@@ -1,0 +1,109 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000002006",
+      "label": "Bu Sarah",
+      "sublabel": "Salatiga",
+      "disabled": false,
+      "type": "retail",
+      "city": "Salatiga",
+      "address": "Jl. Contoh No. 20, Salatiga",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "label": "Bu Tini",
+      "sublabel": "Boyolali",
+      "disabled": false,
+      "type": "retail",
+      "city": "Boyolali",
+      "address": "Jl. Contoh No. 17, Boyolali",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040003",
+      "label": "Catering Amanah",
+      "sublabel": "Boyolali",
+      "disabled": false,
+      "type": "reseller",
+      "city": "Boyolali",
+      "address": "Jl. Contoh No. 16, Boyolali",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002001",
+      "label": "CV Daging Segar Jogja",
+      "sublabel": "Yogyakarta",
+      "disabled": false,
+      "type": "reseller",
+      "city": "Yogyakarta",
+      "address": "Jl. Contoh No. 14, Yogyakarta",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002005",
+      "label": "Pak Dian",
+      "sublabel": "Boyolali",
+      "disabled": false,
+      "type": "retail",
+      "city": "Boyolali",
+      "address": "Jl. Contoh No. 19, Boyolali",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002004",
+      "label": "Pak Hadi Wijaya",
+      "sublabel": "Klaten",
+      "disabled": false,
+      "type": "retail",
+      "city": "Klaten",
+      "address": "Jl. Contoh No. 13, Klaten",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000002002",
+      "label": "PT Aqiqah Berkah Nusantara",
+      "sublabel": "Solo",
+      "disabled": false,
+      "type": "corporate",
+      "city": "Solo",
+      "address": "Jl. Contoh No. 10, Solo",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040001",
+      "label": "RM Sate Barokah",
+      "sublabel": "Boyolali",
+      "disabled": false,
+      "type": "reseller",
+      "city": "Boyolali",
+      "address": "Jl. Contoh No. 11, Boyolali",
+      "is_active": true
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040004",
+      "label": "Toko Pupuk Subur",
+      "sublabel": "Sragen",
+      "disabled": true,
+      "type": "other",
+      "city": "Sragen",
+      "address": "Jl. Contoh No. 18, Sragen",
+      "is_active": false
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000040002",
+      "label": "Yayasan Dompet Peduli",
+      "sublabel": "Semarang",
+      "disabled": false,
+      "type": "institution",
+      "city": "Semarang",
+      "address": "Jl. Contoh No. 12, Semarang",
+      "is_active": true
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 10
+  }
+}

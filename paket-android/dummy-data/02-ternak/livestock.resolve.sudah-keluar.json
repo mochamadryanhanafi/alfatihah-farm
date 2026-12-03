@@ -1,0 +1,20 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000010215",
+    "eartag": "DMB-0157",
+    "sex": "male",
+    "breed_name": "Ekor Gemuk",
+    "status": "sold_alive",
+    "location": {
+      "pen_id": "01930000-0000-7000-8000-000000000102",
+      "pen_name": "Kandang 2",
+      "block_id": "01930000-0000-7000-8000-000000000211",
+      "block_code": "A1",
+      "is_quarantine_block": false
+    },
+    "condition": "healthy",
+    "is_quarantined": false,
+    "last_weight_g": 41600,
+    "last_weighed_on": "2026-11-01"
+  }
+}

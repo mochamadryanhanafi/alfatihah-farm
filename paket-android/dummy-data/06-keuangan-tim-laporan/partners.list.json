@@ -1,0 +1,49 @@
+{
+  "data": [
+    {
+      "id": "01930000-0000-7000-8000-000000004001",
+      "name": "Pak Yusuf",
+      "status": "active",
+      "scheme": "custody",
+      "pic_name": "Yusuf",
+      "active_livestock_count": 10,
+      "pen_names": [
+        "Kandang 2"
+      ],
+      "liability_amount": 18750000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000004002",
+      "name": "Pak Hasan",
+      "status": "active",
+      "scheme": "profit_sharing",
+      "pic_name": "Hasan",
+      "active_livestock_count": 12,
+      "pen_names": [
+        "Kandang 1",
+        "Kandang 3"
+      ],
+      "liability_amount": 41200000
+    },
+    {
+      "id": "01930000-0000-7000-8000-000000050301",
+      "name": "Ibu Ratna",
+      "status": "settled",
+      "scheme": "profit_sharing",
+      "pic_name": "Ratna",
+      "active_livestock_count": 0,
+      "pen_names": [],
+      "liability_amount": 0
+    }
+  ],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 3
+  },
+  "summary": {
+    "partner_count": 3,
+    "livestock_in_stock_count": 22,
+    "liability_amount": 59950000
+  }
+}

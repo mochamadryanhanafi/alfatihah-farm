@@ -1,0 +1,29 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "product_type_id",
+        "code": "required",
+        "message": "Produk wajib dipilih."
+      },
+      {
+        "field": "qty",
+        "code": "required",
+        "message": "Jumlah wajib diisi."
+      },
+      {
+        "field": "weight_g",
+        "code": "required",
+        "message": "Berat wajib diisi."
+      },
+      {
+        "field": "received_on",
+        "code": "required",
+        "message": "Tanggal terima wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039067"
+  }
+}

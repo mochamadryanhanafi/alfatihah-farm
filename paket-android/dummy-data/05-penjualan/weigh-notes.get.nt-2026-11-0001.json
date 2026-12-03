@@ -1,0 +1,59 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000040410",
+    "number": "NT-2026-11-0001",
+    "status": "completed",
+    "customer": {
+      "id": "01930000-0000-7000-8000-000000002003",
+      "name": "Bu Tini",
+      "can_open": true
+    },
+    "date": "2026-11-02",
+    "sales_order": {
+      "id": "01930000-0000-7000-8000-000000040113",
+      "number": "SO-2026-11-0001",
+      "status": "processing",
+      "can_open": true
+    },
+    "head_count": 1,
+    "total_weight_g": 37000,
+    "average_weight_g": 37000,
+    "lines": [
+      {
+        "seq": 1,
+        "eartag": "DMB-0120",
+        "livestock": {
+          "id": "01930000-0000-7000-8000-000000001031",
+          "eartag": "DMB-0120",
+          "can_open": true
+        },
+        "is_registered": true,
+        "category_name": "Betina Muda",
+        "weight_g": 37000
+      }
+    ],
+    "customer_address": "Jl. Contoh No. 17, Boyolali",
+    "customer_po": null,
+    "checker_name": "Slamet",
+    "created_by": {
+      "id": "01930000-0000-7000-8000-000000000013",
+      "name": "Sarah Wulandari"
+    },
+    "note": null,
+    "invoice": {
+      "id": "01930000-0000-7000-8000-000000040510",
+      "number": "INV-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+    },
+    "receipt": {
+      "id": "01930000-0000-7000-8000-000000040610",
+      "number": "KW-2026-11-0001",
+      "status": "paid",
+      "can_open": true
+    },
+    "allowed_actions": [
+      "view_pdf"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "slaughter_batch": {
+      "id": "01930000-0000-7000-8000-000000032003",
+      "number": "POTONG-2026-11-0003",
+      "slaughter_date": "2026-11-09"
+    },
+    "default_product_type": {
+      "id": "01930000-0000-7000-8000-000000034001",
+      "code": "PRD-KRK",
+      "name": "Karkas Domba",
+      "unit": "ekor",
+      "shelf_life_days": 5
+    },
+    "default_expires_on": "2026-11-14",
+    "carcasses": [
+      {
+        "id": "01930000-0000-7000-8000-000000031003",
+        "number": "KARKAS-2026-11-0007",
+        "eartag": "DMB-0116",
+        "status": "fresh",
+        "carcass_weight_g": 23500
+      },
+      {
+        "id": "01930000-0000-7000-8000-000000031004",
+        "number": "KARKAS-2026-11-0008",
+        "eartag": "DMB-0117",
+        "status": "fresh",
+        "carcass_weight_g": 14400
+      }
+    ],
+    "total_weight_g": 37900,
+    "allowed_actions": []
+  }
+}

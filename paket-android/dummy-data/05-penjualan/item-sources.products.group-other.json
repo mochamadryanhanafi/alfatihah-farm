@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "stock_id": "01930000-0000-7000-8000-000000030002",
+      "product_id": null,
+      "name": "Jeroan",
+      "stock_number": "00023",
+      "available_weight_g": 22500,
+      "expires_on": "2026-11-23",
+      "default_price": 40000,
+      "price_unit": "kg"
+    },
+    {
+      "stock_id": "01930000-0000-7000-8000-000000030003",
+      "product_id": null,
+      "name": "Jeroan",
+      "stock_number": "00020",
+      "available_weight_g": 18000,
+      "expires_on": "2026-11-25",
+      "default_price": 40000,
+      "price_unit": "kg"
+    }
+  ],
+  "unit_products": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 2
+  }
+}

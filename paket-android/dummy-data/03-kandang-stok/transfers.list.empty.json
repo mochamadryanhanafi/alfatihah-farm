@@ -1,0 +1,17 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "transfer_count": 0,
+    "count_by_type": {
+      "pen": 0,
+      "block": 0,
+      "animal": 0
+    },
+    "livestock_moved_count": 0
+  }
+}

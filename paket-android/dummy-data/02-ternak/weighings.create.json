@@ -1,0 +1,37 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000013101",
+    "date": "2026-11-13",
+    "type": "routine",
+    "weight_g": 33100,
+    "previous_weight_g": 32000,
+    "delta_weight_g": 1100,
+    "delta_percent": 3.4,
+    "is_unusual": false,
+    "correction_state": "none",
+    "correction": null,
+    "livestock": {
+      "id": "01930000-0000-7000-8000-000000001011",
+      "eartag": "DMB-0100",
+      "sex": "male",
+      "breed_name": "Ekor Gemuk",
+      "status": "active",
+      "location": {
+        "pen_id": "01930000-0000-7000-8000-000000000103",
+        "pen_name": "Kandang 3",
+        "block_id": "01930000-0000-7000-8000-000000000223",
+        "block_code": "B1",
+        "is_quarantine_block": false
+      }
+    },
+    "officer": {
+      "id": "01930000-0000-7000-8000-000000005001",
+      "name": "Dimas Aryanto"
+    },
+    "notes": null,
+    "created_at": "2026-11-13T07:20:00+07:00",
+    "allowed_actions": [
+      "correct"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "stock_id": "01930000-0000-7000-8000-000000030008",
+      "product_id": null,
+      "name": "Daging Sandung",
+      "stock_number": "00024",
+      "available_weight_g": 22000,
+      "expires_on": "2026-12-02",
+      "default_price": 125000,
+      "price_unit": "kg"
+    }
+  ],
+  "unit_products": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 1
+  }
+}

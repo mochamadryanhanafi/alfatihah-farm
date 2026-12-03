@@ -1,0 +1,19 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "message": "Ada isian yang belum benar.",
+    "fields": [
+      {
+        "field": "outputs.0.product_type_id",
+        "code": "required",
+        "message": "Produk wajib dipilih."
+      },
+      {
+        "field": "outputs.0.qty",
+        "code": "required",
+        "message": "Jumlah wajib diisi."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039049"
+  }
+}

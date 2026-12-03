@@ -1,0 +1,33 @@
+{
+  "data": {
+    "groups": [
+      {
+        "key": "slaughter_storage",
+        "items": [
+          "cold_storage",
+          "meat_products"
+        ]
+      },
+      {
+        "key": "sales",
+        "items": [
+          "shipments"
+        ]
+      }
+    ],
+    "frequent": [],
+    "quick_actions": {
+      "has_scan": false,
+      "actions": [
+        "manual_receipt",
+        "cold_storage",
+        "meat_products",
+        "shipments"
+      ]
+    },
+    "bottom_nav": {
+      "center": "actions",
+      "slot4": "none"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "data": {
+    "id": "01930000-0000-7000-8000-000000020702",
+    "item": {
+      "id": "01930000-0000-7000-8000-000000020101",
+      "name": "Konsentrat",
+      "unit": "kg"
+    },
+    "date": "2026-11-13",
+    "before_qty": "420",
+    "after_qty": "417.5",
+    "difference_qty": "-2.5",
+    "reason": "Hasil hitung fisik gudang",
+    "actor": {
+      "id": "01930000-0000-7000-8000-000000000011",
+      "name": "Hadi Prasetyo"
+    },
+    "value_amount": 15000,
+    "item_state": {
+      "on_hand_qty": "417.5",
+      "stock_status": "safe",
+      "version": 8
+    }
+  }
+}

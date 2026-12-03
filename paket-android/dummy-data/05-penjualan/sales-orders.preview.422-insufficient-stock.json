@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "insufficient_stock",
+    "message": "Berat melebihi stok tersedia.",
+    "fields": [
+      {
+        "field": "items.0.weight_g",
+        "code": "too_large",
+        "message": "Berat melebihi stok tersedia."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000049012"
+  }
+}

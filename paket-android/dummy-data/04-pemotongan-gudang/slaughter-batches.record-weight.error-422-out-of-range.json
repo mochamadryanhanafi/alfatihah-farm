@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "out_of_range",
+    "message": "Bobot di luar batas yang wajar.",
+    "fields": [
+      {
+        "field": "live_weight_g",
+        "code": "out_of_range",
+        "message": "Bobot di luar batas yang wajar."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000039012"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "error": {
+    "code": "period_closed",
+    "message": "Periode Oktober 2026 sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.",
+    "fields": [
+      {
+        "field": "date",
+        "code": "not_allowed",
+        "message": "Harus berada di periode yang masih terbuka."
+      }
+    ],
+    "request_id": "01930000-0000-7000-8000-000000059012"
+  }
+}

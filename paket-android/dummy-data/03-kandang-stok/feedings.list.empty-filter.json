@@ -1,0 +1,14 @@
+{
+  "data": [],
+  "page": {
+    "next_cursor": null,
+    "has_more": false,
+    "total": 0
+  },
+  "summary": {
+    "total_qty": "0",
+    "unit": "kg",
+    "by_item": [],
+    "total_value_amount": 0
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "data": [
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001001",
+      "eartag": "DMB-0090",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 1",
+      "last_weight_g": 26000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001007",
+      "eartag": "DMB-0096",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 34000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001013",
+      "eartag": "DMB-0102",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 1",
+      "last_weight_g": 42000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001017",
+      "eartag": "DMB-0106",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 40000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001019",
+      "eartag": "DMB-0108",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 28000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001021",
+      "eartag": "DMB-0110",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 38000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001023",
+      "eartag": "DMB-0112",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 26000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001032",
+      "eartag": "DMB-0121",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 2",
+      "last_weight_g": 27000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001033",
+      "eartag": "DMB-0122",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 32000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001034",
+      "eartag": "DMB-0123",
+      "category_name": "Betina Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 37000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 45000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001035",
+      "eartag": "DMB-0124",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 42000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    },
+    {
+      "livestock_id": "01930000-0000-7000-8000-000000001036",
+      "eartag": "DMB-0125",
+      "category_name": "Jantan Muda",
+      "breed_name": "Garut",
+      "pen_name": "Kandang 3",
+      "last_weight_g": 47000,
+      "last_weighed_on": "2026-11-10",
+      "default_price": 50000,
+      "price_unit": "kg"
+    }
+  ],
+  "page": {
+    "next_cursor": "eyJvIjoxMn0",
+    "has_more": true,
+    "total": 17
+  }
+}
