@@ -2,5 +2,6 @@
 .env.*
 !.env.example
 !.env.prod.example
+!.env.demo.example
 docker/web.dev.vars
 node_modules/

@@ -1,0 +1,87 @@
+# AFMS — MODE DEMO: API + web dengan DATA CONTOH terisi otomatis (farm contoh, 4 akun contoh, data tiap domain).
+# Berdiri sendiri: database, volume, jaringan, dan port TERPISAH dari docker-compose.prod.yml, jadi aman dijalankan
+# berdampingan dengan produksi di VPS yang sama. Jangan pernah mengisi data sungguhan di sini.
+#
+# Pakai:
+#   cp .env.demo.example .env.demo && chmod 600 .env.demo     # isi nilai, jangan di-commit
+#   docker compose -f docker-compose.demo.yml --env-file .env.demo up -d --build
+#   docker compose -f docker-compose.demo.yml --env-file .env.demo logs api | grep -i "migrasi\|berjalan"
+# Akun: superadmin@ / manager@ / abk@ / finance@afms.test, kata sandi = AFMS_DEV_PASSWORD di .env.demo.
+# Reset ke data contoh awal:  docker compose -f docker-compose.demo.yml --env-file .env.demo down -v && ... up -d --build
+#
+# Bedanya dengan produksi: AFMS_ENV=dev (hanya berarti: migrasi otomatis + seed contoh tiap start + peringatan produksi
+# dimatikan). Tidak ada pelonggaran keamanan lain di kode API.
+name: afms-demo
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: afms
+      POSTGRES_USER: afms
+      POSTGRES_PASSWORD: ${DEMO_DB_PASSWORD:?DEMO_DB_PASSWORD kosong}
+      TZ: Asia/Jakarta
+      PGTZ: Asia/Jakarta
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Tanpa `ports:` — basis data tidak terbuka ke host.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U afms -d afms"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./afms-api
+    image: afms-api:prod
+    environment:
+      AFMS_ENV: dev
+      AFMS_ADDR: ":8080"
+      AFMS_DEV_PASSWORD: ${AFMS_DEV_PASSWORD:?AFMS_DEV_PASSWORD kosong (min. 8 karakter disarankan)}
+      AFMS_DATABASE_URL: postgres://afms:${DEMO_DB_PASSWORD}@db:5432/afms?sslmode=disable
+      AFMS_FILE_SIGNING_KEY: ${AFMS_FILE_SIGNING_KEY:?AFMS_FILE_SIGNING_KEY kosong}
+      AFMS_PUBLIC_BASE_URL: ${DEMO_PUBLIC_API_URL:?DEMO_PUBLIC_API_URL kosong (mis. http://IP_VPS:8081)}
+      AFMS_WEB_URL: ${DEMO_PUBLIC_WEB_URL:-}
+      AFMS_EDGE_SECRET: ${AFMS_EDGE_SECRET:?AFMS_EDGE_SECRET kosong}
+      AFMS_UPLOAD_DIR: /data/uploads
+      TZ: Asia/Jakarta
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${DEMO_BIND:-127.0.0.1}:${DEMO_API_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/v1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./afms-web
+      dockerfile: Dockerfile.node
+    image: afms-web:node
+    environment:
+      AFMS_API_BASE_URL: http://api:8080
+      AFMS_EDGE_SECRET: ${AFMS_EDGE_SECRET}
+      # Demo lewat HTTP polos: cookie Secure dimatikan (jangan pakai bila sudah HTTPS).
+      AFMS_INSECURE_COOKIES: ${AFMS_INSECURE_COOKIES:-true}
+      ORIGIN: ${DEMO_PUBLIC_WEB_URL:-}
+      BODY_SIZE_LIMIT: 14M
+      TZ: Asia/Jakarta
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${DEMO_BIND:-127.0.0.1}:${DEMO_WEB_PORT:-3001}:3000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

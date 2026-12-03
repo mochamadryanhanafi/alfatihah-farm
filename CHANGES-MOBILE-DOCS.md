@@ -21,3 +21,5 @@ Catatan web (peran yang bisa dibuat, tautan "Kelola di Web", ketidakpastian path
 Sebelum perubahan ini, salinan asli paket desain ada di `_arsip/`.
 
 **2 Des 2026:** dokumen mobile (`docs/spec/`, `dummy-data/`) **tidak diubah**. Hasil pemeriksaan kecocokan API nyata ↔ data contoh mobile, selisih, dan keputusan terbuka ada di `afms-api/docs/MOBILE-ALIGNMENT.md`.
+
+**2 Des 2026 (peta layar ↔ endpoint):** `afms-api/docs/MOBILE-API-MAP.md` dibuat otomatis dari `routes_gen.go` + tabel §7 `NAVIGATION.md` untuk agen di Android Studio. `docs/spec/` tidak diubah.

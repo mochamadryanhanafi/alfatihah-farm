@@ -48,7 +48,8 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile tools r
 ```
 - Aman diulang: tidak membuat ganda dan **tidak menimpa kata sandi** akun yang sudah ada (ganti lewat aplikasi/web).
 - Setelah berhasil, **hapus nilai `AFMS_BOOTSTRAP_ADMIN_PASSWORD` dari `.env.prod`**.
-- Peran lain (Farm Manager, ABK, Finance, …) dibuat admin lewat web; izin tiap peran adalah keputusan produk, jadi tidak diisi otomatis.
+- **Satu akun per peran (opsional):** isi `AFMS_BOOTSTRAP_ROLE_ACCOUNTS=farm_manager=a@x.id,abk=b@x.id,finance=c@x.id` (email nyata Anda). `bootstrap` membuat peran + akunnya dengan kata sandi **acak** yang **dicetak sekali** di layar: simpan saat itu juga. Tidak ada kata sandi bawaan di kode atau repo. Izin sesuai `RBAC.md` §2; izin yang kelak Anda ubah di web **tidak ditimpa** bila `bootstrap` dijalankan ulang.
+- Peran `management`, `cold_storage`, `auditor` tidak dibuat otomatis: izinnya masih keputusan produk. Buat lewat web bila perlu.
 
 ## 4. Uji asap (wajib sebelum dipakai)
 ```bash
