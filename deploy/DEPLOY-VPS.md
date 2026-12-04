@@ -51,6 +51,15 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile tools r
 - **Satu akun per peran (opsional):** isi `AFMS_BOOTSTRAP_ROLE_ACCOUNTS=farm_manager=a@x.id,abk=b@x.id,finance=c@x.id` (email nyata Anda). `bootstrap` membuat peran + akunnya dengan kata sandi **acak** yang **dicetak sekali** di layar: simpan saat itu juga. Tidak ada kata sandi bawaan di kode atau repo. Izin sesuai `RBAC.md` §2; izin yang kelak Anda ubah di web **tidak ditimpa** bila `bootstrap` dijalankan ulang.
 - Peran `management`, `cold_storage`, `auditor` tidak dibuat otomatis: izinnya masih keputusan produk. Buat lewat web bila perlu.
 
+### 3b. Data contoh di produksi (opsional, untuk uji aplikasi)
+```bash
+AFMS_CONFIRM_SEED_DEMO=yes docker compose -f docker-compose.prod.yml --env-file .env.prod --profile tools run --rm seed-demo
+```
+- Membuat farm terpisah **"Farm Contoh"** berisi data fiktif (ternak, kandang, penjualan, dll). **Farm asli tidak disentuh** dan laporan/stok/nomor dokumennya tidak bercampur. Sengaja tidak dimasukkan ke farm asli.
+- Tidak membuat akun contoh yang bisa login: akun `@afms.test` dibuat nonaktif. Semua pengguna aktif yang sudah ada otomatis menjadi anggota Farm Contoh (peran sama), lalu memilihnya lewat pengalih farm. **Jalankan `bootstrap` dulu** agar ada pengguna.
+- Tidak menimpa izin peran yang sudah Anda ubah. Aman diulang. **Belum ada perintah hapus** (banyak tabel merujuk farm tanpa cascade); bila harus dibuang, restore dari backup sebelum seed.
+- **Backup dulu** (`./deploy/backup.sh`) sebelum menjalankannya.
+
 ## 4. Uji asap (wajib sebelum dipakai)
 ```bash
 curl -fsS https://API_DOMAIN/v1/health                         # {"status":"ok"}

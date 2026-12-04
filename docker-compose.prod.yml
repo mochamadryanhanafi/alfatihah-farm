@@ -173,6 +173,23 @@ services:
     networks: [internal]
     restart: "no"
 
+  # Sekali jalan: muat DATA CONTOH ke basis data produksi sebagai farm terpisah "Farm Contoh" (farm asli tidak disentuh).
+  # Wajib konfirmasi:  AFMS_CONFIRM_SEED_DEMO=yes $C --profile tools run --rm seed-demo
+  seed-demo:
+    profiles: ["tools"]
+    build:
+      context: ./afms-api
+    image: afms-api:prod
+    command: ["seed-demo"]
+    environment:
+      <<: *api-env
+      AFMS_CONFIRM_SEED_DEMO: ${AFMS_CONFIRM_SEED_DEMO:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+    restart: "no"
+
 networks:
   internal:
     ipam:

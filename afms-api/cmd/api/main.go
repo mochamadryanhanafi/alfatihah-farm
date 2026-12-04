@@ -23,11 +23,14 @@ func main() {
 	if len(os.Args) > 1 {
 		cmd = os.Args[1]
 	}
-	if cmd == "migrate" || cmd == "bootstrap" {
+	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" {
 		cfg.AutoMigrate = true
 	}
 	if cmd == "bootstrap" {
 		os.Exit(runBootstrap(cfg))
+	}
+	if cmd == "seed-demo" {
+		os.Exit(runSeedDemo(cfg))
 	}
 	for _, w := range productionWarnings(cfg, os.Getenv) {
 		slog.Warn("konfigurasi produksi berisiko", "peringatan", w)
