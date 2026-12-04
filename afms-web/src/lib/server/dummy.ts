@@ -122,7 +122,7 @@ export async function collectDummy(event: Pick<RequestEvent, 'platform'>, group:
 
 export const UPLOAD_LIMITS = { maxEntries: 5000, maxEntryBytes: 10 * 1024 * 1024, maxTotalBytes: 100 * 1024 * 1024 };
 export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
-const ALLOWED_EXT = new Set(['json', 'md', 'txt', 'js']);
+const ALLOWED_EXT = new Set(['json', 'md', 'txt', 'js', 'csv']);
 
 export class UploadError extends Error {}
 
@@ -141,7 +141,7 @@ export function normalizeUpload(entries: readonly ZipEntry[]): ZipEntry[] {
 		}
 		if (/^[A-Za-z]:/.test(name) || name.split('/').some((s) => s.startsWith('.'))) throw new UploadError(`Nama berkas tidak sah: ${e.name}`);
 		const ext = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : '';
-		if (!ALLOWED_EXT.has(ext)) throw new UploadError(`Jenis berkas tidak diizinkan (hanya .json .md .txt .js): ${name}`);
+		if (!ALLOWED_EXT.has(ext)) throw new UploadError(`Jenis berkas tidak diizinkan (hanya .json .md .txt .js .csv): ${name}`);
 		if (seen.has(name.toLowerCase())) throw new UploadError(`Nama berkas ganda: ${name}`);
 		seen.add(name.toLowerCase());
 		out.push({ name, data: e.data });

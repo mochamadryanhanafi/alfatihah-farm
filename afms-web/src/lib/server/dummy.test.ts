@@ -139,6 +139,8 @@ describe('unggah ZIP', () => {
 		expect(normalizeUpload([e('/etc/x.json')]).map((x) => x.name)).toEqual(['etc/x.json']);
 		expect(() => normalizeUpload([e('A.json'), e('a.JSON')])).toThrow(/ganda/);
 		expect(() => normalizeUpload([e('r.md')])).toThrow(/json/);
+		// CSV (mis. PENJUALAN HEWAN ... .csv di akar) diizinkan agar ZIP hasil ekspor bisa diunggah ulang.
+		expect(normalizeUpload([e('dummy-data/a.json'), e('dummy-data/PENJUALAN HEWAN - Sumber Data.csv')]).map((x) => x.name)).toEqual(['a.json', 'PENJUALAN HEWAN - Sumber Data.csv']);
 		expect(() => normalizeUpload([])).toThrow(UploadError);
 	});
 	it('replaceDummy: mengganti seluruh isi, folder induk tetap ada', async () => {

@@ -41,7 +41,11 @@
 	}
 </script>
 
-<PageHeader title="Dashboard" {subtitle} />
+<div class="hero">
+	<PageHeader title="Dashboard" {subtitle} />
+	<!-- Logo berlatar putih buram: ditaruh di atas permukaan putih (sama seperti halaman login). Dekoratif karena judul sudah ada. -->
+	<a class="brandmark" href="/dashboard" aria-label="Alfatihah Farm"><img src="/brand/logo.png" alt="" width="140" height="53" /></a>
+</div>
 
 {#if data.sample}
 	<p class="banner info" role="status">
@@ -299,6 +303,25 @@
 </div>
 
 <style>
+	.hero {
+		display: flex;
+		flex-wrap: wrap-reverse;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+	}
+	.brandmark {
+		display: block;
+		padding: 6px 10px;
+		background: var(--color-surface);
+		border-radius: var(--radius-card);
+	}
+	.brandmark img {
+		display: block;
+		width: 140px;
+		height: auto;
+		max-width: 100%;
+	}
 	.periods {
 		display: flex;
 		flex-wrap: wrap;

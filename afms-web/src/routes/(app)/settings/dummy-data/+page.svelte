@@ -27,7 +27,7 @@
 		<h2>Unggah ZIP</h2>
 		<p class="note">
 			Pilih ZIP berisi folder <code>dummy-data</code> (boleh dengan atau tanpa awalan <code>dummy-data/</code>). Hanya berkas
-			<code>.json .md .txt .js</code>, maksimal {data.maxUploadMb} MB. Isi folder saat ini <strong>diganti seluruhnya</strong>.
+			<code>.json .md .txt .js .csv</code>, maksimal {data.maxUploadMb} MB. Isi folder saat ini <strong>diganti seluruhnya</strong>.
 		</p>
 		<form
 			method="POST"

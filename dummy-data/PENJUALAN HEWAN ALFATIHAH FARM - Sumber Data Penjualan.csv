@@ -1,0 +1,747 @@
+ID Hewan,Tanggal Keluar / Mati,Bobot (kg),Jenis Kelamin,Jenis Hewan,Lokasi Kandang,Bentuk Jual,Bobot Karkas (kg)
+H543,30/06/2026,"52,8",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H571,30/06/2026,"54,5",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H513,30/06/2026,"47,3",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H597,30/06/2026,"53,7",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF203,30/06/2026,"39,5",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF204,30/06/2026,"36,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF210,30/06/2026,"31,5",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H563,30/06/2026,"36,6",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+D638,30/06/2026,"33,4",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+F716,30/06/2026,"40,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+1165,30/06/2026,"32,5",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+E888,30/06/2026,"43,3",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF206,30/06/2026,"30,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+D454,30/06/2026,"30,1",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H1561,30/06/2026,"33,7",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+O2381,01/07/2026,"26,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF101,01/07/2026,"25,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF102,01/07/2026,"15,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF148,01/07/2026,"25,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF181,01/07/2026,"20,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF310,01/07/2026,"17,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF153,01/07/2026,"15,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+O2391,01/07/2026,"30,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+H1562,01/07/2026,"36,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K10061,01/07/2026,"18,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+H1954,01/07/2026,"32,3",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF144,01/07/2026,"24,4",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF321,01/07/2026,"27,3",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+03,01/07/2026,"28,2",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+2708,01/07/2026,"29,4",Betina,Betina Muda,Kandang 2,Hidup,
+K10303,01/07/2026,"23,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF008,01/07/2026,"25,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF009,01/07/2026,"28,9",Betina,Betina Muda,Kandang 2,Hidup,
+M184,01/07/2026,"27,0",Betina,Betina Muda,Kandang 2,Hidup,
+K5390,01/07/2026,"23,8",Betina,Betina Muda,Kandang 2,Hidup,
+M066,01/07/2026,"24,9",Betina,Betina Muda,Kandang 2,Hidup,
+5192,01/07/2026,"25,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF039,01/07/2026,"29,8",Betina,Betina Muda,Kandang 2,Hidup,
+K10035,01/07/2026,"26,9",Betina,Betina Muda,Kandang 2,Hidup,
+O2707,01/07/2026,"28,8",Betina,Betina Muda,Kandang 2,Hidup,
+K5603,01/07/2026,"23,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF384,01/07/2026,"28,5",Betina,Betina Muda,Kandang 2,Hidup,
+K4711,01/07/2026,"31,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF386,01/07/2026,"26,6",Betina,Betina Muda,Kandang 2,Hidup,
+K5103,01/07/2026,"26,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF376,01/07/2026,"24,1",Betina,Betina Muda,Kandang 2,Hidup,
+K5767,01/07/2026,"25,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF374,01/07/2026,"28,4",Betina,Betina Muda,Kandang 2,Hidup,
+H1182,01/07/2026,"32,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF366,01/07/2026,"26,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF312,01/07/2026,"24,0",Betina,Betina Muda,Kandang 2,Hidup,
+K10028,01/07/2026,"27,5",Betina,Betina Muda,Kandang 2,Hidup,
+H1405,01/07/2026,"26,1",Betina,Betina Muda,Kandang 2,Hidup,
+1952,01/07/2026,"31,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF007,01/07/2026,"29,1",Betina,Betina Muda,Kandang 2,Hidup,
+F463,01/07/2026,"30,5",Betina,Betina Muda,Kandang 2,Hidup,
+D726,01/07/2026,"36,9",Betina,Betina Muda,Kandang 2,Hidup,
+D762,01/07/2026,"41,5",Betina,Betina Muda,Kandang 2,Hidup,
+E968,01/07/2026,"29,6",Betina,Betina Muda,Kandang 2,Hidup,
+Y564,01/07/2026,"28,3",Betina,Betina Muda,Kandang 2,Hidup,
+D495,01/07/2026,"28,2",Betina,Betina Muda,Kandang 2,Hidup,
+E950,01/07/2026,"32,1",Betina,Betina Muda,Kandang 2,Hidup,
+E914,01/07/2026,"28,4",Betina,Betina Muda,Kandang 2,Hidup,
+D797,01/07/2026,"24,7",Betina,Betina Muda,Kandang 2,Hidup,
+E873,01/07/2026,"30,3",Betina,Betina Muda,Kandang 2,Hidup,
+K5581,01/07/2026,"24,8",Betina,Betina Muda,Kandang 2,Hidup,
+J248,01/07/2026,"23,8",Betina,Betina Muda,Kandang 2,Hidup,
+E584,01/07/2026,"28,8",Betina,Betina Muda,Kandang 2,Hidup,
+E974,01/07/2026,"25,1",Betina,Betina Muda,Kandang 2,Hidup,
+A230,01/07/2026,"29,5",Betina,Betina Muda,Kandang 2,Hidup,
+518,01/07/2026,"29,5",Betina,Betina Muda,Kandang 2,Hidup,
+E927,01/07/2026,"37,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF373,01/07/2026,"32,5",Betina,Betina Muda,Kandang 2,Hidup,
+B958,01/07/2026,"34,3",Betina,Betina Muda,Kandang 2,Hidup,
+H573,01/07/2026,"31,5",Betina,Betina Muda,Kandang 2,Hidup,
+H579,01/07/2026,"34,8",Betina,Betina Muda,Kandang 2,Hidup,
+E585,01/07/2026,"30,2",Betina,Betina Muda,Kandang 2,Hidup,
+E074,01/07/2026,"24,6",Betina,Betina Muda,Kandang 2,Hidup,
+D751,01/07/2026,"28,2",Betina,Betina Muda,Kandang 2,Hidup,
+G526,01/07/2026,"29,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF279,08/07/2026,"28,9",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF269,08/07/2026,"32,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF276,08/07/2026,"31,8",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF277,08/07/2026,"35,7",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+K10009,15/07/2026,"26,2",Betina,Betina Tua,Kandang 2,Hidup,
+2763,16/07/2026,"60,8",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF080,22/07/2026,"37,4",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF785/D646,22/07/2026,"35,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF177,22/07/2026,"37,4",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+C001/E446,22/07/2026,"32,8",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF092/D427,22/07/2026,"32,2",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF475/E589,22/07/2026,"31,6",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF478/H534,22/07/2026,"31,8",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF473/E422,22/07/2026,"30,6",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF081/E920,22/07/2026,"29,8",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+AF275/B942,22/07/2026,"32,7",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+H6529/015,22/07/2026,"34,3",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF435,22/07/2026,"33,8",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF019,22/07/2026,"33,5",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF477,22/07/2026,"34,1",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF036,22/07/2026,"33,4",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF003,22/07/2026,"32,8",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF442/2773,22/07/2026,"30,0",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+K5488,22/07/2026,"29,4",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF027,22/07/2026,"30,9",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF544/K1000,22/07/2026,"30,0",Betina,Betina Lokal Tua,Kandang 2,Hidup,
+AF479/E358,24/07/2026,"32,6",Jantan,Jantan Taxel Tua,Kandang 2,Hidup,
+AF311/G231,24/07/2026,"33,0",Jantan,Jantan Taxel Tua,Kandang 2,Hidup,
+F7886,24/07/2026,"34,8",Jantan,Jantan Taxel Tua,Kandang 2,Hidup,
+K4056/D869,24/07/2026,"33,2",Jantan,Jantan Taxel Tua,Kandang 2,Hidup,
+AF664/D756,24/07/2026,"40,0",Jantan,Jantan Taxel Tua,Kandang 2,Hidup,
+AF487/E578,24/07/2026,"33,1",Betina,Betina Taxel Tua,Kandang 2,Hidup,
+K3197,25/07/2026,"43,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF699/1539,28/07/2026,"42,5",Jantan,Jantan Dugul,Kandang 2,Karkas,"18,9"
+AF673/1507,28/07/2026,"33,9",Jantan,Jantan Dugul,Kandang 2,Karkas,"16,6"
+AF773/1999,28/07/2026,"34,8",Jantan,Jantan Dugul,Kandang 2,Karkas,"15,1"
+AF266,28/07/2026,"35,5",Jantan,Jantan Dugul,Kandang 2,Karkas,"15,0"
+AF520,28/07/2026,"34,2",Jantan,Jantan Dugul,Kandang 2,Karkas,"14,3"
+AF490,28/07/2026,"43,6",Jantan,Jantan Dugul,Kandang 2,Karkas,"19,9"
+AF226/J404,28/07/2026,"38,3",Jantan,Jantan Dugul,Kandang 2,Karkas,"14,9"
+AF228/A672,28/07/2026,"34,8",Jantan,Jantan Dugul,Kandang 2,Karkas,"16,4"
+AF195,28/07/2026,"33,1",Jantan,Jantan Dugul,Kandang 2,Karkas,"16,2"
+K4245/022,28/07/2026,"36,9",Jantan,Jantan Taxel,Kandang 2,Karkas,"16,4"
+AF674/349,28/07/2026,"34,2",Jantan,Jantan Taxel,Kandang 2,Karkas,"15,1"
+AF670/341,28/07/2026,"40,9",Jantan,Jantan Taxel,Kandang 2,Karkas,"19,6"
+AF866,28/07/2026,"35,6",Jantan,Jantan Taxel,Kandang 2,Karkas,"15,0"
+AF666/H443,28/07/2026,"35,2",Jantan,Jantan Taxel,Kandang 2,Karkas,"13,7"
+AF859,28/07/2026,"33,3",Jantan,Jantan Taxel,Kandang 2,Karkas,"14,1"
+AF078,28/07/2026,"34,5",Betina,Betina Taxel,Kandang 2,Karkas,"15,0"
+AF497/E941,28/07/2026,"33,7",Betina,Betina Taxel,Kandang 2,Karkas,"14,0"
+794,28/07/2026,"32,6",Betina,Betina Tua,Kandang 2,Karkas,"13,4"
+AF488,04/08/2026,"37,0",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF786/2756,09/08/2026,"24,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF491/6040,09/08/2026,"25,8",Betina,Betina Muda,Kandang 2,Hidup,
+P805,09/08/2026,"27,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF494/2768,09/08/2026,"23,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF668/2701,09/08/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF462/2709,09/08/2026,"28,5",Betina,Betina Muda,Kandang 2,Hidup,
+K1104,09/08/2026,"26,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF543/183,09/08/2026,"24,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF383,09/08/2026,"26,9",Betina,Betina Muda,Kandang 2,Hidup,
+K1277,09/08/2026,"24,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF742/196,09/08/2026,"25,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF359/AF772,09/08/2026,"23,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF200/092,09/08/2026,"24,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF357 / 762-680,09/08/2026,"29,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF018/920,09/08/2026,"31,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF021/021,09/08/2026,"28,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF545/AF759,09/08/2026,"27,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF549,09/08/2026,"23,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF554,09/08/2026,"25,4",Betina,Betina Muda,Kandang 2,Hidup,
+J4272/AF761,09/08/2026,"23,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF421/194,09/08/2026,"25,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF757-AF252,09/08/2026,"23,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF436,09/08/2026,"24,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF116/AF743,09/08/2026,"23,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF775/074,09/08/2026,"26,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF782/089,09/08/2026,"23,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF542/68,09/08/2026,"25,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF678/067,09/08/2026,"27,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF689/096,09/08/2026,"26,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF687/200,09/08/2026,"25,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF465/193,09/08/2026,"23,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF675,09/08/2026,"29,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF468/AF731,09/08/2026,"32,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF498/AF737,09/08/2026,"28,2",Betina,Betina Muda,Kandang 2,Hidup,
+P810,09/08/2026,"23,7",Betina,Betina Muda,Kandang 2,Hidup,
+K1490,09/08/2026,"26,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF015/AF744,09/08/2026,"26,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF138/AF763,09/08/2026,"27,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF065,09/08/2026,"25,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF224,09/08/2026,"31,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF854/70,09/08/2026,"23,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF110/AF766,09/08/2026,"28,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF107,09/08/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+K4160/1259,09/08/2026,"30,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K5490,09/08/2026,"24,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF988,09/08/2026,"23,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF531,09/08/2026,"29,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF538,09/08/2026,"23,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K2001,09/08/2026,"30,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF776,09/08/2026,"27,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF317,09/08/2026,"30,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF495,09/08/2026,"23,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF681,09/08/2026,"23,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF688/2400,09/08/2026,"24,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF697/2356,09/08/2026,"25,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF341,09/08/2026,"23,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF021,09/08/2026,"25,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J7689,09/08/2026,"29,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF735/7,09/08/2026,"23,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF335,09/08/2026,"24,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J4168,09/08/2026,"32,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF045,09/08/2026,"24,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF042,09/08/2026,"25,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF857,09/08/2026,"24,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF282,09/08/2026,"25,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J6018,09/08/2026,"24,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF314,09/08/2026,"23,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF858,09/08/2026,"24,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF105,09/08/2026,"26,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J4264/76/2332,09/08/2026,"27,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF223,09/08/2026,"28,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF392/2329,09/08/2026,"30,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J5462,09/08/2026,"28,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J5067,09/08/2026,"26,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K2475/2363,09/08/2026,"30,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF508,09/08/2026,"32,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF370,09/08/2026,"25,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1991/AF746,09/08/2026,"29,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF309,09/08/2026,"23,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF202/AF499,09/08/2026,"25,7",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K5494,10/08/2026,"25,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF155,10/08/2026,"24,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF168/065,10/08/2026,"27,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF528/AF741,10/08/2026,"26,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF285,10/08/2026,"27,4",Betina,Betina Taxel,Kandang 2,Hidup,
+AF230/1806,10/08/2026,"31,8",Jantan,Jantan Taxel,Kandang 2,Hidup,
+AF394/G209,10/08/2026,"29,4",Jantan,Jantan Taxel,Kandang 2,Hidup,
+AF774/AF754,10/08/2026,"25,4",Jantan,Jantan Taxel,Kandang 2,Hidup,
+AF504,10/08/2026,"24,7",Jantan,Jantan Taxel,Kandang 2,Hidup,
+AF377/AF756,10/08/2026,"27,3",Jantan,Jantan Taxel,Kandang 2,Hidup,
+AF461/675,10/08/2026,"30,8",Jantan,Jantan Taxel,Kandang 2,Hidup,
+K4556,10/08/2026,"30,9",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF492/2326,10/08/2026,"26,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+H9816,10/08/2026,"25,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF1000,10/08/2026,"26,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF663/AF732,10/08/2026,"23,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF698/1962,10/08/2026,"32,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF682,10/08/2026,"32,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J7719/AF908,10/08/2026,"26,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF693/AF923,10/08/2026,"31,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF109,12/08/2026,"25,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF145/AF912,12/08/2026,"22,4",Jantan,Betina Muda,Kandang 2,Hidup,
+AF696/P1062,12/08/2026,"23,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF028,12/08/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF059/P1047,12/08/2026,"23,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF023,12/08/2026,"22,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF444/AF761,12/08/2026,"21,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF425,12/08/2026,"22,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF777/P1004,12/08/2026,"23,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF452,12/08/2026,"20,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF391,12/08/2026,"20,7",Betina,Betina Muda,Kandang 2,Hidup,
+K1752,12/08/2026,"20,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF984/P1052,12/08/2026,"22,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF215/P1005,12/08/2026,"22,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF242,20/08/2026,"30,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF660,20/08/2026,"30,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K9184/039,05/09/2026,"30,8",Betina,Betina Taxel,Kandang 3,Karkas,"14,5"
+K8201/015,05/09/2026,"28,7",Betina,Betina Taxel,Kandang 3,Karkas,"12,3"
+K8590/014,05/09/2026,"26,0",Betina,Betina Taxel,Kandang 3,Karkas,"12,3"
+K9390/016,05/09/2026,"30,7",Betina,Betina Taxel,Kandang 3,Karkas,"12,8"
+K8916/A4102,05/09/2026,"25,0",Betina,Betina Taxel,Kandang 3,Karkas,"10,3"
+K9286/A4114,05/09/2026,"29,8",Betina,Betina Taxel,Kandang 3,Karkas,"10,6"
+K8606/A4160,05/09/2026,"30,4",Betina,Betina Taxel,Kandang 3,Karkas,"13,8"
+K8742/A4168,05/09/2026,"27,3",Betina,Betina Taxel,Kandang 3,Karkas,"12,5"
+92,05/09/2026,"25,1",Betina,Betina Taxel,Kandang 3,Karkas,"11,2"
+96,05/09/2026,"26,1",Betina,Betina Taxel,Kandang 3,Karkas,"9,8"
+A4149,05/09/2026,"25,0",Betina,Betina Taxel,Kandang 3,Karkas,"11,6"
+A4179,05/09/2026,"24,6",Betina,Betina Taxel,Kandang 3,Karkas,"11,4"
+A4156,05/09/2026,"24,9",Betina,Betina Taxel,Kandang 3,Karkas,"11,9"
+J4983/A3690,05/09/2026,"25,3",Betina,Betina Taxel,Kandang 3,Karkas,"9,9"
+L2226/A3691,05/09/2026,"26,8",Betina,Betina Taxel,Kandang 3,Karkas,"9,3"
+L2270/A3650,05/09/2026,"25,8",Betina,Betina Taxel,Kandang 3,Karkas,"11,0"
+K8719/A3602,05/09/2026,"27,7",Betina,Betina Taxel,Kandang 3,Karkas,"11,6"
+A3663,05/09/2026,"24,8",Betina,Betina Taxel,Kandang 3,Karkas,"10,8"
+A3677,05/09/2026,"29,9",Betina,Betina Taxel,Kandang 3,Karkas,"12,5"
+K8443/A3812,05/09/2026,"29,8",Betina,Betina Taxel,Kandang 3,Karkas,"10,8"
+AF449/E459,10/09/2026,"27,2",Betina,Betina Taxel,Kandang 2,Hidup,
+AF661/J571,10/09/2026,"32,0",Jantan,Jantan Taxel,Kandang 2,Hidup,
+J7712,10/09/2026,"23,7",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF496/AF888,10/09/2026,"22,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF653,10/09/2026,"23,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF657,10/09/2026,"23,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF999,10/09/2026,"28,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF669,10/09/2026,"24,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF440/AF584,10/09/2026,"22,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF265/AF587,10/09/2026,"23,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF486/276,10/09/2026,"22,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF048/AF589,10/09/2026,"23,5",Betina,Betina Muda,Kandang 2,Hidup,
+Y2522/AF598,10/09/2026,"22,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF700/AF588,10/09/2026,"26,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF692/AF610,10/09/2026,"25,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF474/068/AF602,10/09/2026,"23,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF426/AF608,10/09/2026,"23,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF237/AF606,10/09/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+Y1978/AF583,10/09/2026,"22,3",Betina,Betina Muda,Kandang 2,Hidup,
+Y1987/AF880,10/09/2026,"23,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF467/AF884,10/09/2026,"36,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF390/191,10/09/2026,"22,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF460/2739/AF594,10/09/2026,"24,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF385/AF607,10/09/2026,"22,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF381/AF600,10/09/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+K1066/AF883,10/09/2026,"23,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF482/845/AF596,10/09/2026,"22,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF143/AF586,10/09/2026,"23,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF481/AF585,10/09/2026,"25,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1621,10/09/2026,"23,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF514/AF882,10/09/2026,"23,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF524/AF567,10/09/2026,"26,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF526/394,10/09/2026,"38,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF135/064,10/09/2026,"32,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF191/099,10/09/2026,"28,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF041/AF902,10/09/2026,"28,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF073/084,10/09/2026,"34,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF250,10/09/2026,"33,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF169/083,10/09/2026,"28,5",Betina,Betina Tua,Kandang 2,Hidup,
+J2163/035,10/09/2026,"29,1",Betina,Betina Tua,Kandang 2,Hidup,
+AF439,10/09/2026,"28,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF190/AF876,10/09/2026,"28,9",Betina,Betina Tua,Kandang 2,Hidup,
+J1549,10/09/2026,"30,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF097,10/09/2026,"32,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF233,10/09/2026,"30,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF014,10/09/2026,"34,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF128,10/09/2026,"34,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF429,10/09/2026,"32,9",Betina,Betina Tua,Kandang 2,Hidup,
+K5338,10/09/2026,"30,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF241/2757,10/09/2026,"32,4",Betina,Betina Tua,Kandang 2,Hidup,
+273/063/AF590,10/09/2026,"31,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF054,10/09/2026,"33,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF443/AF872,10/09/2026,"31,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF402/199,10/09/2026,"30,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF375,10/09/2026,"31,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF500/AF896,10/09/2026,"28,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF510/AF556,10/09/2026,"31,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF745/AF898,10/09/2026,"32,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K3471,10/09/2026,"32,9",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K2000/AF560,10/09/2026,"34,7",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J7882,10/09/2026,"33,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF216,10/09/2026,"39,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF869/AF592,10/09/2026,"28,4",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF432/AF555,10/09/2026,"31,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF451,15/09/2026,"22,4",Betina,Betina Muda,Kandang 2,Hidup,
+Y1983,15/09/2026,"22,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF131/E013,18/09/2026,"40,0",Betina,Betina Taxel,Kandang 2,Karkas,"16,8"
+AF068,18/09/2026,"42,6",Betina,Betina Tua,Kandang 2,Karkas,"17,0"
+AF924,18/09/2026,"44,5",Betina,Betina Tua,Kandang 2,Karkas,"14,1"
+AF365/1000,18/09/2026,"41,8",Betina,Betina Tua,Kandang 2,Karkas,"16,3"
+AF267/E587,18/09/2026,"43,9",Betina,Betina Tua,Kandang 2,Karkas,"18,1"
+AF238/079,18/09/2026,"40,2",Betina,Betina Tua,Kandang 2,Karkas,"15,1"
+AF142/AF707,18/09/2026,"36,6",Betina,Betina Tua,Kandang 2,Karkas,"17,8"
+AF779/J581,18/09/2026,"35,7",Betina,Betina Taxel,Kandang 2,Karkas,"13,3"
+AF286/J528,18/09/2026,"37,1",Betina,Betina Taxel,Kandang 2,Karkas,"15,8"
+AF083/G552/P1020,18/09/2026,"37,0",Betina,Betina Taxel,Kandang 2,Karkas,"16,2"
+AF667/E021,18/09/2026,"36,8",Betina,Betina Taxel,Kandang 2,Karkas,"15,0"
+K1597/316,18/09/2026,"42,9",Jantan,Jantan Taxel,Kandang 2,Karkas,"17,1"
+K2317/2314,18/09/2026,"39,6",Jantan,Jantan Taxel,Kandang 2,Karkas,"17,2"
+AF778/J284,18/09/2026,"40,5",Jantan,Jantan Taxel,Kandang 2,Karkas,"17,9"
+35/2327,18/09/2026,"36,5",Jantan,Jantan Taxel,Kandang 2,Karkas,"14,3"
+AF225/D718,18/09/2026,"35,9",Jantan,Jantan Taxel,Kandang 2,Karkas,"15,2"
+AF397/2369,18/09/2026,"37,1",Jantan,Jantan Dugul,Kandang 2,Karkas,"16,5"
+K2616/2328,18/09/2026,"34,1",Jantan,Jantan Dugul,Kandang 2,Karkas,"13,7"
+AF523/1955,18/09/2026,"34,8",Jantan,Jantan Dugul,Kandang 2,Karkas,"15,9"
+AF132,18/09/2026,"37,7",Jantan,Jantan Dugul,Kandang 2,Karkas,"13,9"
+K10058/1513,23/09/2026,"29,1",Jantan,Jantan Dugul,Kandang 2,Daging,"13,2"
+AF512,23/09/2026,"32,1",Jantan,Jantan Dugul,Kandang 2,Daging,"11,7"
+AF400/G310,23/09/2026,"27,3",Jantan,Jantan Dugul,Kandang 2,Daging,"9,9"
+K5374/AF748,23/09/2026,"26,2",Jantan,Jantan Dugul,Kandang 2,Daging,"10,9"
+J7711/AF370,23/09/2026,"26,2",Jantan,Jantan Dugul,Kandang 2,Daging,"13,3"
+AF322,23/09/2026,"36,8",Jantan,Jantan Dugul,Kandang 2,Daging,"14,9"
+AF516,23/09/2026,"31,4",Jantan,Jantan Dugul,Kandang 2,Daging,"12,1"
+AF540,23/09/2026,"32,5",Jantan,Jantan Dugul,Kandang 2,Daging,"14,4"
+J7918,23/09/2026,"27,4",Jantan,Jantan Dugul,Kandang 2,Daging,"12,2"
+AF752,23/09/2026,"30,6",Jantan,Jantan Dugul,Kandang 2,Daging,"10,2"
+AF458,23/09/2026,"23,9",Jantan,Jantan Dugul,Kandang 2,Daging,"10,5"
+AF506,23/09/2026,"24,1",Jantan,Jantan Dugul,Kandang 2,Daging,"10,8"
+AF106/AF503,23/09/2026,"25,4",Jantan,Jantan Dugul,Kandang 2,Daging,"10,4"
+AF342,23/09/2026,"27,6",Jantan,Jantan Dugul,Kandang 2,Daging,"13,3"
+AF272/198,23/09/2026,"31,0",Betina,Betina Tua,Kandang 2,Daging,"10,4"
+AF072,24/09/2026,"28,7",Betina,Betina Tua,Kandang 2,Daging,"12,1"
+AF281,24/09/2026,"27,5",Betina,Betina Tua,Kandang 2,Daging,"9,3"
+AF170,24/09/2026,"25,6",Betina,Betina Tua,Kandang 2,Daging,"8,1"
+Y2464,24/09/2026,"27,4",Betina,Betina Tua,Kandang 2,Daging,"8,7"
+K1010,24/09/2026,"28,6",Betina,Betina Tua,Kandang 2,Daging,"10,7"
+P832,24/09/2026,"26,2",Betina,Betina Tua,Kandang 2,Daging,"12,0"
+AF280,24/09/2026,"30,0",Betina,Betina Tua,Kandang 2,Daging,"11,6"
+AF234/197,24/09/2026,"25,6",Betina,Betina Tua,Kandang 2,Daging,"9,3"
+AF094,24/09/2026,"30,0",Betina,Betina Tua,Kandang 2,Daging,"11,0"
+BF5011,24/09/2026,"33,2",Betina,Betina Tua,Kandang 2,Daging,"13,6"
+AF434,25/09/2026,"32,2",Betina,Betina Tua,Kandang 2,Hidup,
+K5258,25/09/2026,"33,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF139,25/09/2026,"26,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF134,25/09/2026,"29,7",Betina,Betina Texel Muda,Kandang 2,Hidup,
+AF136,25/09/2026,"32,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF466,25/09/2026,"28,3",Betina,Betina Texel Muda,Kandang 2,Hidup,
+AF061,25/09/2026,"33,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF747,25/09/2026,"37,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF860,25/09/2026,"39,3",Betina,Betina Tua,Kandang 2,Hidup,
+C039/E038,25/09/2026,"30,7",Betina,Betina Texel Tua,Kandang 2,Hidup,
+K10128,25/09/2026,"31,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF025,25/09/2026,"30,3",Betina,Betina Tua,Kandang 2,Hidup,
+K1840,25/09/2026,"25,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF031/AF753,25/09/2026,"23,6",Jantan,Jantan Muda ,Kandang 2,Hidup,
+863,25/09/2026,"36,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF273/063-AF197,25/09/2026,"26,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF278/187,25/09/2026,"31,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF141,25/09/2026,"27,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF030,25/09/2026,"32,5",Betina,Betina Tua,Kandang 2,Hidup,
+J7899,25/09/2026,"41,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF146,25/09/2026,"32,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF158,25/09/2026,"28,8",Betina,Betina Tua,Kandang 2,Hidup,
+K10076,25/09/2026,"31,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF074/086,25/09/2026,"28,0",Betina,Betina Tua,Kandang 2,Hidup,
+K1021,25/09/2026,"31,5",Betina,Betina Tua,Kandang 2,Hidup,
+757,25/09/2026,"28,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF438/K5478,25/09/2026,"39,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF270/081,25/09/2026,"30,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF058,25/09/2026,"35,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF424,25/09/2026,"34,5",Betina,Betina Tua,Kandang 2,Hidup,
+K1709/2340,25/09/2026,"26,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF4737-AF447,25/09/2026,"37,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF038,25/09/2026,"23,6",Betina,Betina Muda Texel,Kandang 2,Hidup,
+AF243,25/09/2026,"27,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF034,25/09/2026,"32,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF445/E4565,25/09/2026,"32,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF287/AF326,25/09/2026,"32,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF016,25/09/2026,"30,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF463/D729,25/09/2026,"32,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF012/D461,25/09/2026,"31,1",Betina,Betina Tua,Kandang 2,Hidup,
+AF665/E052,25/09/2026,"30,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF371,25/09/2026,"33,4",Betina,Betina Muda Texel,Kandang 2,Hidup,
+AF459/E926,25/09/2026,"33,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF685,25/09/2026,"29,1",Jantan,Jantan Texel Tua,Kandang 2,Hidup,
+AF112/AF750-2,25/09/2026,"30,3",Jantan,Jantan Texel Tua,Kandang 2,Hidup,
+AF489,25/09/2026,"27,1",Jantan,Jantan Texel Tua,Kandang 2,Hidup,
+AF333,25/09/2026,"29,6",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF174,25/09/2026,"26,4",Jantan,Jantan Tua,Kandang 2,Hidup,
+80-AF175,25/09/2026,"23,9",Jantan,Jantan Muda ,Kandang 2,Hidup,
+AF248,25/09/2026,"26,4",Jantan,Jantan Tua,Kandang 2,Hidup,
+K1766,25/09/2026,"27,0",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF179,25/09/2026,"26,0",Jantan,Jantan Muda ,Kandang 2,Hidup,
+AF296,25/09/2026,"26,4",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF865,25/09/2026,"27,9",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF848,25/09/2026,"27,8",Jantan,Jantan Tua,Kandang 2,Hidup,
+P833/AF852,25/09/2026,"23,4",Jantan,Jantan Muda ,Kandang 2,Hidup,
+H8294,25/09/2026,"30,0",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF480,25/09/2026,"32,6",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF694,25/09/2026,"27,2",Jantan,Jantan Tua,Kandang 2,Hidup,
+AF533,25/09/2026,"23,5",Jantan,Jantan Muda ,Kandang 2,Hidup,
+AF467-K1788,25/09/2026,"27,0",Betina,Betina Tua,Kandang 2,Hidup,
+499-P806,25/09/2026,"28,8",Betina,Betina Tua,Kandang 2,Hidup,
+K1595,25/09/2026,"25,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF547,25/09/2026,"37,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF043,25/09/2026,"28,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF672-AF044,25/09/2026,"24,0",Betina,Betina Muda,Kandang 2,Hidup,
+K1805,25/09/2026,"23,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF431,25/09/2026,"24,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF686/140,25/09/2026,"28,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF049,25/09/2026,"25,7",Betina,Betina Muda,Kandang 2,Hidup,
+P854,25/09/2026,"24,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF690/077,25/09/2026,"26,1",Betina,Betina Tua,Kandang 2,Hidup,
+AF683,25/09/2026,"24,3",Betina,Betina Muda,Kandang 2,Hidup,
+Y1983-Y1973,25/09/2026,"23,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF455,25/09/2026,"24,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF339,08/10/2026,"44,5",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF212,08/10/2026,"34,2",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF069/G672,08/10/2026,"34,2",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+J9210/AF900,08/10/2026,"31,2",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF033,08/10/2026,"42,2",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF662/035,08/10/2026,"24,4",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+28-K10223,08/10/2026,"30,1",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF299,08/10/2026,"24,8",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+MM5634-K10272,08/10/2026,"20,8",Jantan,Jantan Tanduk,Kandang 2,Hidup,
+AF245,12/10/2026,"22,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF137,12/10/2026,"24,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF011,12/10/2026,"19,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF063/P1012,12/10/2026,"28,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF291/P1068,12/10/2026,"14,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF070,12/10/2026,"25,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF071/195,12/10/2026,"22,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF066/H535,12/10/2026,"38,4",Betina,Betina Tua,Kandang 2,Hidup,
+B236/095,12/10/2026,"18,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF437/181,12/10/2026,"23,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF218/069,12/10/2026,"23,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF214/192,12/10/2026,"21,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF428/D614,12/10/2026,"20,6",Betina,Betina Tua,Kandang 2,Hidup,
+K1863/P1056,12/10/2026,"25,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF401-P1070/AF953,12/10/2026,"16,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF476,12/10/2026,"21,3",Betina,Betina Tua,Kandang 2,Hidup,
+K1274-K10385,12/10/2026,"20,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF020-K10391/AF632,12/10/2026,"22,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF868-K10098/AF637,12/10/2026,"16,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF522-K10206/AF650,12/10/2026,"16,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF515-K10229/AF951,12/10/2026,"18,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF013-K10211/AF636,12/10/2026,"27,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF125/094,12/10/2026,"23,4",Betina,Betina Tua,Kandang 2,Hidup,
+K1762-K10225/AF625,12/10/2026,"24,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF532-K10291/AF951,12/10/2026,"14,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF087-K10222/AF929,12/10/2026,"15,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF986-K10318,12/10/2026,"13,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF274/078,12/10/2026,"27,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF129/098,12/10/2026,"24,9",Betina,Betina Tua,Kandang 2,Hidup,
+AF695,12/10/2026,"15,3",Betina,Betina Tua,Kandang 2,Hidup,
+AF784,12/10/2026,"13,8",Betina,Betina Tua,Kandang 2,Hidup,
+AF151/AF566,12/10/2026,"27,5",Betina,Betina Tua,Kandang 2,Hidup,
+K1739/AF562,12/10/2026,"15,0",Betina,Betina Tua,Kandang 2,Hidup,
+AF208,12/10/2026,"14,2",Betina,Betina Tua,Kandang 2,Hidup,
+AF408/2740,12/10/2026,"29,7",Betina,Betina Tua,Kandang 2,Hidup,
+AF411/2702,12/10/2026,"25,1",Betina,Betina Tua,Kandang 2,Hidup,
+AF345/AF630,12/10/2026,"23,6",Betina,Betina Tua,Kandang 2,Hidup,
+AF399,12/10/2026,"17,5",Betina,Cempe,Kandang 2,Hidup,
+AF315,12/10/2026,"14,6",Betina,Cempe,Kandang 2,Hidup,
+AF253/P1009,12/10/2026,"13,3",Jantan,Cempe,Kandang 2,Hidup,
+AF393,12/10/2026,"15,7",Betina,Cempe,Kandang 2,Hidup,
+AF254,12/10/2026,"12,9",Betina,Cempe,Kandang 2,Hidup,
+AF327,12/10/2026,"11,3",Jantan,Cempe,Kandang 2,Hidup,
+AF330,12/10/2026,"9,5",Jantan,Cempe,Kandang 2,Hidup,
+AF403,12/10/2026,"6,6",Betina,Cempe,Kandang 2,Hidup,
+AF416,12/10/2026,"10,4",Betina,Cempe,Kandang 2,Hidup,
+AF283,12/10/2026,"7,6",Betina,Cempe,Kandang 2,Hidup,
+AF684,12/10/2026,"12,4",Betina,Cempe,Kandang 2,Hidup,
+AF294,12/10/2026,"8,5",Jantan,Cempe,Kandang 2,Hidup,
+AF420-P1030/AF638,12/10/2026,"13,2",Jantan,Cempe,Kandang 2,Hidup,
+AF870-P1085/AF631,12/10/2026,"15,3",Jantan,Cempe,Kandang 2,Hidup,
+AF413/P1044,12/10/2026,"12,6",Jantan,Cempe,Kandang 2,Hidup,
+AF404/P1021,12/10/2026,"4,0",Betina,Cempe,Kandang 2,Hidup,
+AF415-K10237/AF635,12/10/2026,"12,4",Jantan,Cempe,Kandang 2,Hidup,
+AF406/K10132,12/10/2026,"9,8",Betina,Cempe,Kandang 2,Hidup,
+AF255,12/10/2026,"10,6",Betina,Cempe,Kandang 2,Hidup,
+AF258,12/10/2026,"13,0",Betina,Cempe,Kandang 2,Hidup,
+AF418/K10279,12/10/2026,"9,4",Jantan,Cempe,Kandang 2,Hidup,
+AF844,12/10/2026,"8,5",Betina,Cempe,Kandang 2,Hidup,
+AF260/K10392,12/10/2026,"16,6",Jantan,Cempe,Kandang 2,Hidup,
+AF414,12/10/2026,"10,3",Jantan,Cempe,Kandang 2,Hidup,
+AF422/AF887,12/10/2026,"9,9",Betina,Cempe,Kandang 2,Hidup,
+AF751/AF626,12/10/2026,"10,8",Betina,Cempe,Kandang 2,Hidup,
+AF559,12/10/2026,"6,1",Betina,Cempe,Kandang 2,Hidup,
+BF3737-A1/AF901,12/10/2026,"4,8",Jantan,Cempe,Kandang 2,Hidup,
+AF909/AF934,12/10/2026,"5,7",Jantan,Cempe,Kandang 2,Hidup,
+ P1036-AF886/AF356,12/10/2026,"5,5",Jantan,Cempe,Kandang 2,Hidup,
+AF867,12/10/2026,"7,0",Jantan,Cempe,Kandang 2,Hidup,
+AF601,12/10/2026,"4,6",Jantan,Cempe,Kandang 2,Hidup,
+AF877,12/10/2026,"3,9",Jantan,Cempe,Kandang 2,Hidup,
+AF850-AF890/AF614,12/10/2026,"2,1",Betina,Cempe,Kandang 2,Hidup,
+AF198,12/10/2026,"2,8",Betina,Cempe,Kandang 2,Hidup,
+AF914-AF885/AF949,12/10/2026,"6,1",Betina,Cempe,Kandang 2,Hidup,
+AF561,12/10/2026,"5,0",Betina,Cempe,Kandang 2,Hidup,
+AF889,12/10/2026,"1,5",Jantan,Cempe,Kandang 2,Hidup,
+P1051,12/10/2026,"3,6",Betina,Cempe,Kandang 2,Hidup,
+AF557/AF634,12/10/2026,"2,9",Jantan,Cempe,Kandang 2,Hidup,
+P1027,12/10/2026,"5,6",Betina,Cempe,Kandang 2,Hidup,
+AF873/AF563,12/10/2026,"6,3",Betina,Cempe,Kandang 2,Hidup,
+AF262,12/10/2026,"15,5",Betina,Cempe,Kandang 2,Hidup,
+AF846,12/10/2026,"5,8",Betina,Cempe,Kandang 2,Hidup,
+AF319,12/10/2026,"17,5",Jantan,Cempe,Kandang 2,Hidup,
+AF302,13/10/2026,"19,9",Betina,Betina Muda,Kandang 2,Daging,"7,6"
+Y2274,13/10/2026,"17,0",Betina,Betina Muda,Kandang 2,Daging,"6,7"
+AF050,13/10/2026,"19,7",Betina,Betina Muda,Kandang 2,Daging,"6,5"
+AF201,13/10/2026,"17,2",Jantan,Jantan Dugul,Kandang 2,Daging,"7,7"
+AF454/678,13/10/2026,"17,2",Betina,Betina Muda,Kandang 2,Daging,"7,5"
+AF130/AF447,13/10/2026,"24,7",Betina,Betina Tua,Kandang 2,Daging,"9,0"
+AF046,13/10/2026,"24,5",Betina,Betina Tua,Kandang 2,Daging,"10,5"
+AF123,13/10/2026,"22,2",Betina,Betina Tua,Kandang 2,Daging,"10,4"
+K1781,13/10/2026,"23,1",Betina,Betina Tua,Kandang 2,Daging,"9,4"
+AF079/088,13/10/2026,"22,3",Betina,Betina Tua,Kandang 2,Daging,"8,8"
+J7953,15/10/2026,"23,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF340,15/10/2026,"19,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF060/AF931,16/10/2026,"22,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF002/AF642,16/10/2026,"18,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF363/AF648,16/10/2026,"16,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF010/AF640,16/10/2026,"20,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF749/AF140,16/10/2026,"18,6",Betina,Betina Muda,Kandang 2,Hidup,
+K5356/AF643,16/10/2026,"19,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF032/AF639,16/10/2026,"22,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF702,16/10/2026,"19,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF677/AF611,16/10/2026,"19,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF450,16/10/2026,"19,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF780/AF613,16/10/2026,"19,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF781/AF615,16/10/2026,"18,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF362/AF974,16/10/2026,"17,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF350/AF955,16/10/2026,"12,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF211/AF645,16/10/2026,"19,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF249,16/10/2026,"22,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF037/AF633,16/10/2026,"13,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF369,16/10/2026,"19,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF336/AF629,16/10/2026,"17,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF997/AF627,16/10/2026,"19,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF380/AF652,16/10/2026,"20,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF352,16/10/2026,"16,3",Betina,Betina Muda,Kandang 2,Hidup,
+K1857/AF964,16/10/2026,"21,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF355,16/10/2026,"14,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF047/AF260,16/10/2026,"13,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF118/AF933,16/10/2026,"21,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF160/AF620,16/10/2026,"21,9",Betina,Betina Muda,Kandang 2,Hidup,
+AF075/AF618,16/10/2026,"20,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF247/AF617,16/10/2026,"20,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF165/071/AF622,16/10/2026,"19,3",Betina,Betina Muda,Kandang 2,Hidup,
+AF676/182/AF946,16/10/2026,"17,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF103/091-AF950/AF977,16/10/2026,"13,7",Betina,Betina Muda,Kandang 2,Hidup,
+Y2295,16/10/2026,"20,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF133-AF137/AF936,16/10/2026,"20,0",Betina,Betina Muda,Kandang 2,Hidup,
+K10001/AF954,16/10/2026,"18,8",Betina,Betina Muda,Kandang 2,Hidup,
+K10065/AF628,16/10/2026,"20,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF213/AF948,16/10/2026,"17,4",Betina,Betina Muda,Kandang 2,Hidup,
+J7903/AF969,16/10/2026,"18,8",Betina,Betina Muda,Kandang 2,Hidup,
+J5741/AF965,16/10/2026,"13,8",Betina,Betina Muda,Kandang 2,Hidup,
+K1088,16/10/2026,"19,7",Betina,Betina Muda,Kandang 2,Hidup,
+AF351/AF975,16/10/2026,"19,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF239,16/10/2026,"21,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF347/AF651,16/10/2026,"19,5",Betina,Betina Muda,Kandang 2,Hidup,
+K1090,16/10/2026,"16,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF993/AF612,16/10/2026,"20,3",Betina,Betina Muda,Kandang 2,Hidup,
+K1013,16/10/2026,"16,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF113,16/10/2026,"11,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF541,16/10/2026,"20,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF535,16/10/2026,"19,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF553,16/10/2026,"15,1",Betina,Betina Muda,Kandang 2,Hidup,
+AF284,16/10/2026,"17,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF088,16/10/2026,"21,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF530,16/10/2026,"17,5",Betina,Betina Muda,Kandang 2,Hidup,
+AF548,16/10/2026,"15,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF529/AF616,16/10/2026,"18,0",Betina,Betina Muda,Kandang 2,Hidup,
+K1063,16/10/2026,"19,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF469,16/10/2026,"16,1",Betina,Betina Muda,Kandang 2,Hidup,
+K1061/188,16/10/2026,"18,8",Betina,Betina Muda,Kandang 2,Hidup,
+AF985/AF175,16/10/2026,"14,4",Betina,Betina Muda,Kandang 2,Hidup,
+K1830/AF646,16/10/2026,"14,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF076/AF952,16/10/2026,"16,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF334/AF978,16/10/2026,"17,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF091/AF927,16/10/2026,"20,4",Jantan,Betina Muda,Kandang 2,Hidup,
+AF679/AF932,16/10/2026,"16,8",Jantan,Betina Muda,Kandang 2,Hidup,
+AF680/AF647,16/10/2026,"20,0",Jantan,Betina Muda,Kandang 2,Hidup,
+AF453/AF649,16/10/2026,"18,7",Jantan,Betina Muda,Kandang 2,Hidup,
+AF111/AF644,16/10/2026,"22,4",Jantan,Betina Muda,Kandang 2,Hidup,
+AF154-AF947/AF980,16/10/2026,"20,9",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF534,16/10/2026,"18,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF108/AF982,16/10/2026,"22,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1055,16/10/2026,"17,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF029,16/10/2026,"22,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J3666/AF906,16/10/2026,"19,7",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF364,16/10/2026,"11,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF026,16/10/2026,"16,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF527,16/10/2026,"19,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1433/2311,16/10/2026,"15,0",Jantan,Jantan Dugul,Kandang 2,Hidup,
+J5168,16/10/2026,"20,6",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1036,16/10/2026,"15,1",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF862,16/10/2026,"16,5",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1565,16/10/2026,"19,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+16/AF621,16/10/2026,"21,3",Jantan,Jantan Dugul,Kandang 2,Hidup,
+K1756/AF942,16/10/2026,"19,2",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF518/AF945,16/10/2026,"21,8",Jantan,Jantan Dugul,Kandang 2,Hidup,
+AF292/AF981,16/10/2026,"18,2",Betina,Betina Muda,Kandang 2,Hidup,
+AF358/AF619,16/10/2026,"18,0",Betina,Betina Muda,Kandang 2,Hidup,
+AF550,16/10/2026,"14,6",Betina,Betina Muda,Kandang 2,Hidup,
+AF783/AF059,16/10/2026,"13,4",Betina,Betina Muda,Kandang 2,Hidup,
+AF112/AF750-1,20/10/2026,"20,0",Betina,Betina Tua,Kandang 2,Daging,"7,2"
+AF067/E931,20/10/2026,"30,0",Betina,Betina Tua,Kandang 2,Daging,"11,0"
+AF368/AF358,20/10/2026,"21,8",Betina,Betina Tua,Kandang 2,Daging,"9,0"
+AF221,20/10/2026,"23,2",Betina,Betina Tua,Kandang 2,Daging,"8,2"
+AF163/072,20/10/2026,"26,5",Betina,Betina Tua,Kandang 2,Daging,"10,5"
+AF207/AF130,20/10/2026,"27,5",Betina,Betina Tua,Kandang 2,Daging,"11,0"
+AF199/189,20/10/2026,"18,5",Betina,Betina Tua,Kandang 2,Daging,"6,4"
+AF246/K1781,20/10/2026,"19,1",Betina,Betina Tua,Kandang 2,Daging,"7,2"
+K5250,20/10/2026,"18,2",Betina,Betina Muda,Kandang 2,Daging,"7,2"
+Y2889,20/10/2026,"22,4",Betina,Betina Muda,Kandang 2,Daging,"9,7"
+AF379/AF971,20/10/2026,"21,2",Betina,Betina Muda,Kandang 2,Daging,"8,2"
+K1000/AF551,20/10/2026,"18,6",Betina,Betina Muda,Kandang 2,Daging,"6,1"
+AF084,20/10/2026,"26,2",Betina,Betina Muda,Kandang 2,Daging,"10,3"
+AF448,20/10/2026,"24,0",Betina,Betina Muda,Kandang 2,Daging,"10,1"
+AF053/960,20/10/2026,"21,7",Betina,Betina Muda,Kandang 2,Daging,"8,8"
+AF484/AF111,21/10/2026,"20,3",Betina,Betina Muda,Kandang 2,Daging,"7,7"
+AF423/AF304-AF962,21/10/2026,"19,2",Betina,Betina Muda,Kandang 2,Daging,"6,6"
+AF519/AF967,21/10/2026,"20,4",Betina,Betina Muda,Kandang 2,Daging,"8,2"
+Y1985/AF956,21/10/2026,"22,6",Betina,Betina Muda,Kandang 2,Daging,"8,6"
+K1248/AF679,21/10/2026,"19,6",Betina,Betina Muda,Kandang 2,Daging,"6,9"
+AF288/AF937,21/10/2026,"23,0",Betina,Betina Muda,Kandang 2,Daging,"9,0"
+AF470/182,21/10/2026,"23,2",Betina,Betina Muda,Kandang 2,Daging,"8,6"
+AF219/AF976,21/10/2026,"19,8",Betina,Betina Muda,Kandang 2,Daging,"7,6"
+K1723/AF044,21/10/2026,"18,3",Betina,Betina Muda,Kandang 2,Daging,"7,8"
+K5101/AF118,21/10/2026,"21,5",Betina,Betina Muda,Kandang 2,Daging,"8,2"
+K5716/AF963,21/10/2026,"23,2",Betina,Betina Muda,Kandang 2,Daging,"8,6"
+AF493/AF938,21/10/2026,"19,7",Betina,Betina Muda,Kandang 2,Daging,"7,9"
+2543/AF993,21/10/2026,"19,4",Betina,Betina Muda,Kandang 2,Daging,"6,9"
+K1855/AF076,21/10/2026,"17,3",Betina,Betina Muda,Kandang 2,Daging,"5,6"
+AF236/186,21/10/2026,"17,1",Betina,Betina Muda,Kandang 2,Daging,"6,5"
+AF194/AF957,21/10/2026,"18,2",Betina,Betina Muda,Kandang 2,Daging,"6,2"
+AF691/093-AF685,21/10/2026,"18,5",Betina,Betina Muda,Kandang 2,Daging,"6,5"
+AF001,21/10/2026,"20,1",Betina,Betina Muda,Kandang 2,Daging,"7,1"
+AF343/AF966,21/10/2026,"14,2",Betina,Betina Muda,Kandang 2,Daging,"4,7"
+AF308/AF968,21/10/2026,"20,7",Betina,Jantan Dugul,Kandang 2,Daging,"7,7"
+J5540/AF970,22/10/2026,"22,0",Jantan,Jantan Dugul,Kandang 2,Daging,"9,8"
+AF298/AF973,22/10/2026,"18,6",Jantan,Jantan Dugul,Kandang 2,Daging,"6,3"
+AF987/AF944,22/10/2026,"21,1",Jantan,Jantan Dugul,Kandang 2,Daging,"8,3"
+J7946-2387,22/10/2026,"22,2",Jantan,Jantan Dugul,Kandang 2,Daging,"7,5"
+AF244/P1001,22/10/2026,"24,7",Jantan,Jantan Dugul,Kandang 2,Daging,"9,3"
+AF464/K1505,22/10/2026,"22,9",Jantan,Jantan Dugul,Kandang 2,Daging,"9,2"
+AF338/AF518,22/10/2026,"24,2",Jantan,Jantan Dugul,Kandang 2,Daging,"9,9"
+AF505/AF502,22/10/2026,"21,3",Jantan,Jantan Dugul,Kandang 2,Daging,"8,0"
+AF472/AF244,22/10/2026,"23,6",Jantan,Jantan Dugul,Kandang 2,Daging,"8,7"
+AF989/AF943,22/10/2026,"23,1",Jantan,Jantan Dugul,Kandang 2,Daging,"9,3"
+AF517/AF961,22/10/2026,"20,7",Jantan,Jantan Dugul,Kandang 2,Daging,"8,0"
+AF086/J7953,22/10/2026,"20,7",Jantan,Jantan Dugul,Kandang 2,Daging,"9,2"
+AF521/AF941,22/10/2026,"17,7",Jantan,Jantan Dugul,Kandang 2,Daging,"6,4"
+AF979,22/10/2026,"22,0",Jantan,Jantan Dugul,Kandang 2,Daging,"8,6"
+AF910/943,22/10/2026,"20,7",Jantan,Jantan Dugul,Kandang 2,Daging,"8,0"
+AF223/100,22/10/2026,"23,3",Jantan,Jantan Dugul,Kandang 2,Daging,"10,3"
+K2087,22/10/2026,"21,2",Jantan,Jantan Dugul,Kandang 2,Daging,"9,0"
+AF251,22/10/2026,"24,1",Jantan,Jantan Dugul,Kandang 2,Daging,"9,4"
+K4418,22/10/2026,"23,4",Jantan,Jantan Dugul,Kandang 2,Daging,"9,1"
+AF485/AF154,22/10/2026,"24,3",Jantan,Jantan Dugul,Kandang 2,Daging,"10,9"
+AF180-AF031/AF753,23/10/2026,"22,2",Jantan,Jantan Dugul,Kandang 2,Daging,"7,7"
+AF701/AF911,23/10/2026,"21,5",Jantan,Jantan Dugul,Kandang 2,Daging,"8,1"
+AF365,23/10/2026,"18,1",Jantan,Jantan Dugul,Kandang 2,Daging,"5,7"
+AF378/AF185,23/10/2026,"20,6",Jantan,Jantan Dugul,Kandang 2,Daging,"7,7"
+AF509-AF172/AF505,23/10/2026,"26,8",Jantan,Jantan Dugul,Kandang 2,Daging,"10,7"
+36/AF368,25/10/2026,"22,3",Betina,Betina Muda,Kandang 2,Daging,"10,2"
+K1058,25/10/2026,"25,3",Betina,Betina Muda,Kandang 2,Daging,"7,6"
+K1812,25/10/2026,"21,8",Betina,Betina Muda,Kandang 2,Daging,"10,0"
+AF346,25/10/2026,"23,5",Betina,Betina Muda,Kandang 2,Daging,"8,4"
+AF005/AF034,25/10/2026,"26,0",Betina,Betina Muda,Kandang 2,Daging,"8,0"
+Y2016,25/10/2026,"23,9",Betina,Betina Muda,Kandang 2,Daging,"8,4"
+AF332,25/10/2026,"22,4",Betina,Betina Muda,Kandang 2,Daging,"8,0"
+AF356/AF037,25/10/2026,"22,6",Betina,Betina Muda,Kandang 2,Daging,"7,9"
+AF546,25/10/2026,"21,1",Betina,Betina Muda,Kandang 2,Daging,"7,5"
+AF552,25/10/2026,"22,1",Betina,Betina Muda,Kandang 2,Daging,"7,0"
+AF536/AF053,25/10/2026,"25,3",Betina,Betina Muda,Kandang 2,Daging,"8,8"
+AF542/Y2018,25/10/2026,"19,0",Betina,Betina Muda,Kandang 2,Daging,"5,5"
+AF193/76,25/10/2026,"23,2",Betina,Betina Muda,Kandang 2,Daging,"8,0"
+A004/199-AF677/087,25/10/2026,"21,9",Betina,Betina Muda,Kandang 2,Daging,"8,1"
+Y2018,25/10/2026,"26,9",Betina,Betina Muda,Kandang 2,Daging,"10,8"
+AF430,25/10/2026,"23,2",Betina,Betina Tua,Kandang 2,Daging,"7,2"
+AF126,25/10/2026,"37,5",Betina,Betina Tua,Kandang 2,Daging,"13,4"
+AF433/AF123,25/10/2026,"30,5",Betina,Betina Tua,Kandang 2,Daging,"10,4"
+AF140/456-AF207,25/10/2026,"32,7",Betina,Betina Tua,Kandang 2,Daging,"11,1"
+K10089,25/10/2026,"34,6",Betina,Betina Tua,Kandang 2,Daging,"8,8"
+AF417/2725-AF252,26/10/2026,"18,6",Jantan,Betina Tua,Kandang 2,Daging,"6,6"
+K2835/1588-K10381,26/10/2026,"32,7",Jantan,Jantan Tanduk,Kandang 2,Daging,"13,1"
+AF331,26/10/2026,"28,6",Jantan,Jantan Tanduk,Kandang 2,Daging,"12,2"
+H9700/AF907-K1840,26/10/2026,"23,4",Jantan,Jantan Tanduk,Kandang 2,Daging,"9,5"
+K2226/393,26/10/2026,"37,3",Jantan,Jantan Tanduk,Kandang 2,Daging,"16,6"
+AF903-AF662/035,26/10/2026,"32,1",Jantan,Jantan Tanduk,Kandang 2,Daging,"13,4"
+K3625/1568,26/10/2026,"40,0",Jantan,Jantan Tanduk,Kandang 2,Daging,"18,3"
+AF456/AF517,26/10/2026,"23,3",Jantan,Jantan Dugul,Kandang 2,Daging,"9,3"
+AF507/AF142,26/10/2026,"22,7",Jantan,Jantan Dugul,Kandang 2,Daging,"9,1"
+AF511,26/10/2026,"28,0",Jantan,Jantan Dugul,Kandang 2,Daging,"9,2"
+AF446/2387-K1788,26/10/2026,"19,4",Betina,Betina Tua,Kandang 2,Daging,"7,6"
+J7939,26/10/2026,"14,8",Jantan,Jantan Dugul,Kandang 2,Daging,"5,5"
+AF222/E951,26/10/2026,"23,3",Betina,Betina Tua,Kandang 2,Daging,"7,8"
+AF483/087-AF470,26/10/2026,"21,3",Betina,Betina Muda,Kandang 2,Daging,"7,3"
+AF537-AF193/76,26/10/2026,"24,1",Betina,Betina Muda,Kandang 2,Daging,"7,6"
+AF389/AF758,26/10/2026,"24,5",Jantan,Jantan Dugul,Kandang 2,Daging,"11,2"
+J7937,26/10/2026,"28,2",Jantan,Jantan Dugul,Kandang 2,Daging,"9,9"
+AF360/AF747,27/10/2026,"30,5",Betina,Betina Tua,Kandang 2,Hidup,
+AF271/AF552,27/10/2026,"17,4",Betina,Betina Tua,Kandang 2,Hidup,
+AF972,27/10/2026,"2,6",Betina,Cempe,Kandang 2,Hidup,
+Cempe33,27/10/2026,"2,7",Betina,Cempe,Kandang 2,Hidup,
