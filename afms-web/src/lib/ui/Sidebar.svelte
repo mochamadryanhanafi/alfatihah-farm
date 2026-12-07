@@ -100,7 +100,7 @@
 	}
 	.sub a.current,
 	.top.active {
-		background: var(--color-brand-100);
+		background: var(--gradient-accent-soft);
 		color: var(--color-brand-700);
 		font-weight: 600;
 	}

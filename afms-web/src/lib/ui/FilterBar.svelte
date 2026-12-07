@@ -106,10 +106,13 @@
 		padding: 0 16px;
 		border: 0;
 		border-radius: var(--radius-control);
-		background: var(--color-brand-600);
+		background: var(--gradient-primary);
 		color: var(--color-on-brand);
 		font: 600 14px/20px var(--font-sans);
 		cursor: pointer;
+	}
+	.go:hover {
+		background: var(--gradient-primary-hover);
 	}
 	.reset {
 		font: 500 14px/20px var(--font-sans);

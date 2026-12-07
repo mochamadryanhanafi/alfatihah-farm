@@ -46,6 +46,12 @@
 	--chart-4: var(--color-warning);
 	--chart-5: var(--color-text-secondary);
 
+	/* Gradasi (hanya tombol primary & aksen aktif — kartu/latar tetap flat per DESIGN.md §1).
+	   Disusun dari token warna yang sudah ada, tanpa hex baru. */
+	--gradient-primary: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-700) 100%);
+	--gradient-primary-hover: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-700) 100%);
+	--gradient-accent-soft: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-surface) 100%);
+
 	/* Bentuk */
 	--radius-card: 14px;
 	--radius-control: 8px;

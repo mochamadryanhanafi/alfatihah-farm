@@ -58,11 +58,11 @@
 		width: 100%;
 	}
 	.primary {
-		background: var(--color-brand-600);
+		background: var(--gradient-primary);
 		color: var(--color-on-brand);
 	}
 	.primary:hover:not(:disabled) {
-		background: var(--color-brand-700);
+		background: var(--gradient-primary-hover);
 	}
 	.secondary {
 		background: var(--color-surface);

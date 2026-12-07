@@ -10,9 +10,6 @@
 	let help = $state(false);
 	// svelte-ignore state_referenced_locally
 	let email = $state(form?.email ?? '');
-
-	// Fitur & motto dari DESIGN.md §13.5.
-	const features = ['Operasional Domba', 'Manajemen Kandang', 'Penjualan & Invoice', 'Performa Tim Kandang'];
 </script>
 
 <svelte:head><title>Masuk · AFMS</title></svelte:head>
@@ -21,10 +18,8 @@
 	<aside class="identity">
 		<div class="logo"><img src="/brand/logo.png" alt="Alfatihah Farm" width="280" height="106" /></div>
 		<h2>Sistem Manajemen Farm</h2>
-		<!-- TODO(design): paragraf tagline dan foto peternakan di DESIGN.md §13.5 belum ada teks/asetnya. -->
-		<ul class="features">
-			{#each features as f (f)}<li>{f}</li>{/each}
-		</ul>
+		<!-- TODO(design): paragraf tagline di DESIGN.md §13.5 belum ada teksnya. -->
+		<img class="farm-photo" src="/login/login-img.png" alt="Tim Alfatihah Farm di kandang" width="1672" height="941" />
 		<p class="motto">Dikelola Amanah, Tumbuh Berkah</p>
 	</aside>
 
@@ -98,21 +93,13 @@
 	h2 {
 		font: 700 28px/36px var(--font-sans);
 	}
-	.features {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 12px;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		max-width: 480px;
-	}
-	.features li {
-		padding: 14px;
-		background: var(--color-surface);
+	.farm-photo {
+		display: block;
+		width: 100%;
+		max-width: 520px;
+		height: auto;
 		border: var(--border-width) solid var(--color-warm-border);
 		border-radius: var(--radius-card);
-		font: 600 14px/20px var(--font-sans);
 	}
 	.motto {
 		margin: 0;
@@ -181,8 +168,8 @@
 			border-right: 0;
 			border-bottom: var(--border-width) solid var(--color-warm-border);
 		}
-		.features {
-			display: none; /* HP: identitas diringkas; fitur di desktop */
+		.farm-photo {
+			max-width: 360px;
 		}
 	}
 </style>
