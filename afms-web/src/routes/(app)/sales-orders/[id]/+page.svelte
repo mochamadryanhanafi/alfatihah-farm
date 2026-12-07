@@ -43,7 +43,7 @@
 		{ label: 'PO Customer', text: o.customer_po },
 		{ label: 'Batch Penjualan', text: o.sales_batch_number },
 		{ label: 'Catatan', text: o.note },
-		{ label: 'Dibuat oleh', text: o.created_by.name },
+		{ label: 'Dibuat oleh', text: o.created_by?.name ?? '—' },
 		{ label: 'Dibuat', text: dateTime(o.created_at) },
 		{ label: 'Diubah', text: dateTime(o.updated_at) },
 		{ label: 'Dibatalkan', text: o.cancelled_at ? dateTime(o.cancelled_at) : undefined }

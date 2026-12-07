@@ -45,7 +45,7 @@
 		{ label: 'Diterima', text: s.received_at ? dateTime(s.received_at) : null },
 		{ label: 'Penerima', text: s.recipient_name },
 		{ label: 'Catatan Penerimaan', text: s.receive_note },
-		{ label: 'Dibuat oleh', text: s.created_by.name },
+		{ label: 'Dibuat oleh', text: s.created_by?.name ?? '—' },
 		{ label: 'Catatan', text: s.note }
 	]);
 </script>

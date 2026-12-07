@@ -43,7 +43,7 @@
 		{ label: 'Tanggal Kirim', value: inv.ship_date ? date(inv.ship_date) : null },
 		{ label: 'Alamat Kirim', value: inv.ship_address },
 		{ label: 'Diterbitkan', value: dateTime(inv.issued_at) },
-		{ label: 'Dibuat oleh', value: inv.created_by.name }
+		{ label: 'Dibuat oleh', value: inv.created_by?.name ?? '—' }
 	]);
 
 	const related = $derived(

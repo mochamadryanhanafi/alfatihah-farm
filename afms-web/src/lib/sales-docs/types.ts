@@ -102,7 +102,8 @@ export interface InvoiceDetail extends InvoiceRow {
 	delivery_note: DocRef | null;
 	shipment: DocRef | null;
 	issued_at: string;
-	created_by: UserRef;
+	/** `null` bila dibuat tanpa pengguna (mis. data historis yang diimpor). */
+	created_by: UserRef | null;
 	cancellation: { by: UserRef; at: string; reason: string } | null;
 	allowed_actions: string[];
 }

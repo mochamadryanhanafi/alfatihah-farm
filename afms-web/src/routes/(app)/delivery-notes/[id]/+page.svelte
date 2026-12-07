@@ -42,7 +42,7 @@
 		{ label: 'Invoice', ref: d.invoice ? { base: '/invoices', number: d.invoice.number, id: d.invoice.id, canOpen: d.invoice.can_open } : { base: '', number: null } },
 		{ label: 'Sales Order', ref: d.sales_order ? { base: '/sales-orders', number: d.sales_order.number, id: d.sales_order.id, canOpen: d.sales_order.can_open } : { base: '', number: null } },
 		{ label: 'Pengiriman', ref: d.shipment ? { base: '/shipments', number: d.shipment.number ?? 'Belum berangkat', id: d.shipment.number ? d.shipment.id : undefined, canOpen: d.shipment.can_open } : { base: '', number: null } },
-		{ label: 'Dibuat oleh', text: d.created_by.name },
+		{ label: 'Dibuat oleh', text: d.created_by?.name ?? '—' },
 		{ label: 'Catatan', text: d.note }
 	]);
 </script>

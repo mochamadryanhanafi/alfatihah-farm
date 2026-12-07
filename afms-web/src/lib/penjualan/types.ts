@@ -148,7 +148,8 @@ export interface SalesOrderDetail extends SalesOrder {
 	submitted_at: string | null;
 	cancelled_at: string | null;
 	document_flow: DocumentFlow;
-	created_by: UserRef;
+	/** `null` bila dibuat tanpa pengguna (mis. data historis yang diimpor). */
+	created_by: UserRef | null;
 	created_at: string;
 	updated_at: string;
 	version: number;
@@ -236,7 +237,8 @@ export interface DeliveryNoteDetail extends DeliveryNote {
 	destination_unit: string | null;
 	invoice: DocRef | null;
 	sales_order: DocRef | null;
-	created_by: UserRef;
+	/** `null` bila dibuat tanpa pengguna (mis. data historis yang diimpor). */
+	created_by: UserRef | null;
 	note: string | null;
 	void_reason: string | null;
 	allowed_actions: string[];
@@ -294,7 +296,8 @@ export interface ShipmentDetail extends Shipment {
 	received_at: string | null;
 	recipient_name: string | null;
 	receive_note: string | null;
-	created_by: UserRef;
+	/** `null` bila dibuat tanpa pengguna (mis. data historis yang diimpor). */
+	created_by: UserRef | null;
 	note: string | null;
 }
 
