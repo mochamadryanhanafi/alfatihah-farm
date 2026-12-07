@@ -76,7 +76,7 @@
 				</div>
 			</fieldset>
 			{#if data.canManage}
-				<div class="foot"><Button type="submit" {busy}>Simpan Pengaturan</Button></div>
+				<div class="foot"><Button type="submit" icon="save" {busy}>Simpan Pengaturan</Button></div>
 			{/if}
 		</form>
 	{/key}

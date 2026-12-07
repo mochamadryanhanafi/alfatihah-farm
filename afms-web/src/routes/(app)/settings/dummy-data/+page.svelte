@@ -45,7 +45,7 @@
 			{#if l.files > 0}
 				<label class="check"><input type="checkbox" name="confirm" /> Ganti seluruh isi folder saat ini ({n(l.files)} berkas)</label>
 			{/if}
-			<Button type="submit" {busy}>Unggah</Button>
+			<Button type="submit" icon="upload" {busy}>Unggah</Button>
 		</form>
 	</Card>
 {/if}
@@ -63,7 +63,7 @@
 			<h2>Semua folder</h2>
 			<p class="meta">{n(l.files)} berkas · {humanBytes(l.bytes)} (sebelum dikompres)</p>
 			<p class="note">Data fiktif, bukan data donatur atau data nyata. Di dalam ZIP semua jalur diawali <code>dummy-data/</code>.</p>
-			<Button href="/settings/dummy-data/download">Unduh semua (.zip)</Button>
+			<Button href="/settings/dummy-data/download" icon="download">Unduh semua (.zip)</Button>
 		</Card>
 
 		<Card>
@@ -75,7 +75,7 @@
 							<strong>{title(f.name)}</strong>
 							<span class="meta">{n(f.files)} berkas · {humanBytes(f.bytes)}</span>
 						</div>
-						<Button variant="secondary" href={href(f.name)}>Unduh</Button>
+						<Button variant="secondary" href={href(f.name)} icon="download">Unduh</Button>
 					</li>
 				{/each}
 			</ul>

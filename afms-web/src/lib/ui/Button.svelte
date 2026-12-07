@@ -9,6 +9,7 @@
 		busy = false,
 		disabled = false,
 		block = false,
+		icon,
 		onclick,
 		children
 	}: {
@@ -19,16 +20,21 @@
 		busy?: boolean;
 		disabled?: boolean;
 		block?: boolean;
+		/** Opsional: nama ikon (lucide, lihat ui/icons.ts) ditampilkan di depan teks tombol. Dekoratif — teks tombol tetap wajib menjelaskan aksinya. */
+		icon?: string;
 		onclick?: (e: MouseEvent) => void;
 		children: Snippet;
 	} = $props();
 </script>
 
 {#if href}
-	<a class="btn {variant}" class:block {href}>{@render children()}</a>
+	<a class="btn {variant}" class:block {href}>
+		{#if icon}<Icon name={icon} size={18} />{/if}
+		{@render children()}
+	</a>
 {:else}
 	<button class="btn {variant}" class:block {type} disabled={disabled || busy} aria-busy={busy} {onclick}>
-		{#if busy}<span class="spin"><Icon name="loader-circle" size={18} /></span>{/if}
+		{#if busy}<span class="spin"><Icon name="loader-circle" size={18} /></span>{:else if icon}<Icon name={icon} size={18} />{/if}
 		{@render children()}
 	</button>
 {/if}

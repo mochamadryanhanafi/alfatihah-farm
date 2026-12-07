@@ -36,7 +36,7 @@
 
 <div class="shell">
 	<aside class="sidebar" aria-label="Navigasi">
-		<a class="brand" href="/dashboard"><span class="mark">AF</span><span>Alfatihah Farm</span></a>
+		<a class="brand" href="/dashboard"><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></a>
 		<div class="scroll"><Sidebar {groups} {path} /></div>
 		<p class="ver">AFMS</p>
 	</aside>
@@ -437,6 +437,10 @@
 		}
 		.chip {
 			display: inline-flex;
+		}
+		/* Search tetap di kiri (dekat judul); farm/scan/notifikasi/profil dirapatkan ke kanan. */
+		.farm {
+			margin-left: auto;
 		}
 		.title {
 			flex: 0 0 auto;

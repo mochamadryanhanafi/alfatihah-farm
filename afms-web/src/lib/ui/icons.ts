@@ -31,6 +31,8 @@ import Stethoscope from '@lucide/svelte/icons/stethoscope';
 import Users from '@lucide/svelte/icons/users';
 import Warehouse from '@lucide/svelte/icons/warehouse';
 import X from '@lucide/svelte/icons/x';
+import Save from '@lucide/svelte/icons/save';
+import Upload from '@lucide/svelte/icons/upload';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ICONS: Record<string, Component<any>> = {
@@ -64,5 +66,7 @@ export const ICONS: Record<string, Component<any>> = {
 	stethoscope: Stethoscope,
 	users: Users,
 	warehouse: Warehouse,
-	x: X
+	x: X,
+	save: Save,
+	upload: Upload
 };
