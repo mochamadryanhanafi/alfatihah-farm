@@ -36,10 +36,15 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy c
 
 ## 2. Jalankan
 ```bash
+./deploy/deploy.sh
+```
+Ini membangun image, menyalakan semua layanan (urutan otomatis: PostgreSQL sehat → `migrate` sekali → `api` → `caddy`), lalu menunggu `/v1/health` sampai sehat (gagal dengan pesan jelas bila 60 detik belum sehat — cek `docker compose ... logs migrate`/`logs api`). Profil Cloudflare Tunnel: `PROFILE=tunnel ./deploy/deploy.sh` (lihat §Tunnel).
+
+Tanpa skrip (manual, setara):
+```bash
 docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy up -d --build
 docker compose -f docker-compose.prod.yml --env-file .env.prod ps
 ```
-Urutannya otomatis: PostgreSQL sehat → `migrate` (sekali) → `api` → `caddy`. Bila `migrate` gagal, API tidak start; lihat `docker compose ... logs migrate`.
 
 ## 3. Buat akun admin pertama
 Produksi **tidak punya akun contoh**. Perintah ini membuat 1 farm, peran Super Admin, dan 1 akun, dari `AFMS_BOOTSTRAP_*`:
@@ -92,10 +97,15 @@ Jadwalkan harian: `15 2 * * * cd /opt/afms && ./deploy/backup.sh >> backups/back
 
 ## 7. Rilis berikutnya
 ```bash
+./deploy/redeploy.sh
+```
+`git pull --ff-only` → **backup otomatis** (bila ada commit baru; lewati dengan `SKIP_BACKUP=1`) → bangun ulang image yang berubah → nyalakan ulang → tunggu `/v1/health` sehat. Menolak jalan bila ada perubahan lokal belum commit di server (`git status` kotor) — commit/`git stash` dulu. `migrate` jalan lagi otomatis sebelum API baru.
+
+Tanpa skrip (manual, setara minus backup otomatis & uji sehat):
+```bash
 git pull
 docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy up -d --build
 ```
-`migrate` jalan lagi otomatis sebelum API baru. **Backup dulu** sebelum rilis yang menyertakan migrasi baru.
 
 ## 8. Yang masih perlu Anda putuskan / pantau
 | Hal | Keadaan |

@@ -8,6 +8,7 @@ export const COOKIE = {
 } as const;
 
 const THIRTY_DAYS = 30 * 24 * 60 * 60;
+const SEVEN_DAYS = 7 * 24 * 60 * 60;
 
 /**
  * Cookie `Secure` WAJIB di produksi (HTTPS). Hanya untuk uji sementara lewat http://IP, setel
@@ -24,14 +25,17 @@ function base(secureHint: boolean) {
 
 /**
  * Menyimpan token di cookie HttpOnly (browser tidak pernah membaca token lewat JS).
- * `remember` = refresh token bertahan 30 hari; selain itu cookie sesi (hilang saat browser ditutup).
+ * Supaya pengguna tidak login ulang tiap kali membuka aplikasi (keputusan 2026-12-07), sesi SELALU bertahan
+ * melewati penutupan browser — minimal 7 hari tanpa `remember`, 30 hari (penuh, mengikuti `RefreshTTL` server)
+ * bila "Ingat saya" dicentang. Trade-off keamanan yang disadari: di perangkat bersama/publik sesi tetap aktif
+ * lebih lama — cocok untuk perangkat pribadi/tim seperti di kandang/kantor.
  */
 export function setTokens(cookies: Cookies, tokens: TokenPair, remember: boolean): void {
 	const opts = base(true);
 	cookies.set(COOKIE.access, tokens.access_token, { ...opts, maxAge: Math.max(tokens.expires_in - 10, 1) });
-	cookies.set(COOKIE.refresh, tokens.refresh_token, remember ? { ...opts, maxAge: THIRTY_DAYS } : opts);
+	cookies.set(COOKIE.refresh, tokens.refresh_token, { ...opts, maxAge: remember ? THIRTY_DAYS : SEVEN_DAYS });
 	// Menyimpan pilihan "ingat saya" agar rotasi refresh tidak mengubahnya.
-	cookies.set('afms_rm', remember ? '1' : '0', remember ? { ...opts, maxAge: THIRTY_DAYS } : opts);
+	cookies.set('afms_rm', remember ? '1' : '0', { ...opts, maxAge: remember ? THIRTY_DAYS : SEVEN_DAYS });
 }
 
 export function rememberChosen(cookies: Cookies): boolean {
