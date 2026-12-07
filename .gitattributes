@@ -1,0 +1,2 @@
+# Skrip shell harus selalu LF (bukan CRLF) — CRLF di shebang bikin skrip gagal jalan di Linux (server).
+*.sh text eol=lf
