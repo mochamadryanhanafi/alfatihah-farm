@@ -4,6 +4,7 @@
 	import { EMPLOYEE_STATUS_LABEL, label, SHIFT_LABEL } from '#lib/tim/labels';
 	import TimLoadError from '#lib/tim/TimLoadError.svelte';
 	import TimSampleBanner from '#lib/tim/TimSampleBanner.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -83,7 +84,7 @@
 						{:else if c.key === 'shift'}{e.placement ? label(SHIFT_LABEL, e.placement.shift) : '—'}
 						{:else if c.key === 'status'}<Badge tone={statusTone(e.status)}>{label(EMPLOYEE_STATUS_LABEL, e.status)}</Badge>
 						{:else if c.key === 'login'}{e.has_login_account ? 'Terhubung' : 'Belum terhubung'}
-						{:else}<a href="/employees/{e.id}">Detail</a>{#if data.canManage} · <a href="/employees/{e.id}/edit">Ubah</a>{#if e.status === 'active'} · <a href="/employee-movements/new?employee_id={e.id}">Pindahkan</a>{/if}{/if}
+						{:else}<span class="row-actions"><ActionLink icon="eye" label="Detail" href="/employees/{e.id}" />{#if data.canManage}<ActionLink icon="pencil" label="Ubah" href="/employees/{e.id}/edit" />{#if e.status === 'active'}<ActionLink icon="arrow-right-left" label="Pindahkan" href="/employee-movements/new?employee_id={e.id}" />{/if}{/if}</span>
 						{/if}
 					{/snippet}
 				</DataTable>

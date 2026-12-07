@@ -8,6 +8,7 @@
 	import type { StockMovement } from '#lib/kandang/types';
 	import Field from '#lib/kandang/ui/Field.svelte';
 	import FormDialog from '#lib/kandang/ui/FormDialog.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -177,7 +178,7 @@
 					{:else if c.key === 'actor'}{r.actor_name}
 					{:else if c.key === 'act'}
 						{#if r.allowed_actions?.includes('delete')}
-							<button type="button" class="link-btn" onclick={() => { delTarget = r; deleteOpen = true; }}>Hapus transaksi</button>
+							<ActionLink icon="trash" label="Hapus transaksi" danger onclick={() => { delTarget = r; deleteOpen = true; }} />
 						{/if}
 					{:else}{r.value_amount === undefined ? '' : rupiah(r.value_amount)}{/if}
 				{/snippet}
@@ -243,15 +244,6 @@
 		background: var(--color-success-bg);
 		border-color: var(--color-success-border);
 		color: var(--color-success);
-	}
-	.link-btn {
-		min-height: 36px;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		color: var(--color-danger);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
 	}
 	.pg {
 		display: flex;

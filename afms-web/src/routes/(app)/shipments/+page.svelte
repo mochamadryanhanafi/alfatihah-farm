@@ -10,6 +10,7 @@
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/penjualan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -109,12 +110,13 @@
 					<StatusBadge map={SHIPMENT_STATUS} value={r.status} />
 					{#if r.has_variance}<div class="warn">Ada selisih</div>{/if}
 				{:else}
-					<span class="acts">
+					<span class="row-actions">
 						{#if r.allowed_actions.includes('depart')}
 							<ActionDialog
 								name="depart-{r.id}"
 								label="Berangkat"
 								triggerVariant="secondary"
+								triggerIcon="upload"
 								title="Tandai berangkat?"
 								description="Pengiriman {r.delivery_note.number} ditandai berangkat. Stok dan ternak pada surat jalan ini akan dikeluarkan."
 								action="?/depart"
@@ -122,12 +124,13 @@
 								confirmLabel="Tandai Berangkat"
 							/>
 						{:else if r.allowed_actions.includes('receive')}
-							<Button variant="secondary" href="/shipments/{r.id}?terima=1">Konfirmasi Diterima</Button>
+							<ActionLink icon="download" label="Konfirmasi Diterima" href="/shipments/{r.id}?terima=1" />
 						{:else if r.allowed_actions.includes('complete')}
 							<ActionDialog
 								name="complete-{r.id}"
 								label="Selesai"
 								triggerVariant="secondary"
+								triggerIcon="check"
 								title="Selesaikan pengiriman?"
 								description="Pengiriman {r.delivery_note.number} ditutup. Tindakan ini tidak mengubah sales order."
 								action="?/complete"
@@ -135,7 +138,7 @@
 								confirmLabel="Selesai"
 							/>
 						{/if}
-						<a href="/shipments/{r.id}">Detail</a>
+						<ActionLink icon="eye" label="Detail" href="/shipments/{r.id}" />
 					</span>
 				{/if}
 			{/snippet}
@@ -179,12 +182,5 @@
 	.warn {
 		color: var(--color-warning);
 		font-size: 13px;
-	}
-	.acts {
-		display: inline-flex;
-		align-items: center;
-		gap: 12px;
-		flex-wrap: wrap;
-		justify-content: flex-end;
 	}
 </style>

@@ -101,7 +101,7 @@
 					{:else}
 						<form method="POST" action="?/revoke" use:enhance={submitWith((b) => (revoking = b ? t.id : null))} onsubmit={(e) => confirmRevoke(e, t.name)}>
 							<input type="hidden" name="id" value={t.id} />
-							<Button type="submit" variant="danger" busy={revoking === t.id}>Hapus</Button>
+							<Button type="submit" variant="danger" icon="trash" busy={revoking === t.id}><span class="sr-only">Hapus</span></Button>
 						</form>
 					{/if}
 				{/snippet}

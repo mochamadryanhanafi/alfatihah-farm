@@ -5,6 +5,7 @@
 	import Notices from '#lib/pengaturan/Notices.svelte';
 	import type { User } from '#lib/pengaturan/types';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/pengaturan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -111,7 +112,7 @@
 					{:else if c.key === 'status'}
 						<Badge tone={USER_STATUS_TONE[u.status] ?? 'neutral'}>{label(USER_STATUS_LABEL, u.status)}</Badge>
 					{:else if u.allowed_actions.includes('edit')}
-						<a href={`/settings/users/${u.id}`} aria-label={`Ubah ${u.name}`}>Ubah</a>
+						<span class="row-actions"><ActionLink icon="pencil" label={`Ubah ${u.name}`} href={`/settings/users/${u.id}`} /></span>
 					{/if}
 				{/snippet}
 			</DataTable>
@@ -141,10 +142,5 @@
 	.dim {
 		opacity: 0.6;
 		transition: opacity 0.15s;
-	}
-	a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
 	}
 </style>

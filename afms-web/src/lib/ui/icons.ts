@@ -33,6 +33,10 @@ import Warehouse from '@lucide/svelte/icons/warehouse';
 import X from '@lucide/svelte/icons/x';
 import Save from '@lucide/svelte/icons/save';
 import Upload from '@lucide/svelte/icons/upload';
+import Pencil from '@lucide/svelte/icons/pencil';
+import Trash from '@lucide/svelte/icons/trash-2';
+import Check from '@lucide/svelte/icons/check';
+import ArrowRightLeft from '@lucide/svelte/icons/arrow-right-left';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ICONS: Record<string, Component<any>> = {
@@ -68,5 +72,9 @@ export const ICONS: Record<string, Component<any>> = {
 	warehouse: Warehouse,
 	x: X,
 	save: Save,
-	upload: Upload
+	upload: Upload,
+	pencil: Pencil,
+	trash: Trash,
+	check: Check,
+	'arrow-right-left': ArrowRightLeft
 };

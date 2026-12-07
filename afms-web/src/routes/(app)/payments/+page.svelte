@@ -15,6 +15,7 @@
 		PAYMENT_STATUS_OPTIONS
 	} from '#lib/sales-docs/labels';
 	import type { PaymentRow } from '#lib/sales-docs/types';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -107,7 +108,7 @@
 					{:else if c.key === 'method'}{label(PAYMENT_METHOD_LABEL, r.method)}
 					{:else if c.key === 'amount'}{#if r.amount !== undefined}{rupiah(r.amount)}{/if}
 					{:else if c.key === 'status'}{#if r.status !== 'posted'}<Badge tone={docStatusTone(r.status)}>{label(PAYMENT_STATUS_LABEL, r.status)}</Badge>{/if}
-					{:else if c.key === 'action'}<a href="/payments/{r.id}" aria-label="Detail {r.number}">Detail</a>
+					{:else if c.key === 'action'}<span class="row-actions"><ActionLink icon="eye" label="Detail {r.number}" href="/payments/{r.id}" /></span>
 					{/if}
 				{/snippet}
 			</DataTable>

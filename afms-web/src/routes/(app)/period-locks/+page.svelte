@@ -167,7 +167,7 @@
 							{r.note ?? '—'}
 						{:else if c.key === 'actions'}
 							{#if data.canManage && r.allowed_actions.includes('reopen')}
-								<FormDialog title="Buka Kembali Periode {r.period}" description="Transaksi bertanggal di periode ini dapat diubah langsung lagi. Alasan dicatat di Audit Trail." action="?/reopen" confirmLabel="Buka Kembali" variant="danger" hidden={{ period_id: r.id, version: String(r.version) }} trigger={{ label: 'Buka Kembali', link: true, variant: 'danger', ariaLabel: 'Buka kembali periode ' + r.period }}>
+								<FormDialog title="Buka Kembali Periode {r.period}" description="Transaksi bertanggal di periode ini dapat diubah langsung lagi. Alasan dicatat di Audit Trail." action="?/reopen" confirmLabel="Buka Kembali" variant="danger" hidden={{ period_id: r.id, version: String(r.version) }} trigger={{ label: 'Buka Kembali', link: true, variant: 'danger', icon: 'x', ariaLabel: 'Buka kembali periode ' + r.period }}>
 									{#snippet children({ errors })}
 										<Field label="Alasan" error={errors.reason}>
 											{#snippet children(a)}

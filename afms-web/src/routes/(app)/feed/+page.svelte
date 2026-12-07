@@ -6,6 +6,7 @@
 	import KandangFilter from '#lib/kandang/KandangFilter.svelte';
 	import { ITEM_STATUS_LABEL, label, STOCK_STATUS_LABEL, stockTone } from '#lib/kandang/labels';
 	import PeriodTabs from '#lib/kandang/PeriodTabs.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -136,7 +137,7 @@
 					{:else if c.key === 'out'}{qty(r.out_qty)}
 					{:else if c.key === 'avg'}{r.avg_price === undefined ? '' : rupiah(r.avg_price)}
 					{:else if c.key === 'value'}{r.stock_value_amount === undefined ? '' : rupiah(r.stock_value_amount)}
-					{:else}<a href="/feed/{r.id}">Kartu stok</a>{#if r.allowed_actions?.includes('edit')} · <a href="/feed/{r.id}/edit">Ubah</a>{/if}{/if}
+					{:else}<span class="row-actions"><ActionLink icon="eye" label="Kartu stok" href="/feed/{r.id}" />{#if r.allowed_actions?.includes('edit')}<ActionLink icon="pencil" label="Ubah" href="/feed/{r.id}/edit" />{/if}</span>{/if}
 				{/snippet}
 			</DataTable>
 			<p class="k-table-note">

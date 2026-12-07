@@ -9,6 +9,7 @@
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/penjualan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
@@ -97,7 +98,7 @@
 						<StatusBadge map={SHIPMENT_STATUS} value={r.shipment_status} />
 					{/if}
 				{:else}
-					<a href="/delivery-notes/{r.id}">Detail</a>
+					<ActionLink icon="eye" label="Detail" href="/delivery-notes/{r.id}" />
 				{/if}
 			{/snippet}
 		</DataTable>

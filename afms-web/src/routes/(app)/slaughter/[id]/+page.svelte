@@ -5,6 +5,7 @@
 	import SampleBanner from '#lib/gudang/SampleBanner.svelte';
 	import type { SlaughterItem } from '#lib/gudang/types';
 	import '#lib/gudang/gudang.css';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
@@ -153,8 +154,10 @@
 						{:else if c.key === 'carcass'}{wOrDash(r.carcass_weight_g)}
 						{:else if c.key === 'yield'}{r.yield_percent === null ? dash : percent(r.yield_percent)}
 						{:else if c.key === 'act'}
-							{#if r.allowed_actions.includes('record_weight')}<Button variant="secondary" onclick={() => openWeight(r)}>Isi</Button>
-							{:else if r.allowed_actions.includes('edit_weight')}<Button variant="secondary" onclick={() => openWeight(r)}>Edit</Button>{/if}
+							<span class="row-actions">
+								{#if r.allowed_actions.includes('record_weight')}<ActionLink icon="pencil" label="Isi" onclick={() => openWeight(r)} />
+								{:else if r.allowed_actions.includes('edit_weight')}<ActionLink icon="pencil" label="Edit" onclick={() => openWeight(r)} />{/if}
+							</span>
 						{:else if r.carcass}
 							{#if data.canCarcass}<a href="/carcasses/{r.carcass.id}">{r.carcass.number}</a>{:else}{r.carcass.number}{/if}
 						{:else}{dash}{/if}

@@ -16,6 +16,7 @@
 	import GudangFilters from '#lib/gudang/GudangFilters.svelte';
 	import SampleBanner from '#lib/gudang/SampleBanner.svelte';
 	import '#lib/gudang/gudang.css';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -131,7 +132,7 @@
 								<td data-label="Sisa Hari" class="r">{r.weight_g > 0 ? daysToExpiryText(r.days_to_expiry) : '—'}</td>
 								<td data-label="Umur Stok" class="r">{r.age_days} hari</td>
 								<td data-label="Status"><Badge tone={stockStatusTone(r.status)}>{lbl(STOCK_STATUS_LABEL, r.status)}</Badge></td>
-								<td data-label="Aksi" class="r"><a href="/lots/{r.id}" aria-label="Detail {stockNumber(r.number)}">Detail</a></td>
+								<td data-label="Aksi" class="r"><span class="row-actions"><ActionLink icon="eye" label="Detail {stockNumber(r.number)}" href="/lots/{r.id}" /></span></td>
 							</tr>
 						{/each}
 					</tbody>

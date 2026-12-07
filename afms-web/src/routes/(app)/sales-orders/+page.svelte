@@ -10,6 +10,7 @@
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/penjualan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
@@ -99,8 +100,10 @@
 				{:else if c.key === 'status'}
 					<StatusBadge map={SALES_ORDER_STATUS} value={r.status} />
 				{:else}
-					<a href="/sales-orders/{r.id}">Detail</a>
-					{#if data.canManage && r.status === 'draft'} · <a href="/sales-orders/{r.id}/edit">Ubah</a>{/if}
+					<span class="row-actions">
+						<ActionLink icon="eye" label="Detail" href="/sales-orders/{r.id}" />
+						{#if data.canManage && r.status === 'draft'}<ActionLink icon="pencil" label="Ubah" href="/sales-orders/{r.id}/edit" />{/if}
+					</span>
 				{/if}
 			{/snippet}
 		</DataTable>

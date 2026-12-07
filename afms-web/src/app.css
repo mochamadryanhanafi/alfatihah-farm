@@ -56,6 +56,38 @@ select {
 	border-color: var(--color-info-border);
 	color: var(--color-info);
 }
+/* Kolom Aksi tabel: grup ikon aksi (lihat ui/ActionLink.svelte) */
+.row-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+}
+/* Tombol ikon-saja untuk baris tabel: dipakai ui/ActionLink.svelte dan trigger "link"
+   di FormDialog/ActionDialog (keuangan/penjualan) supaya satu gaya konsisten. */
+.action-link {
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: var(--radius-control);
+	background: transparent;
+	color: var(--color-text-secondary);
+	text-decoration: none;
+	cursor: pointer;
+}
+.action-link:hover {
+	background: var(--color-surface-muted);
+	color: var(--color-text);
+}
+.action-link.danger:hover {
+	background: var(--color-danger-bg);
+	color: var(--color-danger);
+}
+.action-link:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
 @media (prefers-reduced-motion: reduce) {
 	* {
 		scroll-behavior: auto !important;

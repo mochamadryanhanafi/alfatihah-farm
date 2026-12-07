@@ -6,6 +6,7 @@
 	import SampleBanner from '#lib/gudang/SampleBanner.svelte';
 	import type { SlaughterBatch } from '#lib/gudang/types';
 	import '#lib/gudang/gudang.css';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -84,7 +85,7 @@
 					{:else if c.key === 'head'}{r.head_count} ekor
 					{:else if c.key === 'done'}{r.slaughtered_count} ekor
 					{:else if c.key === 'status'}<Badge tone={batchStatusTone(r.status)}>{lbl(BATCH_STATUS_LABEL, r.status)}</Badge>
-					{:else}<a href="/slaughter/{r.id}" aria-label="Detail batch {r.number}">Detail</a>{/if}
+					{:else}<span class="row-actions"><ActionLink icon="eye" label="Detail batch {r.number}" href="/slaughter/{r.id}" /></span>{/if}
 				{/snippet}
 			</DataTable>
 			<Pagination shown={data.rows.length} total={data.page.total} hasMore={data.page.has_more} nextHref={data.nextHref} firstHref={data.firstHref} />

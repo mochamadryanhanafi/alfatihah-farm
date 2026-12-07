@@ -7,6 +7,7 @@
 	import Notices from '#lib/pengaturan/Notices.svelte';
 	import type { DatasetRecord } from '#lib/pengaturan/types';
 	import { firstHref, nextHref } from '#lib/pengaturan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -115,12 +116,12 @@
 					{:else}
 						<span class="acts">
 							{#if data.canWrite && r.allowed_actions.includes('edit')}
-								<a href={`/settings/master/${ds.key}/${r.id}`} aria-label={`Ubah ${r.name}`}>Ubah</a>
+								<ActionLink icon="pencil" label={`Ubah ${r.name}`} href={`/settings/master/${ds.key}/${r.id}`} />
 							{/if}
 							{#if data.canWrite && ds.can_delete && r.allowed_actions.includes('delete')}
 								<form method="POST" action="?/delete" use:enhance={submitWith((b) => (deleting = b ? r.id : null))} onsubmit={(e) => confirmDelete(e, r.name)}>
 									<input type="hidden" name="id" value={r.id} />
-									<Button type="submit" variant="ghost" busy={deleting === r.id}>Hapus</Button>
+									<Button type="submit" variant="ghost" icon="trash" busy={deleting === r.id}><span class="sr-only">Hapus</span></Button>
 								</form>
 							{/if}
 						</span>
@@ -155,10 +156,5 @@
 		align-items: center;
 		gap: 8px;
 		justify-content: flex-end;
-	}
-	.acts a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
 	}
 </style>

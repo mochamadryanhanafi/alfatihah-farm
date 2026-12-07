@@ -16,6 +16,7 @@
 		confirmLabel,
 		variant = 'primary',
 		triggerVariant,
+		triggerIcon,
 		hidden = {},
 		openInitially = false,
 		children
@@ -30,6 +31,8 @@
 		confirmLabel: string;
 		variant?: 'primary' | 'secondary' | 'danger';
 		triggerVariant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+		/** Diisi → pemicu jadi ikon-saja (kolom Aksi tabel), bukan tombol teks. `label` tetap dipakai sbg teks aksesibel (aria-label/tooltip). */
+		triggerIcon?: string;
 		hidden?: Record<string, string>;
 		openInitially?: boolean;
 		/** Isian tambahan di dalam dialog (mis. form penerimaan). */
@@ -57,7 +60,13 @@
 	});
 </script>
 
-<Button variant={triggerVariant ?? variant} onclick={open}>{label}</Button>
+{#if triggerIcon}
+	<button type="button" class="action-link" class:danger={(triggerVariant ?? variant) === 'danger'} aria-label={label} title={label} onclick={open}>
+		<Icon name={triggerIcon} size={18} />
+	</button>
+{:else}
+	<Button variant={triggerVariant ?? variant} onclick={open}>{label}</Button>
+{/if}
 
 <dialog bind:this={dlg} aria-labelledby="dlg-{name}" oncancel={(e) => busy && e.preventDefault()}>
 	<form

@@ -221,12 +221,12 @@
 						{:else if c.key === 'actions'}
 							{#if r.status === 'active'}
 								<span class="kf-rowacts">
-									<FormDialog title="Ubah Kontrak {r.number}" action="?/updateContract" confirmLabel="Simpan Perubahan" hidden={{ contract_id: r.id, version: String(r.version ?? ''), orig_end_date: r.end_date, orig_note: r.note ?? '', orig_ratio_first: String(r.share_ratio?.first ?? ''), orig_ratio_second: String(r.share_ratio?.second ?? '') }} trigger={{ label: 'Ubah', link: true, ariaLabel: 'Ubah kontrak ' + r.number }}>
+									<FormDialog title="Ubah Kontrak {r.number}" action="?/updateContract" confirmLabel="Simpan Perubahan" hidden={{ contract_id: r.id, version: String(r.version ?? ''), orig_end_date: r.end_date, orig_note: r.note ?? '', orig_ratio_first: String(r.share_ratio?.first ?? ''), orig_ratio_second: String(r.share_ratio?.second ?? '') }} trigger={{ label: 'Ubah', link: true, icon: 'pencil', ariaLabel: 'Ubah kontrak ' + r.number }}>
 										{#snippet children({ errors })}
 											<ContractFields {errors} scheme={r.scheme} edit initial={{ end_date: r.end_date, first: r.share_ratio?.first, second: r.share_ratio?.second, note: r.note }} livestock={data.livestockOpts} />
 										{/snippet}
 									</FormDialog>
-									<FormDialog title="Selesaikan Kontrak {r.number}" description="Kontrak yang diselesaikan tidak dapat diubah lagi. Ditolak bila masih ada settlement draft atau disetujui." action="?/completeContract" confirmLabel="Selesaikan Kontrak" hidden={{ contract_id: r.id, version: String(r.version ?? '') }} trigger={{ label: 'Selesaikan', link: true, ariaLabel: 'Selesaikan kontrak ' + r.number }}>
+									<FormDialog title="Selesaikan Kontrak {r.number}" description="Kontrak yang diselesaikan tidak dapat diubah lagi. Ditolak bila masih ada settlement draft atau disetujui." action="?/completeContract" confirmLabel="Selesaikan Kontrak" hidden={{ contract_id: r.id, version: String(r.version ?? '') }} trigger={{ label: 'Selesaikan', link: true, icon: 'check', ariaLabel: 'Selesaikan kontrak ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Catatan" optional error={errors.note}>
 												{#snippet children(a)}
@@ -345,14 +345,14 @@
 							{:else if c.key === 'actions'}
 								<span class="kf-rowacts">
 									{#if data.canClaimWrite && r.allowed_actions.includes('edit')}
-										<FormDialog title="Ubah Klaim {r.number}" action="?/updateClaim" confirmLabel="Simpan Perubahan" hidden={{ claim_id: r.id, version: String(r.version) }} trigger={{ label: 'Ubah', link: true, ariaLabel: 'Ubah klaim ' + r.number }}>
+										<FormDialog title="Ubah Klaim {r.number}" action="?/updateClaim" confirmLabel="Simpan Perubahan" hidden={{ claim_id: r.id, version: String(r.version) }} trigger={{ label: 'Ubah', link: true, icon: 'pencil', ariaLabel: 'Ubah klaim ' + r.number }}>
 											{#snippet children({ errors })}
 												<ClaimFields {errors} today={data.today} contracts={data.contractOpts} livestock={data.livestockOpts} initial={{ kind: r.kind, direction: r.direction, amount: r.amount, date: r.date, description: r.description, contract_id: r.contract?.id, livestock_id: r.livestock?.id }} />
 											{/snippet}
 										</FormDialog>
 									{/if}
 									{#if data.canSettle && r.allowed_actions.includes('resolve')}
-										<FormDialog title="Putuskan Klaim {r.number}" description="Setujui untuk mencatat entri ledger mitra; tolak wajib dengan catatan (minimal 5 karakter)." action="?/resolveClaim" confirmLabel="Simpan Keputusan" hidden={{ claim_id: r.id, version: String(r.version) }} trigger={{ label: 'Putuskan', link: true, ariaLabel: 'Putuskan klaim ' + r.number }}>
+										<FormDialog title="Putuskan Klaim {r.number}" description="Setujui untuk mencatat entri ledger mitra; tolak wajib dengan catatan (minimal 5 karakter)." action="?/resolveClaim" confirmLabel="Simpan Keputusan" hidden={{ claim_id: r.id, version: String(r.version) }} trigger={{ label: 'Putuskan', link: true, icon: 'check', ariaLabel: 'Putuskan klaim ' + r.number }}>
 											{#snippet children({ errors })}
 												<Field label="Keputusan" error={errors.decision}>
 													{#snippet children(a)}
@@ -437,10 +437,10 @@
 							{:else if c.key === 'actions'}
 								<span class="kf-rowacts">
 									{#if r.allowed_actions.includes('approve')}
-										<FormDialog title="Setujui Settlement {r.number}" description="Menyetujui mencatat satu entri ledger mitra sebesar nilai bersih settlement." action="?/approveSettlement" confirmLabel="Setujui" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, ariaLabel: 'Setujui settlement ' + r.number }} />
+										<FormDialog title="Setujui Settlement {r.number}" description="Menyetujui mencatat satu entri ledger mitra sebesar nilai bersih settlement." action="?/approveSettlement" confirmLabel="Setujui" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, icon: 'check', ariaLabel: 'Setujui settlement ' + r.number }} />
 									{/if}
 									{#if r.allowed_actions.includes('pay')}
-										<FormDialog title="Catat Pembayaran {r.number}" description="Sisa settlement {rupiah(r.outstanding_amount)}. Pembayaran sebagian diperbolehkan." action="?/paySettlement" confirmLabel="Simpan Pembayaran" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Bayar', link: true, ariaLabel: 'Catat pembayaran settlement ' + r.number }}>
+										<FormDialog title="Catat Pembayaran {r.number}" description="Sisa settlement {rupiah(r.outstanding_amount)}. Pembayaran sebagian diperbolehkan." action="?/paySettlement" confirmLabel="Simpan Pembayaran" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Bayar', link: true, icon: 'wallet', ariaLabel: 'Catat pembayaran settlement ' + r.number }}>
 											{#snippet children({ errors })}
 												<div class="kf-grid two">
 													<Field label="Tanggal Bayar" error={errors.payment_date}>
@@ -467,7 +467,7 @@
 										</FormDialog>
 									{/if}
 									{#if r.allowed_actions.includes('cancel')}
-										<FormDialog title="Batalkan Settlement {r.number}" description="Klaim yang terpakai dilepas; settlement yang sudah disetujui dibalik di ledger." action="?/cancelSettlement" confirmLabel="Batalkan Settlement" variant="danger" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Batalkan', link: true, variant: 'danger', ariaLabel: 'Batalkan settlement ' + r.number }}>
+										<FormDialog title="Batalkan Settlement {r.number}" description="Klaim yang terpakai dilepas; settlement yang sudah disetujui dibalik di ledger." action="?/cancelSettlement" confirmLabel="Batalkan Settlement" variant="danger" hidden={{ settlement_id: r.id, version: String(r.version) }} trigger={{ label: 'Batalkan', link: true, variant: 'danger', icon: 'x', ariaLabel: 'Batalkan settlement ' + r.number }}>
 											{#snippet children({ errors })}
 												<Field label="Alasan" error={errors.reason}>
 													{#snippet children(a)}<textarea class="kf-textarea" id={a.id} name="reason" rows="3" aria-invalid={a.invalid ? 'true' : undefined} aria-describedby={a.describedby}></textarea>{/snippet}

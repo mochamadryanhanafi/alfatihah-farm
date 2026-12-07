@@ -6,6 +6,7 @@
 	import KandangFilter from '#lib/kandang/KandangFilter.svelte';
 	import { label, TIME_SLOT_LABEL } from '#lib/kandang/labels';
 	import PeriodTabs from '#lib/kandang/PeriodTabs.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable from '#lib/ui/DataTable.svelte';
@@ -116,7 +117,7 @@
 					{:else if c.key === 'unit'}{r.unit}
 					{:else if c.key === 'officer'}{r.officer.name}
 					{:else if c.key === 'notes'}{r.notes ?? '—'}
-					{:else}<a href="/feedings/{r.id}">Detail</a>{/if}
+					{:else}<span class="row-actions"><ActionLink icon="eye" label="Detail" href="/feedings/{r.id}" /></span>{/if}
 				{/snippet}
 			</DataTable>
 			<Pagination

@@ -7,6 +7,7 @@
 	import DeletedNotice from '#lib/penjualan/DeletedNotice.svelte';
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/penjualan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
@@ -106,8 +107,10 @@
 				{:else if c.key === 'status'}
 					<Badge tone={r.is_active ? 'success' : 'neutral'}>{r.is_active ? 'Aktif' : 'Nonaktif'}</Badge>
 				{:else}
-					<a href="/customers/{r.id}">Detail</a>
-					{#if data.canManage} · <a href="/customers/{r.id}/edit">Ubah</a>{/if}
+					<span class="row-actions">
+						<ActionLink icon="eye" label="Detail" href="/customers/{r.id}" />
+						{#if data.canManage}<ActionLink icon="pencil" label="Ubah" href="/customers/{r.id}/edit" />{/if}
+					</span>
 				{/if}
 			{/snippet}
 		</DataTable>

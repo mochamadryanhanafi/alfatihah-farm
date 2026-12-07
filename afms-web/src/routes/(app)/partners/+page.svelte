@@ -2,6 +2,7 @@
 	import { page as appPage, navigating } from '$app/state';
 	import { rupiah } from '#lib/format/index';
 	import { label, PARTNER_SCHEME_LABEL, PARTNER_STATUS_LABEL, partnerStatusTone } from '#lib/keuangan/labels';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -103,7 +104,10 @@
 						{:else if c.key === 'status'}
 							<Badge tone={partnerStatusTone(r.status)}>{label(PARTNER_STATUS_LABEL, r.status)}</Badge>
 						{:else if c.key === 'actions'}
-							<span class="acts"><a href="/partners/{r.id}" aria-label="Profil {r.name}">Profil</a>{#if data.canManage}<a href="/partners/{r.id}/edit" aria-label="Ubah {r.name}">Ubah</a>{/if}</span>
+							<span class="row-actions">
+								<ActionLink icon="eye" label="Profil {r.name}" href="/partners/{r.id}" />
+								{#if data.canManage}<ActionLink icon="pencil" label="Ubah {r.name}" href="/partners/{r.id}/edit" />{/if}
+							</span>
 						{/if}
 					{/snippet}
 				</DataTable>
@@ -135,10 +139,6 @@
 		.grid3 {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-	}
-	.acts {
-		display: inline-flex;
-		gap: 16px;
 	}
 	.sub {
 		display: block;

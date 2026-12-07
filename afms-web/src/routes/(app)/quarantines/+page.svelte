@@ -3,6 +3,7 @@
 	import { date as fmtDate } from '#lib/format/index';
 	import { label, locationText, QUARANTINE_STATUS_LABEL, sexBreed } from '#lib/kesehatan/labels';
 	import { firstHref, nextHref } from '#lib/kesehatan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -109,8 +110,10 @@
 						{:else if col.key === 'officer'}{r.officer?.name ?? '—'}
 						{:else if col.key === 'notes'}{r.last_health_record?.result_notes ?? r.last_health_record?.action ?? '—'}
 						{:else if col.key === 'act'}
-							<a class="link" href="/quarantines/{r.id}">Detail</a>
-							<a class="link" href="/health?q={encodeURIComponent(r.livestock.eartag)}">Kesehatan & Treatment</a>
+							<span class="row-actions">
+								<ActionLink icon="eye" label="Detail" href="/quarantines/{r.id}" />
+								<ActionLink icon="stethoscope" label="Kesehatan & Treatment" href="/health?q={encodeURIComponent(r.livestock.eartag)}" />
+							</span>
 						{/if}
 					{/snippet}
 				</DataTable>
@@ -189,13 +192,6 @@
 		color: var(--color-on-brand);
 		font: 600 14px/20px var(--font-sans);
 		text-decoration: none;
-	}
-	.link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		margin-left: 12px;
-		font: 600 14px/20px var(--font-sans);
 	}
 	@media (min-width: 900px) {
 		.grid4 {

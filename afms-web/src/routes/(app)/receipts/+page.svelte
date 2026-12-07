@@ -4,6 +4,7 @@
 	import { activeFilterCount, firstHref, nextHref } from '#lib/sales-docs/paging';
 	import DocLink from '#lib/sales-docs/DocLink.svelte';
 	import ListEmpty from '#lib/sales-docs/ListEmpty.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import SampleBanner from '#lib/sales-docs/SampleBanner.svelte';
 	import { docHref, docStatusTone, label, RECEIPT_STATUS_LABEL, RECEIPT_STATUS_OPTIONS } from '#lib/sales-docs/labels';
 	import type { ReceiptRow } from '#lib/sales-docs/types';
@@ -79,7 +80,7 @@
 					{:else if c.key === 'amount'}{#if r.amount !== undefined}{rupiah(r.amount)}{/if}
 					{:else if c.key === 'print'}{r.print_count}×
 					{:else if c.key === 'status'}<Badge tone={docStatusTone(r.status)}>{label(RECEIPT_STATUS_LABEL, r.status)}</Badge>
-					{:else if c.key === 'action'}<a href="/receipts/{r.id}" aria-label="Detail {r.number}">Detail</a>
+					{:else if c.key === 'action'}<span class="row-actions"><ActionLink icon="eye" label="Detail {r.number}" href="/receipts/{r.id}" /></span>
 					{/if}
 				{/snippet}
 			</DataTable>

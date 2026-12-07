@@ -6,6 +6,7 @@
 	import { EXIT_CATEGORY_LABEL, EXIT_SOURCE_LABEL, exitCategoryTone, label } from '#lib/ternak/labels';
 	import TernakPeriodBar from '#lib/ternak/TernakPeriodBar.svelte';
 	import type { Exit } from '#lib/ternak/types';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
@@ -111,7 +112,7 @@
 					{:else if c.key === 'block'}{r.origin_location?.block_code ?? '—'}
 					{:else if c.key === 'weight'}{r.exit_weight_g === null ? '—' : weight(r.exit_weight_g)}
 					{:else if c.key === 'ref'}{#if refHref(r)}<a href={refHref(r)}>{refText(r)}</a>{:else}{refText(r)}{/if}
-					{:else if c.key === 'act'}<a href="/exits/{r.id}" aria-label="Detail {r.number}">Detail</a>{/if}
+					{:else if c.key === 'act'}<ActionLink icon="eye" label="Detail {r.number}" href="/exits/{r.id}" />{/if}
 				{/snippet}
 			</DataTable>
 			<Pagination

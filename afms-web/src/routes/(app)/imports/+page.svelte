@@ -10,6 +10,7 @@
 	import Notices from '#lib/pengaturan/Notices.svelte';
 	import PgField from '#lib/pengaturan/PgField.svelte';
 	import { submitWith } from '#lib/pengaturan/enhance';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -130,7 +131,7 @@
 					{:else if c.key === 'at'}
 						{dateTime(i.created_at)}
 					{:else}
-						<a href={`/imports/${i.id}`} aria-label={`Lihat impor ${i.file_name}`}>Lihat</a>
+						<span class="row-actions"><ActionLink icon="eye" label={`Lihat impor ${i.file_name}`} href={`/imports/${i.id}`} /></span>
 					{/if}
 				{/snippet}
 			</DataTable>

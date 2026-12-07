@@ -5,6 +5,7 @@
 	import { MORTALITY_PERIODS, type PeriodKey } from '#lib/ternak/period';
 	import { MORTALITY_STATUS_LABEL, label, mortalityStatusTone } from '#lib/ternak/labels';
 	import TernakPeriodBar from '#lib/ternak/TernakPeriodBar.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
@@ -119,7 +120,7 @@
 					{:else if c.key === 'cause'}{r.cause}
 					{:else if c.key === 'officer'}{r.officer.name}
 					{:else if c.key === 'status'}<Badge tone={mortalityStatusTone(r.status)}>{label(MORTALITY_STATUS_LABEL, r.status)}</Badge>
-					{:else if c.key === 'act'}<a href="/mortalities/{r.id}" aria-label="Detail {r.number}">Detail</a>{/if}
+					{:else if c.key === 'act'}<span class="row-actions"><ActionLink icon="eye" label="Detail {r.number}" href="/mortalities/{r.id}" /></span>{/if}
 				{/snippet}
 				{#snippet footer()}
 					<!-- Total kerugian sesuai filter tidak dikirim server (summary tidak mengikuti filter) → hanya jumlah ekor. -->

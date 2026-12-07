@@ -9,6 +9,7 @@
 	import KesehatanDialog from '#lib/kesehatan/KesehatanDialog.svelte';
 	import type { OverdueLivestock, Weighing } from '#lib/kesehatan/types';
 	import { firstHref, nextHref } from '#lib/kesehatan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -178,7 +179,7 @@
 								{:else if col.key === 'w'}{weight(r.last_weight_g)}
 								{:else if col.key === 'last'}{r.last_weighed_on ? fmtDate(r.last_weighed_on) : '—'}
 								{:else if col.key === 'days'}{r.days_since_last_weighing === null ? '—' : `${n(r.days_since_last_weighing)} hari`}
-								{:else if col.key === 'act'}<button type="button" class="link" onclick={() => openCreate(r.livestock.eartag)}>Timbang</button>
+								{:else if col.key === 'act'}<span class="row-actions"><ActionLink icon="scale" label="Timbang" onclick={() => openCreate(r.livestock.eartag)} /></span>
 								{/if}
 							{/snippet}
 						</DataTable>
@@ -223,7 +224,9 @@
 					{:else if col.key === 'officer'}{r.officer.name}
 					{:else if col.key === 'notes'}{r.notes ?? '—'}
 					{:else if col.key === 'act'}
-						{#if r.allowed_actions.includes('correct')}<button type="button" class="link" onclick={() => openCorrect(r)}>Koreksi Bobot</button>{/if}
+						<span class="row-actions">
+							{#if r.allowed_actions.includes('correct')}<ActionLink icon="pencil" label="Koreksi Bobot" onclick={() => openCorrect(r)} />{/if}
+						</span>
 					{/if}
 				{/snippet}
 			</DataTable>
@@ -436,16 +439,6 @@
 	}
 	.foot {
 		border-top: var(--border-width) solid var(--color-border);
-	}
-	.link {
-		min-height: 44px;
-		padding: 0 4px;
-		border: 0;
-		background: transparent;
-		color: var(--color-brand-700);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
-		white-space: nowrap;
 	}
 	.pct {
 		color: var(--color-text-secondary);

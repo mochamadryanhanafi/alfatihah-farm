@@ -13,6 +13,7 @@
 	import TimSampleBanner from '#lib/tim/TimSampleBanner.svelte';
 	import TimScore from '#lib/tim/TimScore.svelte';
 	import TimTaskStatus from '#lib/tim/TimTaskStatus.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -241,7 +242,7 @@
 							{:else if c.key === 'score'}{#if x.performance_score !== null}<TimScore score={x.performance_score} />{:else}—{/if}
 							{:else if c.key === 'total'}{#if x.total_amount !== undefined}{rupiah(x.total_amount)}{:else}—{/if}
 							{:else if c.key === 'status'}<Badge tone={PAYROLL_STATUS_TONE[x.status] ?? 'neutral'}>{label(PAYROLL_STATUS_LABEL, x.status)}</Badge>
-							{:else}<a href="/payrolls/{x.id}">Detail</a>
+							{:else}<ActionLink icon="eye" label="Detail" href="/payrolls/{x.id}" />
 							{/if}
 						{/snippet}
 					</DataTable>

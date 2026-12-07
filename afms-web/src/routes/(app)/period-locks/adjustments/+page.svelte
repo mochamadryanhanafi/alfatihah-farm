@@ -114,7 +114,7 @@
 						{:else if c.key === 'actions'}
 							<span class="kf-rowacts">
 								{#if r.allowed_actions.includes('approve')}
-									<FormDialog title="Setujui Adjustment {r.number}" description="Menyetujui membuat entri koreksi bertanggal {date(r.effective_date)} sebesar {rupiah(Math.abs(r.amount_delta))} ({r.amount_delta < 0 ? 'mengurangi' : 'menambah'})." action="?/approve" confirmLabel="Setujui" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, ariaLabel: 'Setujui adjustment ' + r.number }}>
+									<FormDialog title="Setujui Adjustment {r.number}" description="Menyetujui membuat entri koreksi bertanggal {date(r.effective_date)} sebesar {rupiah(Math.abs(r.amount_delta))} ({r.amount_delta < 0 ? 'mengurangi' : 'menambah'})." action="?/approve" confirmLabel="Setujui" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, icon: 'check', ariaLabel: 'Setujui adjustment ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Catatan" optional error={errors.note} hint="Maksimal 300 karakter.">
 												{#snippet children(a)}
@@ -125,7 +125,7 @@
 									</FormDialog>
 								{/if}
 								{#if r.allowed_actions.includes('reject')}
-									<FormDialog title="Tolak Adjustment {r.number}" description="Tidak ada entri koreksi yang dibuat." action="?/reject" confirmLabel="Tolak Adjustment" variant="danger" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Tolak', link: true, variant: 'danger', ariaLabel: 'Tolak adjustment ' + r.number }}>
+									<FormDialog title="Tolak Adjustment {r.number}" description="Tidak ada entri koreksi yang dibuat." action="?/reject" confirmLabel="Tolak Adjustment" variant="danger" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Tolak', link: true, variant: 'danger', icon: 'x', ariaLabel: 'Tolak adjustment ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Catatan" error={errors.note} hint="Wajib, 5–500 karakter.">
 												{#snippet children(a)}

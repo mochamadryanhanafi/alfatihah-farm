@@ -6,6 +6,7 @@
 	import ListEmpty from '#lib/sales-docs/ListEmpty.svelte';
 	import SampleBanner from '#lib/sales-docs/SampleBanner.svelte';
 	import { docHref, docStatusTone, INVOICE_STATUS_LABEL, INVOICE_STATUS_OPTIONS, label } from '#lib/sales-docs/labels';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
@@ -98,7 +99,7 @@
 					{:else if c.key === 'paid'}{#if r.paid_amount !== undefined}{rupiah(r.paid_amount)}{/if}
 					{:else if c.key === 'outstanding'}{#if r.outstanding_amount !== undefined}{rupiah(r.outstanding_amount)}{/if}
 					{:else if c.key === 'status'}<Badge tone={docStatusTone(r.status)}>{label(INVOICE_STATUS_LABEL, r.status)}</Badge>
-					{:else if c.key === 'action'}<a href="/invoices/{r.id}" aria-label="Detail {r.number}">Detail</a>
+					{:else if c.key === 'action'}<span class="row-actions"><ActionLink icon="eye" label="Detail {r.number}" href="/invoices/{r.id}" /></span>
 					{/if}
 				{/snippet}
 			</DataTable>

@@ -13,6 +13,7 @@
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Pagination from '#lib/ui/Pagination.svelte';
@@ -121,7 +122,7 @@
 							<span class="kf-rowacts">
 								<!-- Void hanya untuk pendapatan manual lama yang masih posted; bila server mengirim allowed_actions, itu yang dipakai. -->
 								{#if data.canVoid && (r.allowed_actions ? r.allowed_actions.includes('void') : r.source === 'manual' && r.status === 'posted')}
-									<FormDialog title="Void Pendapatan {r.number}" description="Pendapatan manual yang di-void keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat." action="?/void" confirmLabel="Void Pendapatan" variant="danger" hidden={{ revenue_id: r.id }} trigger={{ label: 'Void', link: true, variant: 'danger', ariaLabel: 'Void pendapatan ' + r.number }}>
+									<FormDialog title="Void Pendapatan {r.number}" description="Pendapatan manual yang di-void keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat." action="?/void" confirmLabel="Void Pendapatan" variant="danger" hidden={{ revenue_id: r.id }} trigger={{ label: 'Void', link: true, variant: 'danger', icon: 'trash', ariaLabel: 'Void pendapatan ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Alasan" error={errors.reason}>
 												{#snippet children(a)}
@@ -132,7 +133,7 @@
 									</FormDialog>
 								{/if}
 								{#if data.canAdjust && r.status === 'posted' && (r.allowed_actions?.includes('adjust') || data.closed.includes(r.date.slice(0, 7)))}
-									<a href="/period-locks/adjustments/new?kind=revenue_correction&source_id={r.id}&source_number={r.number}">Adjustment</a>
+									<ActionLink icon="pencil" label="Adjustment" href="/period-locks/adjustments/new?kind=revenue_correction&source_id={r.id}&source_number={r.number}" />
 								{/if}
 							</span>
 						{/if}

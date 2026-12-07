@@ -36,7 +36,14 @@
 		variant?: 'primary' | 'secondary' | 'danger';
 		hidden?: Record<string, string>;
 		/** Bila diisi, komponen merender tombol pemicu sendiri. */
-		trigger?: { label: string; variant?: 'primary' | 'secondary' | 'ghost' | 'danger'; link?: boolean; ariaLabel?: string };
+		trigger?: {
+			label: string;
+			variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
+			link?: boolean;
+			ariaLabel?: string;
+			/** `link` + `icon` diisi → pemicu jadi ikon-saja (kolom Aksi tabel), bukan teks. `label`/`ariaLabel` tetap dipakai sbg teks aksesibel. */
+			icon?: string;
+		};
 		secondary?: { label: string; action: string };
 		confirmDisabled?: boolean;
 		children?: Snippet<[{ errors: Record<string, string>; busy: boolean; extra: Record<string, unknown> | null; clearExtra: () => void }]>;
@@ -74,7 +81,11 @@
 </script>
 
 {#if trigger}
-	{#if trigger.link}
+	{#if trigger.link && trigger.icon}
+		<button type="button" class="action-link" class:danger={trigger.variant === 'danger'} aria-label={trigger.ariaLabel ?? trigger.label} title={trigger.ariaLabel ?? trigger.label} onclick={open}>
+			<Icon name={trigger.icon} size={18} />
+		</button>
+	{:else if trigger.link}
 		<button type="button" class="kf-linkbtn" class:danger={trigger.variant === 'danger'} aria-label={trigger.ariaLabel} onclick={open}>{trigger.label}</button>
 	{:else}
 		<Button variant={trigger.variant ?? variant} onclick={open}>{trigger.label}</Button>

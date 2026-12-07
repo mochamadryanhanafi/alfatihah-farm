@@ -9,6 +9,7 @@
 	import TimSampleBanner from '#lib/tim/TimSampleBanner.svelte';
 	import TimTaskStatus from '#lib/tim/TimTaskStatus.svelte';
 	import type { Task } from '#lib/tim/types';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -115,20 +116,20 @@
 						{:else if c.key === 'end'}{t.completed_at ? dateTime(t.completed_at) : '—'}
 						{:else if c.key === 'status'}<TimTaskStatus status={t.status} />
 						{:else}
-							<span class="acts">
+							<span class="row-actions">
 								{#if t.allowed_actions?.includes('start')}
 									<form method="POST" action="?/start" use:enhance={submit(`${t.id}:start`)}>
 										<input type="hidden" name="id" value={t.id} />
-										<button class="act" disabled={busyKey !== null} aria-busy={busyKey === `${t.id}:start`}>Mulai Kerjakan</button>
+										<ActionLink icon="check" label="Mulai Kerjakan" type="submit" disabled={busyKey !== null} />
 									</form>
 								{/if}
 								{#if t.allowed_actions?.includes('complete')}
 									<form method="POST" action="?/complete" use:enhance={submit(`${t.id}:complete`)}>
 										<input type="hidden" name="id" value={t.id} />
-										<button class="act" disabled={busyKey !== null} aria-busy={busyKey === `${t.id}:complete`}>Selesai</button>
+										<ActionLink icon="check" label="Selesai" type="submit" disabled={busyKey !== null} />
 									</form>
 								{/if}
-								<a class="act link" href="/tasks/{t.id}">Detail</a>
+								<ActionLink icon="eye" label="Detail" href="/tasks/{t.id}" />
 							</span>
 						{/if}
 					{/snippet}
@@ -206,50 +207,9 @@
 		font: 400 12px/16px var(--font-sans);
 		color: var(--color-text-secondary);
 	}
-	.acts {
-		display: inline-flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		align-items: center;
-		gap: 8px;
-	}
-	.act {
-		min-height: 44px;
-		padding: 0 14px;
-		border: var(--border-width) solid var(--color-input-border);
-		border-radius: var(--radius-control);
-		background: var(--color-surface);
-		font: 600 14px/20px var(--font-sans);
-		color: var(--color-text);
-		cursor: pointer;
-		display: inline-flex;
-		align-items: center;
-		text-decoration: none;
-	}
-	.act:disabled {
-		opacity: 0.6;
-		cursor: not-allowed;
-	}
-	.act.link {
-		border-color: transparent;
-		color: var(--color-brand-700);
-	}
 	@media (max-width: 720px) {
 		.grid4 {
 			grid-template-columns: 1fr 1fr;
-		}
-		.acts {
-			width: 100%;
-			justify-content: stretch;
-		}
-		.acts form,
-		.acts .act {
-			flex: 1;
-			justify-content: center;
-		}
-		.acts form .act {
-			width: 100%;
-			justify-content: center;
 		}
 	}
 </style>

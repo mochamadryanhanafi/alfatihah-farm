@@ -15,6 +15,7 @@
 		QUARANTINE_STATUS_LABEL,
 		sexBreed
 	} from '#lib/kesehatan/labels';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -131,7 +132,7 @@
 					{:else if col.key === 'officer'}{r.officer?.name ?? '—'}
 					{:else if col.key === 'status'}
 						{#if r.status_after}<Badge tone={r.status_after === 'quarantine' ? 'warning' : 'success'}>{label(HEALTH_STATUS_AFTER_LABEL, r.status_after)}</Badge>{:else}—{/if}
-					{:else if col.key === 'act'}<a class="link" href="/health/{r.id}">Detail</a>
+					{:else if col.key === 'act'}<span class="row-actions"><ActionLink icon="eye" label="Detail" href="/health/{r.id}" /></span>
 					{/if}
 				{/snippet}
 			</DataTable>
@@ -263,12 +264,6 @@
 	dd {
 		margin: 0;
 		font: 400 14px/20px var(--font-sans);
-	}
-	.link {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
-		font: 600 14px/20px var(--font-sans);
 	}
 	.form {
 		display: grid;

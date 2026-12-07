@@ -6,6 +6,7 @@
 	import { INVALID_CUSTOM_MESSAGE, rangeText } from '#lib/keuangan/period';
 	import type { Expense } from '#lib/keuangan/types';
 	import ExportButtons from '#lib/impor/ExportButtons.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -179,9 +180,9 @@
 						{:else if c.key === 'status'}
 							<Badge tone={expenseStatusTone(r.status)}>{label(EXPENSE_STATUS_LABEL, r.status)}</Badge>
 						{:else if c.key === 'actions'}
-							<span class="acts">
-								<a href="/costs/{r.id}" aria-label="Lihat detail {r.number}">Detail</a>
-								{#if r.allowed_actions.includes('edit')}<a href="/costs/{r.id}/edit" aria-label="Ubah {r.number}">Ubah</a>{/if}
+							<span class="row-actions">
+								<ActionLink icon="eye" label="Lihat detail {r.number}" href="/costs/{r.id}" />
+								{#if r.allowed_actions.includes('edit')}<ActionLink icon="pencil" label="Ubah {r.number}" href="/costs/{r.id}/edit" />{/if}
 							</span>
 						{/if}
 					{/snippet}
@@ -302,20 +303,6 @@
 	.struck {
 		text-decoration: line-through;
 		color: var(--color-text-secondary);
-	}
-	.acts {
-		display: inline-flex;
-		gap: 12px;
-	}
-	.acts a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 24px;
-	}
-	@media (max-width: 720px) {
-		.acts a {
-			min-height: 44px;
-		}
 	}
 	.foot {
 		text-align: right;

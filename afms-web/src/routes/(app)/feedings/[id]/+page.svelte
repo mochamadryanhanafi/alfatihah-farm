@@ -3,6 +3,7 @@
 	import '#lib/kandang/kandang.css';
 	import { nf, qty } from '#lib/kandang/helpers';
 	import { label, TIME_SLOT_LABEL } from '#lib/kandang/labels';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -104,7 +105,9 @@
 						{:else if c.key === 'unit'}{r.unit}
 						{:else if c.key === 'act'}
 							{#if r.allowed_actions?.includes('delete')}
-								<button type="button" class="link-btn" onclick={() => { target = { id: r.id, name: r.item.name, qty: r.qty, unit: r.unit }; removeOpen = true; }}>Hapus catatan</button>
+								<span class="row-actions">
+									<ActionLink icon="trash" label="Hapus catatan" danger onclick={() => { target = { id: r.id, name: r.item.name, qty: r.qty, unit: r.unit }; removeOpen = true; }} />
+								</span>
 							{/if}
 						{:else if c.key === 'avg'}{r.avg_price === undefined ? '' : rupiah(r.avg_price)}
 						{:else}{r.value_amount === undefined ? '' : rupiah(r.value_amount)}{/if}
@@ -129,14 +132,5 @@
 		background: var(--color-success-bg);
 		border-color: var(--color-success-border);
 		color: var(--color-success);
-	}
-	.link-btn {
-		min-height: 36px;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		color: var(--color-danger);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
 	}
 </style>

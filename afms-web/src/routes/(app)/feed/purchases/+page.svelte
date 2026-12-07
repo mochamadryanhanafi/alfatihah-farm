@@ -9,6 +9,7 @@
 	import type { StockPurchase } from '#lib/kandang/types';
 	import Field from '#lib/kandang/ui/Field.svelte';
 	import FormDialog from '#lib/kandang/ui/FormDialog.svelte';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -140,12 +141,14 @@
 					{:else if c.key === 'pic'}{r.pic.name}
 					{:else if c.key === 'cost'}{r.cost?.number ?? '—'}
 					{:else}
-						{#if r.allowed_actions?.includes('mark_paid')}
-							<button type="button" class="link-btn" onclick={() => { target = r; paidOpen = true; }}>Tandai dibayar</button>
-						{/if}
-						{#if r.allowed_actions?.includes('delete')}
-							<button type="button" class="link-btn danger" onclick={() => { target = r; delOpen = true; }}>Hapus</button>
-						{/if}
+						<span class="row-actions">
+							{#if r.allowed_actions?.includes('mark_paid')}
+								<ActionLink icon="wallet" label="Tandai dibayar" onclick={() => { target = r; paidOpen = true; }} />
+							{/if}
+							{#if r.allowed_actions?.includes('delete')}
+								<ActionLink icon="trash" label="Hapus" danger onclick={() => { target = r; delOpen = true; }} />
+							{/if}
+						</span>
 					{/if}
 				{/snippet}
 			</DataTable>
@@ -194,18 +197,5 @@
 		background: var(--color-success-bg);
 		border-color: var(--color-success-border);
 		color: var(--color-success);
-	}
-	.link-btn {
-		display: block;
-		min-height: 36px;
-		padding: 0;
-		border: 0;
-		background: transparent;
-		color: var(--color-brand-700);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
-	}
-	.link-btn.danger {
-		color: var(--color-danger);
 	}
 </style>

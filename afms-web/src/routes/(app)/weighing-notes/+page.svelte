@@ -10,6 +10,7 @@
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import { activeFilterCount, firstHref, nextHref } from '#lib/penjualan/paging';
+	import ActionLink from '#lib/ui/ActionLink.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -84,7 +85,7 @@
 				{:else if c.key === 'status'}
 					<StatusBadge map={WEIGH_NOTE_STATUS} value={r.status} />
 				{:else}
-					<a href="/weighing-notes/{r.id}">Detail</a>
+					<span class="row-actions"><ActionLink icon="eye" label="Detail" href="/weighing-notes/{r.id}" /></span>
 				{/if}
 			{/snippet}
 		</DataTable>
