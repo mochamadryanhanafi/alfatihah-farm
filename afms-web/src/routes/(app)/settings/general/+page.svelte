@@ -61,6 +61,17 @@
 						<PgField label="Kapasitas blok default" name="operations.default_block_capacity" inputmode="numeric" value={val('operations.default_block_capacity', s.operations.default_block_capacity)} error={err('operations.default_block_capacity')} />
 						<PgField label="Hampir Expired (hari)" name="operations.near_expiry_days" inputmode="numeric" value={val('operations.near_expiry_days', s.operations.near_expiry_days)} error={err('operations.near_expiry_days')} />
 						<PgField label="Batasi penempatan di atas kapasitas" name="operations.enforce_block_capacity" kind="checkbox" checked={form?.values ? form.values['operations.enforce_block_capacity'] === 'on' : s.operations.enforce_block_capacity} />
+						{#if data.hasMortalityPrice}
+							<input type="hidden" name="has_mortality_price" value="1" />
+							<PgField
+								label="Harga Default Kematian (Rp/kg)"
+								name="operations.mortality_default_price_per_kg_amount"
+								inputmode="numeric"
+								value={val('operations.mortality_default_price_per_kg_amount', s.operations.mortality_default_price_per_kg_amount ?? '')}
+								error={err('operations.mortality_default_price_per_kg_amount')}
+								hint="Dipakai sbg harga bawaan saat Catat Kematian (bisa diubah per kejadian). Kosongkan untuk pakai bawaan sistem (Rp 90.000/kg)."
+							/>
+						{/if}
 					</FormSection>
 				</div>
 			</fieldset>

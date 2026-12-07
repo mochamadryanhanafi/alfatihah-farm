@@ -184,9 +184,10 @@ func miscNumberFormatter(ctx context.Context, q db.Querier, farmID, prefix strin
 // FarmOperations adalah bagian `general.operations` pengaturan farm (admincore, tabel farm_settings). Nilai nol
 // berarti "pakai bawaan modul pemakai".
 type FarmOperations struct {
-	MaxWeightG                   int64
-	WeightChangeThresholdPercent float64
-	RequireTaskProof             bool
+	MaxWeightG                       int64
+	WeightChangeThresholdPercent     float64
+	RequireTaskProof                 bool
+	MortalityDefaultPricePerKgAmount *int64
 }
 
 // ReadFarmOperations membaca pengaturan operasional farm. Baris/kunci yang belum ada → FarmOperations nol.
@@ -201,16 +202,17 @@ func ReadFarmOperations(ctx context.Context, q db.Querier, farmID string) (FarmO
 	}
 	var v struct {
 		Operations struct {
-			MaxWeightG       int64   `json:"max_weight_g"`
-			WeightChangePct  float64 `json:"weight_change_threshold_percent"`
-			RequireTaskProof bool    `json:"require_task_proof"`
+			MaxWeightG         int64   `json:"max_weight_g"`
+			WeightChangePct    float64 `json:"weight_change_threshold_percent"`
+			RequireTaskProof   bool    `json:"require_task_proof"`
+			MortalityDefaultKg *int64  `json:"mortality_default_price_per_kg_amount"`
 		} `json:"operations"`
 	}
 	if err := json.Unmarshal(raw, &v); err != nil {
 		return FarmOperations{}, fmt.Errorf("pengaturan farm rusak: %w", err)
 	}
 	return FarmOperations{MaxWeightG: v.Operations.MaxWeightG, WeightChangeThresholdPercent: v.Operations.WeightChangePct,
-		RequireTaskProof: v.Operations.RequireTaskProof}, nil
+		RequireTaskProof: v.Operations.RequireTaskProof, MortalityDefaultPricePerKgAmount: v.Operations.MortalityDefaultKg}, nil
 }
 
 // TimFileURLs adalah adaptor tim.FileURLs (foto ABK / bukti tugas) untuk dipasang di wire_tim.go:
@@ -237,6 +239,9 @@ func (s miscTernakSettings) Config(ctx context.Context, farmID string) (ternak.C
 	}
 	if op.WeightChangeThresholdPercent > 0 {
 		cfg.UnusualPercent = op.WeightChangeThresholdPercent
+	}
+	if op.MortalityDefaultPricePerKgAmount != nil && *op.MortalityDefaultPricePerKgAmount >= 0 {
+		cfg.MortalityPricePerKg = *op.MortalityDefaultPricePerKgAmount
 	}
 	return cfg, nil
 }

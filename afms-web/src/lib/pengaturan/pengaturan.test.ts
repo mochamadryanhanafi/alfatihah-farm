@@ -68,7 +68,7 @@ describe('validasi Umum', () => {
 		'operations.near_expiry_days': '7'
 	};
 	it('isian benar: awalan huruf besar, kg → gram', () => {
-		const r = parseGeneral(ok);
+		const r = parseGeneral(ok, false);
 		expect(r.errors).toEqual({});
 		const b = r.body as { operations: { animal_id_prefix: string; max_weight_g: number; enforce_block_capacity: boolean } };
 		expect(b.operations.animal_id_prefix).toBe('AFB');
@@ -76,17 +76,20 @@ describe('validasi Umum', () => {
 		expect(b.operations.enforce_block_capacity).toBe(false);
 	});
 	it('menampilkan SEMUA galat sekaligus dengan pesan kontrak', () => {
-		const r = parseGeneral({
-			'company.name': ' ',
-			'company.phone': 'abc',
-			'company.email': 'x',
-			'operations.animal_id_prefix': 'a',
-			'operations.weight_change_threshold_percent': '0',
-			'operations.max_weight_kg': '5000',
-			'operations.pen_utilization_warning_percent': '101',
-			'operations.default_block_capacity': '0',
-			'operations.near_expiry_days': '400'
-		});
+		const r = parseGeneral(
+			{
+				'company.name': ' ',
+				'company.phone': 'abc',
+				'company.email': 'x',
+				'operations.animal_id_prefix': 'a',
+				'operations.weight_change_threshold_percent': '0',
+				'operations.max_weight_kg': '5000',
+				'operations.pen_utilization_warning_percent': '101',
+				'operations.default_block_capacity': '0',
+				'operations.near_expiry_days': '400'
+			},
+			false
+		);
 		expect(r.errors['company.name']).toBe('Nama perusahaan wajib diisi.');
 		expect(r.errors['company.phone']).toBe('Nomor telepon tidak valid.');
 		expect(r.errors['company.email']).toBe('Format email tidak valid.');
@@ -98,8 +101,18 @@ describe('validasi Umum', () => {
 		expect(r.errors['operations.near_expiry_days']).toBe('Hari hampir kedaluwarsa harus 1–365.');
 	});
 	it('hapus logo dikirim sebagai null; bukan bila tak dicentang', () => {
-		expect((parseGeneral({ ...ok, 'company.remove_logo': 'on' }).body as { company: Record<string, unknown> }).company.logo_upload_id).toBeNull();
-		expect('logo_upload_id' in (parseGeneral(ok).body as { company: object }).company).toBe(false);
+		expect((parseGeneral({ ...ok, 'company.remove_logo': 'on' }, false).body as { company: Record<string, unknown> }).company.logo_upload_id).toBeNull();
+		expect('logo_upload_id' in (parseGeneral(ok, false).body as { company: object }).company).toBe(false);
+	});
+	it('harga kematian 💰: diabaikan tanpa izin; kosong → null; diisi → tervalidasi', () => {
+		type OpBody = { operations: Record<string, unknown> };
+		expect('mortality_default_price_per_kg_amount' in (parseGeneral(ok, false).body as OpBody).operations).toBe(false);
+		expect((parseGeneral(ok, true).body as OpBody).operations.mortality_default_price_per_kg_amount).toBeNull();
+		const r = parseGeneral({ ...ok, 'operations.mortality_default_price_per_kg_amount': '95000' }, true);
+		expect(r.errors).toEqual({});
+		expect((r.body as OpBody).operations.mortality_default_price_per_kg_amount).toBe(95000);
+		const bad = parseGeneral({ ...ok, 'operations.mortality_default_price_per_kg_amount': '-1' }, true);
+		expect(bad.errors['operations.mortality_default_price_per_kg_amount']).toBe('Harga per kg tidak valid.');
 	});
 	it('parseDecimal menerima koma dan titik', () => {
 		expect(parseDecimal('12,5')).toBe(12.5);

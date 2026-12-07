@@ -23,7 +23,7 @@ func main() {
 	if len(os.Args) > 1 {
 		cmd = os.Args[1]
 	}
-	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" {
+	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" {
 		cfg.AutoMigrate = true
 	}
 	if cmd == "bootstrap" {
@@ -37,6 +37,18 @@ func main() {
 	}
 	if cmd == "import-real-sales" {
 		os.Exit(runImportRealSales(cfg))
+	}
+	if cmd == "import-real-mortality" {
+		os.Exit(runImportRealMortality(cfg))
+	}
+	if cmd == "import-real-weighings" {
+		os.Exit(runImportRealWeighings(cfg))
+	}
+	if cmd == "import-real-transfers" {
+		os.Exit(runImportRealTransfers(cfg))
+	}
+	if cmd == "import-real-health" {
+		os.Exit(runImportRealHealth(cfg))
 	}
 	for _, w := range productionWarnings(cfg, os.Getenv) {
 		slog.Warn("konfigurasi produksi berisiko", "peringatan", w)

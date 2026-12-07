@@ -216,19 +216,20 @@ func TestAdminCorePengaturanUmum(t *testing.T) {
 	// Semua galat sekaligus dengan kalimat dokumen.
 	r = e.do("PATCH", "/v1/settings/general", e.sa, map[string]any{"version": 1,
 		"company":    map[string]any{"name": "", "phone": "abc", "email": "x", "logo_upload_id": "01930000-0000-7000-8000-0000000000aa"},
-		"operations": map[string]any{"animal_id_prefix": "a", "weight_change_threshold_percent": 0, "max_weight_g": 5, "pen_utilization_warning_percent": 101, "default_block_capacity": 0, "near_expiry_days": 400, "slaughter_ready_weight_g": 0}}, nil)
+		"operations": map[string]any{"animal_id_prefix": "a", "weight_change_threshold_percent": 0, "max_weight_g": 5, "pen_utilization_warning_percent": 101, "default_block_capacity": 0, "near_expiry_days": 400, "slaughter_ready_weight_g": 0, "mortality_default_price_per_kg_amount": -1}}, nil)
 	e.want(r, 422, "validation_failed")
 	m := fieldMsgs(r)
 	for f, want := range map[string]string{
 		"company.name": "Nama perusahaan wajib diisi.", "company.phone": "Nomor telepon tidak valid.", "company.email": "Format email tidak valid.",
-		"company.logo_upload_id":                     "Logo tidak ditemukan. Unggah ulang logo.",
-		"operations.animal_id_prefix":                "Awalan Animal ID tidak valid.",
-		"operations.weight_change_threshold_percent": "Batas perubahan bobot harus 1–100 %.",
-		"operations.max_weight_g":                    "Bobot maksimum harus 1–1.000 kg.",
-		"operations.pen_utilization_warning_percent": "Batas utilisasi harus 1–100 %.",
-		"operations.default_block_capacity":          "Kapasitas blok harus 1–1.000.",
-		"operations.near_expiry_days":                "Hari hampir kedaluwarsa harus 1–365.",
-		"operations.slaughter_ready_weight_g":        "Bobot siap potong tidak valid.",
+		"company.logo_upload_id":                           "Logo tidak ditemukan. Unggah ulang logo.",
+		"operations.animal_id_prefix":                      "Awalan Animal ID tidak valid.",
+		"operations.weight_change_threshold_percent":       "Batas perubahan bobot harus 1–100 %.",
+		"operations.max_weight_g":                          "Bobot maksimum harus 1–1.000 kg.",
+		"operations.pen_utilization_warning_percent":       "Batas utilisasi harus 1–100 %.",
+		"operations.default_block_capacity":                "Kapasitas blok harus 1–1.000.",
+		"operations.near_expiry_days":                      "Hari hampir kedaluwarsa harus 1–365.",
+		"operations.slaughter_ready_weight_g":              "Bobot siap potong tidak valid.",
+		"operations.mortality_default_price_per_kg_amount": "Harga per kg tidak valid.",
 	} {
 		if m[f] != want {
 			t.Errorf("%s: mau %q, dapat %q", f, want, m[f])
@@ -266,6 +267,31 @@ func TestAdminCorePengaturanUmum(t *testing.T) {
 	first := list(a)[1].(map[string]any) // terlama
 	if first["module"] != "settings" || first["action"] != "update" || first["record_label"] != "Pengaturan Umum" {
 		t.Fatalf("entri audit tidak sesuai: %v", first)
+	}
+
+	// 💰 operations.mortality_default_price_per_kg_amount: super admin (settings.manage) berhak melihatnya →
+	// tampil sebagai `null` (belum diisi) sebelum pernah di-PATCH, baru jadi angka sesudahnya.
+	opBefore := data(e.do("GET", "/v1/settings/general", e.sa, nil, nil))["operations"].(map[string]any)
+	if v, has := opBefore["mortality_default_price_per_kg_amount"]; !has || v != nil {
+		t.Fatalf("harga kematian bawaan mau null (field tetap tampil), dapat: %v (ada=%v)", v, has)
+	}
+	r = e.do("PATCH", "/v1/settings/general", e.sa, map[string]any{"version": 3, "operations": map[string]any{"mortality_default_price_per_kg_amount": 95000}}, nil)
+	e.want(r, 200, "")
+	if v := data(r)["operations"].(map[string]any)["mortality_default_price_per_kg_amount"]; v == nil || v.(float64) != 95000 {
+		t.Fatalf("harga kematian tidak tersimpan: %v", data(r)["operations"])
+	}
+	rid := e.makeRole("Pelihat Pengaturan Umum", []string{"settings.view"})
+	_, tok := e.makeUser("pelihat-umum@afms.test", rid)
+	op := data(e.do("GET", "/v1/settings/general", tok, nil, nil))["operations"].(map[string]any)
+	if _, has := op["mortality_default_price_per_kg_amount"]; has {
+		t.Fatalf("harga kematian bocor ke peran tanpa izin: %v", op)
+	}
+	if op["max_weight_g"].(float64) != 250000 {
+		t.Fatalf("field bukan uang seharusnya tetap tampil: %v", op)
+	}
+	// Finance (finance.view, tanpa settings.manage) tetap melihat harganya.
+	if v := data(e.do("GET", "/v1/settings/general", e.finance, nil, nil))["operations"].(map[string]any)["mortality_default_price_per_kg_amount"]; v == nil || v.(float64) != 95000 {
+		t.Fatalf("finance mau melihat harga kematian: %v", v)
 	}
 }
 

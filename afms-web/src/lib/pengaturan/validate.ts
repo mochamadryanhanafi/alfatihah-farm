@@ -38,7 +38,7 @@ function tooLong(errors: Errors, key: string, v: string, max: number, msg: strin
 }
 
 // ---- 12.1 Umum ----
-export function parseGeneral(v: Values): Parsed {
+export function parseGeneral(v: Values, withMortalityPrice: boolean): Parsed {
 	const errors: Errors = {};
 	const name = trim(v['company.name']);
 	if (!name) errors['company.name'] = 'Nama perusahaan wajib diisi.';
@@ -70,6 +70,19 @@ export function parseGeneral(v: Values): Parsed {
 	const exp = parseDecimal(v['operations.near_expiry_days']);
 	if (!(isInt(exp) && exp >= 1 && exp <= 365)) errors['operations.near_expiry_days'] = 'Hari hampir kedaluwarsa harus 1–365.';
 
+	// 💰 opsional: kosong = pakai bawaan modul (null); diisi = harga rupiah bulat ≥ 0.
+	let mortalityPrice: number | null | undefined;
+	if (withMortalityPrice) {
+		const raw = trim(v['operations.mortality_default_price_per_kg_amount']);
+		if (raw === '') {
+			mortalityPrice = null;
+		} else {
+			const n = parseDecimal(raw);
+			if (!(isInt(n) && n >= 0)) errors['operations.mortality_default_price_per_kg_amount'] = 'Harga per kg tidak valid.';
+			else mortalityPrice = n;
+		}
+	}
+
 	return {
 		errors,
 		body: {
@@ -90,7 +103,8 @@ export function parseGeneral(v: Values): Parsed {
 				pen_utilization_warning_percent: util,
 				default_block_capacity: cap,
 				enforce_block_capacity: isOn(v['operations.enforce_block_capacity']),
-				near_expiry_days: exp
+				near_expiry_days: exp,
+				...(withMortalityPrice ? { mortality_default_price_per_kg_amount: mortalityPrice } : {})
 			}
 		}
 	};

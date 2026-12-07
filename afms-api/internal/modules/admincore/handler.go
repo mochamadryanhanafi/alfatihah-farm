@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net"
 	"net/http"
 	"strings"
@@ -143,23 +144,47 @@ type companyDTO struct {
 	Logo *fileDTO `json:"logo"`
 }
 
-type generalDTO struct {
-	Version    int                `json:"version"`
-	Company    companyDTO         `json:"company"`
-	Operations OperationsSettings `json:"operations"`
-	UpdatedAt  *string            `json:"updated_at"`
+// nullInt menulis angka atau null; dipakai field 💰 yang "null bila belum diisi (pakai bawaan), hilang
+// (bukan null) bila peminta tak berizin finance.view/settings.manage" — beda dengan "belum diisi" (sama
+// pola dengan internal/modules/ternak/views.go).
+type nullInt struct{ v *int64 }
+
+func (n nullInt) MarshalJSON() ([]byte, error) {
+	if n.v == nil {
+		return []byte("null"), nil
+	}
+	return fmt.Appendf(nil, "%d", *n.v), nil
 }
 
-func toGeneral(g GeneralSettings, m SettingMeta, logo *FileView) generalDTO {
-	return generalDTO{Version: m.Version, Company: companyDTO{CompanySettings: g.Company, Logo: file(logo)}, Operations: g.Operations, UpdatedAt: updatedAt(m.UpdatedAt)}
+// operationsDTO menimpa field 💰 OperationsSettings dengan versi `*nullInt` + `omitempty`: field itu sendiri
+// dihilangkan tanpa izin (pointer luar nil); dengan izin, tampil sebagai angka atau `null` (belum diisi).
+type operationsDTO struct {
+	OperationsSettings
+	MortalityDefaultPricePerKgAmount *nullInt `json:"mortality_default_price_per_kg_amount,omitempty"`
+}
+
+func toGeneral(g GeneralSettings, m SettingMeta, logo *FileView, showMoney bool) generalDTO {
+	op := operationsDTO{OperationsSettings: g.Operations}
+	if showMoney {
+		op.MortalityDefaultPricePerKgAmount = &nullInt{g.Operations.MortalityDefaultPricePerKgAmount}
+	}
+	return generalDTO{Version: m.Version, Company: companyDTO{CompanySettings: g.Company, Logo: file(logo)}, Operations: op, UpdatedAt: updatedAt(m.UpdatedAt)}
+}
+
+type generalDTO struct {
+	Version    int           `json:"version"`
+	Company    companyDTO    `json:"company"`
+	Operations operationsDTO `json:"operations"`
+	UpdatedAt  *string       `json:"updated_at"`
 }
 
 func (h *handler) getGeneral(w http.ResponseWriter, r *http.Request) error {
-	g, m, logo, err := h.svc.GetGeneral(r.Context(), auth.From(r.Context()))
+	p := auth.From(r.Context())
+	g, m, logo, err := h.svc.GetGeneral(r.Context(), p)
 	if err != nil {
 		return err
 	}
-	return httpx.JSON(w, http.StatusOK, toGeneral(g, m, logo))
+	return httpx.JSON(w, http.StatusOK, toGeneral(g, m, logo, h.svc.CanSeeGeneralMoney(p)))
 }
 
 func (h *handler) updateGeneral(w http.ResponseWriter, r *http.Request) error {
@@ -167,11 +192,12 @@ func (h *handler) updateGeneral(w http.ResponseWriter, r *http.Request) error {
 	if err := httpx.Decode(r, &in); err != nil {
 		return err
 	}
-	g, m, logo, err := h.svc.UpdateGeneral(r.Context(), auth.From(r.Context()), in)
+	p := auth.From(r.Context())
+	g, m, logo, err := h.svc.UpdateGeneral(r.Context(), p, in)
 	if err != nil {
 		return err
 	}
-	return httpx.JSON(w, http.StatusOK, toGeneral(g, m, logo))
+	return httpx.JSON(w, http.StatusOK, toGeneral(g, m, logo, h.svc.CanSeeGeneralMoney(p)))
 }
 
 // --- nomor dokumen ---------------------------------------------------------------------------

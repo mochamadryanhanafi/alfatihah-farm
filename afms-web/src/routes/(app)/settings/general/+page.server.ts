@@ -10,20 +10,23 @@ import type { Actions, PageServerLoad } from './$types';
 const KNOWN = [
 	'company.logo_file', 'company.name', 'company.tagline', 'company.address', 'company.phone', 'company.email', 'company.payment_info',
 	'operations.animal_id_prefix', 'operations.weight_change_threshold_percent', 'operations.max_weight_kg',
-	'operations.pen_utilization_warning_percent', 'operations.default_block_capacity', 'operations.near_expiry_days'
+	'operations.pen_utilization_warning_percent', 'operations.default_block_capacity', 'operations.near_expiry_days',
+	'operations.mortality_default_price_per_kg_amount'
 ];
 
 export const load: PageServerLoad = async (event) => {
 	const permissions = await requirePermission(event.parent, 'settings.view');
 	const r = await loadApi<GeneralSettings>(event, '/v1/settings/general', sampleGeneral);
-	return { settings: r.data, sample: r.sample, loadError: r.loadError, canManage: can(permissions, 'settings.manage') };
+	// 💰 hanya dirender bila field-nya ada di respons (tidak pernah "Rp 0"/kosong pengganti "tak berizin").
+	const hasMortalityPrice = Boolean(r.data && r.data.operations.mortality_default_price_per_kg_amount !== undefined);
+	return { settings: r.data, sample: r.sample, loadError: r.loadError, canManage: can(permissions, 'settings.manage'), hasMortalityPrice };
 };
 
 export const actions: Actions = {
 	default: async (event) => {
 		const fd = await event.request.formData();
 		const values = toValues(fd);
-		const { errors, body } = parseGeneral(values);
+		const { errors, body } = parseGeneral(values, values.has_mortality_price === '1');
 		// TODO(design): teks banner validasi tidak ada di DESIGN.md.
 		if (Object.keys(errors).length) return failForm(422, { errors, formError: 'Periksa isian yang ditandai.' }, values);
 

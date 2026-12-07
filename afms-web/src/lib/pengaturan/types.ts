@@ -24,6 +24,9 @@ export interface GeneralSettings {
 		default_block_capacity: number;
 		enforce_block_capacity: boolean;
 		near_expiry_days: number;
+		/** 💰 — hanya ada bila pemanggil boleh melihatnya (finance.view atau settings.manage); sumber
+		 *  harga bawaan form Catat Kematian (afms-api 02-ternak.md §5.26/§5.27). */
+		mortality_default_price_per_kg_amount?: number | null;
 	};
 	updated_at?: string;
 }

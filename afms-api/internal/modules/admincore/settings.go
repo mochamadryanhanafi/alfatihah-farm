@@ -216,6 +216,10 @@ type OperationsSettings struct {
 	NearExpiryDays               int64   `json:"near_expiry_days"`
 	SlaughterReadyWeightG        *int64  `json:"slaughter_ready_weight_g"`
 	RequireTaskProof             bool    `json:"require_task_proof"`
+	// MortalityDefaultPricePerKgAmount 💰 — nil = pakai bawaan modul ternak (Rp 90.000/kg). Hanya boleh
+	// dilihat/diisi oleh finance.view/settings.manage (lihat canSeeGeneralMoney); dipakai sebagai sumber
+	// GET /v1/mortalities/defaults dan harga bawaan POST /v1/mortalities (02 §4.9/§5.26/§5.27).
+	MortalityDefaultPricePerKgAmount *int64 `json:"mortality_default_price_per_kg_amount"`
 }
 
 // GeneralPatch adalah isian PATCH /v1/settings/general.
@@ -238,15 +242,16 @@ type CompanyPatch struct {
 
 // OperationsPatch adalah bagian operations.
 type OperationsPatch struct {
-	AnimalIDPrefix               Opt[string]  `json:"animal_id_prefix"`
-	WeightChangeThresholdPercent Opt[float64] `json:"weight_change_threshold_percent"`
-	MaxWeightG                   Opt[int64]   `json:"max_weight_g"`
-	PenUtilizationWarningPercent Opt[int64]   `json:"pen_utilization_warning_percent"`
-	DefaultBlockCapacity         Opt[int64]   `json:"default_block_capacity"`
-	EnforceBlockCapacity         Opt[bool]    `json:"enforce_block_capacity"`
-	NearExpiryDays               Opt[int64]   `json:"near_expiry_days"`
-	SlaughterReadyWeightG        Opt[int64]   `json:"slaughter_ready_weight_g"`
-	RequireTaskProof             Opt[bool]    `json:"require_task_proof"`
+	AnimalIDPrefix                   Opt[string]  `json:"animal_id_prefix"`
+	WeightChangeThresholdPercent     Opt[float64] `json:"weight_change_threshold_percent"`
+	MaxWeightG                       Opt[int64]   `json:"max_weight_g"`
+	PenUtilizationWarningPercent     Opt[int64]   `json:"pen_utilization_warning_percent"`
+	DefaultBlockCapacity             Opt[int64]   `json:"default_block_capacity"`
+	EnforceBlockCapacity             Opt[bool]    `json:"enforce_block_capacity"`
+	NearExpiryDays                   Opt[int64]   `json:"near_expiry_days"`
+	SlaughterReadyWeightG            Opt[int64]   `json:"slaughter_ready_weight_g"`
+	RequireTaskProof                 Opt[bool]    `json:"require_task_proof"`
+	MortalityDefaultPricePerKgAmount Opt[int64]   `json:"mortality_default_price_per_kg_amount"`
 }
 
 // FileView adalah berkas unggahan pada respons (url hanya bila penanda tangan URL terpasang).
@@ -432,6 +437,19 @@ func (s *Service) UpdateGeneral(ctx context.Context, p *auth.Principal, in Gener
 			default:
 				x := o.SlaughterReadyWeightG.Value
 				op.SlaughterReadyWeightG = &x
+			}
+		}
+		if o.MortalityDefaultPricePerKgAmount.Set {
+			switch {
+			case !s.CanSeeGeneralMoney(p):
+				v.Add("operations.mortality_default_price_per_kg_amount", apperr.FieldNotAllowed, "Harga per kg tidak dapat diisi oleh akun ini.")
+			case o.MortalityDefaultPricePerKgAmount.Null:
+				op.MortalityDefaultPricePerKgAmount = nil
+			case o.MortalityDefaultPricePerKgAmount.Value < 0:
+				v.Add("operations.mortality_default_price_per_kg_amount", apperr.FieldOutOfRange, "Harga per kg tidak valid.")
+			default:
+				x := o.MortalityDefaultPricePerKgAmount.Value
+				op.MortalityDefaultPricePerKgAmount = &x
 			}
 		}
 	}
@@ -900,6 +918,12 @@ type TemplatesView struct {
 }
 
 func (s *Service) canSeeTemplateMoney(p *auth.Principal) bool {
+	return p.CanSeeMoney() || p.Can(PermSettingsManage)
+}
+
+// CanSeeGeneralMoney melaporkan izin untuk melihat/mengisi operations.mortality_default_price_per_kg_amount
+// (satu-satunya field 💰 di GeneralSettings). Dipakai handler untuk menghilangkan field di GET.
+func (s *Service) CanSeeGeneralMoney(p *auth.Principal) bool {
 	return p.CanSeeMoney() || p.Can(PermSettingsManage)
 }
 

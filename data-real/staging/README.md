@@ -80,6 +80,72 @@ Keputusan pengguna (2026-12-07):
 - Invoice yang belum lunas (`IJ-0026`) tetap dibuat berstatus `unpaid` tanpa kwitansi/pembayaran — benar sesuai
   catatan sumbernya.
 
+## `mortality.csv`
+
+85 kematian dari **MASTER DATA** (Status Hewan = Mati), disilangkan dengan sheet **HEWAN MATI** untuk penyebab
+kematian. **Hanya 4 dari 85 eartag cocok** antar kedua sheet (format eartag beda total: `AF320` vs `H9453`/`74`
+— dua sumber data berbeda, bukan satu). Keputusan pengguna (2026-12-07):
+
+- **Semua 85 baris masuk** (tidak ada yang dikecualikan). 42 di antaranya tidak punya bobot tercatat sama
+  sekali (umumnya Cempe/anak lahir mati sebelum sempat ditimbang) → diisi **placeholder 1 gram** (skema
+  mewajibkan bobot > 0, CHECK constraint, jadi `0` ditolak database). Ini **BUKAN** bobot sebenarnya — ditandai
+  jelas di `notes` tiap baris, dan kerugian finansial baris itu praktis Rp 0 karena placeholder-nya.
+- **81 dari 85 baris**: penyebab diisi **`"Penyebab tidak tercatat (data historis)."`** (fakta jujur,
+  bukan diagnosis karangan) karena HEWAN MATI tidak punya padanannya.
+- **Tanggal kematian** memakai yang paling dekat yang diketahui, **tanpa offset hari dikarang**: HEWAN MATI jika
+  cocok (1 baris) → tanggal timbang terakhir (9 baris) → tanggal masuk (33 baris). Disebutkan di `notes` tiap baris.
+- **Harga per kg SELALU dari pengaturan farm** (Pengaturan → Umum → "Harga Default Kematian"), bawaan Rp 90.000
+  bila belum diisi — isi dulu di web sebelum commit bila ingin angka kerugian lebih akurat untuk data historis ini.
+- Status dibuat `reported` (menunggu persetujuan), **tidak** diasumsikan `approved` — setujui manual di web
+  (AFMS-119/120) setelah commit bila sudah diperiksa.
+
+## `weighings.csv`
+
+849 riwayat timbang dari sheet **TIMBANG ULANG** (2 duplikat persis dihapus otomatis dari 851 baris asli).
+**Tidak membuat ternak baru** — hanya menambah catatan timbang `routine` ke ternak yang **sudah ada** di farm
+(hasil `import-real-livestock`/`import-real-sales`/`import-real-mortality`). Eartag yang belum ada di farm
+dilewati & dilaporkan (≈317 baris, konsisten dengan baris yang sebelumnya dikecualikan di importer lain).
+`livestock.last_weight_g`/`last_weighed_on` diperbarui ke bobot pada tanggal **terbaru** yang benar-benar
+tersimpan (dibandingkan per baris, bukan ditimpa buta), jadi urutan baris di sheet tidak memengaruhi hasil akhir.
+Aman dijalankan berulang: baris yang persis sama (eartag+tanggal+bobot) dilewati otomatis.
+
+Jalankan **setelah** `import-real-livestock`, `import-real-sales`, dan `import-real-mortality` (perlu ternaknya
+sudah ada dulu):
+```bash
+AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-weighings
+AFMS_CONFIRM_IMPORT_REAL=yes AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-weighings --commit
+```
+
+## `transfers.csv`
+
+296 mutasi kandang/blok dari sheet **PERPINDAHAN HEWAN** (bersih dari 306 baris asli). **Tidak membuat
+dokumen MUTASI-…**: tabel `transfers` mewajibkan `pic_id`/`created_by` berupa akun pengguna nyata, yang tidak
+bisa diisi jujur untuk data historis. Dicatat langsung sebagai `livestock_movements` (type `transfer_in`) ke
+ternak yang **sudah ada** di farm; `livestock.pen_id`/`block_id` diperbarui ke lokasi pada mutasi **terbaru**
+yang tersimpan. **Kolom "Alasan Pindah" dan "Penanggung Jawab" tidak disimpan** — tabel movement di skema tidak
+punya kolom catatan bebas; datanya ada di sheet asli bila sewaktu-waktu dibutuhkan.
+
+```bash
+AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-transfers
+AFMS_CONFIRM_IMPORT_REAL=yes AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-transfers --commit
+```
+
+## `health-quarantine.csv`
+
+Dari sheet **RIWAYAT SAKIT** (71 baris) — sheet ini **tidak konsisten** secara umum (kolom "Obat/Tindakan" dan
+"Blok Karantina" di banyak baris berisi angka sisa template, bukan data asli; pola sama dengan noise di sheet
+invoice). Keputusan pengguna (2026-12-07): hanya impor subset **`Pindah Karantina = Ya`** (39 baris) — satu-
+satunya bagian sheet yang terbukti konsisten penuh (blok, obat, tanggal semua masuk akal untuk ke-39 baris ini).
+**32 baris sisanya (Pindah Karantina = Tidak/kosong) TIDAK diimpor** — datanya tidak bisa dipercaya.
+
+Dicatat sebagai `health_records` + `quarantines` ke ternak yang **sudah ada** di farm. Catatan penting:
+- **Blok asal/karantina diasumsikan berada di kandang terkini ternak** — sheet sumber tak menyebut nama
+  kandang, hanya kode blok (mis. "F5"). Disebutkan jelas di `end_notes`.
+- **Satu ternak = satu episode karantina aktif** (constraint database): bila sheet mencatat ternak sakit lagi
+  sebelum episode sebelumnya sembuh, baris kedua dilewati & dilaporkan — tidak menimpa / tidak mengarang
+  penyembuhan.
+- Jenis penanganan diturunkan dari kolom "Jumlah Pengobatan" ("Suntik Ke 1" → ras master data "Suntik").
+
 ## Cara menjalankan impor (di server produksi)
 
 ```bash
@@ -106,5 +172,14 @@ AFMS_CONFIRM_IMPORT_REAL=yes AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm api impor
 Boleh dijalankan sebelum atau sesudah `import-real-livestock` (dua domain terpisah, tidak saling bergantung —
 ternak yang terjual dibuat langsung oleh `import-real-sales` sendiri, bukan diambil dari hasil
 `import-real-livestock`).
+
+Kematian (`import-real-mortality`) — isi dulu **Harga Default Kematian** di web (Pengaturan → Umum) bila mau
+angka kerugian akurat, baru jalankan:
+```bash
+AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-mortality
+AFMS_CONFIRM_IMPORT_REAL=yes AFMS_IMPORT_FARM_ID=<farm_id> $C run --rm -v "$(pwd)/data-real:/data-real:ro" api import-real-mortality --commit
+```
+Setelah commit, buka **Kematian** di web/app dan **setujui** satu per satu (status dibuat `reported`, bukan
+`approved` — ini keputusan manusia, bukan sesuatu yang saya asumsikan).
 
 Aman dijalankan ulang (idempoten): eartag yang sudah ada di farm itu dilewati, tidak dobel.

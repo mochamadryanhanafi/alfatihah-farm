@@ -404,9 +404,12 @@ Setiap kelompok pengaturan adalah **singleton per farm** dengan `version`. `PATC
 | `operations.near_expiry_days` | integer | — | 1–365; ambang `near_expiry` produk (`04`, bawaan 7) | `Hari hampir kedaluwarsa harus 1–365.` |
 | `operations.slaughter_ready_weight_g` ⚠ | integer \| null | — | ambang `Siap Potong` Dashboard (§6.7); `null` = hitungan disembunyikan | `Bobot siap potong tidak valid.` |
 | `operations.require_task_proof` ⚠ | boolean | — | `true` = `complete` tugas wajib berfoto (`06` §6 no. 11) | — |
+| `operations.mortality_default_price_per_kg_amount` 💰 ⚠ | integer \| null | — | ≥ 0; `null` = pakai bawaan modul (Rp 90.000/kg, `02` §4.9); **hanya boleh diisi/dilihat** oleh pemilik `finance.view`/`settings.manage` (tanpa izin → `422` `not_allowed` saat PATCH; field dihilangkan — bukan `null` — saat GET) | `Harga per kg tidak dapat diisi oleh akun ini.` · `Harga per kg tidak valid.` |
 | `updated_at` | datetime | respons | | |
 
 `company.logo` pada respons = `{ "url": "…signed…", "content_type", "size" } | null` (URL ≤ 5 menit). Field *Pajak Default Invoice* dan *Catatan Kaki Invoice* yang ikut muncul di tab Umum pada `DESIGN.md` **dimiliki** `document-templates` (§6.1.3, ⚠ WA-4) agar tidak ada dua sumber.
+
+`operations.mortality_default_price_per_kg_amount` adalah **sumber** nilai bawaan `GET /v1/mortalities/defaults` (`02` §5.26, "Terisi dari pengaturan") dan `price_per_kg_amount` pada `POST /v1/mortalities` bila pengguna tidak mengirim harga sendiri (`02` §5.27). Mengubahnya **tidak** mengubah `loss_amount` kematian yang sudah tercatat (dibekukan saat dibuat, sama seperti WA-4).
 
 Galat khusus: `409 stale_version` · `422 validation_failed`.
 
