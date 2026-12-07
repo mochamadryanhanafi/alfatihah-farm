@@ -42,7 +42,6 @@
 
 	/** Supplier kosong → label asal (mis. "Lahir di Farm") — kontrak 02 §4.4. */
 	const source = (r: Intake) => r.source_name ?? label(ORIGIN_LABEL, r.origin);
-	const byDateTotal = $derived((s?.by_date ?? []).reduce((sum, d) => sum + d.count, 0));
 </script>
 
 <PageHeader title="Ternak Masuk" subtitle="Ternak yang masuk ke farm pada periode: supplier, tanggal masuk, bobot awal, jenis kelamin.">
@@ -104,7 +103,7 @@
 		</label>
 	</FilterBar>
 
-	<div class="two">
+	<div class="list">
 		<Card pad={false}>
 			<h2 class="card-title">Daftar Ternak Masuk</h2>
 			{#if data.loadError}
@@ -139,23 +138,6 @@
 				/>
 			{/if}
 		</Card>
-
-		<Card pad={false}>
-			<h2 class="card-title">Ringkasan per Tanggal</h2>
-			<!-- TODO(design): DESIGN.md §5.2 "per Tanggal & Supplier" (+ Total Bobot per baris); kontrak 02 §5.9 `summary.by_date` hanya memuat tanggal & jumlah. -->
-			{#if s && s.by_date.length}
-				<DataTable columns={[{ key: 'date', label: 'Tanggal' }, { key: 'count', label: 'Jumlah', align: 'right' }]} rows={s.by_date} rowKey={(d) => d.date}>
-					{#snippet cell(d, c)}
-						{#if c.key === 'date'}{date(d.date)}{:else}{n(d.count)} ekor{/if}
-					{/snippet}
-					{#snippet footer()}
-						<tr><td>Total</td><td style="text-align: right">{n(byDateTotal)} ekor</td></tr>
-					{/snippet}
-				</DataTable>
-			{:else}
-				<p class="muted">Belum ada data pada periode ini.</p>
-			{/if}
-		</Card>
 	</div>
 </div>
 
@@ -182,27 +164,14 @@
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
-	.two {
+	.list {
 		display: grid;
 		gap: 12px;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-	}
-	@media (min-width: 1100px) {
-		.two {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		}
 	}
 	.card-title {
 		margin: 0;
 		padding: 16px 16px 12px;
 		font: 600 16px/24px var(--font-sans);
-	}
-	.muted {
-		margin: 0;
-		padding: 0 16px 16px;
-		font: 400 14px/20px var(--font-sans);
-		color: var(--color-text-secondary);
 	}
 	.retry {
 		min-height: var(--size-control);

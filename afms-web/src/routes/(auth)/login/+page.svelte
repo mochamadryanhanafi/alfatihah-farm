@@ -16,11 +16,7 @@
 
 <div class="split">
 	<aside class="identity">
-		<div class="logo"><img src="/brand/logo.png" alt="Alfatihah Farm" width="280" height="106" /></div>
-		<h2>Sistem Manajemen Farm</h2>
-		<!-- TODO(design): paragraf tagline di DESIGN.md §13.5 belum ada teksnya. -->
 		<img class="farm-photo" src="/login/login-img.png" alt="Tim Alfatihah Farm di kandang" width="1672" height="941" />
-		<p class="motto">Dikelola Amanah, Tumbuh Berkah</p>
 	</aside>
 
 	<main class="panel">
@@ -71,40 +67,15 @@
 		min-height: 100vh;
 	}
 	.identity {
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-		justify-content: center;
-		padding: 48px;
-		background: var(--color-warm);
+		position: relative;
+		overflow: hidden;
 		border-right: var(--border-width) solid var(--color-warm-border);
-	}
-	.logo {
-		width: fit-content;
-		padding: 8px 12px;
-		background: var(--color-surface); /* logo berlatar putih buram: hanya di atas permukaan putih */
-		border-radius: var(--radius-card);
-	}
-	.logo img {
-		display: block;
-		max-width: 100%;
-		height: auto;
-	}
-	h2 {
-		font: 700 28px/36px var(--font-sans);
 	}
 	.farm-photo {
 		display: block;
 		width: 100%;
-		max-width: 520px;
-		height: auto;
-		border: var(--border-width) solid var(--color-warm-border);
-		border-radius: var(--radius-card);
-	}
-	.motto {
-		margin: 0;
-		font: italic 400 15px/22px var(--font-sans);
-		color: var(--color-text-secondary);
+		height: 100%;
+		object-fit: cover;
 	}
 	.panel {
 		display: grid;
@@ -164,12 +135,9 @@
 			grid-template-columns: 1fr;
 		}
 		.identity {
-			padding: 24px 16px;
+			height: 220px;
 			border-right: 0;
 			border-bottom: var(--border-width) solid var(--color-warm-border);
-		}
-		.farm-photo {
-			max-width: 360px;
 		}
 	}
 </style>
