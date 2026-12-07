@@ -45,7 +45,7 @@
 		<div class="scrim" role="presentation" onclick={() => (drawer = false)}></div>
 		<aside class="drawer" aria-label="Menu">
 			<div class="drawer-head">
-				<span class="brand"><span class="mark">AF</span><span>Alfatihah Farm</span></span>
+				<span class="brand"><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></span>
 				<button class="icon-btn" aria-label="Tutup menu" onclick={() => (drawer = false)}><Icon name="x" /></button>
 			</div>
 			<div class="scroll"><Sidebar {groups} {path} onnavigate={() => (drawer = false)} /></div>
@@ -172,15 +172,12 @@
 		text-decoration: none;
 		border-bottom: var(--border-width) solid var(--color-border);
 	}
-	.mark {
-		display: grid;
-		place-items: center;
-		width: 32px;
+	.brand img {
+		display: block;
 		height: 32px;
-		border-radius: var(--radius-control);
-		background: var(--color-brand-100);
-		color: var(--color-brand-700);
-		font: 700 13px/1 var(--font-sans);
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
 	}
 	.scroll {
 		flex: 1;
