@@ -191,11 +191,9 @@ func ImportRealHealthActive(ctx context.Context, d *db.DB, farmID string, rows [
 				return err
 			}
 
-			if !commit {
-				rep.Inserted++
-				continue
-			}
-
+			// Resolusi blok HARUS terjadi dry-run maupun commit (getOrCreateByName/resolveBlockUnderPen sendiri
+			// yang menahan INSERT sampai commit=true) — supaya laporan dry-run menunjukkan blok baru yang AKAN
+			// dibuat, bukan 0 yang menyesatkan (bug yang sempat terjadi: lihat commit yg memperbaikinya).
 			origBlockID, err := resolveBlockUnderPen(penID, r.BlokAwal)
 			if err != nil {
 				return fmt.Errorf("blok awal %s: %w", r.Eartag, err)
@@ -203,6 +201,11 @@ func ImportRealHealthActive(ctx context.Context, d *db.DB, farmID string, rows [
 			qBlockID, err := resolveBlockUnderPen(penID, r.BlokKarantina)
 			if err != nil {
 				return fmt.Errorf("blok karantina %s: %w", r.Eartag, err)
+			}
+
+			if !commit {
+				rep.Inserted++
+				continue
 			}
 
 			status := "active"
