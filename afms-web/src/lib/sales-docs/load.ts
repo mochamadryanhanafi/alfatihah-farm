@@ -69,7 +69,7 @@ export async function loadDetail<T>(
 }
 
 /** Halaman PDF dokumen: GET /v1/documents/{type}/{id} → alihkan ke URL bertanda tangan (≤ 5 menit). */
-export async function documentRedirect(event: RequestEvent, type: 'invoice' | 'receipt' | 'legacy-service-note', id: string): Promise<Response> {
+export async function documentRedirect(event: RequestEvent, type: 'invoice' | 'receipt' | 'legacy-service-note' | 'delivery-note' | 'weighing-note', id: string): Promise<Response> {
 	const r = await api<{ status: string; url?: string }>(event, `/v1/documents/${type}/${id}`);
 	if (r.ok && r.status === 200 && r.data.url) {
 		// URL bertanda tangan tidak dicatat di log; alihkan langsung.

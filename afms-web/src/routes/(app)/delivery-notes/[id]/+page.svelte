@@ -8,6 +8,7 @@
 	import { DELIVERY_NOTE_STATUS, DELIVERY_NOTE_TYPE, label, SHIPMENT_STATUS } from '#lib/penjualan/labels';
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -51,6 +52,7 @@
 	{#snippet actions()}
 		<StatusBadge map={DELIVERY_NOTE_STATUS} value={d.status} />
 		{#if d.shipment_status}<StatusBadge map={SHIPMENT_STATUS} value={d.shipment_status} />{/if}
+		{#if !data.sample && d.allowed_actions.includes('view_pdf')}<Button variant="secondary" href="/delivery-notes/{d.id}/pdf">Cetak / PDF</Button>{/if}
 		{#if canDepart}
 			<ActionDialog
 				name="depart"

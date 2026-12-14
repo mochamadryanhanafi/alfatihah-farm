@@ -8,7 +8,7 @@ import type { WeighNoteDetail } from '#lib/penjualan/types';
 import { buildLines } from '#lib/penjualan/weighnote';
 
 // Nota timbang lahir saat SO di-submit. Aksi tulis hanya untuk data lama (07 §6.13.2): ubah rincian + selesaikan nota
-// `draft`, void nota `completed`, hapus nota `draft`. PDF (`view_pdf`) lewat GET /v1/documents/weigh_note/{id} belum punya rute web.
+// `draft`, void nota `completed`, hapus nota `draft`. PDF (`view_pdf`) lewat rute web ./pdf → GET /v1/documents/weighing-note/{id}.
 export const load: PageServerLoad = async (event) => {
 	const { id } = event.params;
 	const d = await loadDetail<WeighNoteDetail>(event, {
