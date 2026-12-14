@@ -1,9 +1,6 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import SettingsTabs from '#lib/pengaturan/SettingsTabs.svelte';
-
-	let { data, children } = $props();
+	// Navigasi Pengaturan cukup lewat menu samping (grup Pengaturan); tidak ada baris tab di atas halaman.
+	let { children } = $props();
 </script>
 
-<SettingsTabs tabs={data.tabs} path={page.url.pathname} />
 {@render children()}

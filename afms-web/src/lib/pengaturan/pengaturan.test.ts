@@ -13,7 +13,7 @@ import {
 	sampleTemplates,
 	sampleUsers
 } from './sample';
-import { activeTabHref, settingsTabs } from './tabs';
+import { settingsTabs } from './tabs';
 import {
 	parseDatasetRecord,
 	parseDecimal,
@@ -47,17 +47,6 @@ describe('tab Pengaturan', () => {
 		const t = settingsTabs(['settings.view', 'audit.view']);
 		expect(t.map((x) => x.title)).toEqual(['Umum', 'Audit Trail', 'Bahasa', 'Nomor Dokumen', 'Template Dokumen']);
 		expect(t.map((x) => x.href)).toEqual(['/settings/general', '/settings/audit', '/settings/language', '/settings/numbering', '/settings/templates']);
-	});
-	it('rute anak menandai tab induk', () => {
-		const t = settingsTabs(['*']);
-		expect(activeTabHref(t, '/settings/users/new')).toBe('/settings/users');
-		expect(activeTabHref(t, '/settings/master/blocks/abc')).toBe('/settings/master');
-		expect(activeTabHref(t, '/settings/audit/x')).toBe('/settings/audit');
-		// Tab Farm lebih spesifik daripada Master Data.
-		expect(activeTabHref(t, '/settings/master/farms')).toBe('/settings/master/farms');
-		expect(activeTabHref(t, '/settings/master/farms/new')).toBe('/settings/master/farms');
-		expect(settingsTabs(['master.view', 'master.manage']).some((x) => x.title === 'Farm')).toBe(false);
-		expect(activeTabHref(t, '/dashboard')).toBeUndefined();
 	});
 });
 

@@ -47,6 +47,10 @@ describe('findPage & isActive', () => {
 		expect(isActive('/animals', '/animals/incoming')).toBe(false);
 		expect(isActive('/animals/incoming', '/animals/incoming')).toBe(true);
 		expect(isActive('/animals', '/animals/123')).toBe(true);
+		// Menu samping Pengaturan: Farm lebih spesifik daripada Master Data.
+		expect(isActive('/settings/master/farms', '/settings/master/farms/new')).toBe(true);
+		expect(isActive('/settings/master', '/settings/master/farms')).toBe(false);
+		expect(isActive('/settings/master', '/settings/master/blocks')).toBe(true);
 	});
 });
 
