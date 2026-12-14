@@ -10,7 +10,7 @@
 
 <a class="back" href="/settings/roles">← Kembali</a>
 <PageHeader title={data.canManage ? 'Atur Role' : 'Hak Akses Role'} subtitle={data.role?.name} />
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Endpoint role belum tersedia di API, jadi perubahan tidak dapat disimpan." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Data asli role belum ada, jadi perubahan tidak dapat disimpan." />
 
 {#if !data.role}
 	<EmptyState icon="circle-alert" title="Role tidak dapat dimuat" description={data.loadError ?? undefined}>

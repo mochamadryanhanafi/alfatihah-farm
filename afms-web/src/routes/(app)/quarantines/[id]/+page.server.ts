@@ -3,7 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { jakartaDate } from '#lib/dashboard/period';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
+import { isMissing, isNotImplemented } from '#lib/server/list';
 import { apiFail, requirePermission, str, validationFail } from '#lib/kesehatan/actions';
 import { sampleQuarantineDetail } from '#lib/kesehatan/sample';
 import type { Quarantine } from '#lib/kesehatan/types';
@@ -21,7 +21,7 @@ export const load: PageServerLoad = async (event) => {
 	let q: Quarantine | null = null;
 	let sample = false;
 	if (r.ok) q = r.data;
-	else if (isNotImplemented(r)) {
+	else if (isNotImplemented(r) || (isMissing(r) && sampleQuarantineDetail(params.id))) {
 		sample = true;
 		q = sampleQuarantineDetail(params.id);
 		if (!q) error(404, 'Data tidak ditemukan.', { code: 'not_found' });

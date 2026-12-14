@@ -2,7 +2,8 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api, type ApiResult } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
+import { isMissing, isNotImplemented, withoutActions } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import type { LookupOption, PageInfo } from './types';
 
 export const FORBIDDEN_MESSAGE =
@@ -35,10 +36,12 @@ export async function loadList<T, S>(
 	sampleFn: () => { items: T[]; page: PageInfo; summary: S }
 ): Promise<ListResult<T, S>> {
 	const r = await api<T[]>(event, path, { query });
-	if (r.ok) return { rows: r.data ?? [], page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
-	if (isNotImplemented(r)) {
+	const dummy = await showDummy(event, r, query, path);
+	if (r.ok && !dummy) return { rows: r.data ?? [], page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
+	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI).
+	if (r.ok || isNotImplemented(r)) {
 		const s = sampleFn();
-		return { rows: s.items, page: s.page, summary: s.summary, sample: true, loadError: null };
+		return { rows: s.items.map(withoutActions), page: s.page, summary: s.summary, sample: true, loadError: null };
 	}
 	rethrowForbidden(r);
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message };
@@ -53,9 +56,9 @@ export interface DetailResult<T> {
 export async function loadDetail<T>(event: RequestEvent, path: string, sampleFn: () => T | null): Promise<DetailResult<T>> {
 	const r = await api<T>(event, path);
 	if (r.ok) return { item: r.data, sample: false };
-	if (isNotImplemented(r)) {
+	if (isNotImplemented(r) || isMissing(r)) {
 		const s = sampleFn();
-		if (s) return { item: s, sample: true };
+		if (s) return { item: withoutActions(s), sample: true };
 		error(404, 'Data tidak ditemukan.', { code: 'not_found' });
 	}
 	rethrowForbidden(r);

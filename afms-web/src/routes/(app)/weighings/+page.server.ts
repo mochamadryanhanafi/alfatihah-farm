@@ -5,6 +5,7 @@ import { jakartaDate } from '#lib/dashboard/period';
 import { api } from '#lib/server/api';
 import { canExport, importKeys, listExport } from '#lib/ternakform/list.server';
 import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { apiFail, requirePermission, str, validationFail } from '#lib/kesehatan/actions';
 import { kgToGrams, label, WEIGHING_TYPE_LABEL } from '#lib/kesehatan/labels';
 import { SAMPLE_DATE, sampleOverdue, sampleWeighings } from '#lib/kesehatan/sample';
@@ -42,11 +43,12 @@ export const load: PageServerLoad = async (event) => {
 	let page: PageInfo = {};
 	let summary: WeighingSummary | null = null;
 
-	if (list.ok) {
+	const dummy = !dateParam && (await showDummy(event, list, query, '/v1/weighings'));
+	if (list.ok && !dummy) {
 		rows = list.data;
 		page = (list.page ?? {}) as PageInfo;
 		summary = (list.summary ?? null) as WeighingSummary | null;
-	} else if (isNotImplemented(list)) {
+	} else if (list.ok || isNotImplemented(list)) {
 		sample = true;
 		date = dateParam ?? SAMPLE_DATE;
 		const s = sampleWeighings({ date, q: query.q, includeSuperseded: query.include_superseded === 'true', cursor: query.cursor });

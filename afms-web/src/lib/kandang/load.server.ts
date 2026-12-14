@@ -2,7 +2,8 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api, type ApiResult } from '#lib/server/api';
-import { isNotImplemented, type PageInfo } from '#lib/server/list';
+import { isMissing, isNotImplemented, withoutActions, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import type { ListPayload, Lookup } from './types';
 
 export const FORBIDDEN_MSG = 'Anda tidak memiliki akses. Halaman ini tidak termasuk hak akses akun Anda. Hubungi admin farm bila Anda memerlukannya.';
@@ -28,10 +29,12 @@ export async function loadList<T, S>(
 	sample: () => ListPayload<T, S>
 ): Promise<ListResult<T, S>> {
 	const r = await api<T[]>(event, path, { query });
-	if (r.ok) return { rows: r.data, page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
-	if (isNotImplemented(r)) {
+	const dummy = await showDummy(event, r, query, path);
+	if (r.ok && !dummy) return { rows: r.data, page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
+	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI).
+	if (r.ok || isNotImplemented(r)) {
 		const s = sample();
-		return { rows: s.data, page: s.page, summary: s.summary ?? null, sample: true, loadError: null };
+		return { rows: s.data.map(withoutActions), page: s.page, summary: s.summary ?? null, sample: true, loadError: null };
 	}
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message };
 }
@@ -50,10 +53,10 @@ export async function loadDetail<T>(
 ): Promise<DetailResult<T>> {
 	const r: ApiResult<T> = await api<T>(event, path);
 	if (r.ok) return { item: r.data, sample: false };
-	if (isNotImplemented(r)) {
+	if (isNotImplemented(r) || isMissing(r)) {
 		const s = sample();
 		if (!s) error(404, notFoundMessage, { code: 'not_found' });
-		return { item: s, sample: true };
+		return { item: withoutActions(s), sample: true };
 	}
 	if (r.error.status === 404) error(404, notFoundMessage, { code: 'not_found' });
 	if (r.error.status === 403) error(403, FORBIDDEN_MSG, { code: 'forbidden' });

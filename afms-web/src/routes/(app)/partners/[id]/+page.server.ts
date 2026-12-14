@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { firstHref, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { firstHref, isMissing, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
 import { apiFailure, readForm, validationFailure, versionOf } from '#lib/keuangan/actions.server';
 import { requireAny } from '#lib/keuangan/guard';
 import { jakartaToday } from '#lib/keuangan/period';
@@ -49,7 +49,7 @@ export const load: PageServerLoad = async (event) => {
 	let partner: Partner;
 	let sample = false;
 	if (r.ok) partner = r.data;
-	else if (isNotImplemented(r)) {
+	else if (isNotImplemented(r) || (isMissing(r) && samplePartner(params.id, permissions))) {
 		const sp = samplePartner(params.id, permissions);
 		if (!sp) error(404, 'Mitra tidak ditemukan.', { code: 'not_found' });
 		partner = sp;
@@ -73,7 +73,7 @@ export const load: PageServerLoad = async (event) => {
 	async function load_<T, S>(path: string, fallback: () => ListResult<T, S> | null): Promise<Tab<T, S>> {
 		const t = await api<T[]>(event, `${base}${path}`, { query: cursor });
 		if (t.ok) return { rows: t.data, page: (t.page ?? {}) as Tab<T, S>['page'], summary: (t.summary ?? null) as S | null, sample: false, error: null };
-		if (isNotImplemented(t)) {
+		if (isNotImplemented(t) || (sample && isMissing(t))) {
 			const s = fallback();
 			if (s) return { rows: s.data, page: s.page, summary: (s.summary ?? null) as S | null, sample: true, error: null };
 		}

@@ -46,7 +46,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span>Data contoh: endpoint pendapatan belum diimplementasikan di API, angka dan baris di bawah bukan data sebenarnya.</span>
+		<span>Data dummy: data asli pendapatan belum ada, angka dan baris di bawah hanya contoh, bukan data sebenarnya.</span>
 	</p>
 {/if}
 {#if data.period.invalid}

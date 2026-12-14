@@ -113,7 +113,7 @@
 {#if data.sample || data.tabSample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span>Data contoh: endpoint mitra belum diimplementasikan di API, isi di bawah bukan data sebenarnya.</span>
+		<span>Data dummy: data asli mitra belum ada, isi di bawah hanya contoh, bukan data sebenarnya.</span>
 	</p>
 {/if}
 

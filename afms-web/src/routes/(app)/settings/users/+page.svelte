@@ -42,7 +42,7 @@
 	{/snippet}
 </PageHeader>
 
-<Notices sample={data.sample} loadError={data.loadError} sampleText="Endpoint user belum tersedia di API, jadi daftar di bawah bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} sampleText="Data asli user belum ada, jadi daftar di bawah bukan data sebenarnya." />
 
 {#if s.active_count !== undefined}
 	<div class="stats">

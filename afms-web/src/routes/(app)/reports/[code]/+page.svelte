@@ -58,7 +58,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint laporan belum tersedia di API, jadi periode, angka, dan baris di bawah bukan data sebenarnya.</span>
+		<span><strong>Data dummy.</strong> Data asli laporan belum ada, jadi periode, angka, dan baris di bawah bukan data sebenarnya.</span>
 	</p>
 {/if}
 {#if data.invalidRange}
@@ -83,7 +83,7 @@
 	</Card>
 {:else if data.sampleMissing}
 	<Card pad={false}>
-		<EmptyState icon="chart-column" title="Contoh data belum tersedia untuk laporan ini" description="Endpoint laporan belum tersedia di API dan hanya beberapa laporan yang punya data contoh.">
+		<EmptyState icon="chart-column" title="Contoh data belum tersedia untuk laporan ini" description="Data asli laporan belum ada dan hanya beberapa laporan yang punya data dummy.">
 			<a class="retry" href="/reports?{periodParams(data.q)}">Kembali ke Pusat Laporan</a>
 		</EmptyState>
 	</Card>

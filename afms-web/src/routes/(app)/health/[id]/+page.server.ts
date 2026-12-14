@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
+import { isMissing, isNotImplemented } from '#lib/server/list';
 import { apiFail, requirePermission } from '#lib/kesehatan/actions';
 import { sampleHealthDetail } from '#lib/kesehatan/sample';
 import type { HealthRecord } from '#lib/kesehatan/types';
@@ -18,7 +18,7 @@ export const load: PageServerLoad = async (event) => {
 	let record: HealthRecord | null = null;
 	let sample = false;
 	if (r.ok) record = r.data;
-	else if (isNotImplemented(r)) {
+	else if (isNotImplemented(r) || (isMissing(r) && sampleHealthDetail(params.id))) {
 		sample = true;
 		record = sampleHealthDetail(params.id);
 		if (!record) error(404, 'Data tidak ditemukan.', { code: 'not_found' });

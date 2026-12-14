@@ -6,5 +6,5 @@
 
 <p class="banner info" role="status">
 	<Icon name="circle-alert" size={20} />
-	<span><strong>Data contoh.</strong> {what} belum tersedia di API, jadi data di bawah bukan data sebenarnya.</span>
+	<span><strong>Data dummy.</strong> Data asli {what} belum ada, jadi data di bawah bukan data sebenarnya.</span>
 </p>

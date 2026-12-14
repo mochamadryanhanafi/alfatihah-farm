@@ -8,7 +8,7 @@
 
 <a class="back" href="/settings/roles">← Kembali</a>
 <PageHeader title="Tambah Role" subtitle="Tentukan hak akses per modul dan aksi." />
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Endpoint role belum tersedia di API, jadi role tidak dapat disimpan." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Data asli role belum ada, jadi role tidak dapat disimpan." />
 <RoleForm mode="create" catalog={data.catalog} {form} />
 
 <style>

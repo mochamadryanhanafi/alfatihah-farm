@@ -2,7 +2,8 @@
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import type { PageInfo } from '#lib/server/list';
+import { isMissing, withoutActions, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import type { SampleList } from './sample';
 
 const FORBIDDEN =
@@ -30,10 +31,12 @@ export async function loadList<T, S>(
 	fallback: () => SampleList<T, S>
 ): Promise<ListLoad<T, S>> {
 	const r = await api<T[]>(event, path, { query });
-	if (r.ok) return { rows: r.data, page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
-	if (r.error.status === 501) {
+	const dummy = await showDummy(event, r, query, path);
+	if (r.ok && !dummy) return { rows: r.data, page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
+	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI).
+	if (r.ok || r.error.status === 501) {
 		const s = fallback();
-		return { rows: s.items, page: s.page, summary: s.summary, sample: true, loadError: null };
+		return { rows: s.items.map(withoutActions), page: s.page, summary: s.summary, sample: true, loadError: null };
 	}
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message };
 }
@@ -47,10 +50,10 @@ export async function loadDetail<T>(
 ): Promise<{ item: T; sample: boolean }> {
 	const r = await api<T>(event, path, { query });
 	if (r.ok) return { item: r.data, sample: false };
-	if (r.error.status === 501) {
+	if (r.error.status === 501 || isMissing(r)) {
 		const item = fallback();
 		if (!item) error(404, 'Data tidak ditemukan.', { code: 'not_found' });
-		return { item, sample: true };
+		return { item: withoutActions(item), sample: true };
 	}
 	const status = r.error.status >= 400 && r.error.status < 600 ? r.error.status : 503;
 	error(status, status === 403 ? FORBIDDEN : r.error.message, { code: r.error.code });

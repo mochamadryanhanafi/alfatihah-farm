@@ -3,7 +3,7 @@
 
 	let {
 		sample = false,
-		sampleText = 'Endpoint ini belum tersedia di API, jadi data di bawah bukan data sebenarnya dan perubahan tidak dapat disimpan.',
+		sampleText = 'Data asli ini belum ada, jadi data di bawah bukan data sebenarnya dan perubahan tidak dapat disimpan.',
 		loadError = null,
 		formError = null,
 		success = null
@@ -20,7 +20,7 @@
 {#if sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> {sampleText}</span>
+		<span><strong>Data dummy.</strong> {sampleText}</span>
 	</p>
 {/if}
 {#if loadError}

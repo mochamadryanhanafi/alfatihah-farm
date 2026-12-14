@@ -62,8 +62,19 @@ AFMS_CONFIRM_SEED_DEMO=yes docker compose -f docker-compose.prod.yml --env-file 
 ```
 - Membuat farm terpisah **"Farm Contoh"** berisi data fiktif (ternak, kandang, penjualan, dll). **Farm asli tidak disentuh** dan laporan/stok/nomor dokumennya tidak bercampur. Sengaja tidak dimasukkan ke farm asli.
 - Tidak membuat akun contoh yang bisa login: akun `@afms.test` dibuat nonaktif. Semua pengguna aktif yang sudah ada otomatis menjadi anggota Farm Contoh (peran sama), lalu memilihnya lewat pengalih farm. **Jalankan `bootstrap` dulu** agar ada pengguna.
-- Tidak menimpa izin peran yang sudah Anda ubah. Aman diulang. **Belum ada perintah hapus** (banyak tabel merujuk farm tanpa cascade); bila harus dibuang, restore dari backup sebelum seed.
+- Tidak menimpa izin peran yang sudah Anda ubah. Aman diulang.
 - **Backup dulu** (`./deploy/backup.sh`) sebelum menjalankannya.
+
+### 3c. Menghapus Farm Contoh
+```bash
+./deploy/backup.sh
+# Dry-run: hanya menampilkan jumlah baris yang akan dihapus per tabel.
+docker compose -f docker-compose.prod.yml --env-file .env.prod run --rm --no-deps api purge-demo
+# Hapus sungguhan (satu transaksi; gagal di tengah = tidak ada yang terhapus).
+docker compose -f docker-compose.prod.yml --env-file .env.prod run --rm --no-deps -e AFMS_CONFIRM_PURGE_DEMO=yes api purge-demo --commit
+```
+- Menghapus farm **"Farm Contoh"** (id `01930000-0000-7000-8000-000000000001`) beserta seluruh datanya, akses pengguna ke farm itu, dan akun pemilik data contoh `@afms.test` (nonaktif). Setiap DELETE dibatasi `farm_id` Farm Contoh; **farm asli tidak disentuh**. Menolak berjalan bila farm dengan id itu bukan bernama "Farm Contoh".
+- Web menampilkan **data dummy** (bertanda "Data dummy", tanpa aksi, tidak pernah ditulis ke database) di halaman yang data aslinya belum ada sama sekali; begitu data asli pertama dicatat, dummy hilang dengan sendirinya.
 
 ## 4. Uji asap (wajib sebelum dipakai)
 ```bash

@@ -44,7 +44,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span>Data contoh: endpoint profitabilitas belum diimplementasikan di API, angka di bawah bukan data sebenarnya.</span>
+		<span>Data dummy: data asli profitabilitas belum ada, angka di bawah hanya contoh, bukan data sebenarnya.</span>
 	</p>
 {/if}
 {#if data.period.invalid}
@@ -102,7 +102,7 @@
 				{@const m = data.monthly}
 				<Card>
 					<h3>Tren Bulanan — {m.length} Bulan Terakhir</h3>
-					{#if data.monthlySample}<p class="muted">Data contoh: tren dashboard belum tersedia di API. Tren tidak mengikuti filter periode.</p>{/if}
+					{#if data.monthlySample}<p class="muted">Data dummy: data asli tren dashboard belum ada. Tren tidak mengikuti filter periode.</p>{/if}
 					<BarChart
 						labels={m.map((x) => bucketLabel(x.month))}
 						bars={[

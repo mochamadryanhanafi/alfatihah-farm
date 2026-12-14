@@ -33,7 +33,7 @@
 	loadError={data.loadError}
 	formError={form?.formError}
 	success={form && 'resetDone' in form ? 'Atur ulang kata sandi diproses.' : form && 'inviteSent' in form ? 'Undangan dikirim ulang.' : null}
-	sampleText="Endpoint user belum tersedia di API, jadi akun tidak dapat disimpan."
+	sampleText="Data asli user belum ada, jadi akun tidak dapat disimpan."
 />
 
 {#if setupUrl}

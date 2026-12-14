@@ -122,11 +122,7 @@ services:
       ORIGIN: ${WEB_ORIGIN:-}
       # Unggahan foto/bukti (API membatasi 12 MiB); bawaan adapter hanya 512 KB.
       BODY_SIZE_LIMIT: 14M
-      # Menu Pengaturan → Data Contoh: ekspor + unggah ZIP ke folder ini (named volume, bertahan saat rebuild).
-      AFMS_DUMMY_DATA_DIR: /app/dummy-data
       TZ: Asia/Jakarta
-    volumes:
-      - dummy_data:/app/dummy-data
     depends_on:
       api:
         condition: service_healthy
@@ -201,6 +197,5 @@ networks:
 volumes:
   pgdata:
   uploads:
-  dummy_data:
   caddy_data:
   caddy_config:

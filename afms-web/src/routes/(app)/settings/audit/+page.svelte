@@ -42,7 +42,7 @@
 	{/snippet}
 </PageHeader>
 
-<Notices sample={data.sample} loadError={data.loadError} sampleText="Endpoint audit belum tersedia di API, jadi baris di bawah bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} sampleText="Data asli audit belum ada, jadi baris di bawah bukan data sebenarnya." />
 
 <FilterBar q={q.q ?? ''} placeholder="Cari record, user, alasan, atau IP…" activeCount={data.filterCount} resetHref="/settings/audit">
 	<label><span>Tanggal Mulai</span><input type="date" name="from" value={q.from ?? ''} /></label>

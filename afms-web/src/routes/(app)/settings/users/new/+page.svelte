@@ -8,7 +8,7 @@
 
 <a class="back" href="/settings/users">← Kembali</a>
 <PageHeader title="Tambah User" subtitle="Isi password, atau kirim undangan agar pengguna mengatur kata sandinya sendiri." />
-<Notices sample={data.sample} formError={form?.formError} sampleText="Endpoint user belum tersedia di API, jadi akun tidak dapat disimpan." />
+<Notices sample={data.sample} formError={form?.formError} sampleText="Data asli user belum ada, jadi akun tidak dapat disimpan." />
 <UserForm mode="create" farms={data.farms} roles={data.roles} rolesNote={data.rolesNote} {form} />
 
 <style>

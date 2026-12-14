@@ -10,7 +10,7 @@
 
 <PageHeader title="Master Data" subtitle="Data referensi yang dipakai seluruh modul." />
 
-<Notices sample={data.sample} loadError={data.loadError} sampleText="Katalog master data belum tersedia di API, jadi jumlah data di bawah bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} sampleText="Data asli katalog master data belum ada, jadi jumlah data di bawah bukan data sebenarnya." />
 
 {#if data.loadError && data.groups.length === 0}
 	<EmptyState icon="circle-alert" title="Master data tidak dapat dimuat" description={data.loadError}>

@@ -3,7 +3,8 @@
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
+import { isMissing, isNotImplemented, pickQuery, withoutActions, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { jakartaToday } from './period';
 import { sampleLookupCustomers, type SampleQuery } from './sample';
 
@@ -56,12 +57,14 @@ export async function loadList<T, S>(event: Ev, o: ListOptions<T, S>): Promise<L
 
 	const r = await api<T[]>(event, o.path, { query: { ...query, ...(o.fixed ?? {}) } });
 	const base = { query, filtered, permissions };
-	if (r.ok) {
+	const dummy = await showDummy(event, r, query, o.path);
+	if (r.ok && !dummy) {
 		return { rows: r.data, page: (r.page as PageInfo) ?? {}, summary: (r.summary as S) ?? null, sample: false, loadError: null, ...base };
 	}
-	if (isNotImplemented(r)) {
+	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI, aksi dinonaktifkan).
+	if (r.ok || isNotImplemented(r)) {
 		const s = o.sample(permissions, { ...query, ...(o.fixed ?? {}) }, jakartaToday());
-		return { rows: s.rows, page: s.page, summary: s.summary ?? null, sample: true, loadError: null, ...base };
+		return { rows: s.rows.map(withoutActions), page: s.page, summary: s.summary ?? null, sample: true, loadError: null, ...base };
 	}
 	if (r.error.status === 403) forbid();
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message, ...base };
@@ -79,10 +82,15 @@ export async function loadDetail<T>(event: Ev, o: DetailOptions<T>): Promise<{ d
 	if (!can(permissions, o.permission)) forbid();
 	const r = await api<T>(event, o.path, { query: o.query });
 	if (r.ok) return { data: r.data, sample: false, permissions };
+	if (isMissing(r)) {
+		// id milik data dummy (dibuka dari daftar dummy).
+		const s = o.sample(permissions);
+		if (s) return { data: withoutActions(s), sample: true, permissions };
+	}
 	if (isNotImplemented(r)) {
 		const s = o.sample(permissions);
-		if (s) return { data: s, sample: true, permissions };
-		error(404, 'Data contoh untuk dokumen ini belum tersedia. Endpoint sebenarnya belum diimplementasikan di API.', { code: 'not_found' });
+		if (s) return { data: withoutActions(s), sample: true, permissions };
+		error(404, 'Data dummy untuk dokumen ini belum tersedia.', { code: 'not_found' });
 	}
 	if (r.error.status === 403) forbid();
 	error(r.error.status || 503, r.error.message, { code: r.error.code });

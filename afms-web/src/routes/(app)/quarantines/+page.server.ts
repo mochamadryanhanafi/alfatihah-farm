@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { sampleQuarantines, type QuarantineTab } from '#lib/kesehatan/sample';
 import type { Quarantine, QuarantineSummary } from '#lib/kesehatan/types';
 
@@ -32,11 +33,12 @@ export const load: PageServerLoad = async (event) => {
 	let page: PageInfo = {};
 	let summary: QuarantineSummary | null = null;
 
-	if (r.ok) {
+	const dummy = await showDummy(event, r, query, '/v1/quarantines');
+	if (r.ok && !dummy) {
 		rows = r.data;
 		page = (r.page ?? {}) as PageInfo;
 		summary = (r.summary ?? null) as QuarantineSummary | null;
-	} else if (isNotImplemented(r)) {
+	} else if (r.ok || isNotImplemented(r)) {
 		sample = true;
 		const s = sampleQuarantines({ tab, q: query.q, cursor: query.cursor });
 		rows = s.items;

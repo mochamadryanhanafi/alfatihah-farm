@@ -3,6 +3,7 @@ import { can } from '#lib/auth/can';
 import { exportAction } from '#lib/dokumen/export.server';
 import { api } from '#lib/server/api';
 import { activeFilterCount, firstHref, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { checkReason } from '#lib/keuangan/act';
 import { apiFailure, readForm, validationFailure } from '#lib/keuangan/actions.server';
 import { closedPeriods } from '#lib/keuangan/closed.server';
@@ -30,11 +31,12 @@ export const load: PageServerLoad = async (event) => {
 	let sample = false;
 	let loadError: string | null = null;
 
-	if (r.ok) {
+	const dummy = !url.searchParams.has('period') && (await showDummy(event, r, q, '/v1/revenues'));
+	if (r.ok && !dummy) {
 		rows = r.data;
 		page = (r.page ?? {}) as Page;
 		summary = (r.summary ?? null) as RevenueSummary | null;
-	} else if (isNotImplemented(r)) {
+	} else if (r.ok || isNotImplemented(r)) {
 		const s = sampleRevenues({ q: q.q, status: q.status, period: p.period, from: p.from, to: p.to, today: jakartaToday(), cursor: q.cursor });
 		rows = s.items;
 		page = s.page;

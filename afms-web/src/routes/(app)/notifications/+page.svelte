@@ -35,7 +35,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint notifikasi belum tersedia di API, jadi daftar di bawah bukan data sebenarnya dan status baca tidak dapat diubah.</span>
+		<span><strong>Data dummy.</strong> Data asli notifikasi belum ada, jadi daftar di bawah bukan data sebenarnya dan status baca tidak dapat diubah.</span>
 	</p>
 {/if}
 {#if form?.message}

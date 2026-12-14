@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { activeFilterCount, firstHref, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { requireAny } from '#lib/keuangan/guard';
 import { samplePartners } from '#lib/keuangan/sample';
 import type { Partner, PartnerSummary } from '#lib/keuangan/types';
@@ -24,11 +25,12 @@ export const load: PageServerLoad = async (event) => {
 	let sample = false;
 	let loadError: string | null = null;
 
-	if (r.ok) {
+	const dummy = await showDummy(event, r, q, '/v1/partners');
+	if (r.ok && !dummy) {
 		rows = r.data;
 		page = (r.page ?? {}) as Page;
 		summary = (r.summary ?? null) as PartnerSummary | null;
-	} else if (isNotImplemented(r)) {
+	} else if (r.ok || isNotImplemented(r)) {
 		const s = samplePartners(permissions, { q: q.q, status: q.status, cursor: q.cursor });
 		rows = s.items;
 		page = s.page;

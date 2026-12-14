@@ -107,7 +107,7 @@
 {#if data.sample}
 	<p class="banner info k-banner" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint stok belum tersedia di API, jadi angka di bawah bukan data sebenarnya.</span>
+		<span><strong>Data dummy.</strong> Data asli stok belum ada, jadi angka di bawah bukan data sebenarnya.</span>
 	</p>
 {/if}
 {#if data.period.invalid}

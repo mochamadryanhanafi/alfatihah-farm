@@ -20,7 +20,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint pencarian belum tersedia di API, jadi hasil di bawah berasal dari data contoh terbatas.</span>
+		<span><strong>Data dummy.</strong> Data asli pencarian belum ada, jadi hasil di bawah berasal dari data contoh terbatas.</span>
 	</p>
 {/if}
 

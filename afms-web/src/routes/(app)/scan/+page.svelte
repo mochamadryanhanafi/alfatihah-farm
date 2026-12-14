@@ -25,7 +25,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint scan dan trace belum tersedia di API; hanya kode <strong>{data.sampleCode}</strong> yang punya data contoh.</span>
+		<span><strong>Data dummy.</strong> Data asli scan dan trace belum ada; hanya kode <strong>{data.sampleCode}</strong> yang punya data dummy.</span>
 	</p>
 {/if}
 

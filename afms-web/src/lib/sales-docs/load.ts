@@ -3,7 +3,8 @@ import { error } from '@sveltejs/kit';
 import type { RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
+import { isMissing, isNotImplemented, pickQuery, withoutActions, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import type { CustomerOption } from './types';
 import { sampleCustomerOptions, type SampleList } from './sample';
 
@@ -35,12 +36,13 @@ export async function loadList<R, S>(
 	const r = await api<R[]>(event, opts.path, { query });
 	const filtered = Object.keys(query).some((k) => k !== 'cursor' && k !== 'sort');
 
-	if (r.ok) {
+	const dummy = await showDummy(event, r, query, opts.path);
+	if (r.ok && !dummy) {
 		return { rows: r.data, page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null, filtered, query };
 	}
-	if (isNotImplemented(r)) {
+	if (r.ok || isNotImplemented(r)) {
 		const s = opts.sample(query);
-		return { rows: s.items, page: s.page, summary: s.summary, sample: true, loadError: null, filtered, query };
+		return { rows: s.items.map(withoutActions), page: s.page, summary: s.summary, sample: true, loadError: null, filtered, query };
 	}
 	if (r.error.status === 403) error(403, r.error.message, { code: r.error.code });
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message, filtered, query };
@@ -60,10 +62,10 @@ export async function loadDetail<T>(
 ): Promise<{ item: T; sample: boolean }> {
 	const r = await api<T>(event, opts.path);
 	if (r.ok) return { item: r.data, sample: false };
-	if (isNotImplemented(r)) {
+	if (isNotImplemented(r) || isMissing(r)) {
 		const item = opts.sample();
 		if (!item) error(404, `${opts.noun} tidak ditemukan.`, { code: 'not_found' }); // TODO(design): teks 404 web
-		return { item, sample: true };
+		return { item: withoutActions(item), sample: true };
 	}
 	error(r.error.status || 503, r.error.message, { code: r.error.code });
 }

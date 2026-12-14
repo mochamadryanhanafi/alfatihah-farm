@@ -79,7 +79,7 @@
 		<p class="banner info" role="status">
 			<Icon name="circle-alert" size={20} />
 			<!-- TODO(design): teks catatan data contoh pada pilihan formulir -->
-			<span>Daftar kategori/mitra di bawah adalah <strong>data contoh</strong> karena endpoint lookup belum tersedia di API.</span>
+			<span>Daftar kategori/mitra di bawah adalah <strong>data dummy</strong> karena data asli lookup belum ada.</span>
 		</p>
 	{/if}
 

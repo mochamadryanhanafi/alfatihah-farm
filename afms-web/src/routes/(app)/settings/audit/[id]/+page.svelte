@@ -23,7 +23,7 @@
 <a class="back" href="/settings/audit">← Kembali</a>
 <PageHeader title="Detail Audit" subtitle={l?.record_label ?? undefined} />
 
-<Notices sample={data.sample} loadError={data.loadError} sampleText="Endpoint audit belum tersedia di API, jadi catatan ini bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} sampleText="Data asli audit belum ada, jadi catatan ini bukan data sebenarnya." />
 
 {#if !l}
 	<EmptyState icon="circle-alert" title="Catatan audit tidak dapat dimuat" description={data.loadError ?? undefined}>

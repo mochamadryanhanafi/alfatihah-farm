@@ -74,7 +74,7 @@
 {#if data.sample}
 	<p class="banner info" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint ternak belum tersedia di API, jadi data di bawah bukan data sebenarnya.</span>
+		<span><strong>Data dummy.</strong> Data asli ternak belum ada, jadi data di bawah bukan data sebenarnya.</span>
 	</p>
 {/if}
 
@@ -139,7 +139,7 @@
 
 			<div class="panel" role="tabpanel">
 				{#if data.tabSample && data.tab !== 'ringkasan' && !data.sample}
-					<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span><strong>Data contoh.</strong> Endpoint tab ini belum tersedia di API.</span></p>
+					<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span><strong>Data dummy.</strong> Data asli tab ini belum ada; isi di bawah hanya contoh.</span></p>
 				{/if}
 
 				{#if data.tabError}

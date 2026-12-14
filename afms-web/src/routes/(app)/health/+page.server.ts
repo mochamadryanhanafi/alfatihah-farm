@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
+import { showDummy } from '#lib/server/empty-domain';
 import { sampleHealth } from '#lib/kesehatan/sample';
 import type { HealthRecord, HealthSummary } from '#lib/kesehatan/types';
 
@@ -36,11 +37,12 @@ export const load: PageServerLoad = async (event) => {
 	let page: PageInfo = {};
 	let summary: HealthSummary | null = null;
 
-	if (r.ok) {
+	const dummy = await showDummy(event, r, query, '/v1/health-records');
+	if (r.ok && !dummy) {
 		rows = r.data;
 		page = (r.page ?? {}) as PageInfo;
 		summary = (r.summary ?? null) as HealthSummary | null;
-	} else if (isNotImplemented(r)) {
+	} else if (r.ok || isNotImplemented(r)) {
 		sample = true;
 		const s = sampleHealth({ q: query.q, statusAfter: query.status_after, cursor: query.cursor });
 		rows = s.items;

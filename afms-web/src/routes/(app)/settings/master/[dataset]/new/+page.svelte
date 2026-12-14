@@ -8,7 +8,7 @@
 
 <a class="back" href={`/settings/master/${data.dataset.key}`}>← Kembali</a>
 <PageHeader title={`Tambah ${data.dataset.label}`} subtitle="Kode boleh dikosongkan untuk kode otomatis." />
-<Notices sample={data.sample} formError={form?.formError} sampleText="Endpoint master data belum tersedia di API, jadi data tidak dapat disimpan." />
+<Notices sample={data.sample} formError={form?.formError} sampleText="Data asli master data belum ada, jadi data tidak dapat disimpan." />
 <MasterForm dataset={data.dataset} {form} refOptions={data.refOptions} />
 
 <style>

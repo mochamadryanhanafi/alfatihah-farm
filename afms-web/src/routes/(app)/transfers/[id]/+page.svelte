@@ -80,7 +80,7 @@
 {#if data.sample}
 	<p class="banner info k-banner" role="status">
 		<Icon name="circle-alert" size={20} />
-		<span><strong>Data contoh.</strong> Endpoint mutasi belum tersedia di API, jadi angka di bawah bukan data sebenarnya.</span>
+		<span><strong>Data dummy.</strong> Data asli mutasi belum ada, jadi angka di bawah bukan data sebenarnya.</span>
 	</p>
 {/if}
 {#if data.saved}

@@ -47,7 +47,7 @@
 
 <PageHeader title="Integrasi" subtitle="Token API untuk aplikasi Android/iOS atau sistem lain." />
 
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Endpoint token API belum tersedia di API, jadi daftar di bawah bukan data sebenarnya dan token tidak dapat dibuat." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Data asli token API belum ada, jadi daftar di bawah bukan data sebenarnya dan token tidak dapat dibuat." />
 
 {#if created}
 	<div class="banner ok" role="status">

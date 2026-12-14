@@ -10,7 +10,7 @@
 
 <a class="back" href={`/settings/master/${data.dataset.key}`}>← Kembali</a>
 <PageHeader title={data.record ? `Ubah ${data.dataset.label}` : data.dataset.label} subtitle={data.record?.name} />
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Endpoint master data belum tersedia di API, jadi data tidak dapat disimpan." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} sampleText="Data asli master data belum ada, jadi data tidak dapat disimpan." />
 
 {#if !data.record}
 	<EmptyState icon="circle-alert" title="Data tidak dapat dimuat" description={data.loadError ?? undefined}>

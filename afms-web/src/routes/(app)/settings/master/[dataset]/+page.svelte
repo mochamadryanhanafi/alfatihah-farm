@@ -53,7 +53,7 @@
 	{/snippet}
 </PageHeader>
 
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} success={form && 'deleted' in form ? 'Data dihapus.' : null} sampleText="Endpoint master data belum tersedia di API, jadi daftar di bawah bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} success={form && 'deleted' in form ? 'Data dihapus.' : null} sampleText="Data asli master data belum ada, jadi daftar di bawah bukan data sebenarnya." />
 
 <FilterBar q={q.q ?? ''} placeholder="Cari…" activeCount={Number(Boolean(q.is_active)) + enumFilters.filter((f) => f && q[f.key]).length} resetHref={`/settings/master/${ds.key}`}>
 	<label>

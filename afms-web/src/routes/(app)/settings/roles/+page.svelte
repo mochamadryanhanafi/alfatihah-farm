@@ -23,7 +23,7 @@
 	{/snippet}
 </PageHeader>
 
-<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} success={form && 'deleted' in form ? 'Role dihapus.' : null} sampleText="Endpoint role belum tersedia di API, jadi kartu di bawah bukan data sebenarnya." />
+<Notices sample={data.sample} loadError={data.loadError} formError={form?.formError} success={form && 'deleted' in form ? 'Role dihapus.' : null} sampleText="Data asli role belum ada, jadi kartu di bawah bukan data sebenarnya." />
 
 {#if data.loadError && data.roles.length === 0}
 	<EmptyState icon="circle-alert" title="Role tidak dapat dimuat" description={data.loadError}>
