@@ -51,6 +51,7 @@ func buildCatalog() []*Dataset {
 			CodePrefix: "FRM",
 			Fields:     []Field{fStr("short_name", "Nama Singkat", 20).req(), fStr("location", "Lokasi", 120), fText("address", "Alamat", 300), fStr("phone", "Telepon", 30)},
 			Usage:      sum(cnt("pens", "farm_id"), cnt("farm_members", "farm_id")),
+			hooks:      farmHooks,
 		},
 		{Key: "pens", Group: "location", Label: "Kandang", Table: "pens", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
 			CodePrefix: "K", CodeNoDash: true, LockKey: "pens",

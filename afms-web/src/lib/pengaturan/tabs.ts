@@ -19,5 +19,8 @@ export function settingsTabs(permissions: readonly string[]): SettingsTab[] {
 /** Tab aktif untuk path (rute anak seperti /settings/users/new tetap menandai tab induknya). */
 export function activeTabHref(tabs: readonly SettingsTab[], path: string): string | undefined {
 	const p = path.replace(/\/+$/, '') || '/';
-	return tabs.find((t) => p === t.href || p.startsWith(t.href + '/'))?.href;
+	// Paling spesifik menang (mis. /settings/master/farms → tab Farm, bukan Master Data).
+	return tabs
+		.filter((t) => p === t.href || p.startsWith(t.href + '/'))
+		.sort((a, b) => b.href.length - a.href.length)[0]?.href;
 }

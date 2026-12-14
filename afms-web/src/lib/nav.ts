@@ -105,6 +105,7 @@ export const NAV: NavGroup[] = [
 		items: [
 			{ title: 'Umum', href: '/settings/general', permission: 'settings.view' },
 			{ title: 'Master Data', href: '/settings/master', permission: 'master.view' },
+			{ title: 'Farm', href: '/settings/master/farms', permission: 'farm.admin' },
 			{ title: 'Import Massal', href: '/imports', permission: 'import.manage' },
 			{ title: 'User & Roles', href: '/settings/users', permission: 'user.view' },
 			{ title: 'Hak Akses', href: '/settings/roles', permission: 'role.view' },

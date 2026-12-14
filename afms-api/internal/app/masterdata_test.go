@@ -614,8 +614,9 @@ func TestMdIzin(t *testing.T) {
 	if kpis != 3 {
 		t.Errorf("KPI farm baru = %d", kpis)
 	}
-	if r := e.do("GET", "/v1/master-data/farms/"+mdData(t, nf)["id"].(string), e.super, nil, nil); r.Status != 404 {
-		t.Errorf("farm baru belum dapat diakses sampai ditautkan: %d", r.Status)
+	// Pembuat otomatis menjadi anggota farm baru (role sama) → farm baru langsung dapat dibuka pembuatnya.
+	if r := e.do("GET", "/v1/master-data/farms/"+mdData(t, nf)["id"].(string), e.super, nil, nil); r.Status != 200 {
+		t.Errorf("farm baru harus dapat dibuka pembuatnya: %d", r.Status)
 	}
 	if r := e.do("DELETE", "/v1/master-data/farms/"+other, e.super, nil, nil); r.Status != 409 || errCode(r) != "system_protected" {
 		t.Errorf("hapus farm: %d %s", r.Status, errCode(r))

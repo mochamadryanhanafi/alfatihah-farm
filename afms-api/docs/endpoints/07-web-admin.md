@@ -542,7 +542,7 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 
 | Dataset | Grup | Field khusus | Filter tambahan | Aturan |
 |---|---|---|---|---|
-| `farms` | `location` | `short_name:string!(≤20)` · `location:string(≤120)` · `address:text(≤300)` · `phone:string(≤30)` | — | `scope=organization`; izin tulis `farm.admin`; **tidak dapat dihapus** (nonaktifkan); farm baru belum dapat diakses siapa pun sampai user ditautkan (§6.3.1) |
+| `farms` | `location` | `short_name:string!(≤20)` · `location:string(≤120)` · `address:text(≤300)` · `phone:string(≤30)` | — | `scope=organization`; izin tulis `farm.admin`; **tidak dapat dihapus** (nonaktifkan); pembuat otomatis menjadi anggota farm baru dengan role yang sama seperti di farm aktif (`X-Farm-Id`) — pengguna lain ditautkan lewat §6.3.1 |
 | `pens` | `location` | `type_label:string(≤30)` ⚠ · `capacity:integer🔒` (jumlah kapasitas blok) · `block_count:integer🔒` | — | kode bawaan `K{n}`; nonaktifkan/hapus saat ada ternak aktif → `409 in_use` |
 | `blocks` | `location` | `pen_id:→pens!` · `capacity:integer!(1–1000)` · `is_quarantine:boolean` · `line_no:integer!(≥1)` · `row_no:integer!(≥1)` · `side:[left\|right]!` · `code:string🔒` (`K2-A1`) | `pen_id` | `code` = `K{no. kandang}-{name}`; `capacity` < populasi saat ini → `422 validation_failed` (`Kapasitas tidak boleh di bawah jumlah ternak saat ini ({n}).` ⚠); `is_quarantine` tak dapat diubah bila ada ternak |
 | `shifts` | `operations` | `shift_key:[morning\|afternoon\|night]🔒` · `start_time:time!` · `end_time:time!` | — | `can_create=false`, `can_delete=false` (kunci enum `shift` dipakai Tim Kandang); hanya nama dan jam yang dapat diubah |

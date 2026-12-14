@@ -37,8 +37,8 @@ describe('label', () => {
 });
 
 describe('tab Pengaturan', () => {
-	it('super-admin melihat 10 tab (DESIGN.md); tanpa izin tidak ada', () => {
-		expect(settingsTabs(['*'])).toHaveLength(10);
+	it('super-admin melihat 11 tab (10 DESIGN.md + Farm); tanpa izin tidak ada', () => {
+		expect(settingsTabs(['*'])).toHaveLength(11);
 		expect(settingsTabs([])).toHaveLength(0);
 		// Import Massal ada di menu samping, bukan tab Pengaturan.
 		expect(settingsTabs(['*']).some((t) => t.href === '/imports')).toBe(false);
@@ -53,6 +53,10 @@ describe('tab Pengaturan', () => {
 		expect(activeTabHref(t, '/settings/users/new')).toBe('/settings/users');
 		expect(activeTabHref(t, '/settings/master/blocks/abc')).toBe('/settings/master');
 		expect(activeTabHref(t, '/settings/audit/x')).toBe('/settings/audit');
+		// Tab Farm lebih spesifik daripada Master Data.
+		expect(activeTabHref(t, '/settings/master/farms')).toBe('/settings/master/farms');
+		expect(activeTabHref(t, '/settings/master/farms/new')).toBe('/settings/master/farms');
+		expect(settingsTabs(['master.view', 'master.manage']).some((x) => x.title === 'Farm')).toBe(false);
 		expect(activeTabHref(t, '/dashboard')).toBeUndefined();
 	});
 });

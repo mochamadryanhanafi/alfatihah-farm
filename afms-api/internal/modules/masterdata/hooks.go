@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"afms-api/internal/platform/apperr"
+	"afms-api/internal/platform/auth"
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/httpx"
 )
@@ -210,6 +211,30 @@ var locationHooks = hooks{
 		}
 		sc.extra["code"] = code
 		sc.extra["zone_name"] = sc.str("zone")
+		return nil
+	},
+}
+
+// ---- farms -----------------------------------------------------------------------------------
+
+// Farm baru langsung dapat diakses pembuatnya: pembuat menjadi anggota farm baru dengan role yang sama seperti
+// di farm aktif (X-Farm-Id). Tanpa ini tak seorang pun bisa menautkan user ke farm baru, karena menautkan
+// keanggotaan butuh `user.manage` DI farm itu (07 §6.3.1). Tidak ada eskalasi: role yang sama, bukan role baru.
+var farmHooks = hooks{
+	after: func(sc *saveCtx) error {
+		if !sc.create {
+			return nil
+		}
+		p := auth.From(sc.ctx)
+		if p == nil || p.UserID == "" {
+			return nil
+		}
+		if _, err := sc.q.Exec(sc.ctx, `INSERT INTO farm_members (farm_id, user_id, role_id)
+			SELECT $1, m.user_id, m.role_id FROM farm_members m
+			WHERE m.farm_id = $2 AND m.user_id = $3 AND m.is_active
+			ON CONFLICT (farm_id, user_id) DO NOTHING`, sc.rowID, sc.farmID, p.UserID); err != nil {
+			return apperr.Internal(err)
+		}
 		return nil
 	},
 }
