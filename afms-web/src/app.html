@@ -3,6 +3,11 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Ikon tab: ikon aplikasi resmi (docs/spec/assets/logo/ikon-aplikasi.webp), diperkecil. -->
+		<link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon-32.png" sizes="32x32" />
+		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon-192.png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
 		<script>
 			// crypto.randomUUID hanya ada di konteks aman (HTTPS / localhost). Pada uji lewat http://IP fungsi ini
 			// tidak ada dan seluruh formulir (kunci idempotensi) gagal. Pengganti: UUID v4 dari getRandomValues,
