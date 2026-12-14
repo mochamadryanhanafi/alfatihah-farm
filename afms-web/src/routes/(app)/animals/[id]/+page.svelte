@@ -62,11 +62,8 @@
 	{/snippet}
 </PageHeader>
 
-<nav class="links" aria-label="Tautan terkait">
-	<a href="/animals">&larr; Master Data</a>
-	{#if data.canWeigh}<a href="/weighings">Penimbangan</a>{/if}
-	{#if data.canHealth}<a href="/health">Kesehatan &amp; Treatment</a><a href="/quarantines">Karantina</a>{/if}
-	{#if data.canMovement}<a href="/transfers">Mutasi</a>{/if}
+<nav class="links" aria-label="Navigasi">
+	<a href="/animals">&larr; Kembali</a>
 </nav>
 
 <FlashNotice messages={{ intake: { text: 'Ternak {e} tersimpan', link: { href: '/animals/incoming/new', label: 'Catat Lagi' } }, edit: { text: 'Data ternak diperbarui.' } }} />
