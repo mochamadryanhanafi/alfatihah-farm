@@ -2,6 +2,7 @@
 	import { date, dateTime, weight } from '#lib/format/index';
 	import { EXIT_CATEGORY_LABEL, EXIT_SOURCE_LABEL, exitCategoryTone, label, locationText } from '#lib/ternak/labels';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import FlashNotice from '#lib/ternakform/FlashNotice.svelte';
@@ -22,7 +23,7 @@
 
 <FlashNotice messages={{ exit: { text: 'Ternak keluar berhasil dicatat.' } }} />
 
-<nav class="links" aria-label="Tautan terkait"><a href="/exits">&larr; Ternak Keluar</a></nav>
+<nav class="links" aria-label="Tautan terkait"><Button variant="secondary" href="/exits">&larr; Ternak Keluar</Button></nav>
 
 {#if data.sample}
 	<p class="banner info" role="status">
@@ -65,12 +66,6 @@
 <style>
 	.links {
 		margin: -8px 0 12px;
-		font: 500 14px/20px var(--font-sans);
-	}
-	.links a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
 	}
 	.banner {
 		margin: 0 0 12px;

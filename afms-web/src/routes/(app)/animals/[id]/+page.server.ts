@@ -92,6 +92,8 @@ export const load: PageServerLoad = async (event) => {
 			mortality: canAction('record_mortality', item.allowed_actions, item.status === 'active' && can(permissions, 'mortality.manage'))
 		},
 		canExit: can(permissions, 'exit.view'),
-		canHealth: can(permissions, 'health.view')
+		canHealth: can(permissions, 'health.view'),
+		canWeigh: can(permissions, 'weighing.view'),
+		canMovement: can(permissions, 'transfer.view')
 	};
 };

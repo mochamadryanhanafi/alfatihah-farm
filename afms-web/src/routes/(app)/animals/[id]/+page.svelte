@@ -62,8 +62,11 @@
 	{/snippet}
 </PageHeader>
 
-<nav class="links" aria-label="Navigasi">
-	<a href="/animals">&larr; Kembali</a>
+<nav class="links" aria-label="Tautan terkait">
+	<Button variant="secondary" href="/animals">&larr; Master Data</Button>
+	{#if data.canWeigh}<Button variant="secondary" href="/weighings">Penimbangan</Button>{/if}
+	{#if data.canHealth}<Button variant="secondary" href="/health">Kesehatan &amp; Treatment</Button><Button variant="secondary" href="/quarantines">Karantina</Button>{/if}
+	{#if data.canMovement}<Button variant="secondary" href="/transfers">Mutasi</Button>{/if}
 </nav>
 
 <FlashNotice messages={{ intake: { text: 'Ternak {e} tersimpan', link: { href: '/animals/incoming/new', label: 'Catat Lagi' } }, edit: { text: 'Data ternak diperbarui.' } }} />
@@ -299,14 +302,8 @@
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 4px 16px;
+		gap: 8px;
 		margin: -8px 0 12px;
-		font: 500 14px/20px var(--font-sans);
-	}
-	.links a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
 	}
 	.banner {
 		margin: 0 0 12px;

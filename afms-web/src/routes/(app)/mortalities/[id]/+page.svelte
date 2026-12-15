@@ -45,7 +45,7 @@
 <!-- TODO(design): teks sukses Catat Kematian belum ada di kontrak/DESIGN.md -->
 <FlashNotice messages={{ mortality: { text: 'Kematian ternak dicatat.' } }} />
 
-<nav class="links" aria-label="Tautan terkait"><a href="/mortalities">&larr; Kematian</a></nav>
+<nav class="links" aria-label="Tautan terkait"><Button variant="secondary" href="/mortalities">&larr; Kematian</Button></nav>
 
 {#if data.sample}
 	<p class="banner info" role="status">
@@ -113,12 +113,6 @@
 <style>
 	.links {
 		margin: -8px 0 12px;
-		font: 500 14px/20px var(--font-sans);
-	}
-	.links a {
-		display: inline-flex;
-		align-items: center;
-		min-height: 36px;
 	}
 	.banner {
 		margin: 0 0 12px;
