@@ -872,10 +872,14 @@ Halaman yang dibuka dari topbar, bukan dari sidebar, ditambah halaman login.
 
 **Judul:** Masuk ke Sistem · **Subjudul:** Silakan masuk menggunakan akun Anda.
 
-Halaman berdiri sendiri (tanpa kerangka aplikasi). Dua kolom 55 / 45, bertumpuk di HP.
+Halaman berdiri sendiri (tanpa kerangka aplikasi). Dua kolom: panel identitas (≥ 50%) · kolom formulir 45% (melebar sampai 50%, maks. 524px, di layar 901–1165px). Bertumpuk di ≤ 900px.
 
-- **Kiri — identitas (latar krem):** logo, nama perusahaan, "Sistem Manajemen Farm" · paragraf tagline · 4 petak fitur 2×2 (Operasional Domba, Manajemen Kandang, Penjualan & Invoice, Performa Tim Kandang) · motto "Dikelola Amanah, Tumbuh Berkah" · foto peternakan di bagian bawah
-- **Kanan — kartu login (maks. 460px):** pilihan bahasa ID | EN · judul + subjudul · pesan flash · Email · Password (tombol lihat/sembunyi) · Ingat saya · Lupa password? (membuka kotak bantuan) · tombol **Masuk** selebar penuh · kaki: versi AFMS · nama perusahaan
+- **Kiri — identitas (gradasi mawar → marun + pola "Terasering"; tanpa foto, tanpa logo):** sapaan dua baris "Selamat datang di" / **"Alfatihah Farm"** · motto "Dikelola Amanah, Tumbuh Berkah". Pola teras = alur ladang di logo yang diperbanyak, menyapu dari kiri-bawah ke kanan-atas; sapaan berada di ruang tenang kiri-atas, di luar pola. Pola digambar sebagai SVG inline (`src/lib/login/terraces.ts`), warnanya hanya dari token `--login-*` (`src/lib/tokens.css`). Satu gerak saat halaman dibuka (terang merambat dari sudut kanan-bawah); mati bila pengguna meminta gerak dikurangi.
+- **Kanan — kartu login (maks. 460px) di atas latar krem hangat:** pilihan bahasa ID | EN · judul + subjudul · pesan flash · Email · Password (tombol lihat/sembunyi) · Ingat saya · Lupa password? (membuka kotak bantuan) · tombol **Masuk** selebar penuh · kaki: versi AFMS · nama perusahaan
+- **≤ 900px:** pita identitas di atas kartu, tingginya mengikuti tinggi layar (152px sampai 30% layar): sapaan di kiri-atas, teras naik dari dasar pita ke kanan. Di HP kartu menempel pita; di tablet potret kartu dipusatkan di sisa ruang. HP mendatar: pita dipadatkan (120px).
+
+> **Diubah 15 Des 2026** (keputusan pemilik produk): logo, tagline, 4 petak fitur, dan foto peternakan di panel kiri diganti gradasi + pola dan sapaan "Selamat datang di Alfatihah Farm". Ini satu-satunya latar bergradasi + berpola di web; halaman lain tetap flat (§1).
+> `TODO(design)`: Splash/Login Android memakai pola kisi bintang delapan di atas latar putih (`../docs/spec/rinci/01-umum-auth.md`). Motif login web (teras) berbeda dari itu — putuskan apakah keduanya perlu disamakan.
 
 ---
 

@@ -46,6 +46,8 @@
 <style>
 	.field {
 		display: grid;
+		/* minmax(0, …): lebar bawaan <input> tidak boleh memaksa kolom melebar (luapan di layar 320px). */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 6px;
 	}
 	label {

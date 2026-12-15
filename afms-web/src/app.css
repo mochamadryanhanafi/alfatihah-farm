@@ -46,6 +46,10 @@ select {
 	border: var(--border-width) solid;
 	font: 400 14px/20px var(--font-sans);
 }
+/* Ikon banner tidak ikut menyempit saat teksnya melipat (layar sempit). */
+.banner > svg {
+	flex: none;
+}
 .banner.danger {
 	background: var(--color-danger-bg);
 	border-color: var(--color-danger-border);

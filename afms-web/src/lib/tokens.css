@@ -46,11 +46,23 @@
 	--chart-4: var(--color-warning);
 	--chart-5: var(--color-text-secondary);
 
-	/* Gradasi (hanya tombol primary & aksen aktif — kartu/latar tetap flat per DESIGN.md §1).
+	/* Gradasi (hanya tombol primary, aksen aktif, dan panel identitas login — kartu/latar lain tetap flat per DESIGN.md §1).
 	   Disusun dari token warna yang sudah ada, tanpa hex baru. */
 	--gradient-primary: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-700) 100%);
 	--gradient-primary-hover: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-700) 100%);
 	--gradient-accent-soft: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-surface) 100%);
+
+	/* Halaman login — panel identitas "Terasering" (DESIGN.md §13.5): satu-satunya latar bergradasi + berpola,
+	   atas permintaan pemilik produk; halaman lain tetap flat. Semua nada diturunkan dari token di atas lewat
+	   color-mix(), tanpa hex baru. Peramban tanpa color-mix() memakai jalur cadangan di halaman login. */
+	--login-ground-deep: color-mix(in oklab, var(--color-brand-700) 80%, var(--color-text)); /* marun tua, dasar selubung */
+	--login-lip: color-mix(in oklab, var(--color-brand-600) 52%, var(--color-warm)); /* bibir teras & baris tanam */
+	--login-tread-1: color-mix(in oklab, var(--color-brand-600) 92%, var(--color-brand-100)); /* pijakan terang + latar panel */
+	--login-tread-2: color-mix(in oklab, var(--color-brand-600) 50%, var(--color-brand-700)); /* pijakan tengah */
+	--login-veil-soft: color-mix(in srgb, var(--login-ground-deep) 20%, transparent);
+	--login-veil-mid: color-mix(in srgb, var(--login-ground-deep) 60%, transparent);
+	--login-veil-full: color-mix(in srgb, var(--login-ground-deep) 94%, transparent); /* nada di balik sapaan */
+	--login-text-soft: color-mix(in oklab, var(--color-warm) 90%, var(--color-brand-700)); /* teks moto di atas marun */
 
 	/* Bentuk */
 	--radius-card: 14px;
