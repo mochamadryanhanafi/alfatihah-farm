@@ -166,7 +166,7 @@
 			<h2 class="sec">Pemotongan & Gudang</h2>
 			<div class="grid4">
 				{#if s.slaughtered_count !== undefined}
-					<StatCard label="Ternak Disembelih" value={n(s.slaughtered_count)} sub={s.yield_percent != null ? `Rendemen ${percent(s.yield_percent)}` : undefined} href="/slaughter" />
+					<StatCard label="Ternak Disembelih" value={n(s.slaughtered_count)} sub={s.yield_percent != null ? `Rata-rata rendemen ${percent(s.yield_percent)}` : undefined} href="/slaughter" />
 				{/if}
 				{#if s.carcass_count !== undefined}
 					<StatCard label="Total Karkas" value={n(s.carcass_count)} sub="ekor di stok" href="/carcasses" />

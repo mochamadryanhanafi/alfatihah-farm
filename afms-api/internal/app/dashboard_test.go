@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"encoding/json"
+	"math"
 	"strings"
 	"testing"
 	"time"
@@ -260,6 +261,19 @@ func TestDshDashboard(t *testing.T) {
 			if _, ok := ss[k]; !ok {
 				t.Errorf("slaughter_storage.%s hilang", k)
 			}
+		}
+		// Disembelih = semua karkas (tanpa saringan periode); rendemen tertimbang.
+		var wantCarc, wantLive, wantCw int64
+		_ = pool.QueryRow(ctx, `SELECT count(*), coalesce(sum(live_weight_g),0), coalesce(sum(carcass_weight_g),0) FROM carcasses WHERE farm_id = $1`, DevFarmID).Scan(&wantCarc, &wantLive, &wantCw)
+		if wantCarc < 1 || dshNum(t, ss["slaughtered_count"]) != wantCarc {
+			t.Errorf("slaughtered_count %v ≠ semua karkas %d", ss["slaughtered_count"], wantCarc)
+		}
+		if y, ok := ss["yield_percent"].(float64); !ok || y != percent1Test(wantCw, wantLive) {
+			t.Errorf("yield_percent %v ≠ %v", ss["yield_percent"], percent1Test(wantCw, wantLive))
+		}
+		old := dshData(t, h.do("GET", "/v1/dashboard?period=custom&from=2001-01-01&to=2001-01-31", e.sa, nil, nil))["slaughter_storage"].(map[string]any)
+		if dshNum(t, old["slaughtered_count"]) != wantCarc {
+			t.Errorf("periode lain mengubah slaughtered_count: %v", old["slaughtered_count"])
 		}
 		if len(d["latest_alerts"].([]any)) == 0 || len(d["latest_alerts"].([]any)) > 5 {
 			t.Errorf("latest_alerts: %v", d["latest_alerts"])
@@ -646,4 +660,11 @@ func TestDshScanTrace(t *testing.T) {
 			t.Errorf("batas 200: %d truncated=%v", len(d["carcasses"].([]any)), d["is_truncated"])
 		}
 	})
+}
+
+func percent1Test(num, den int64) float64 {
+	if den <= 0 {
+		return 0
+	}
+	return math.Round(float64(num)*1000/float64(den)) / 10
 }

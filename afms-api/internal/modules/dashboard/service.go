@@ -442,17 +442,17 @@ func (s *Service) slaughterStorage(ctx context.Context, q db.Querier, p *auth.Pr
 	out := map[string]any{}
 	farm := p.FarmID
 	if p.Can("slaughter.view") {
+		// Semua karkas yang pernah tercatat (keputusan pemilik produk 17 Des 2026): tanpa saringan periode, status
+		// karkas apa pun (fresh/stored/processed/shipped/rejected — semuanya sudah disembelih). Rendemen = rata-rata
+		// tertimbang Σ karkas ÷ Σ hidup. Saringan ternak (kandang, mitra, jenis, status) tetap dihormati.
 		b := &qb{}
 		fa := b.add(farm)
-		from, to := b.add(f.Period.From), b.add(f.Period.To)
 		fl := f.livestock(b, "l", false)
 		var n int
 		var live, carc int64
-		if err := q.QueryRow(ctx, `SELECT count(*), coalesce(sum(i.live_weight_g), 0)::bigint, coalesce(sum(i.carcass_weight_g), 0)::bigint
-			FROM slaughter_batch_items i JOIN slaughter_batches sb ON sb.id = i.batch_id AND sb.farm_id = i.farm_id
-			JOIN livestock l ON l.id = i.livestock_id AND l.farm_id = i.farm_id
-			WHERE i.farm_id = `+fa+` AND i.active AND i.status = 'slaughtered' AND sb.status <> 'cancelled'
-			AND sb.slaughter_date BETWEEN `+from+`::date AND `+to+`::date`+fl, b.args...).Scan(&n, &live, &carc); err != nil {
+		if err := q.QueryRow(ctx, `SELECT count(*), coalesce(sum(c.live_weight_g), 0)::bigint, coalesce(sum(c.carcass_weight_g), 0)::bigint
+			FROM carcasses c LEFT JOIN livestock l ON l.id = c.livestock_id AND l.farm_id = c.farm_id
+			WHERE c.farm_id = `+fa+fl, b.args...).Scan(&n, &live, &carc); err != nil {
 			return nil, apperr.Internal(err)
 		}
 		out["slaughtered_count"] = n

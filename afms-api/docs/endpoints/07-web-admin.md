@@ -920,7 +920,7 @@ Berbeda bentuk dari `GET /v1/home` (mobile). Setiap blok **dihilangkan** bila iz
 | `conditions` | `livestock.view` | `items` `[{ "condition": livestock_condition, "count" }]`, `quarantined_count` |
 | `operations` | per field | `pen_count`, `capacity`, `utilization_percent` (`farm.view`) · `block_count` (`farm.view`) · `empty_block_count` · `weighed_today_count` (`weighing.view`) · `transferred_today_count` (`transfer.view`) — posisi **hari ini** |
 | `finance` | `finance.view` | `revenue_amount` 💰, `expense_amount` 💰, `profit_amount` 💰, `margin_percent`, `receivable_amount` 💰 (posisi hari ini); periode mengikuti `period` |
-| `slaughter_storage` | per field | `slaughtered_count`, `yield_percent` (`slaughter.view`; dalam periode) · `carcass_count` (`carcass.view`) · `cold_storage_stock_weight_g`, `utilization_percent`, `near_expiry_count`, `expired_count` (`inventory.view`) |
+| `slaughter_storage` | per field | `slaughtered_count` = semua karkas yang pernah tercatat (status apa pun, **tanpa saringan periode**), `yield_percent` = rata-rata rendemen tertimbang Σ berat karkas ÷ Σ bobot hidup × 100, `null` bila belum ada karkas (`slaughter.view`; keputusan pemilik produk 17 Des 2026) · `carcass_count` (`carcass.view`) · `cold_storage_stock_weight_g`, `utilization_percent`, `near_expiry_count`, `expired_count` (`inventory.view`) |
 | `latest_alerts` | — | maks. 5 `Notification` (`01` §4.12; saring izin seperti `GET /v1/notifications`) |
 | `overdue_invoices` | `invoice.view` | `count`, `outstanding_amount` 💰, `items[]` maks. 10: `id`, `number`, `customer_name`, `due_date`, `days_overdue`, `outstanding_amount` 💰 |
 
