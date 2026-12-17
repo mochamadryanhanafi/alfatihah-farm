@@ -183,3 +183,26 @@ Setelah commit, buka **Kematian** di web/app dan **setujui** satu per satu (stat
 `approved` — ini keputusan manusia, bukan sesuatu yang saya asumsikan).
 
 Aman dijalankan ulang (idempoten): eartag yang sudah ada di farm itu dilewati, tidak dobel.
+
+## `feed-purchases.csv` + `feed-usage.csv` (Pakan)
+
+Dari `DATA PAKAN ALFATIHAH FARM.xlsx`: sheet **PEMBELIAN PAKAN** (115 pembelian, Rp 191.940.000) dan **PEMAKAIAN PAKAN
+HARIAN** (520 baris). Dibuat ulang dengan `node data-real/staging/tools/extract-feed.cjs`.
+
+- Ditulis lewat layanan Kandang yang sama dengan input manual → stok, harga rata-rata, kartu stok, dan **Biaya sistem
+  pembelian pakan** terbentuk otomatis (kartu Biaya dasbor ikut terisi).
+- **PIC/petugas** = akun `AFMS_IMPORT_ACTOR_EMAIL` (Excel tidak menyebut akun aplikasi); dicatat di catatan tiap baris.
+- **Saldo awal bernilai Rp 0** dibuat bila pemakaian di Excel mendahului/ melebihi pembelian yang tercatat: CF 83 kg
+  (23 Jun, sebelum pembelian pertama 1 Jul), Kangkung 66,08 karung, Pollard 2 kg, Sentrat Sapi 18 kg (tidak pernah ada
+  catatan pembeliannya). Harga tidak dikarang.
+- **Dilewati**: 14 baris pemakaian 2–6 Des tanpa nama kandang (isi manual di aplikasi bila perlu) dan 25 baris kosong.
+- Pembelian ke kandang yang belum ada di aplikasi (mis. "Kandang Bondowoso") tetap ditulis tanpa kandang + dicatat.
+- Pratinjau = seluruh impor dijalankan lalu dibatalkan, jadi angkanya sama dengan commit. Aman diulang (penanda
+  `[XLS-PAKAN-…]` di catatan). Pratinjau juga menampilkan jumlah pembelian/pemberian pakan yang **sudah diinput manual**
+  di aplikasi per bulan — periksa agar Desember tidak dobel.
+
+```bash
+C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
+$C run --rm --no-deps -v "$(pwd)/data-real:/data-real:ro" -e AFMS_IMPORT_FARM_ID=<farm_id> -e AFMS_IMPORT_ACTOR_EMAIL=<email admin> api import-real-feed
+$C run --rm --no-deps -v "$(pwd)/data-real:/data-real:ro" -e AFMS_IMPORT_FARM_ID=<farm_id> -e AFMS_IMPORT_ACTOR_EMAIL=<email admin> -e AFMS_CONFIRM_IMPORT_REAL=yes api import-real-feed --commit
+```

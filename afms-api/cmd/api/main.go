@@ -23,7 +23,7 @@ func main() {
 	if len(os.Args) > 1 {
 		cmd = os.Args[1]
 	}
-	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" || cmd == "purge-demo" || cmd == "backfill-revenue" {
+	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" || cmd == "purge-demo" || cmd == "backfill-revenue" || cmd == "import-real-feed" {
 		cfg.AutoMigrate = true
 	}
 	if cmd == "bootstrap" {
@@ -49,6 +49,9 @@ func main() {
 	}
 	if cmd == "purge-demo" {
 		os.Exit(runPurgeDemo(cfg))
+	}
+	if cmd == "import-real-feed" {
+		os.Exit(runImportRealFeed(cfg))
 	}
 	if cmd == "backfill-revenue" {
 		os.Exit(runBackfillRevenue(cfg))
