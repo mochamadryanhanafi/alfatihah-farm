@@ -222,3 +222,22 @@ Keputusan pengguna (17 Des 2026):
 - Cempe ber-asal `purchase` di aplikasi, atau yang lahir setelah tanggal masuknya, dilewati (data bertentangan).
 
 Hasil uji dengan CSV staging: 49 tanggal lahir diisi, 23 induk ditautkan, 24 dilewati.
+
+## `slaughter.csv` + `meat-sales.csv` (Pemotongan & penjualan daging)
+
+Dari sheet **HEWAN KELUAR (PRODUKSI DAGING)** (132 ekor, 23 Sep–26 Okt) + MASTER DATA, dan
+**PENJUALAN DAGING DOMBA** (7 invoice) via `node staging/tools/extract-slaughter.cjs`. Perintah:
+`api import-real-slaughter [--commit]` (wajib `AFMS_IMPORT_FARM_ID`, `AFMS_IMPORT_ACTOR_EMAIL`; commit +
+`AFMS_CONFIRM_IMPORT_REAL=yes`).
+
+Keputusan pengguna (17 Des 2026):
+- Pemotongan lewat layanan Pemotongan (batch per tanggal, alasan "sale", tanpa jasa potong → tanpa Biaya).
+  Ternak yang belum ada dibuat dari MASTER DATA (masuk → dipotong).
+- **Semua karkas dianggap sudah keluar cold storage** → status karkas `processed`, tanpa stok gudang.
+- Ternak yang di aplikasi sudah berstatus lain (terjual/mati/aktif) **dilewati & dilaporkan**, tidak diubah.
+- Penjualan daging = invoice `meat_cut` (baris "Daging domba" per kg + biaya chiller/driver/e-toll), lunas pada
+  tanggal bayar Excel (metode "lainnya" — tidak tercatat di sumber), Pendapatan diposting. Stok tidak dikurangi.
+  Customer "Yayasan Alfatihah" dibuat bertipe `institution` bila belum ada.
+
+Hasil uji dengan CSV staging: 116 ekor dipotong di 9 batch, 7 konflik, 9 dilewati (eartag ganda);
+7 invoice daging Rp 112.563.000.
