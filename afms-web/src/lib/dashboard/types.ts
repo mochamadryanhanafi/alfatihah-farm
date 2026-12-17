@@ -68,7 +68,7 @@ export interface Dashboard {
 	};
 	slaughter_storage?: {
 		slaughtered_count?: number;
-		yield_percent?: number;
+		yield_percent?: number | null;
 		carcass_count?: number;
 		cold_storage_stock_weight_g?: number;
 		utilization_percent?: number;

@@ -88,7 +88,7 @@
 			<h2 class="sec">Ringkasan Populasi</h2>
 			<div class="grid4">
 				<StatCard label="Total Ternak (di stok)" value={n(p.in_stock_count)} sub="Jantan {n(p.male_count)} · Betina {n(p.female_count)}" href="/animals" />
-				<StatCard label="Ternak Aktif" value={n(p.active_count)} sub="Siap Potong {p.ready_to_slaughter_count === null ? '—' : n(p.ready_to_slaughter_count)}" href="/animals" />
+				<StatCard label="Ternak Aktif" value={n(p.active_count)} sub={p.ready_to_slaughter_count == null ? undefined : `Siap Potong ${n(p.ready_to_slaughter_count)}`} href="/animals" />
 				<StatCard label="Sakit & Dikarantina" value={n(p.sick_count)} sub="Dikarantina {n(p.quarantined_count)}" tone={p.sick_count > 0 ? 'warning' : 'neutral'} href="/quarantines" />
 				<StatCard label="Ternak Keluar" value={n(p.exited_count)} sub="Terjual {n(p.sold_count)} + Dipotong {n(p.slaughtered_count)} · Mati {n(p.dead_count)}" href="/exits" />
 			</div>
@@ -166,7 +166,7 @@
 			<h2 class="sec">Pemotongan & Gudang</h2>
 			<div class="grid4">
 				{#if s.slaughtered_count !== undefined}
-					<StatCard label="Ternak Disembelih" value={n(s.slaughtered_count)} sub={s.yield_percent !== undefined ? `Rendemen ${percent(s.yield_percent)}` : undefined} href="/slaughter" />
+					<StatCard label="Ternak Disembelih" value={n(s.slaughtered_count)} sub={s.yield_percent != null ? `Rendemen ${percent(s.yield_percent)}` : undefined} href="/slaughter" />
 				{/if}
 				{#if s.carcass_count !== undefined}
 					<StatCard label="Total Karkas" value={n(s.carcass_count)} sub="ekor di stok" href="/carcasses" />
