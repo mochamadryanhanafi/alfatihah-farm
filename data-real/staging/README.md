@@ -206,3 +206,19 @@ C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
 $C run --rm --no-deps -v "$(pwd)/data-real:/data-real:ro" -e AFMS_IMPORT_FARM_ID=<farm_id> -e AFMS_IMPORT_ACTOR_EMAIL=<email admin> api import-real-feed
 $C run --rm --no-deps -v "$(pwd)/data-real:/data-real:ro" -e AFMS_IMPORT_FARM_ID=<farm_id> -e AFMS_IMPORT_ACTOR_EMAIL=<email admin> -e AFMS_CONFIRM_IMPORT_REAL=yes api import-real-feed --commit
 ```
+
+## `births.csv` (Kelahiran)
+
+Dari sheet **BREEDING  KELAHIRAN** (73 baris) via `node staging/tools/extract-births.cjs`. Perintah:
+`api import-real-births [--commit]` (wajib `AFMS_IMPORT_FARM_ID`; commit + `AFMS_CONFIRM_IMPORT_REAL=yes`).
+
+Keputusan pengguna (17 Des 2026):
+- **Tidak membuat ternak baru.** Cempe yang sudah ada di farm diisi field **Tanggal lahir** + **induk** (bila
+  kosong). Tanggal masuk & bobot awal **tidak** diubah (bobot awal ditimbang saat pendataan, bukan saat lahir —
+  memundurkan tanggal masuk merusak ADG).
+- Cempe yang tidak ada (7 lahir mati tanpa eartag, cempe tak terdaftar, `Cempe16` ganda) dilewati & dilaporkan.
+- Pencocokan lewat eartag lama hanya untuk format `lama/baru` (garis miring) di MASTER DATA; token dengan `-`
+  tidak dipakai; induk yang tercatat jantan tidak ditautkan.
+- Cempe ber-asal `purchase` di aplikasi, atau yang lahir setelah tanggal masuknya, dilewati (data bertentangan).
+
+Hasil uji dengan CSV staging: 49 tanggal lahir diisi, 23 induk ditautkan, 24 dilewati.
