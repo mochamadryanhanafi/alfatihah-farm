@@ -4,6 +4,7 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"os"
@@ -22,6 +23,16 @@ func main() {
 	cmd := ""
 	if len(os.Args) > 1 {
 		cmd = os.Args[1]
+	}
+	// Subperintah salah ketik dulu diam-diam menjalankan server kedua (beserta pekerja latar
+	// admintools) — sekarang berhenti dengan galat.
+	switch cmd {
+	case "", "serve", "migrate", "bootstrap", "seed-demo", "import-real-livestock", "import-real-sales",
+		"import-real-mortality", "import-real-weighings", "import-real-transfers", "import-real-health",
+		"purge-demo", "backfill-revenue", "import-real-feed":
+	default:
+		fmt.Fprintf(os.Stderr, "subperintah tidak dikenal: %q\n", cmd)
+		os.Exit(2)
 	}
 	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" || cmd == "purge-demo" || cmd == "backfill-revenue" || cmd == "import-real-feed" {
 		cfg.AutoMigrate = true
