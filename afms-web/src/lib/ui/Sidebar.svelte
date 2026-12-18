@@ -14,7 +14,7 @@
 				{#if g.items}
 					<details open={groupActive(g)}>
 						<summary class:active={groupActive(g)}>
-							<Icon name={g.icon} />
+							<span class="ico"><Icon name={g.icon} size={18} /></span>
 							<span class="t">{g.title}</span>
 							<span class="chev"><Icon name="chevron-down" size={16} /></span>
 						</summary>
@@ -28,7 +28,7 @@
 					</details>
 				{:else}
 					<a class="top" class:active={groupActive(g)} href={firstHref(g)} aria-current={groupActive(g) ? 'page' : undefined} onclick={onnavigate}>
-						<Icon name={g.icon} />
+						<span class="ico"><Icon name={g.icon} size={18} /></span>
 						<span class="t">{g.title}</span>
 					</a>
 				{/if}
@@ -53,20 +53,38 @@
 		align-items: center;
 		gap: 10px;
 		min-height: 44px;
-		padding: 0 12px;
+		padding: 0 10px;
 		border-radius: var(--radius-control);
 		font: 600 14px/20px var(--font-sans);
 		color: var(--color-text);
 		text-decoration: none;
 		cursor: pointer;
 		list-style: none;
+		transition: background-color 150ms ease-out;
 	}
 	summary::-webkit-details-marker {
 		display: none;
 	}
+	/* Kotak ikon: gradasi lembut; menu aktif = gradasi brand penuh + ikon putih. */
+	.ico {
+		display: inline-grid;
+		flex: 0 0 auto;
+		place-items: center;
+		width: 30px;
+		height: 30px;
+		border-radius: var(--radius-control);
+		background: var(--gradient-icon-soft);
+		color: var(--color-brand-700);
+	}
+	summary.active .ico,
+	.top.active .ico {
+		background: var(--gradient-primary);
+		color: var(--color-on-brand);
+	}
 	summary:hover,
-	.top:hover {
-		background: var(--color-surface-muted);
+	.top:hover,
+	.sub a:hover {
+		background: var(--gradient-hover-soft);
 	}
 	summary.active,
 	.top.active {
@@ -77,6 +95,7 @@
 	}
 	.chev {
 		display: inline-flex;
+		color: var(--color-text-secondary);
 		transition: transform 0.15s;
 	}
 	details[open] .chev {
@@ -85,7 +104,7 @@
 	.sub {
 		display: grid;
 		gap: 1px;
-		padding: 2px 0 6px 34px;
+		padding: 2px 0 6px 40px;
 	}
 	.sub a {
 		display: block;
@@ -95,13 +114,23 @@
 		color: var(--color-text-strong);
 		text-decoration: none;
 	}
-	.sub a:hover {
-		background: var(--color-surface-muted);
-	}
 	.sub a.current,
 	.top.active {
 		background: var(--gradient-accent-soft);
 		color: var(--color-brand-700);
 		font-weight: 600;
+	}
+	summary:focus-visible,
+	.top:focus-visible,
+	.sub a:focus-visible {
+		outline: 2px solid var(--color-brand-600);
+		outline-offset: 2px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		summary,
+		.top,
+		.chev {
+			transition: none;
+		}
 	}
 </style>

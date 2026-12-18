@@ -46,11 +46,16 @@
 	--chart-4: var(--color-warning);
 	--chart-5: var(--color-text-secondary);
 
-	/* Gradasi (hanya tombol primary, aksen aktif, dan panel identitas login — kartu/latar lain tetap flat per DESIGN.md §1).
+	/* Gradasi (tombol primary, aksen aktif, menu samping, dan panel identitas login — kartu/latar lain tetap flat per DESIGN.md §1).
 	   Disusun dari token warna yang sudah ada, tanpa hex baru. */
 	--gradient-primary: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-700) 100%);
 	--gradient-primary-hover: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-700) 100%);
 	--gradient-accent-soft: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-surface) 100%);
+	/* Menu samping (permintaan pemilik produk 18 Des 2026: menu jangan monoton): semburat brand tipis di atas sidebar,
+	   kotak ikon menu lembut, dan hover bergradasi. Tetap dari token warna yang ada. */
+	--gradient-sidebar: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-100) 55%, var(--color-surface)) 0%, var(--color-surface) 38%);
+	--gradient-icon-soft: linear-gradient(135deg, var(--color-brand-100) 0%, color-mix(in srgb, var(--color-brand-100) 35%, var(--color-surface)) 100%);
+	--gradient-hover-soft: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-100) 70%, var(--color-surface)) 0%, var(--color-surface) 100%);
 
 	/* Halaman login — panel identitas "Terasering" (DESIGN.md §13.5): satu-satunya latar bergradasi + berpola,
 	   atas permintaan pemilik produk; halaman lain tetap flat. Semua nada diturunkan dari token di atas lewat

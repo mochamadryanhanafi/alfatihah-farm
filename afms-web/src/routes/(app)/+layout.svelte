@@ -160,7 +160,7 @@
 		width: var(--size-sidebar);
 		display: none;
 		flex-direction: column;
-		background: var(--color-surface);
+		background: var(--gradient-sidebar);
 		border-right: var(--border-width) solid var(--color-border);
 		z-index: 20;
 	}
@@ -174,6 +174,8 @@
 		color: var(--color-text);
 		text-decoration: none;
 		border-bottom: var(--border-width) solid var(--color-border);
+		/* Logo berlatar putih: area logo tetap putih, gradasi menu dimulai di bawahnya. */
+		background: var(--color-surface);
 	}
 	.brand img {
 		display: block;
@@ -210,6 +212,9 @@
 		padding: 0 12px;
 		background: var(--color-surface);
 		border-bottom: var(--border-width) solid var(--color-border);
+	}
+	.drawer-head .brand {
+		border-bottom: 0;
 	}
 	.title {
 		flex: 1;
@@ -368,7 +373,7 @@
 		width: min(86vw, 320px);
 		display: flex;
 		flex-direction: column;
-		background: var(--color-surface);
+		background: var(--gradient-sidebar);
 		z-index: 31;
 	}
 	.drawer-head {
@@ -376,6 +381,8 @@
 		align-items: center;
 		justify-content: space-between;
 		padding-right: 8px;
+		background: var(--color-surface);
+		border-bottom: var(--border-width) solid var(--color-border);
 	}
 	.drawer-foot {
 		padding: 8px 12px 16px;
