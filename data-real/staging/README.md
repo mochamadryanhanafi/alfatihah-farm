@@ -241,3 +241,13 @@ Keputusan pengguna (17 Des 2026):
 
 Hasil uji dengan CSV staging: 116 ekor dipotong di 9 batch, 7 konflik, 9 dilewati (eartag ganda);
 7 invoice daging Rp 112.563.000.
+
+## Blok kandang (`blocks.csv`)
+
+Sumber: `data-real/Data Blok Kandang Alfatihah Farm.pdf` (DRAF; dipakai atas keputusan pengguna 18 Des 2026).
+Kolom `pen,block,capacity` — 83 blok, 2.030 ekor: Kandang 1 (A1–E4, 410), Kandang 2 (A1–F7, 1.095),
+Kandang Portable (P1–P21 @25, 525). Kapasitas pasangan "+" / rentang "–" dibagi rata sesuai asumsi PDF.
+
+`api import-real-blocks [--commit]`: membuat kandang/blok yang belum ada (kode `K1-A1`, `K2-F7`, `KP-P1`;
+Baris = huruf, Deret = angka) dan menyamakan kapasitas blok yang sudah ada. Kapasitas tidak diturunkan di bawah
+jumlah ternak aktif (dilaporkan sebagai konflik). Kandang/blok di luar CSV (Kandang 3, Kandang Bondowoso) tidak diubah.

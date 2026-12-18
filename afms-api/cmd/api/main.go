@@ -29,12 +29,12 @@ func main() {
 	switch cmd {
 	case "", "serve", "migrate", "bootstrap", "seed-demo", "import-real-livestock", "import-real-sales",
 		"import-real-mortality", "import-real-weighings", "import-real-transfers", "import-real-health",
-		"purge-demo", "backfill-revenue", "import-real-feed", "import-real-births", "import-real-slaughter":
+		"purge-demo", "backfill-revenue", "import-real-feed", "import-real-births", "import-real-slaughter", "import-real-blocks":
 	default:
 		fmt.Fprintf(os.Stderr, "subperintah tidak dikenal: %q\n", cmd)
 		os.Exit(2)
 	}
-	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" || cmd == "purge-demo" || cmd == "backfill-revenue" || cmd == "import-real-feed" || cmd == "import-real-births" || cmd == "import-real-slaughter" {
+	if cmd == "migrate" || cmd == "bootstrap" || cmd == "seed-demo" || cmd == "import-real-livestock" || cmd == "import-real-sales" || cmd == "import-real-mortality" || cmd == "import-real-weighings" || cmd == "import-real-transfers" || cmd == "import-real-health" || cmd == "purge-demo" || cmd == "backfill-revenue" || cmd == "import-real-feed" || cmd == "import-real-births" || cmd == "import-real-slaughter" || cmd == "import-real-blocks" {
 		cfg.AutoMigrate = true
 	}
 	if cmd == "bootstrap" {
@@ -66,6 +66,9 @@ func main() {
 	}
 	if cmd == "backfill-revenue" {
 		os.Exit(runBackfillRevenue(cfg))
+	}
+	if cmd == "import-real-blocks" {
+		os.Exit(runImportRealBlocks(cfg))
 	}
 	if cmd == "import-real-births" {
 		os.Exit(runImportRealBirths(cfg))
