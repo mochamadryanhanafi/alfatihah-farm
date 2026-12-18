@@ -251,3 +251,14 @@ Kandang Portable (P1–P21 @25, 525). Kapasitas pasangan "+" / rentang "–" dib
 `api import-real-blocks [--commit]`: membuat kandang/blok yang belum ada (kode `K1-A1`, `K2-F7`, `KP-P1`;
 Baris = huruf, Deret = angka) dan menyamakan kapasitas blok yang sudah ada. Kapasitas tidak diturunkan di bawah
 jumlah ternak aktif (dilaporkan sebagai konflik). Kandang/blok di luar CSV (Kandang 3, Kandang Bondowoso) tidak diubah.
+
+## Pemindahan Kandang 3 → Kandang Portable (`relocate.csv`)
+
+Keputusan pengguna 18 Des 2026: Kandang 3 = Kandang Portable. Padanan urut nomor (`1-2→P1, 3→P2, …, 30-31→P21`).
+Isi yang melebihi kapasitas blok tujuan (25) dipecah ke blok P terdekat yang masih punya sisa (jenis kelamin
+lalu eartag; kelompok bisa tercampur → cek di lapangan).
+
+`api import-real-relocate [--commit]` (jalankan setelah `import-real-blocks`): dokumen MUTASI jenis Kandang, alasan
+Lainnya ("Penataan ulang blok sesuai data blok kandang"), tanggal hari ini, catatan `[XLS-PINDAH] …`. Lewat layanan
+mutasi yang sama dengan aplikasi (riwayat lokasi, audit, cek kapasitas). Aman diulang.
+Simulasi data staging: semua ternak Kandang 3 pindah, 29 dokumen mutasi, 8 pecahan, 0 tersisa.
