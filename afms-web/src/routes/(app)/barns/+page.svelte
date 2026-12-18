@@ -21,7 +21,7 @@
 	const blocksOf = (penId: string) => data.blocks.filter((b) => b.pen.id === penId);
 </script>
 
-<PageHeader title="Kandang" subtitle="Kandang 1, 2, 3 — kapasitas dan populasi dihitung otomatis dari data ternak." />
+<PageHeader title="Kandang" subtitle={data.pens.length ? `${data.pens.map((p) => p.name).join(', ')} — kapasitas dan populasi dihitung otomatis dari data ternak.` : 'Kapasitas dan populasi dihitung otomatis dari data ternak.'} />
 <!-- TODO(design): aksi header "Kelola Master Kandang" tidak dibuat — master kandang/blok web-only dan belum ada endpoint di kontrak 03 §1. -->
 
 {#if data.sample}
@@ -72,7 +72,7 @@
 		{/if}
 
 		<ul class="pens">
-			{#each data.pens as p (p.id)}
+			{#each data.pens as p, i (p.id)}
 				<li>
 					<a class="pen" href="/barns/{p.id}">
 						<span class="name"><strong>{p.name}</strong><span class="k-muted">{p.code}</span></span>
@@ -104,13 +104,13 @@
 				</Card>
 			{:else}
 				<div class="denah">
-					{#each data.pens as p (p.id)}
+					{#each data.pens as p, i (p.id)}
 						<Card>
 							<div class="k-card-head">
 								<h3>{p.name} <span class="k-muted">· {p.code}</span></h3>
 								<!-- TODO(design): aksi "Cetak QR Blok" web-only (kontrak 03 §5.1.4: tidak ada endpoint) — tidak dirender. -->
 							</div>
-							<BlockMap blocks={blocksOf(p.id)} emptyText={data.view === 'empty' ? 'Tidak ada blok kosong di kandang ini.' : 'Kandang ini belum punya blok.'} />
+							<BlockMap blocks={blocksOf(p.id)} legend={i === 0} emptyText={data.view === 'empty' ? 'Tidak ada blok kosong di kandang ini.' : 'Kandang ini belum punya blok.'} />
 						</Card>
 					{/each}
 				</div>

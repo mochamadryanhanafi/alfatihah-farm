@@ -122,7 +122,7 @@
 						<div class="card-head"><h3>Kondisi Ternak</h3></div>
 						<ul class="rows">
 							{#each c.items as it (it.condition)}
-								<li><Badge tone={it.condition === 'healthy' ? 'success' : it.condition === 'sick' ? 'danger' : 'neutral'}>{label(CONDITION_LABEL, it.condition)}</Badge><b>{n(it.count)}</b></li>
+								<li class:zero={it.count === 0}><Badge tone={it.condition === 'healthy' ? 'success' : it.condition === 'sick' ? 'danger' : 'neutral'}>{label(CONDITION_LABEL, it.condition)}</Badge><b>{n(it.count)}</b></li>
 							{/each}
 							<li class="sep"><Badge tone="warning">Dikarantina</Badge><b>{n(c.quarantined_count)}</b></li>
 						</ul>
@@ -156,7 +156,7 @@
 			<div class="grid4">
 				<StatCard label="Pendapatan" value={rupiah(f.revenue_amount)} href="/revenues" />
 				<StatCard label="Biaya" value={rupiah(f.expense_amount)} href="/costs" />
-				<StatCard label="Laba" value={rupiah(f.profit_amount)} sub="Margin {percent(f.margin_percent)}" tone={f.profit_amount < 0 ? 'danger' : 'success'} href="/profitability" />
+				<StatCard label="Laba" value={rupiah(f.profit_amount)} sub="Margin {percent(f.margin_percent)}" tone={f.profit_amount < 0 ? 'danger' : f.profit_amount > 0 ? 'success' : 'neutral'} href="/profitability" />
 				<StatCard label="Piutang Customer" value={rupiah(f.receivable_amount)} href="/invoices?status=overdue" />
 			</div>
 		{/if}
@@ -437,6 +437,11 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+	}
+	/* Kondisi bernilai 0 tetap tampil, tetapi mundur agar yang berisi terbaca lebih dulu. */
+	.rows li.zero b {
+		font-weight: 400;
+		color: var(--color-text-secondary);
 	}
 	.rows .sep {
 		padding-top: 8px;

@@ -59,6 +59,18 @@
 					<td class="sticky" data-label="Eartag">
 						{#if selectable}<input class="pick" type="checkbox" value={r.id} checked={selected.includes(r.id)} onchange={(e) => toggle(r.id, e.currentTarget.checked)} aria-label="Pilih {r.eartag}" />{/if}
 						<a class="tag" href="/animals/{r.id}">{r.eartag}</a>
+						<!-- Ringkasan kartu HP (desktop tersembunyi): badge + satu baris info, kolom kosong tidak ditampilkan. -->
+						<span class="m">
+							<span class="mb">
+								<Badge tone={statusTone(r.status)}>{label(STATUS_LABEL, r.status)}</Badge>
+								<Badge tone={conditionTone(r.condition)}>{label(CONDITION_LABEL, r.condition)}</Badge>
+								{#if r.is_quarantined}<Badge tone="warning">Karantina</Badge>{/if}
+							</span>
+							<span class="mi">
+								{#each [r.breed_name, label(SEX_LABEL, r.sex), r.location?.pen_name, r.location?.block_code, r.last_weight_g === null ? null : weight(r.last_weight_g)].filter(Boolean) as v, i (i)}<span>{v}</span>{/each}
+							</span>
+							{#if r.exit_date}<span class="mx">Tgl Keluar {date(r.exit_date)}</span>{/if}
+						</span>
 					</td>
 					<td data-label="Ras">{r.breed_name ?? '—'}</td>
 					<td data-label="Kelamin">{label(SEX_LABEL, r.sex)}</td>
@@ -147,7 +159,12 @@
 		clip-path: inset(50%);
 	}
 
-	/* HP: satu kartu per baris, label dari judul kolom (DESIGN.md §3). */
+	.m {
+		display: none;
+	}
+
+	/* HP: satu kartu ringkas per ternak — eartag + badge, satu baris info, seluruh kartu bisa diketuk.
+	   Sel lain disembunyikan karena isinya sudah diringkas di .m. */
 	@media (max-width: 720px) {
 		thead {
 			display: none;
@@ -157,40 +174,71 @@
 			display: block;
 		}
 		tbody tr {
-			display: grid;
-			gap: 4px;
+			display: block;
+			position: relative;
 			padding: 12px;
 			border-bottom: var(--border-width) solid var(--color-border);
 		}
 		td {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 16px;
-			padding: 0;
-			border: 0;
-			white-space: normal;
-			text-align: right;
-		}
-		td::before {
-			content: attr(data-label);
-			color: var(--color-text-secondary);
-			text-align: left;
-			flex: none;
+			display: none;
 		}
 		td.sticky {
+			display: grid;
+			grid-template-columns: auto minmax(0, 1fr);
+			align-items: center;
 			position: static;
-			border-right: 0;
+			padding: 0;
+			border: 0;
 			background: transparent;
+			white-space: normal;
 		}
 		tbody tr:hover td {
 			background: transparent;
 		}
-		td.act::before {
-			content: none;
+		.pick {
+			position: relative;
+			z-index: 2;
+			width: 24px;
+			height: 24px;
+			margin: 0 12px 0 0;
 		}
-		td.act {
-			justify-content: flex-end;
+		.tag {
+			grid-column: 2;
+			font: 600 16px/22px var(--font-sans);
+			color: var(--color-text-strong);
+		}
+		/* Tautan eartag menutupi seluruh kartu; kotak centang tetap di atasnya. */
+		.tag::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+		}
+		.tag:focus-visible {
+			outline: none;
+		}
+		tbody tr:has(.tag:focus-visible) {
+			outline: 2px solid var(--color-brand-600);
+			outline-offset: -2px;
+		}
+		.m {
+			grid-column: 1 / -1;
+			display: grid;
+			gap: 6px;
+			margin-top: 6px;
+		}
+		.mb {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 6px;
+		}
+		.mi,
+		.mx {
+			font: 400 13px/18px var(--font-sans);
+			color: var(--color-text-secondary);
+		}
+		.mi span + span::before {
+			content: ' · ';
 		}
 	}
 </style>

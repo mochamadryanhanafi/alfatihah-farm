@@ -4,7 +4,11 @@
 	import { FILL_STATE_LABEL, label } from './labels';
 	import type { Block } from './types';
 
-	let { blocks, emptyText = 'Tidak ada blok.' }: { blocks: readonly Block[]; emptyText?: string } = $props();
+	let {
+		blocks,
+		emptyText = 'Tidak ada blok.',
+		legend = true
+	}: { blocks: readonly Block[]; emptyText?: string; /** Tampilkan legenda warna (cukup sekali per halaman). */ legend?: boolean } = $props();
 
 	const lines = $derived(groupBlocksIntoLines(blocks));
 </script>
@@ -35,13 +39,13 @@
 			</div>
 		{/each}
 	</div>
-	<ul class="legend" aria-label="Legenda">
+	{#if legend}<ul class="legend" aria-label="Legenda">
 		<li><span class="sw empty"></span>Kosong</li>
 		<li><span class="sw filled"></span>Terisi</li>
 		<li><span class="sw almost_full"></span>Hampir penuh</li>
 		<li><span class="sw full"></span>Penuh</li>
 		<li><span class="sw sickdot"></span>Jumlah sakit</li>
-	</ul>
+	</ul>{/if}
 {/if}
 
 <style>

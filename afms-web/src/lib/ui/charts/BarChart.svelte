@@ -31,7 +31,9 @@
 		height?: number;
 	} = $props();
 
-	const W = 560;
+	// Digambar pada lebar wadah sebenarnya agar teks sumbu tetap 12px (tidak menyusut di HP).
+	let cw = $state(560);
+	const W = $derived(Math.max(280, Math.round(cw || 560)));
 	const PL = 52;
 	const PR = 8;
 	const PT = 8;
@@ -42,7 +44,7 @@
 	const bottom = $derived(Math.min(0, ...all) < 0 ? -niceMax(-Math.min(...all)) : 0);
 	const span = $derived(top - bottom);
 	const ih = $derived(height - PT - PB);
-	const iw = W - PL - PR;
+	const iw = $derived(W - PL - PR);
 	const y = (v: number) => PT + ih - ((v - bottom) / span) * ih;
 	const groupW = $derived(labels.length ? iw / labels.length : iw);
 	const barW = $derived(Math.max(4, (groupW * 0.7) / Math.max(bars.length, 1)));
@@ -50,17 +52,19 @@
 	const yTicks = $derived(
 		bottom < 0 ? [bottom, 0, top / 2, top] : ticks(top, 4)
 	);
+	// Jarangkan label sumbu X bila berdesakan (perkiraan lebar ±7px per karakter + jarak 10px).
+	const labelEvery = $derived(Math.max(1, Math.ceil(((Math.max(0, ...labels.map((l) => l.length)) * 7 + 10) * labels.length) / Math.max(iw, 1))));
 	const linePoints = $derived(line ? line.values.map((v, i) => `${gx(i)},${y(v)}`).join(' ') : '');
 </script>
 
-<figure>
+<figure bind:clientWidth={cw}>
 	<svg viewBox="0 0 {W} {height}" role="img" aria-label={caption} preserveAspectRatio="xMidYMid meet">
 		{#each yTicks as t (t)}
 			<line x1={PL} x2={W - PR} y1={y(t)} y2={y(t)} class="grid" class:zero={t === 0} />
 			<text x={PL - 6} y={y(t) + 4} class="tick" text-anchor="end">{axisFormat(t)}</text>
 		{/each}
 		{#each labels as l, i (l + i)}
-			<text x={gx(i)} y={height - 8} class="tick" text-anchor="middle">{l}</text>
+			{#if i % labelEvery === 0}<text x={gx(i)} y={height - 8} class="tick" text-anchor="middle">{l}</text>{/if}
 		{/each}
 		{#each labels as l, i (l + i)}
 			{#each bars as s, k (s.name)}
@@ -114,7 +118,7 @@
 		stroke: var(--color-input-border);
 	}
 	.tick {
-		font: 400 11px var(--font-sans);
+		font: 400 12px var(--font-sans);
 		fill: var(--color-text-secondary);
 	}
 	.legend {

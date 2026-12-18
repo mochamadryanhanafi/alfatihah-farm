@@ -108,6 +108,14 @@
 	const loose = $derived(Object.entries(errs.top).filter(([k]) => !KNOWN_TOP.includes(k)).map(([, m]) => m));
 	const topErr = (k: string) => errs.top[k];
 
+	// Biaya pengiriman & chiller opsional: dilipat, terbuka sendiri bila sudah berisi atau ada galat
+	// (field galat harus terlihat agar fokus ke galat pertama berhasil).
+	let extraOpen = $state(Object.values(extra).some((v) => String(v ?? '').trim() !== ''));
+	const extraErr = $derived(Object.keys(errs.top).some((k) => k.startsWith('extra_costs.')));
+	$effect(() => {
+		if (extraErr) extraOpen = true;
+	});
+
 	// ---------- pratinjau (server) ----------
 	interface Preview {
 		total_qty: string;
@@ -444,7 +452,8 @@
 	<!-- 4. Biaya Pengiriman & Chiller (💰) -->
 	{#if canMoney}
 		<Card>
-			<h2 class="sec">Biaya Pengiriman & Chiller <span class="opt">(opsional)</span></h2>
+			<details class="fold" bind:open={extraOpen}>
+			<summary><h2 class="sec">Biaya Pengiriman & Chiller <span class="opt">(opsional)</span></h2><Icon name="chevron-down" size={18} /></summary>
 			<div class="grid">
 				{#each [['shipping_amount', 'Ongkir (Rp)'], ['chiller_amount', 'Biaya chiller (Rp)'], ['driver_amount', 'Biaya driver (Rp)'], ['driver_overtime_amount', 'Biaya driver di luar jam kerja (Rp)'], ['other_amount', 'Biaya lainnya (Rp)']] as [k, l] (k)}
 					{@const ek = topErr(`extra_costs.${k}`)}
@@ -463,6 +472,7 @@
 					</div>
 				{/each}
 			</div>
+			</details>
 		</Card>
 	{/if}
 
@@ -497,6 +507,8 @@
 <style>
 	form {
 		display: grid;
+		/* minmax(0, 1fr): kolom tidak ikut melebar mengikuti isi terlebar (deret tab item) di layar HP. */
+		grid-template-columns: minmax(0, 1fr);
 		gap: 12px;
 		max-width: 1040px;
 	}
@@ -509,6 +521,43 @@
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--color-text-secondary);
+	}
+	.fold summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 44px;
+		margin: -8px 0;
+		cursor: pointer;
+		list-style: none;
+		color: var(--color-text-secondary);
+	}
+	.fold summary::-webkit-details-marker {
+		display: none;
+	}
+	.fold summary .sec {
+		margin: 0;
+	}
+	.fold summary :global(svg) {
+		flex: none;
+		transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.fold[open] summary :global(svg) {
+		transform: rotate(180deg);
+	}
+	.fold[open] summary {
+		margin-bottom: 8px;
+	}
+	.fold summary:focus-visible {
+		outline: 2px solid var(--color-brand-600);
+		outline-offset: 2px;
+		border-radius: var(--radius-control);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.fold summary :global(svg) {
+			transition: none;
+		}
 	}
 	.opt {
 		font-weight: 400;
@@ -711,6 +760,9 @@
 		border: var(--border-width) solid var(--color-border);
 		border-radius: var(--radius-card);
 		padding: 20px;
+	}
+	/* Hanya saat terbuka: `display` pada dialog tertutup menimpa aturan UA dan membuatnya tampil + bisa disubmit. */
+	dialog[open] {
 		display: grid;
 		gap: 12px;
 	}
