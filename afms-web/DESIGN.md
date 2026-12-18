@@ -143,6 +143,22 @@ Satu halaman ringkasan; setiap kartu stat adalah tautan ke daftar terfilter.
 
 > **Catatan:** tanpa hak keuangan, seksi Keuangan hilang dan grafik pertama diganti Ternak Masuk & Keluar.
 
+### 4a. Beranda Denah (Farm Manager) — `beranda`
+
+Halaman pendaratan untuk pengguna dengan `farm.view` **tanpa** `finance.view` **dan** varian beranda server `manager` (`GET /v1/home`). Peran lain diarahkan ke Dashboard; Dashboard tetap ada di menu. Ditambahkan 18 Des 2026 (hasil kritik desain; pilihan pengguna: tata letak "Per kandang (tab)"). Copy dari AFMS-004 (`../docs/spec/rinci/02-beranda-menu.md`).
+
+**Route:** `/beranda` · **Judul:** `Assalamu'alaikum, {nama}` · **Subjudul:** `{peran} · {farm}`
+
+1. **Perlu Perhatian** (lencana jumlah): butir `attention` dari server; tiap baris menaut ke daftar terkait. Disembunyikan bila kosong.
+2. **Tab kandang** (`?kandang={id}`, persen utilisasi kecil di tiap tab; digeser menyamping di HP).
+3. **Kartu kandang terpilih:** nama · kode (tautan ke detail kandang); strip 4 angka bergaris rambut — Populasi (x/y ekor + bar utilisasi) · Sakit · Dikarantina · Blok Kosong — tiap angka menaut ke daftar terfilter; **denah petak ringkas** (satu petak per blok: nama, isi/kapasitas, lencana merah jumlah sakit; warna mengikuti isian; blok karantina bergaris putus) + legenda.
+4. **Aksi Cepat:** Scan QR · Timbang · Kesehatan · Mutasi (disaring server).
+5. **Tugas Hari Ini** + `{n} dari {m} selesai` + `Lihat semua`.
+6. **Serah Terima Terakhir:** `{kandang} · Shift {dari} ke {ke}` / waktu · petugas / lencana `Selisih {n} ekor` atau `Sesuai, tanpa selisih`.
+7. **Ringkasan** (seluruh farm, 2×2): Ternak Aktif · Sakit · Dikarantina · Belum Ditimbang — paling bawah agar tidak tertukar dengan angka kandang.
+
+Strip angka kandang 2×2 di HP, satu baris (Populasi 2fr) mulai 640 px. Petak denah membesar di desktop dan menulis keadaannya (`Terisi`/`Penuh`/…/`Karantina`); blok karantina bergaris putus amber 2 px (ada di legenda). Desktop (≥ 1100 px): kolom kiri 2fr (tab + kartu kandang), kolom kanan 1fr (1, 4–7). HP: 1 → 2 → 3 → 4 → 5 → 6 → 7. Belum ditimbang hanya per farm (API belum punya angka per kandang/blok).
+
 ---
 
 ## 5. Ternak

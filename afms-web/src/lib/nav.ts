@@ -1,4 +1,4 @@
-import { canOrOpen } from './auth/can';
+import { can, canOrOpen } from './auth/can';
 
 /** Pintu menu web — urutan & label dari DESIGN.md §2; izin dari docs/spec/RBAC.md §3 dan afms-api 07 §3. */
 export interface NavItem {
@@ -15,10 +15,14 @@ export interface NavGroup {
 	/** Grup tanpa anak (Dashboard, Laporan): langsung tautan. */
 	href?: string;
 	permission?: string;
+	/** Disembunyikan bila pengguna punya izin ini (Beranda Denah hanya untuk peran tanpa izin keuangan). */
+	unless?: string;
 	items?: NavItem[];
 }
 
 export const NAV: NavGroup[] = [
+	// Beranda Denah (Farm Manager): lihat routes/(app)/beranda. Peran dengan finance.view tetap memakai Dashboard.
+	{ id: 'beranda', title: 'Beranda', icon: 'house', href: '/beranda', permission: 'farm.view', unless: 'finance.view' },
 	{ id: 'dashboard', title: 'Dashboard', icon: 'layout-dashboard', href: '/dashboard', permission: 'dashboard.view' },
 	{
 		id: 'ternak',
@@ -147,7 +151,7 @@ export function visibleNav(permissions: readonly string[]): NavGroup[] {
 		if (g.items) {
 			const items = g.items.filter((i) => canOrOpen(permissions, i.permission));
 			if (items.length) out.push({ ...g, items });
-		} else if (canOrOpen(permissions, g.permission)) {
+		} else if (canOrOpen(permissions, g.permission) && !(g.unless && can(permissions, g.unless))) {
 			out.push(g);
 		}
 	}

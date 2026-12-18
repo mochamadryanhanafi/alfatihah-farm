@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { can } from '#lib/auth/can';
+	import { isFieldManager } from '#lib/beranda/helpers';
 	import { isActive, sectionFor, visibleNav } from '#lib/nav';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sidebar from '#lib/ui/Sidebar.svelte';
@@ -17,7 +18,9 @@
 	// Tab bawah di HP (DESIGN.md §2): Beranda · Ternak · Timbang · Kesehatan · Menu.
 	const tabs = $derived(
 		[
-			{ label: 'Beranda', href: '/dashboard', icon: 'house', permission: 'dashboard.view' },
+			isFieldManager(data.permissions)
+				? { label: 'Beranda', href: '/beranda', icon: 'house', permission: 'farm.view' }
+				: { label: 'Beranda', href: '/dashboard', icon: 'house', permission: 'dashboard.view' },
 			{ label: 'Ternak', href: '/animals', icon: 'rabbit', permission: 'livestock.view' },
 			{ label: 'Timbang', href: '/weighings', icon: 'scale', permission: 'weighing.view' },
 			{ label: 'Kesehatan', href: '/health', icon: 'stethoscope', permission: 'health.view' }
@@ -36,7 +39,7 @@
 
 <div class="shell">
 	<aside class="sidebar" aria-label="Navigasi">
-		<a class="brand" href="/dashboard"><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></a>
+		<a class="brand" href={isFieldManager(data.permissions) ? '/beranda' : '/dashboard'}><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></a>
 		<div class="scroll"><Sidebar {groups} {path} /></div>
 		<p class="ver">AFMS</p>
 	</aside>

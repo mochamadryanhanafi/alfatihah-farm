@@ -55,8 +55,8 @@ export function hasSession(cookies: Cookies): boolean {
 	return Boolean(cookies.get(COOKIE.access) || cookies.get(COOKIE.refresh));
 }
 
-/** Tujuan setelah login: hanya path internal (cegah open redirect). */
-export function safeNext(next: string | null | undefined, fallback = '/dashboard'): string {
+/** Tujuan setelah login: hanya path internal (cegah open redirect). Bawaan /beranda: Beranda Denah untuk Farm Manager, peran lain diteruskan ke Dashboard. */
+export function safeNext(next: string | null | undefined, fallback = '/beranda'): string {
 	if (!next || !next.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return fallback;
 	if (next.startsWith('/login') || next.startsWith('/logout')) return fallback;
 	return next;

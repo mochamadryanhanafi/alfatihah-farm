@@ -42,13 +42,13 @@ describe('setTokens — sesi selalu bertahan melewati penutupan browser (2026-12
 describe('safeNext', () => {
 	it('menerima path internal', () => expect(safeNext('/invoices?status=overdue')).toBe('/invoices?status=overdue'));
 	it('menolak URL luar & protocol-relative', () => {
-		expect(safeNext('https://evil.example')).toBe('/dashboard');
-		expect(safeNext('//evil.example')).toBe('/dashboard');
-		expect(safeNext('/\\evil.example')).toBe('/dashboard');
+		expect(safeNext('https://evil.example')).toBe('/beranda');
+		expect(safeNext('//evil.example')).toBe('/beranda');
+		expect(safeNext('/\\evil.example')).toBe('/beranda');
 	});
 	it('menolak kosong dan loop login/logout', () => {
-		expect(safeNext(null)).toBe('/dashboard');
-		expect(safeNext('/login')).toBe('/dashboard');
-		expect(safeNext('/logout')).toBe('/dashboard');
+		expect(safeNext(null)).toBe('/beranda');
+		expect(safeNext('/login')).toBe('/beranda');
+		expect(safeNext('/logout')).toBe('/beranda');
 	});
 });

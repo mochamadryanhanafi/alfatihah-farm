@@ -7,8 +7,8 @@ const hrefs = () => [
 ];
 
 describe('struktur menu', () => {
-	it('9 menu utama, 35 submenu (+12 item Pengaturan: 10 dari DESIGN.md + Farm + Import Massal)', () => {
-		expect(NAV).toHaveLength(9);
+	it('10 menu utama (+ Beranda Denah), 35 submenu (+12 item Pengaturan: 10 dari DESIGN.md + Farm + Import Massal)', () => {
+		expect(NAV).toHaveLength(10);
 		const sub = NAV.filter((g) => g.id !== 'pengaturan').flatMap((g) => g.items ?? []);
 		expect(sub).toHaveLength(35);
 		expect(NAV.find((g) => g.id === 'pengaturan')?.items).toHaveLength(12);
@@ -21,7 +21,15 @@ describe('struktur menu', () => {
 });
 
 describe('visibleNav', () => {
-	it('super-admin (*) melihat semuanya', () => expect(visibleNav(['*'])).toHaveLength(9));
+	it('super-admin (*) melihat semuanya kecuali Beranda Denah', () => {
+		const nav = visibleNav(['*']);
+		expect(nav).toHaveLength(9);
+		expect(nav.map((g) => g.id)).not.toContain('beranda');
+	});
+	it('Beranda Denah: farm.view tanpa finance.view', () => {
+		expect(visibleNav(['farm.*', 'dashboard.view']).map((g) => g.id).slice(0, 2)).toEqual(['beranda', 'dashboard']);
+		expect(visibleNav(['farm.view', 'finance.view']).map((g) => g.id)).not.toContain('beranda');
+	});
 	it('tanpa izin: tidak ada menu', () => expect(visibleNav([])).toEqual([]));
 	it('farm-manager: Penjualan hanya Customer, Mitra & Keuangan hanya Mitra (RBAC.md)', () => {
 		const fm = ['dashboard.view', 'livestock.*', 'customer.view', 'partner.view', 'report.*', 'inventory.view'];
