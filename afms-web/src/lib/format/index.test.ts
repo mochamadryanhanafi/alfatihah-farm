@@ -17,6 +17,13 @@ describe('weight', () => {
 		expect(weight(38000)).toBe('38 kg');
 		expect(weight(1250)).toBe('1,3 kg');
 	});
+	it('pemisah ribuan', () => {
+		expect(weight(12118400)).toBe('12.118,4 kg');
+		expect(weight(1000000)).toBe('1.000 kg');
+		expect(weight(999960)).toBe('1.000 kg');
+		expect(weight(-1500000)).toBe('-1.500 kg');
+		expect(weight(0)).toBe('0 kg');
+	});
 });
 
 describe('date', () => {

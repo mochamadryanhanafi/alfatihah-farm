@@ -13,12 +13,13 @@ export function rupiah(amount: number): string {
 	return `${amount < 0 ? '-' : ''}Rp ${groupThousands(amount)}`;
 }
 
-/** 38500 gram → "38,5 kg"; 38000 → "38 kg". Satu desimal paling banyak. */
+/** 38500 gram → "38,5 kg"; 38000 → "38 kg"; 12118400 → "12.118,4 kg". Satu desimal paling banyak. */
 export function weight(grams: number): string {
 	if (!Number.isSafeInteger(grams)) throw new RangeError('weight: nilai harus bilangan bulat aman');
-	const kg = Math.round(grams / 100) / 10;
-	const text = Number.isInteger(kg) ? String(kg) : kg.toFixed(1).replace('.', ',');
-	return `${grams < 0 ? '-' : ''}${text.replace('-', '')} kg`;
+	const tenths = Math.round(Math.abs(grams) / 100);
+	const whole = groupThousands(Math.floor(tenths / 10));
+	const dec = tenths % 10;
+	return `${grams < 0 && tenths > 0 ? '-' : ''}${whole}${dec ? `,${dec}` : ''} kg`;
 }
 
 function jakartaParts(iso: string): { y: number; m: number; d: number; hh: string; mm: string } {

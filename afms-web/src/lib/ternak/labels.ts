@@ -1,6 +1,7 @@
 // Label Indonesia untuk enum modul Ternak (API tidak mengirim label).
 // Sumber: afms-api/docs/endpoints/02-ternak.md §3. Enum tak dikenal ditampilkan apa adanya.
 
+import { weight } from '#lib/format/index';
 export type Tone = 'neutral' | 'danger' | 'warning' | 'success' | 'info';
 
 export const STATUS_LABEL: Record<string, string> = {
@@ -120,7 +121,6 @@ export function fileSize(bytes: number): string {
 
 /** Selisih bobot bertanda: +1,7 kg / -0,5 kg. */
 export function signedKg(grams: number): string {
-	const kg = Math.round(Math.abs(grams) / 100) / 10;
-	const t = Number.isInteger(kg) ? String(kg) : kg.toFixed(1).replace('.', ',');
-	return `${grams > 0 ? '+' : grams < 0 ? '-' : ''}${t} kg`;
+	const t = weight(grams);
+	return grams > 0 && t !== '0 kg' ? `+${t}` : t;
 }
