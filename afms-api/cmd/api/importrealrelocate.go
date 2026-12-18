@@ -67,6 +67,7 @@ func runImportRealRelocate(cfg config.Config) int {
 	}
 	list("Mutasi", rep.Transfers)
 	list("Dipecah ke blok lain (melebihi kapasitas)", rep.Overflow)
+	list("Ditahan di tempat (tidak dimutasi)", rep.Held)
 	list("Tidak dipindah", rep.NotMoved)
 	list("Masih di kandang asal (di luar padanan)", rep.LeftInPen)
 	return 0

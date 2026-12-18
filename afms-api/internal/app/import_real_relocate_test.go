@@ -28,7 +28,7 @@ func TestImportRealRelocatePecahKeBlokTerdekat(t *testing.T) {
 	}
 	if _, err := ImportRealLivestockActive(ctx, d, farmID, []ImportRealLivestockRow{
 		lv("A1", "male", "1-2"), lv("A2", "female", "1-2"), lv("A3", "male", "1-2"), lv("A4", "female", "1-2"), lv("A5", "male", "1-2"),
-		lv("B1", "male", "3"), lv("C1", "female", "4"), lv("C2", "female", "4"),
+		lv("B1", "male", "3"), lv("B2", "male", "3"), lv("C1", "female", "4"), lv("C2", "female", "4"),
 		lv("X1", "male", ""), lv("Y1", "male", "99"),
 	}, true); err != nil {
 		t.Fatal(err)
@@ -37,6 +37,11 @@ func TestImportRealRelocatePecahKeBlokTerdekat(t *testing.T) {
 		{Pen: "Kandang Portable", Block: "P1", Capacity: 3}, {Pen: "Kandang Portable", Block: "P2", Capacity: 3},
 		{Pen: "Kandang Portable", Block: "P3", Capacity: 3},
 	}, true); err != nil {
+		t.Fatal(err)
+	}
+	// B2: blok Kandang 3 tetapi kandang tercatat lain (data tak konsisten) → ditahan, tidak menggagalkan semuanya.
+	if _, err := d.Pool().Exec(ctx, `UPDATE livestock SET pen_id = (SELECT id FROM pens WHERE farm_id = $1 AND name = 'Kandang Portable')
+		WHERE farm_id = $1 AND eartag = 'B2'`, farmID); err != nil {
 		t.Fatal(err)
 	}
 	rows := []ImportRealRelocateRow{
@@ -58,7 +63,7 @@ func TestImportRealRelocatePecahKeBlokTerdekat(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if dry.Committed || dry.Moved != 8 || len(dry.Transfers) != 4 || len(dry.Overflow) != 1 || len(dry.NotMoved) != 1 || len(dry.LeftInPen) != 2 {
+	if dry.Committed || dry.Moved != 8 || len(dry.Transfers) != 4 || len(dry.Overflow) != 1 || len(dry.NotMoved) != 1 || len(dry.LeftInPen) != 2 || len(dry.Held) != 1 {
 		t.Fatalf("pratinjau: %+v", dry)
 	}
 	if inBlock("P1") != 0 {

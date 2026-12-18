@@ -37,6 +37,7 @@ type ImportRealRelocateReport struct {
 	Transfers  []string // "1-2 → P1: 24 ekor (MUTASI-…)"
 	Overflow   []string // pecahan ke blok lain
 	NotMoved   []string // tidak muat / blok asal tidak ada
+	Held       []string // ditahan di tempat: terkunci SO / dalam perjalanan / data kandang tak konsisten
 	LeftInPen  []string // ternak aktif di kandang asal di luar padanan (tanpa blok / blok lain)
 	DestTotals map[string]int
 }
@@ -148,20 +149,41 @@ func ImportRealRelocate(ctx context.Context, d *db.DB, farmID, actorEmail string
 		// Ternak per blok asal: jenis kelamin lalu eartag, agar pecahan cenderung satu jenis kelamin.
 		animals := make([][]string, len(rows))
 		tags := map[string]string{}
+		held := map[string]bool{}
 		for i, src := range srcs {
 			if src == nil {
 				continue
 			}
-			lr, err := q.Query(ctx, `SELECT id::text, eartag FROM livestock WHERE farm_id = $1 AND block_id = $2 AND status = 'active'
-				ORDER BY sex, eartag`, farmID, src.id)
+			// Ternak yang tidak boleh dimutasi (aturan sama dengan layanan mutasi) ditahan di tempat & dilaporkan.
+			lr, err := q.Query(ctx, `SELECT l.id::text, l.eartag, `+ateSOLock+`,
+					EXISTS (SELECT 1 FROM transfer_items ti JOIN transfers t ON t.id = ti.transfer_id
+						WHERE t.farm_id = l.farm_id AND t.status = 'sent' AND ti.result = 'in_transit' AND ti.livestock_id = l.id),
+					l.pen_id IS NOT DISTINCT FROM $3::uuid
+				FROM livestock l WHERE l.farm_id = $1 AND l.block_id = $2 AND l.status = 'active'
+				ORDER BY l.sex, l.eartag`, farmID, src.id, src.penID)
 			if err != nil {
 				return err
 			}
 			for lr.Next() {
 				var lid, tag string
-				if err := lr.Scan(&lid, &tag); err != nil {
+				var soLocked, inTransit, samePen bool
+				if err := lr.Scan(&lid, &tag, &soLocked, &inTransit, &samePen); err != nil {
 					lr.Close()
 					return err
+				}
+				why := ""
+				switch {
+				case soLocked:
+					why = "terkunci Sales Order (surat jalan belum berangkat)"
+				case inTransit:
+					why = "sedang dalam mutasi yang belum diterima"
+				case !samePen:
+					why = "kandang tercatat tidak sama dengan kandang bloknya"
+				}
+				if why != "" {
+					held[lid] = true
+					rep.Held = append(rep.Held, fmt.Sprintf("%s / %s: %s — %s", src.penName, src.name, tag, why))
+					continue
 				}
 				animals[i] = append(animals[i], lid)
 				tags[lid] = tag
@@ -247,16 +269,19 @@ func ImportRealRelocate(ctx context.Context, d *db.DB, farmID, actorEmail string
 
 		// Ternak yang masih tersisa di kandang asal (tanpa blok / blok di luar padanan).
 		for penID, penName := range srcPens {
-			lr, err := q.Query(ctx, `SELECT l.eartag, coalesce(b.name, '(tanpa blok)') FROM livestock l LEFT JOIN blocks b ON b.id = l.block_id
-				WHERE l.farm_id = $1 AND l.pen_id = $2 AND l.status = 'active' ORDER BY 2, 1`, farmID, penID)
+			lr, err := q.Query(ctx, `SELECT l.id::text, l.eartag, coalesce(b.name, '(tanpa blok)') FROM livestock l LEFT JOIN blocks b ON b.id = l.block_id
+				WHERE l.farm_id = $1 AND l.pen_id = $2 AND l.status = 'active' ORDER BY 3, 2`, farmID, penID)
 			if err != nil {
 				return err
 			}
 			for lr.Next() {
-				var tag, blk string
-				if err := lr.Scan(&tag, &blk); err != nil {
+				var lid, tag, blk string
+				if err := lr.Scan(&lid, &tag, &blk); err != nil {
 					lr.Close()
 					return err
+				}
+				if held[lid] {
+					continue
 				}
 				rep.LeftInPen = append(rep.LeftInPen, fmt.Sprintf("%s / %s: %s", penName, blk, tag))
 			}
