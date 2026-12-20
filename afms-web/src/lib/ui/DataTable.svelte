@@ -63,10 +63,12 @@
 	}
 	th {
 		padding: 10px 12px;
-		background: var(--color-bg);
-		border-bottom: var(--border-width) solid var(--color-border);
-		font: 600 12px/16px var(--font-sans);
-		color: var(--color-text-secondary);
+		background: var(--color-brand-tint);
+		border-bottom: 2px solid var(--color-brand-line);
+		font: 700 12px/16px var(--font-sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-strong);
 		white-space: nowrap;
 	}
 	td {
@@ -85,12 +87,13 @@
 		text-align: center;
 	}
 	tbody tr:hover {
-		background: var(--color-bg);
+		background: var(--color-brand-tint);
 	}
 	:global(tfoot td),
 	:global(tfoot th) {
-		font-weight: 600;
-		background: var(--color-bg);
+		font-weight: 700;
+		background: var(--color-brand-tint);
+		border-top: 2px solid var(--color-brand-line);
 	}
 
 	/* HP: satu kartu per baris, label dari judul kolom (DESIGN.md §3). */
@@ -116,8 +119,12 @@
 			border: 0;
 			text-align: right;
 		}
+		tbody tr:hover {
+			background: transparent;
+		}
 		td::before {
 			content: attr(data-label);
+			font-weight: 600;
 			color: var(--color-text-secondary);
 			text-align: left;
 			flex: none;

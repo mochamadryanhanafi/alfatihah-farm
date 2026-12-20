@@ -47,6 +47,18 @@ Warna status di luar aksen: **hijau** (baik), **amber** (perhatian), **merah** (
 - **Judul seksi:** 11–12px, huruf besar, letter-spacing renggang.
 - **Ikon:** Lucide, satu gaya.
 
+### Penegasan (tampilan lebih tegas)
+
+> **Diubah 19 Des 2026** (keputusan pemilik produk: tampilan jangan monoton, tingkat "sedang"). Berlaku untuk seluruh aplikasi lewat komponen bersama di `src/lib/ui/` dan kerangka `(app)`. Semua warna tetap diturunkan dari token di atas (tanpa hex baru); status tetap selalu disertai teks/angka.
+
+- **Kartu stat:** latar bergradasi lembut sesuai nada (netral = brand, merah, amber, hijau), pita 4px di tepi atas, garis tepi senada; angka 30px/800 (26px di HP), label 12px/700 huruf besar.
+- **Judul halaman (H1):** 30px/800 di desktop, 24px/800 di HP, dengan garis aksen brand 44×4px di bawah judul.
+- **Tabel:** kepala tabel berlatar brand tipis, huruf besar 12px/700, garis bawah 2px; sorot baris dan baris kaki bernuansa brand.
+- **Tombol:** teks 700; primary berbayang brand; secondary bergaris gelap dan berubah ke brand saat disorot.
+- **Badge:** teks 700, garis tepi lebih tegas sesuai nada.
+- **Topbar:** pita brand 3px di tepi atas, judul 800. **Tab bawah HP:** tab aktif berlatar brand tipis dengan garis atas brand.
+- **Kartu biasa:** tetap putih; bayangan sedikit lebih terasa (`--shadow-card`).
+
 ---
 
 ## 2. Kerangka Aplikasi

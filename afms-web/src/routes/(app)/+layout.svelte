@@ -211,14 +211,23 @@
 		height: var(--size-appbar-mobile);
 		padding: 0 12px;
 		background: var(--color-surface);
-		border-bottom: var(--border-width) solid var(--color-border);
+		border-bottom: var(--border-width) solid var(--color-brand-line);
+	}
+	/* Pita brand di tepi atas topbar (DESIGN.md §1 "Penegasan"). */
+	.topbar::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 3px;
+		background: var(--gradient-primary);
 	}
 	.drawer-head .brand {
 		border-bottom: 0;
 	}
 	.title {
 		flex: 1;
-		font: 600 17px/24px var(--font-sans);
+		font: 800 17px/24px var(--font-sans);
+		letter-spacing: -0.01em;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -357,8 +366,10 @@
 		cursor: pointer;
 	}
 	.tabbar .on {
-		color: var(--color-brand-600);
+		color: var(--color-brand-700);
 		font-weight: 700;
+		background: var(--color-brand-tint);
+		box-shadow: inset 0 3px 0 var(--color-brand-600);
 	}
 
 	.scrim {

@@ -31,28 +31,66 @@
 {/if}
 
 <style>
+	/* Kartu ringkasan berwarna per nada + pita atas (DESIGN.md §1 "Penegasan"). Nada tetap disertai teks/angka. */
 	.stat {
+		--tone: var(--color-brand-600);
+		--tone-line: var(--color-brand-line);
+		position: relative;
 		display: grid;
 		gap: 2px;
 		align-content: start;
-		padding: 16px;
-		background: var(--color-surface);
-		border: var(--border-width) solid var(--color-border);
+		padding: 18px 16px 16px;
+		background: var(--gradient-stat-neutral);
+		border: var(--border-width) solid var(--tone-line);
 		border-radius: var(--radius-card);
 		box-shadow: var(--shadow-card);
 		color: var(--color-text);
 		text-decoration: none;
+		overflow: hidden;
+	}
+	.stat::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 4px;
+		background: var(--tone);
+	}
+	.neutral::before {
+		background: var(--gradient-primary);
+	}
+	.danger {
+		--tone: var(--color-danger);
+		--tone-line: var(--color-danger-border);
+		background: var(--gradient-stat-danger);
+	}
+	.warning {
+		--tone: var(--color-warning);
+		--tone-line: var(--color-warning-border);
+		background: var(--gradient-stat-warning);
+	}
+	.success {
+		--tone: var(--color-success);
+		--tone-line: var(--color-success-border);
+		background: var(--gradient-stat-success);
+	}
+	a.stat {
+		transition: border-color 0.15s ease, transform 0.15s ease;
 	}
 	a.stat:hover {
-		border-color: var(--color-brand-600);
+		border-color: var(--tone);
+		transform: translateY(-1px);
 	}
 	.label {
-		font: 500 13px/18px var(--font-sans);
-		color: var(--color-text-secondary);
+		font: 700 12px/18px var(--font-sans);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-strong);
 	}
 	.value {
-		font: 700 26px/34px var(--font-sans);
+		font: 800 30px/38px var(--font-sans);
+		letter-spacing: -0.02em;
 		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
 	}
 	.danger .value {
 		color: var(--color-danger);
@@ -64,7 +102,13 @@
 		color: var(--color-success);
 	}
 	.sub {
-		font: 400 13px/18px var(--font-sans);
-		color: var(--color-text-secondary);
+		font: 500 13px/18px var(--font-sans);
+		color: var(--color-text-strong);
+	}
+	@media (max-width: 720px) {
+		.value {
+			font-size: 26px;
+			line-height: 34px;
+		}
 	}
 </style>

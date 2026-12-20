@@ -49,7 +49,7 @@
 		padding: 0 16px;
 		border: var(--border-width) solid transparent;
 		border-radius: var(--radius-control);
-		font: 600 14px/20px var(--font-sans);
+		font: 700 14px/20px var(--font-sans);
 		text-decoration: none;
 		cursor: pointer;
 		white-space: nowrap;
@@ -60,6 +60,7 @@
 	.primary {
 		background: var(--gradient-primary);
 		color: var(--color-on-brand);
+		box-shadow: var(--shadow-primary);
 	}
 	.primary:hover:not(:disabled) {
 		background: var(--gradient-primary-hover);
@@ -67,7 +68,15 @@
 	.secondary {
 		background: var(--color-surface);
 		color: var(--color-text);
-		border-color: var(--color-input-border);
+		border-color: var(--color-text-strong);
+	}
+	.secondary:hover:not(:disabled) {
+		background: var(--color-brand-tint);
+		border-color: var(--color-brand-700);
+		color: var(--color-brand-700);
+	}
+	.ghost:hover:not(:disabled) {
+		background: var(--color-brand-tint);
 	}
 	.ghost {
 		background: transparent;
@@ -84,6 +93,7 @@
 	.btn:disabled {
 		opacity: 0.6;
 		cursor: not-allowed;
+		box-shadow: none;
 	}
 	.spin {
 		display: inline-flex;

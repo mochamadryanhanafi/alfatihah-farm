@@ -30,15 +30,36 @@
 		margin-bottom: 20px;
 		flex-wrap: wrap;
 	}
+	/* Judul lebih besar & tebal dengan garis aksen brand (DESIGN.md §1 "Penegasan"). */
 	h1 {
 		margin: 0;
-		font: 700 24px/32px var(--font-sans);
+		font: 800 24px/30px var(--font-sans);
+		letter-spacing: -0.02em;
 		color: var(--color-text);
 	}
+	.titles::after {
+		content: '';
+		display: block;
+		width: 44px;
+		height: 4px;
+		margin-top: 10px;
+		border-radius: 2px;
+		background: var(--gradient-primary);
+	}
 	p {
-		margin: 2px 0 0;
+		margin: 4px 0 0;
 		font: 400 14px/20px var(--font-sans);
 		color: var(--color-text-secondary);
+	}
+	@media (min-width: 1024px) {
+		h1 {
+			font-size: 30px;
+			line-height: 36px;
+		}
+		p {
+			font-size: 15px;
+			line-height: 22px;
+		}
 	}
 	.actions {
 		display: flex;

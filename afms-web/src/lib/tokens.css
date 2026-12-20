@@ -57,6 +57,15 @@
 	--gradient-icon-soft: linear-gradient(135deg, var(--color-brand-100) 0%, color-mix(in srgb, var(--color-brand-100) 35%, var(--color-surface)) 100%);
 	--gradient-hover-soft: linear-gradient(90deg, color-mix(in srgb, var(--color-brand-100) 70%, var(--color-surface)) 0%, var(--color-surface) 100%);
 
+	/* Penegasan (19 Des 2026): kartu ringkasan berwarna per nada, kepala tabel & sorot baris bernuansa brand.
+	   Tetap dari token warna yang ada, tanpa hex baru. */
+	--color-brand-tint: color-mix(in srgb, var(--color-brand-100) 45%, var(--color-surface));
+	--color-brand-line: color-mix(in srgb, var(--color-brand-600) 35%, var(--color-border));
+	--gradient-stat-neutral: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-surface) 75%);
+	--gradient-stat-danger: linear-gradient(135deg, var(--color-danger-bg) 0%, var(--color-surface) 90%);
+	--gradient-stat-warning: linear-gradient(135deg, var(--color-warning-bg) 0%, var(--color-surface) 90%);
+	--gradient-stat-success: linear-gradient(135deg, var(--color-success-bg) 0%, var(--color-surface) 90%);
+
 	/* Halaman login — panel identitas "Terasering" (DESIGN.md §13.5): satu-satunya latar bergradasi + berpola,
 	   atas permintaan pemilik produk; halaman lain tetap flat. Semua nada diturunkan dari token di atas lewat
 	   color-mix(), tanpa hex baru. Peramban tanpa color-mix() memakai jalur cadangan di halaman login. */
@@ -73,7 +82,9 @@
 	--radius-card: 14px;
 	--radius-control: 8px;
 	--border-width: 1px;
-	--shadow-card: 0 1px 2px rgb(17 24 39 / 0.04); /* "sangat tipis" — nilai perkiraan, TODO(design) konfirmasi */
+	/* Tampilan lebih tegas (keputusan pemilik produk 19 Des 2026, DESIGN.md §1 "Penegasan"): bayangan kartu sedikit lebih terasa. */
+	--shadow-card: 0 1px 2px rgb(17 24 39 / 0.05), 0 6px 16px -10px rgb(17 24 39 / 0.14);
+	--shadow-primary: 0 6px 14px -6px color-mix(in srgb, var(--color-brand-700) 60%, transparent);
 
 	/* Ukuran kerangka (DESIGN.md §2) */
 	--size-control: 40px;

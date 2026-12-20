@@ -10,11 +10,11 @@
 	.badge {
 		display: inline-flex;
 		align-items: center;
-		min-height: 22px;
-		padding: 0 8px;
-		border: var(--border-width) solid var(--color-border);
+		min-height: 24px;
+		padding: 0 10px;
+		border: var(--border-width) solid var(--color-input-border);
 		border-radius: 999px;
-		font: 600 12px/16px var(--font-sans);
+		font: 700 12px/16px var(--font-sans);
 		white-space: nowrap;
 	}
 	.neutral {
@@ -23,22 +23,22 @@
 	}
 	.danger {
 		background: var(--color-danger-bg);
-		border-color: var(--color-danger-border);
+		border-color: color-mix(in srgb, var(--color-danger) 45%, var(--color-danger-border));
 		color: var(--color-danger);
 	}
 	.warning {
 		background: var(--color-warning-bg);
-		border-color: var(--color-warning-border);
+		border-color: color-mix(in srgb, var(--color-warning) 45%, var(--color-warning-border));
 		color: var(--color-warning);
 	}
 	.success {
 		background: var(--color-success-bg);
-		border-color: var(--color-success-border);
+		border-color: color-mix(in srgb, var(--color-success) 45%, var(--color-success-border));
 		color: var(--color-success);
 	}
 	.info {
 		background: var(--color-info-bg);
-		border-color: var(--color-info-border);
+		border-color: color-mix(in srgb, var(--color-info) 45%, var(--color-info-border));
 		color: var(--color-info);
 	}
 </style>
