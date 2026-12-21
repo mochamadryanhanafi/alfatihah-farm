@@ -11,6 +11,7 @@ package dokumen
 
 import (
 	"context"
+	"sync"
 	"time"
 
 	"afms-api/internal/platform/apperr"
@@ -38,6 +39,10 @@ type Service struct {
 	signer *Signer
 	now    func() time.Time
 	prints ReceiptPrintCounter
+
+	logo     LogoLoader
+	logoMu   sync.Mutex
+	logoMemo map[string]*pdfImage // farmID/uploadID → gambar (nil = gagal dibaca); unggahan tak berubah isinya
 }
 
 // NewService membuat Service. prints boleh nil (tanpa pencacah cetak kwitansi).
@@ -89,4 +94,37 @@ func (s *Service) Get(ctx context.Context, p *auth.Principal, typ, docID string)
 	u, exp := s.signer.URL(typ, p.FarmID, docID)
 	return &Document{Type: typ, ID: docID, Number: r.number, EmployeeName: r.employeeName, Period: r.period,
 		FileName: r.fileName, PageCount: r.pageCount, Size: len(r.pdf), URL: u, URLExpiresAt: exp}, nil
+}
+
+// SetLogoLoader memasang port pembaca berkas logo (nil = dokumen tanpa logo).
+func (s *Service) SetLogoLoader(l LogoLoader) { s.logo = l }
+
+// logoFor mengembalikan logo farm siap tanam, atau nil. Hasil disimpan per unggahan: mengganti logo di Pengaturan
+// membuat unggahan baru (id baru), jadi cache tidak pernah basi.
+func (s *Service) logoFor(ctx context.Context, farmID, uploadID string) *pdfImage {
+	if s.logo == nil || uploadID == "" || !id.Valid(uploadID) {
+		return nil
+	}
+	key := farmID + "/" + uploadID
+	s.logoMu.Lock()
+	img, ok := s.logoMemo[key]
+	s.logoMu.Unlock()
+	if ok {
+		return img
+	}
+	b, err := s.logo(ctx, farmID, uploadID)
+	if err != nil {
+		return nil // galat baca sementara: jangan disimpan, coba lagi pada cetak berikutnya
+	}
+	img, err = decodeLogo(b)
+	if err != nil {
+		img = nil // format tak didukung (mis. WebP) — disimpan agar tidak didekode ulang tiap cetak
+	}
+	s.logoMu.Lock()
+	if s.logoMemo == nil || len(s.logoMemo) >= 64 {
+		s.logoMemo = map[string]*pdfImage{}
+	}
+	s.logoMemo[key] = img
+	s.logoMu.Unlock()
+	return img
 }

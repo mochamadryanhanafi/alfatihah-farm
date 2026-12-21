@@ -9,7 +9,8 @@
 		hint,
 		required = false,
 		disabled = false,
-		onchange
+		onchange,
+		transform
 	}: {
 		label: string;
 		name: string;
@@ -20,7 +21,23 @@
 		required?: boolean;
 		disabled?: boolean;
 		onchange?: (file: File | null) => void;
+		/** Mengganti berkas terpilih sebelum dikirim (mis. WebP → PNG); hasilnya ditaruh kembali di input. */
+		transform?: (file: File) => Promise<File>;
 	} = $props();
+
+	async function picked(input: HTMLInputElement) {
+		let file = input.files?.[0] ?? null;
+		if (file && transform) {
+			const next = await transform(file);
+			if (next !== file && typeof DataTransfer === 'function') {
+				const dt = new DataTransfer();
+				dt.items.add(next);
+				input.files = dt.files;
+				file = next;
+			}
+		}
+		onchange?.(file);
+	}
 
 	const uid = $props.id();
 	const invalid = $derived(error ? 'true' : undefined);
@@ -29,7 +46,7 @@
 
 <div class="field">
 	<label for={uid}>{label}{#if required}<span class="req" aria-hidden="true"> *</span>{/if}</label>
-	<input id={uid} type="file" {name} {accept} {disabled} class:invalid={!!error} aria-invalid={invalid} aria-describedby={describedby} onchange={(e) => onchange?.((e.currentTarget as HTMLInputElement).files?.[0] ?? null)} />
+	<input id={uid} type="file" {name} {accept} {disabled} class:invalid={!!error} aria-invalid={invalid} aria-describedby={describedby} onchange={(e) => picked(e.currentTarget as HTMLInputElement)} />
 	{#if hint}<p class="hint" id="{uid}-hint">{hint}</p>{/if}
 	{#if error}<p class="err" id="{uid}-err" role="alert"><Icon name="circle-alert" size={16} /> {error}</p>{/if}
 </div>

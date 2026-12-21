@@ -13,6 +13,7 @@ import (
 // (paket ini tidak mengimpor admincore); bentuk JSON mengikuti admincore.GeneralSettings / DocumentTemplates.
 type letterhead struct {
 	name, tagline, address, phone, email, city string
+	logoUploadID                               string // Pengaturan → Umum → Logo; "" = tanpa logo
 
 	bankName, bankAccount, bankHolder, paymentInfo string
 	signName, signTitle                            string
@@ -26,12 +27,13 @@ func (k letterhead) contact() string { return joinNonEmpty(" · ", k.phone, k.em
 
 type settingsJSON struct {
 	Company struct {
-		Name        *string `json:"name"`
-		Tagline     *string `json:"tagline"`
-		Address     *string `json:"address"`
-		Phone       *string `json:"phone"`
-		Email       *string `json:"email"`
-		PaymentInfo *string `json:"payment_info"`
+		Name         *string `json:"name"`
+		Tagline      *string `json:"tagline"`
+		Address      *string `json:"address"`
+		Phone        *string `json:"phone"`
+		Email        *string `json:"email"`
+		PaymentInfo  *string `json:"payment_info"`
+		LogoUploadID *string `json:"logo_upload_id"`
 	} `json:"company"`
 }
 
@@ -96,6 +98,7 @@ func loadLetterhead(ctx context.Context, q db.Querier, farmID string) letterhead
 	return letterhead{
 		name:          firstNonEmpty(str(c.Name), name),
 		tagline:       strings.TrimSpace(str(c.Tagline)),
+		logoUploadID:  strings.TrimSpace(str(c.LogoUploadID)),
 		address:       address,
 		phone:         firstNonEmpty(str(c.Phone), str(phone)),
 		email:         strings.TrimSpace(str(c.Email)),

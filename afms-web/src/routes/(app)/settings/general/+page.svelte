@@ -3,6 +3,7 @@
 	import FileField from '#lib/impor/FileField.svelte';
 	import { submitWith } from '#lib/pengaturan/enhance';
 	import FormSection from '#lib/pengaturan/FormSection.svelte';
+	import { logoForUpload } from '#lib/pengaturan/logo';
 	import Notices from '#lib/pengaturan/Notices.svelte';
 	import PgField from '#lib/pengaturan/PgField.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -49,7 +50,8 @@
 								<p class="note">Belum ada logo.</p>
 							{/if}
 							{#if data.canManage}
-								<FileField label="Unggah logo" name="company.logo_file" accept="image/png,image/jpeg,image/webp" error={err('company.logo_file')} hint="PNG, JPEG, atau WebP, maksimal 2 MB. Kosongkan bila tidak ingin mengganti." />
+								<!-- TODO(design): label "Ganti logo" & kalimat petunjuk kop PDF adalah teks baru. -->
+								<FileField label={s.company.logo ? 'Ganti logo' : 'Unggah logo'} name="company.logo_file" accept="image/png,image/jpeg,image/webp" transform={logoForUpload} error={err('company.logo_file')} hint="PNG, JPEG, atau WebP, maksimal 2 MB. Logo tampil di kop semua dokumen PDF (invoice, kwitansi, nota timbang, surat jalan, slip gaji). Kosongkan bila tidak ingin mengganti." />
 							{/if}
 						</div>
 					</FormSection>

@@ -3,11 +3,14 @@ package app
 import (
 	"context"
 	"crypto/rand"
+	"errors"
+	"io"
 	"net/http"
 	"os"
 	"time"
 
 	"afms-api/internal/modules/dokumen"
+	"afms-api/internal/modules/umum"
 	"afms-api/internal/platform/db"
 )
 
@@ -35,8 +38,27 @@ func registerDokumen(w wireDeps) {
 	}
 	signer := dokumen.NewSigner(secret, os.Getenv("AFMS_PUBLIC_BASE_URL"), time.Now)
 	svc := dokumen.NewService(w.DB, signer, time.Now, DokumenReceiptPrints)
+	svc.SetLogoLoader(dokumenLogo)
 	dokumen.NewHandler(svc).Register(w.Handle)
 	DokumenFileHandler = svc.FileHandler()
 }
 
 func seedDokumen(ctx context.Context, d *db.DB) error { return nil }
+
+// dokumenLogo membaca berkas logo perusahaan (Pengaturan → Umum) untuk kop PDF lewat penyimpanan unggahan modul umum.
+// Hanya unggahan bertujuan company_logo milik farm itu; dibaca paling banyak 2 MB (batas unggah logo).
+func dokumenLogo(ctx context.Context, farmID, uploadID string) ([]byte, error) {
+	svc := umum.Default()
+	if svc == nil {
+		return nil, errors.New("dokumen: penyimpanan unggahan belum siap")
+	}
+	up, rc, err := svc.OpenUpload(ctx, farmID, uploadID)
+	if err != nil {
+		return nil, err
+	}
+	defer rc.Close()
+	if up.Purpose != "company_logo" {
+		return nil, errors.New("dokumen: unggahan bukan logo")
+	}
+	return io.ReadAll(io.LimitReader(rc, 2<<20+1))
+}

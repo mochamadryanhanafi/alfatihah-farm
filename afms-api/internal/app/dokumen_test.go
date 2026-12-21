@@ -601,3 +601,37 @@ func TestDkLabelKonkuren(t *testing.T) {
 		t.Fatalf("gagal %d, cetak %d, item %d", bad.Load(), prints, items)
 	}
 }
+
+// Logo dari Pengaturan → Umum tercetak di kop PDF (gambar /Im1); mengganti logo memakai unggahan baru.
+func TestDkKopLogo(t *testing.T) {
+	e := dkEnvNew(t)
+	sup := e.h.login("superadmin@afms.test")
+	fin := e.h.login("finance@afms.test")
+	pdfOf := func() []byte {
+		t.Helper()
+		r := e.h.do("GET", "/v1/documents/invoice/"+e.invoice, fin, nil, nil)
+		dkWant(t, r, 200, "")
+		_, pdf, _ := dkDownload(t, dkStr(r.Body, "data", "url"))
+		return pdf
+	}
+	if bytes.Contains(pdfOf(), []byte("/Subtype /Image")) {
+		t.Fatal("tanpa logo di pengaturan, PDF tidak boleh memuat gambar")
+	}
+	up := e.h.umumUpload(sup, "dk-logo-1", "company_logo", umumPNG(t), "logo.png")
+	if up.Status != 201 {
+		t.Fatalf("unggah logo: %d %v", up.Status, up.Body)
+	}
+	g := e.h.do("GET", "/v1/settings/general", sup, nil, nil)
+	dkWant(t, g, 200, "")
+	r := e.h.do("PATCH", "/v1/settings/general", sup, map[string]any{
+		"version": dkNum(g.Body, "data", "version"),
+		"company": map[string]any{"logo_upload_id": dkStr(up.Body, "data", "id")},
+	}, map[string]string{"Idempotency-Key": "dk-logo-patch"})
+	dkWant(t, r, 200, "")
+	pdf := pdfOf()
+	for _, w := range []string{"/XObject << /Im1 ", "/Subtype /Image /Width 8 /Height 8", "/Im1 Do"} {
+		if !bytes.Contains(pdf, []byte(w)) {
+			t.Fatalf("PDF dengan logo tidak memuat %q", w)
+		}
+	}
+}

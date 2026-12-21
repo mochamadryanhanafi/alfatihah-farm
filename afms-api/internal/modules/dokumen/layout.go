@@ -52,7 +52,8 @@ type docModel struct {
 	signPlace bool      // true = satu blok "Kota, tanggal / Hormat kami, / nama farm" di kanan
 	signDate  time.Time // tanggal pada blok signPlace
 	signers   []signer
-	closing   string // kalimat penutup (mis. footer invoice dari template)
+	logo      *pdfImage // logo farm dari Pengaturan → Umum; nil = kop tanpa logo
+	closing   string    // kalimat penutup (mis. footer invoice dari template)
 	// metadata respons
 	fileName     string
 	employeeName string
@@ -111,19 +112,37 @@ func badgeColor(b string) rgb {
 func (l *layout) header() {
 	m, k, p := l.m, l.m.kop, l.pg
 	top := l.y
-	// Kiri: identitas farm.
-	leftW := 300.0
-	p.textF(marginL, top-15, 16, fBold, cBrand, strings.ToUpper(k.name))
+	// Kiri: logo (bila ada) lalu identitas farm di sebelah kanannya.
+	x, leftW, logoBottom := marginL, 300.0, top
+	if img := l.doc.logo; img != nil {
+		const maxH, maxW = 56.0, 110.0
+		h := maxH
+		w := h * float64(img.w) / float64(img.h)
+		if w > maxW {
+			w, h = maxW, maxW*float64(img.h)/float64(img.w)
+		}
+		p.image(marginL, top-h, w, h)
+		logoBottom = top - h
+		x += w + 12
+		leftW -= w + 12
+	}
+	name := strings.ToUpper(k.name)
+	size := 16.0
+	for size > 11 && textWidth(name, size, true) > leftW { // nama panjang diperkecil agar tidak menabrak judul
+		size -= 0.5
+	}
+	p.textF(x, top-15, size, fBold, cBrand, name)
 	y := top - 28
 	for _, s := range []string{k.tagline, k.address, k.contact()} {
 		for _, ln := range wrapText(s, 8.5, false, leftW) {
 			if ln == "" {
 				continue
 			}
-			p.textF(marginL, y, 8.5, fReg, cMuted, ln)
+			p.textF(x, y, 8.5, fReg, cMuted, ln)
 			y -= 11
 		}
 	}
+	y = min(y, logoBottom-2)
 	// Kanan: judul, label-nilai, status.
 	p.textFRight(marginR, top-16, 19, fBold, cText, m.title)
 	ry := top - 32
@@ -536,7 +555,7 @@ func (l *layout) closing() {
 
 // renderModel membuat PDF dari model; mengembalikan berkas dan jumlah halaman.
 func renderModel(m *docModel) ([]byte, int) {
-	doc := &pdfDoc{}
+	doc := &pdfDoc{logo: m.logo}
 	l := &layout{doc: doc, m: m}
 	l.newPage()
 	l.header()

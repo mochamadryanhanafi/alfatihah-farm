@@ -245,8 +245,17 @@ func (p *pdfPage) rect(x, y, w, h float64, fill bool, gray float64, stroke bool,
 	}
 }
 
-// pdfDoc mengumpulkan halaman lalu menuliskannya sebagai berkas PDF 1.4.
-type pdfDoc struct{ pages []*pdfPage }
+// image menggambar logo dokumen (/Im1) dengan pojok kiri bawah (x, y) dan ukuran w×h poin.
+func (p *pdfPage) image(x, y, w, h float64) {
+	fmt.Fprintf(&p.b, "q %s 0 0 %s %s %s cm /Im1 Do Q\n", pdfNum(w), pdfNum(h), pdfNum(x), pdfNum(y))
+}
+
+// pdfDoc mengumpulkan halaman lalu menuliskannya sebagai berkas PDF 1.4. logo (boleh nil) ditanam sekali
+// sebagai /Im1 dan dirujuk sumber daya semua halaman.
+type pdfDoc struct {
+	pages []*pdfPage
+	logo  *pdfImage
+}
 
 func (d *pdfDoc) addPage() *pdfPage {
 	p := &pdfPage{}
@@ -276,14 +285,37 @@ func (d *pdfDoc) bytes() []byte {
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>")
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>")
+	// Logo (bila ada) ditulis setelah semua halaman: objek 7+2n (gambar) dan 8+2n (SMask, bila transparan).
+	xobj := ""
+	if d.logo != nil {
+		xobj = fmt.Sprintf(" /XObject << /Im1 %d 0 R >>", 7+2*len(d.pages))
+	}
 	for i, p := range d.pages {
-		writeObj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents %d 0 R >>",
-			pdfNum(pageW), pdfNum(pageH), 8+i*2))
+		writeObj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >>%s >> /Contents %d 0 R >>",
+			pdfNum(pageW), pdfNum(pageH), xobj, 8+i*2))
 		// Aliran tidak dikompres agar teks (mis. nomor dokumen) tetap terbaca alat sederhana; berkas kecil.
 		offsets = append(offsets, out.Len())
 		fmt.Fprintf(&out, "%d 0 obj\n<< /Length %d >>\nstream\n", len(offsets), p.b.Len())
 		out.Write(p.b.Bytes())
 		out.WriteString("\nendstream\nendobj\n")
+	}
+	if img := d.logo; img != nil {
+		stream := func(dict string, data []byte) {
+			offsets = append(offsets, out.Len())
+			fmt.Fprintf(&out, "%d 0 obj\n<< %s /Length %d >>\nstream\n", len(offsets), dict, len(data))
+			out.Write(data)
+			out.WriteString("\nendstream\nendobj\n")
+		}
+		smask := ""
+		if img.alpha != nil {
+			smask = fmt.Sprintf(" /SMask %d 0 R", 8+2*len(d.pages))
+		}
+		stream(fmt.Sprintf("/Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode%s",
+			img.w, img.h, smask), img.rgb)
+		if img.alpha != nil {
+			stream(fmt.Sprintf("/Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode",
+				img.w, img.h), img.alpha)
+		}
 	}
 	xref := out.Len()
 	fmt.Fprintf(&out, "xref\n0 %d\n0000000000 65535 f \n", len(offsets)+1)

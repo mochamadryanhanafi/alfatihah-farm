@@ -564,6 +564,7 @@ func (s *Service) render(ctx context.Context, spec docSpec, farmID, docID string
 	if err != nil {
 		return nil, err
 	}
+	m.logo = s.logoFor(ctx, farmID, m.kop.logoUploadID)
 	pdf, pages := renderModel(m)
 	number := m.number
 	if m.period != "" {
