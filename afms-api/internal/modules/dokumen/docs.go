@@ -3,6 +3,8 @@ package dokumen
 import (
 	"context"
 	"fmt"
+	"strconv"
+	"strings"
 	"time"
 
 	"afms-api/internal/platform/apperr"
@@ -41,14 +43,6 @@ func i64(p *int64) int64 {
 		return 0
 	}
 	return *p
-}
-
-func farmName(ctx context.Context, q db.Querier, farmID string) string {
-	var n string
-	if err := q.QueryRow(ctx, `SELECT name FROM farms WHERE id = $1`, farmID).Scan(&n); err != nil {
-		return "AFMS"
-	}
-	return n
 }
 
 // notFoundOr memetakan "tidak ada baris" → 404, galat lain → 500.
@@ -94,23 +88,28 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	var (
 		number, status, words, saleType        string
 		invDate, dueDate                       time.Time
+		termDays                               int
 		po, shipAddr, cancelReason             *string
+		soNumber, noteNumber                   *string
 		subtotal, extra, total, paid, overpaid int64
 		cName                                  string
 		cCompany, cAddr, cPhone                *string
 	)
-	err := q.QueryRow(ctx, `SELECT i.number, i.status, i.amount_in_words, i.sale_type, i.invoice_date, i.due_date,
+	err := q.QueryRow(ctx, `SELECT i.number, i.status, i.amount_in_words, i.sale_type, i.invoice_date, i.due_date, i.term_days,
 			i.customer_po, i.ship_address, i.cancel_reason, i.subtotal_amount, i.extra_cost_amount, i.total_amount,
-			i.paid_amount, i.overpaid_amount, c.name, c.company, c.address, c.phone
+			i.paid_amount, i.overpaid_amount, c.name, c.company, c.address, c.phone, so.number, w.number
 		FROM invoices i JOIN customers c ON c.id = i.customer_id AND c.farm_id = i.farm_id
+		LEFT JOIN sales_orders so ON so.id = i.sales_order_id AND so.farm_id = i.farm_id
+		LEFT JOIN weigh_notes w ON w.id = i.weigh_note_id AND w.farm_id = i.farm_id
 		WHERE i.farm_id = $1 AND i.id = $2`, farmID, docID).
-		Scan(&number, &status, &words, &saleType, &invDate, &dueDate, &po, &shipAddr, &cancelReason, &subtotal, &extra, &total,
-			&paid, &overpaid, &cName, &cCompany, &cAddr, &cPhone)
+		Scan(&number, &status, &words, &saleType, &invDate, &dueDate, &termDays, &po, &shipAddr, &cancelReason, &subtotal, &extra, &total,
+			&paid, &overpaid, &cName, &cCompany, &cAddr, &cPhone, &soNumber, &noteNumber)
 	if err != nil {
 		return nil, notFoundOr(err)
 	}
-	m := &docModel{farmName: farmName(ctx, q, farmID), title: "INVOICE", number: number,
-		fileName: "Invoice-" + number + ".pdf"}
+	kop := loadLetterhead(ctx, q, farmID)
+	m := &docModel{kop: kop, title: "INVOICE", number: number, fileName: "Invoice-" + number + ".pdf",
+		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(invDate)}}, signPlace: true, signDate: invDate}
 	switch {
 	case status == "cancelled":
 		m.badge = "DIBATALKAN"
@@ -123,24 +122,36 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	default:
 		m.badge = "BELUM DIBAYAR"
 	}
-	m.meta = []kv{{"Tanggal", fmtDate(invDate)}, {"Jatuh tempo", fmtDate(dueDate)}}
-	if po != nil && *po != "" {
-		m.meta = append(m.meta, kv{"No. PO", *po})
-	}
-	if shipAddr != nil && *shipAddr != "" {
-		m.meta = append(m.meta, kv{"Kirim ke", *shipAddr})
-	}
 	m.party = []kv{{"Kepada", cName}}
-	if cCompany != nil && *cCompany != "" {
-		m.party = append(m.party, kv{"Perusahaan", *cCompany})
+	if str(cCompany) != "" {
+		m.party = append(m.party, kv{"Perusahaan", str(cCompany)})
 	}
-	if cAddr != nil && *cAddr != "" {
-		m.party = append(m.party, kv{"Alamat", *cAddr})
+	if str(cAddr) != "" {
+		m.party = append(m.party, kv{"Alamat", str(cAddr)})
 	}
-	if cPhone != nil && *cPhone != "" {
-		m.party = append(m.party, kv{"Telepon", *cPhone})
+	if str(cPhone) != "" {
+		m.party = append(m.party, kv{"Telepon", str(cPhone)})
 	}
-	m.cols = []col{{"No", 28, false}, {"Deskripsi", 207, false}, {"Jumlah", 80, true}, {"Harga", 95, true}, {"Subtotal", 95.28, true}}
+	if str(shipAddr) != "" {
+		m.party = append(m.party, kv{"Kirim ke", str(shipAddr)})
+	}
+	if l, ok := saleTypeLabel[saleType]; ok {
+		m.meta = append(m.meta, kv{"Jenis penjualan", l})
+	}
+	if termDays > 0 {
+		m.meta = append(m.meta, kv{"Termin", fmt.Sprintf("%d hari", termDays)})
+	}
+	m.meta = append(m.meta, kv{"Jatuh tempo", fmtDate(dueDate)})
+	if str(po) != "" {
+		m.meta = append(m.meta, kv{"No. PO", str(po)})
+	}
+	if str(soNumber) != "" {
+		m.meta = append(m.meta, kv{"No. SO", str(soNumber)})
+	}
+	if str(noteNumber) != "" {
+		m.meta = append(m.meta, kv{"No. Nota", str(noteNumber)})
+	}
+	m.cols = []col{{"No", 26, false}, {"Deskripsi", 185, false}, {"Bobot (kg)", 62, true}, {"Qty", 58, true}, {"Harga", 85, true}, {"Jumlah", 89.28, true}}
 	rows, err := q.Query(ctx, `SELECT title, subtitle, trim_scale(qty)::text, unit, weight_g, price_unit, unit_price, subtotal_amount
 		FROM invoice_items WHERE farm_id = $1 AND invoice_id = $2 ORDER BY seq`, farmID, docID)
 	if err != nil {
@@ -148,6 +159,9 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	}
 	defer rows.Close()
 	n := 0
+	var sumG int64
+	var sumQty int
+	qtyUnit, qtySummable, weightAll := "", true, true
 	for rows.Next() {
 		var title, qty, unit, pu string
 		var sub *string
@@ -161,14 +175,33 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 		if s := str(sub); s != "" {
 			desc += "\n" + s
 		}
+		bobot := ""
 		if wg != nil && *wg > 0 {
-			desc += "\n" + fmtKg(*wg)
+			bobot = strings.TrimSuffix(fmtKg(*wg), " kg")
+			sumG += *wg
+		} else {
+			weightAll = false
 		}
-		m.rows = append(m.rows, []string{fmt.Sprint(n), desc, fmtQty(qty) + " " + unit, fmtRupiah(price) + priceUnitLabel(pu), fmtRupiah(subtotalRow)})
+		if q, err := strconv.Atoi(qty); err == nil && (qtyUnit == "" || qtyUnit == unit) {
+			sumQty += q
+			qtyUnit = unit
+		} else {
+			qtySummable = false
+		}
+		m.rows = append(m.rows, []string{fmt.Sprint(n), desc, bobot, fmtQty(qty) + " " + unit, fmtRupiah(price) + priceUnitLabel(pu), fmtRupiah(subtotalRow)})
 	}
 	if err := rows.Err(); err != nil {
 		return nil, apperr.Internal(err)
 	}
+	// Baris total tabel: jumlah bobot/qty baris yang tercetak; nilai rupiah dari kolom tersimpan subtotal_amount.
+	foot := []string{"", "Total", "", "", "", fmtRupiah(subtotal)}
+	if weightAll && sumG > 0 {
+		foot[2] = strings.TrimSuffix(fmtKg(sumG), " kg")
+	}
+	if qtySummable && n > 0 {
+		foot[3] = fmt.Sprintf("%d %s", sumQty, qtyUnit)
+	}
+	m.foot = foot
 	m.totals = []kv{{"Subtotal", fmtRupiah(subtotal)}}
 	frows, err := q.Query(ctx, `SELECT kind, amount FROM invoice_fees WHERE farm_id = $1 AND invoice_id = $2 ORDER BY kind`, farmID, docID)
 	if err != nil {
@@ -186,8 +219,8 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	if err := frows.Err(); err != nil {
 		return nil, apperr.Internal(err)
 	}
-	m.totals = append(m.totals, kv{"Total", fmtRupiah(total)})
-	m.notes = []string{"Terbilang: " + words}
+	m.totals = append(m.totals, kv{"Grand Total", fmtRupiah(total)})
+	m.words = words
 	if paid > 0 {
 		m.notes = append(m.notes, "Sudah dibayar: "+fmtRupiah(paid)+" · Sisa tagihan: "+fmtRupiah(max(total-paid, 0)))
 	}
@@ -197,9 +230,18 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	if status == "cancelled" && str(cancelReason) != "" {
 		m.notes = append(m.notes, "Dibatalkan: "+str(cancelReason))
 	}
-	_ = saleType
-	m.sign = []string{"Hormat kami", "Penerima"}
+	if kop.bankAccount != "" || kop.bankHolder != "" || kop.bankName != "" || kop.paymentInfo != "" {
+		m.pay = &payInfo{holder: kop.bankHolder, account: kop.bankAccount, bank: kop.bankName, freeText: kop.paymentInfo,
+			note: "Mohon cantumkan nomor invoice " + number + " pada berita transfer."}
+	}
+	m.closing = kop.invoiceFooter
 	return m, nil
+}
+
+// saleTypeLabel: label jenis penjualan (sama dengan web, lib/penjualan SALE_TYPE).
+var saleTypeLabel = map[string]string{
+	"live_animal": "Hewan Hidup", "meat_cut": "Daging Potong", "carcass": "Karkas",
+	"aqiqah_service": "Jasa Potong Aqiqah", "fertilizer": "Pupuk Kandang (Kohe)", "mixed": "Campuran",
 }
 
 // --- nota timbang ------------------------------------------------------------------------------
@@ -221,11 +263,11 @@ func loadWeighNote(ctx context.Context, q db.Querier, farmID, docID string, _ ti
 	if status == "draft" {
 		return nil, errNotReady
 	}
-	m := &docModel{farmName: farmName(ctx, q, farmID), title: "NOTA TIMBANG", number: number, fileName: "Nota-Timbang-" + number + ".pdf"}
+	m := &docModel{kop: loadLetterhead(ctx, q, farmID), title: "NOTA TIMBANG", number: number, fileName: "Nota-Timbang-" + number + ".pdf",
+		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(date)}}}
 	if status == "cancelled" {
 		m.badge = "DIBATALKAN"
 	}
-	m.meta = []kv{{"Tanggal", fmtDate(date)}}
 	if str(po) != "" {
 		m.meta = append(m.meta, kv{"No. PO", str(po)})
 	}
@@ -233,7 +275,7 @@ func loadWeighNote(ctx context.Context, q db.Querier, farmID, docID string, _ ti
 		m.meta = append(m.meta, kv{"Pemeriksa", str(checker)})
 	}
 	m.party = []kv{{"Customer", cName}}
-	m.cols = []col{{"No", 40, false}, {"Eartag", 190, false}, {"Kategori", 165, false}, {"Bobot", 110.28, true}}
+	m.cols = []col{{"No", 34, false}, {"Eartag", 190, false}, {"Kategori", 171, false}, {"Bobot", 110.28, true}}
 	rows, err := q.Query(ctx, `SELECT eartag, category_name, weight_g FROM weigh_note_items WHERE farm_id = $1 AND weigh_note_id = $2 ORDER BY seq`, farmID, docID)
 	if err != nil {
 		return nil, apperr.Internal(err)
@@ -253,14 +295,14 @@ func loadWeighNote(ctx context.Context, q db.Querier, farmID, docID string, _ ti
 	if err := rows.Err(); err != nil {
 		return nil, apperr.Internal(err)
 	}
-	m.totals = []kv{{"Jumlah ekor", fmt.Sprintf("%d ekor", heads)}}
+	m.foot = []string{"", "Total", fmt.Sprintf("%d ekor", heads), ""}
 	if totalG != nil {
-		m.totals = append(m.totals, kv{"Total bobot", fmtKg(*totalG)})
+		m.foot[3] = fmtKg(*totalG)
 	}
 	if str(note) != "" {
 		m.notes = []string{"Catatan: " + str(note)}
 	}
-	m.sign = []string{"Pemeriksa", "Customer"}
+	m.signers = []signer{{label: "Pemeriksa", name: str(checker)}, {label: "Customer", name: cName}}
 	return m, nil
 }
 
@@ -279,7 +321,9 @@ func loadReceipt(ctx context.Context, q db.Querier, farmID, docID string, _ time
 	if err != nil {
 		return nil, notFoundOr(err)
 	}
-	m := &docModel{farmName: farmName(ctx, q, farmID), title: "KWITANSI", number: number, fileName: "Kwitansi-" + number + ".pdf"}
+	kop := loadLetterhead(ctx, q, farmID)
+	m := &docModel{kop: kop, title: "KWITANSI", number: number, fileName: "Kwitansi-" + number + ".pdf",
+		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(date)}}}
 	// Status kwitansi diturunkan dari invoice: unpaid / down_payment / paid / cancelled.
 	switch {
 	case isVoid || invStatus == "cancelled":
@@ -291,11 +335,14 @@ func loadReceipt(ctx context.Context, q db.Querier, farmID, docID string, _ time
 	default:
 		m.badge = "BELUM DIBAYAR"
 	}
-	m.meta = []kv{{"Tanggal", fmtDate(date)}, {"Invoice", invNumber}}
-	m.party = []kv{{"Diterima dari", payer}}
+	m.meta = []kv{{"Invoice", invNumber}}
+	m.party = []kv{{"Diterima dari", payer}, {"Untuk pembayaran", purpose}}
 	m.big = fmtRupiah(amount)
-	m.notes = []string{"Terbilang: " + words, "Untuk pembayaran: " + purpose}
-	m.sign = []string{"Penerima"}
+	m.words = words
+	if kop.receiptNote != "" {
+		m.notes = []string{kop.receiptNote}
+	}
+	m.signers = []signer{{label: "Penerima", name: kop.receiverName, title: kop.receiverTitle}}
 	return m, nil
 }
 
@@ -318,7 +365,8 @@ func loadDeliveryNote(ctx context.Context, q db.Querier, farmID, docID string, _
 	if err != nil {
 		return nil, notFoundOr(err)
 	}
-	m := &docModel{farmName: farmName(ctx, q, farmID), title: "SURAT JALAN", number: number, fileName: "Surat-Jalan-" + number + ".pdf"}
+	m := &docModel{kop: loadLetterhead(ctx, q, farmID), title: "SURAT JALAN", number: number, fileName: "Surat-Jalan-" + number + ".pdf",
+		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(date)}}}
 	if status == "void" {
 		m.badge = "VOID"
 	}
@@ -326,7 +374,7 @@ func loadDeliveryNote(ctx context.Context, q db.Querier, farmID, docID string, _
 	if typ == "meat_product" {
 		jenis = "Produk daging"
 	}
-	m.meta = []kv{{"Tanggal", fmtDate(date)}, {"Jenis", jenis}}
+	m.meta = []kv{{"Jenis", jenis}}
 	if str(invNumber) != "" {
 		m.meta = append(m.meta, kv{"Invoice", str(invNumber)})
 	}
@@ -381,7 +429,7 @@ func loadDeliveryNote(ctx context.Context, q db.Querier, farmID, docID string, _
 		return nil, apperr.Internal(err)
 	}
 	if totalG > 0 {
-		m.totals = []kv{{"Total berat", fmtKg(totalG)}}
+		m.foot = []string{"", "Total", "", fmtKg(totalG)}
 	}
 	if str(note) != "" {
 		m.notes = append(m.notes, "Catatan: "+str(note))
@@ -389,7 +437,7 @@ func loadDeliveryNote(ctx context.Context, q db.Querier, farmID, docID string, _
 	if status == "void" && str(voidReason) != "" {
 		m.notes = append(m.notes, "Dibatalkan: "+str(voidReason))
 	}
-	m.sign = []string{"Pengirim", "Pengemudi", "Penerima"}
+	m.signers = []signer{{label: "Pengirim"}, {label: "Pengemudi", name: str(drv)}, {label: "Penerima", name: cName}}
 	return m, nil
 }
 
@@ -411,9 +459,9 @@ func loadPayrollSlip(ctx context.Context, q db.Querier, farmID, docID string, _ 
 	if status != "paid" {
 		return nil, errNotReady
 	}
-	m := &docModel{farmName: farmName(ctx, q, farmID), title: "SLIP GAJI", number: fmtMonth(month),
-		fileName: "Slip-Gaji-" + fileSafe(empName) + "-" + month + ".pdf", employeeName: empName, period: month}
-	m.meta = []kv{{"Periode", fmtMonth(month)}}
+	m := &docModel{kop: loadLetterhead(ctx, q, farmID), title: "SLIP GAJI", number: fmtMonth(month),
+		fileName: "Slip-Gaji-" + fileSafe(empName) + "-" + month + ".pdf", employeeName: empName, period: month,
+		headRight: []kv{{"Periode", fmtMonth(month)}}}
 	if paidDate != nil {
 		m.meta = append(m.meta, kv{"Tanggal bayar", fmtDate(*paidDate)})
 	}
@@ -464,7 +512,7 @@ func loadPayrollSlip(ctx context.Context, q db.Querier, farmID, docID string, _ 
 		}
 	}
 	m.totals = []kv{{"Total diterima", fmtRupiah(total)}}
-	m.sign = []string{"Pembayar", "Penerima"}
+	m.signers = []signer{{label: "Pembayar", name: str(payer)}, {label: "Penerima", name: empName}}
 	return m, nil
 }
 

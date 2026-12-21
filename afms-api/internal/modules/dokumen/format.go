@@ -149,3 +149,9 @@ func (p *pdfPage) drawBarcode39(s string, x, y, maxW, h float64) {
 		}
 	}
 }
+
+// fmtDateLong: "10 Oktober 2026" (tempat & tanggal tanda tangan).
+func fmtDateLong(t time.Time) string {
+	t = t.In(jakarta)
+	return fmt.Sprintf("%d %s %d", t.Day(), bulanPanjang[t.Month()-1], t.Year())
+}

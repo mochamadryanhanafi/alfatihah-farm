@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 // qrDecode membaca kembali matriks: format → mask → buka mask → kata kode → periksa koreksi galat → muatan byte.
@@ -201,10 +202,15 @@ func TestRSKnownVector(t *testing.T) {
 }
 
 func TestPDFStrukturDanTeks(t *testing.T) {
-	m := &docModel{farmName: "Farm Uji", title: "INVOICE", number: "INV-2026-10-0019", badge: "LUNAS",
-		meta: []kv{{"Tanggal", "13 Nov 2026"}}, party: []kv{{"Kepada", "Budi (Hamba) \\ ( )"}},
+	m := &docModel{kop: letterhead{name: "Farm Uji", address: "Jl. Uji No. 1, Boyolali", phone: "0812", email: "uji@farm.test", city: "Boyolali",
+		signName: "Penandatangan Uji"}, title: "INVOICE", number: "INV-2026-10-0019", badge: "LUNAS",
+		headRight: []kv{{"No.", "INV-2026-10-0019"}, {"Tanggal", "13 Nov 2026"}},
+		meta:      []kv{{"Jatuh tempo", "13 Des 2026"}}, party: []kv{{"Kepada", "Budi (Hamba) \\ ( )"}},
 		cols:   []col{{"No", 30, false}, {"Deskripsi", 300, false}, {"Subtotal", 175.28, true}},
-		totals: []kv{{"Total", fmtRupiah(3850000)}}, notes: []string{"Terbilang: tiga juta delapan ratus lima puluh ribu rupiah"}, sign: []string{"A", "B"}}
+		foot:   []string{"", "Total", fmtRupiah(3850000)},
+		totals: []kv{{"Grand Total", fmtRupiah(3850000)}}, words: "Tiga Juta Delapan Ratus Lima Puluh Ribu Rupiah",
+		pay:       &payInfo{holder: "Farm Uji", account: "1234567890", bank: "Bank Uji", note: "Mohon cantumkan nomor invoice INV-2026-10-0019 pada berita transfer."},
+		signPlace: true, signDate: time.Date(2026, 11, 13, 0, 0, 0, 0, jakarta), closing: "Terima kasih."}
 	for i := 0; i < 80; i++ { // paksa banyak halaman
 		m.rows = append(m.rows, []string{"1", strings.Repeat("kambing ", 12), fmtRupiah(int64(i) * 1000)})
 	}
@@ -216,7 +222,9 @@ func TestPDFStrukturDanTeks(t *testing.T) {
 		t.Fatalf("seharusnya multi-halaman, dapat %d", pages)
 	}
 	s := string(pdf)
-	for _, want := range []string{"INV-2026-10-0019", "Rp 3.850.000", "Halaman 1 dari ", "\\(", "/Count "} {
+	for _, want := range []string{"INV-2026-10-0019", "Rp 3.850.000", "Halaman 1 dari ", "\\(", "/Count ", "FARM UJI", "Jl. Uji No. 1, Boyolali",
+		"TERBILANG", "Tiga Juta", "PEMBAYARAN MOHON DITRANSFER KE:", "1234567890", "Boyolali, 13 November 2026",
+		"Hormat kami,", "Penandatangan Uji", "Terima kasih.", "/Helvetica-BoldOblique"} {
 		if !strings.Contains(s, want) {
 			t.Fatalf("PDF tidak memuat %q", want)
 		}
@@ -245,8 +253,8 @@ func TestPDFStrukturDanTeks(t *testing.T) {
 			t.Fatalf("offset objek %d salah", count)
 		}
 	}
-	if count != 4+2*pages {
-		t.Fatalf("jumlah objek %d, mau %d", count, 4+2*pages)
+	if count != 6+2*pages {
+		t.Fatalf("jumlah objek %d, mau %d", count, 6+2*pages)
 	}
 	// Deterministik.
 	pdf2, _ := renderModel(m)

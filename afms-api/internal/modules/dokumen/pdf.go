@@ -7,8 +7,8 @@ import (
 	"unicode/utf8"
 )
 
-// Penulis PDF minimal (stdlib saja): halaman A4, font standar Helvetika (tidak perlu disematkan),
-// teks, garis, persegi. Keluaran deterministik (tanpa stempel waktu) sehingga PDF yang sama bisa dibuat ulang.
+// Penulis PDF minimal (stdlib saja): halaman A4, font standar Helvetika (tidak perlu disematkan; reguler, tebal,
+// miring, tebal-miring), teks, garis, persegi, warna RGB. Keluaran deterministik (tanpa stempel waktu) sehingga PDF yang sama bisa dibuat ulang.
 
 // Ukuran A4 dalam poin (1 pt = 1/72 inci).
 const (
@@ -62,6 +62,33 @@ func winAnsi(s string) []byte {
 		}
 	}
 	return out
+}
+
+// font adalah varian Helvetika standar. Lebar glyph miring sama dengan tegaknya.
+type font int
+
+const (
+	fReg font = iota
+	fBold
+	fItalic
+	fBoldItalic
+)
+
+func (f font) bold() bool { return f == fBold || f == fBoldItalic }
+
+func (f font) res() string { return [...]string{"F1", "F2", "F3", "F4"}[f] }
+
+// rgb adalah warna isi/garis (0–1 per kanal).
+type rgb [3]float64
+
+func hexRGB(r, g, b int) rgb { return rgb{float64(r) / 255, float64(g) / 255, float64(b) / 255} }
+
+func (c rgb) op(fill bool) string {
+	o := "RG"
+	if fill {
+		o = "rg"
+	}
+	return pdfNum(c[0]) + " " + pdfNum(c[1]) + " " + pdfNum(c[2]) + " " + o
 }
 
 // textWidth menghitung lebar teks dalam poin.
@@ -152,16 +179,45 @@ func pdfEscape(b []byte) string {
 	return sb.String()
 }
 
-// text menulis teks di (x, y) = pangkal garis dasar kiri.
+// text menulis teks hitam di (x, y) = pangkal garis dasar kiri.
 func (p *pdfPage) text(x, y, size float64, bold bool, s string) {
+	f := fReg
+	if bold {
+		f = fBold
+	}
+	p.textF(x, y, size, f, rgb{}, s)
+}
+
+// textF menulis teks dengan varian font dan warna.
+func (p *pdfPage) textF(x, y, size float64, f font, c rgb, s string) {
 	if s == "" {
 		return
 	}
-	f := "F1"
-	if bold {
-		f = "F2"
+	fmt.Fprintf(&p.b, "BT %s /%s %s Tf %s %s Td (%s) Tj ET\n", c.op(true), f.res(), pdfNum(size), pdfNum(x), pdfNum(y), pdfEscape(winAnsi(s)))
+}
+
+func (p *pdfPage) textFRight(xRight, y, size float64, f font, c rgb, s string) {
+	p.textF(xRight-textWidth(s, size, f.bold()), y, size, f, c, s)
+}
+
+func (p *pdfPage) textFCenter(xc, y, size float64, f font, c rgb, s string) {
+	p.textF(xc-textWidth(s, size, f.bold())/2, y, size, f, c, s)
+}
+
+// lineC menggambar garis berwarna.
+func (p *pdfPage) lineC(x1, y1, x2, y2, w float64, c rgb) {
+	fmt.Fprintf(&p.b, "%s %s w %s %s m %s %s l S\n", c.op(false), pdfNum(w), pdfNum(x1), pdfNum(y1), pdfNum(x2), pdfNum(y2))
+}
+
+// box mengisi (fill ≠ nil) dan/atau menggaris (stroke ≠ nil) persegi; (x, y) = pojok kiri bawah.
+func (p *pdfPage) box(x, y, w, h float64, fill, stroke *rgb, lineW float64) {
+	if fill != nil {
+		fmt.Fprintf(&p.b, "%s %s %s %s %s re f\n", fill.op(true), pdfNum(x), pdfNum(y), pdfNum(w), pdfNum(h))
 	}
-	fmt.Fprintf(&p.b, "BT /%s %s Tf %s %s Td (%s) Tj ET\n", f, pdfNum(size), pdfNum(x), pdfNum(y), pdfEscape(winAnsi(s)))
+	if stroke != nil {
+		fmt.Fprintf(&p.b, "%s %s w %s %s %s %s re S\n", stroke.op(false), pdfNum(lineW), pdfNum(x), pdfNum(y), pdfNum(w), pdfNum(h))
+	}
+	p.b.WriteString("0 g 0 G\n")
 }
 
 func (p *pdfPage) textRight(xRight, y, size float64, bold bool, s string) {
@@ -198,7 +254,7 @@ func (d *pdfDoc) addPage() *pdfPage {
 	return p
 }
 
-// bytes menyusun berkas: 1 katalog, 2 daftar halaman, 3 F1, 4 F2, lalu pasangan (halaman, konten) per halaman.
+// bytes menyusun berkas: 1 katalog, 2 daftar halaman, 3–6 font F1–F4, lalu pasangan (halaman, konten) per halaman.
 func (d *pdfDoc) bytes() []byte {
 	if len(d.pages) == 0 {
 		d.addPage()
@@ -213,14 +269,16 @@ func (d *pdfDoc) bytes() []byte {
 	writeObj("<< /Type /Catalog /Pages 2 0 R >>")
 	kids := make([]string, len(d.pages))
 	for i := range d.pages {
-		kids[i] = fmt.Sprintf("%d 0 R", 5+i*2)
+		kids[i] = fmt.Sprintf("%d 0 R", 7+i*2)
 	}
 	writeObj(fmt.Sprintf("<< /Type /Pages /Kids [%s] /Count %d >>", strings.Join(kids, " "), len(d.pages)))
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
+	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>")
+	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>")
 	for i, p := range d.pages {
-		writeObj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>",
-			pdfNum(pageW), pdfNum(pageH), 6+i*2))
+		writeObj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents %d 0 R >>",
+			pdfNum(pageW), pdfNum(pageH), 8+i*2))
 		// Aliran tidak dikompres agar teks (mis. nomor dokumen) tetap terbaca alat sederhana; berkas kecil.
 		offsets = append(offsets, out.Len())
 		fmt.Fprintf(&out, "%d 0 obj\n<< /Length %d >>\nstream\n", len(offsets), p.b.Len())
