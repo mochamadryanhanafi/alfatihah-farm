@@ -1,8 +1,6 @@
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery } from '#lib/server/list';
-import { paginateSample } from '#lib/server/sample';
+import { pickQuery } from '#lib/server/list';
 import { failApi, failForm, fromResult, requirePermission } from '#lib/pengaturan/guard.server';
-import { sampleTokens } from '#lib/pengaturan/sample';
 import type { ApiToken } from '#lib/pengaturan/types';
 import { parseToken, toValues } from '#lib/pengaturan/validate';
 import type { Actions, PageServerLoad } from './$types';
@@ -12,11 +10,7 @@ export const load: PageServerLoad = async (event) => {
 	const query = pickQuery(event.url, ['cursor']);
 	const r = await api<ApiToken[]>(event, '/v1/api-tokens', { query });
 	if (r.ok) return { tokens: r.data, page: (r.page ?? {}) as { total?: number }, sample: false, loadError: null as string | null };
-	if (isNotImplemented(r)) {
-		const p = paginateSample(sampleTokens(), { cursor: query.cursor });
-		return { tokens: p.items, page: p.page as { total?: number }, sample: true, loadError: null as string | null };
-	}
-	return { tokens: [] as ApiToken[], page: {} as { total?: number }, sample: false, loadError: fromResult(r, () => []).loadError };
+	return { tokens: [] as ApiToken[], page: {} as { total?: number }, sample: false, loadError: fromResult(r).loadError };
 };
 
 export const actions: Actions = {

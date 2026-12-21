@@ -76,7 +76,7 @@
 						{:else if c.key === 'from'}<TimPlacement side={x.from} />
 						{:else if c.key === 'to'}<TimPlacement side={x.to} />
 						{:else if c.key === 'reason'}{x.reason}
-						{:else}{x.created_by.name}
+						{:else}{x.created_by?.name ?? '—'}
 						{/if}
 					{/snippet}
 				</DataTable>

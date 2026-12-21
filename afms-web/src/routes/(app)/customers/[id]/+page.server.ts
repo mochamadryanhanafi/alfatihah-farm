@@ -1,10 +1,9 @@
 import type { Actions, PageServerLoad } from './$types';
 import { runDelete } from '#lib/penjualan/actions.server';
 import { forbid, loadDetail } from '#lib/penjualan/load.server';
-import { sampleCustomer, sampleCustomerTab } from '#lib/penjualan/sample';
 import type { CustomerDetail, CustomerHistoryRow, CustomerTab } from '#lib/penjualan/types';
 import { api } from '#lib/server/api';
-import { isNotImplemented, type PageInfo } from '#lib/server/list';
+import type { PageInfo } from '#lib/server/list';
 import { can } from '#lib/auth/can';
 
 const TABS: CustomerTab[] = ['invoices', 'sales-orders', 'payments', 'shipments'];
@@ -13,8 +12,7 @@ export const load: PageServerLoad = async (event) => {
 	const { id } = event.params;
 	const detail = await loadDetail<CustomerDetail>(event, {
 		permission: 'customer.view',
-		path: `/v1/customers/${encodeURIComponent(id)}`,
-		sample: (perms) => sampleCustomer(id, perms)
+		path: `/v1/customers/${encodeURIComponent(id)}`
 	});
 
 	const raw = event.url.searchParams.get('tab');
@@ -24,16 +22,11 @@ export const load: PageServerLoad = async (event) => {
 	let rows: CustomerHistoryRow[] = [];
 	let page: PageInfo = {};
 	let tabError: string | null = null;
-	let tabSample = false;
+	const tabSample = false;
 	const r = await api<CustomerHistoryRow[]>(event, `/v1/customers/${encodeURIComponent(id)}/${tab}`, { query: { cursor } });
 	if (r.ok) {
-		rows = r.data;
+		rows = r.data ?? [];
 		page = (r.page as PageInfo) ?? {};
-	} else if (isNotImplemented(r)) {
-		const s = sampleCustomerTab(id, tab, detail.permissions, cursor);
-		rows = s.rows as CustomerHistoryRow[];
-		page = s.page;
-		tabSample = true;
 	} else if (r.error.status === 403) forbid();
 	else tabError = r.error.message;
 

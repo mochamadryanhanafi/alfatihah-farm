@@ -2,9 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
-import { showDummy } from '#lib/server/empty-domain';
-import { sampleHealth } from '#lib/kesehatan/sample';
+import { pickQuery, type PageInfo } from '#lib/server/list';
 import type { HealthRecord, HealthSummary } from '#lib/kesehatan/types';
 
 const PERIODS = ['today', 'this_week', 'this_month', 'last_month', 'this_year', 'all'];
@@ -31,23 +29,16 @@ export const load: PageServerLoad = async (event) => {
 
 	const r = await api<HealthRecord[]>(event, '/v1/health-records', { query });
 
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 	let rows: HealthRecord[] = [];
 	let page: PageInfo = {};
 	let summary: HealthSummary | null = null;
 
-	const dummy = await showDummy(event, r, query, '/v1/health-records');
-	if (r.ok && !dummy) {
-		rows = r.data;
+	if (r.ok) {
+		rows = r.data ?? [];
 		page = (r.page ?? {}) as PageInfo;
 		summary = (r.summary ?? null) as HealthSummary | null;
-	} else if (r.ok || isNotImplemented(r)) {
-		sample = true;
-		const s = sampleHealth({ q: query.q, statusAfter: query.status_after, cursor: query.cursor });
-		rows = s.items;
-		page = s.page;
-		summary = s.summary;
 	} else loadError = r.error.message;
 
 	return {

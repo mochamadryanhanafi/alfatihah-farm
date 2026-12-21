@@ -2,7 +2,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api, type ApiOptions, type ApiResult } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
 import type { ApiError } from '#lib/types';
 import { FALLBACK_NOT_IMPLEMENTED } from './labels';
 import type { Errors, Values } from './validate';
@@ -26,15 +25,17 @@ export interface Loaded<T> {
 	summary?: Record<string, number>;
 }
 
-/** GET ke API. 501 → data contoh (`sample: true`). 403/404 → error halaman. Galat lain → `loadError` (tidak disamarkan). */
-export async function loadApi<T>(event: Ev, path: string, sampleFn: () => T, query?: ApiOptions['query']): Promise<Loaded<T>> {
+/**
+ * GET ke API. 403/404 → error halaman. Galat lain (termasuk 501) → `loadError` (tidak disamarkan).
+ * Data contoh tidak pernah ditampilkan; `_sampleFn` tersisa hanya agar pemanggil lama tetap terkompilasi.
+ */
+export async function loadApi<T>(event: Ev, path: string, _sampleFn: (() => T) | undefined, query?: ApiOptions['query']): Promise<Loaded<T>> {
 	const r = await api<T>(event, path, { query });
-	return fromResult(r, sampleFn);
+	return fromResult(r);
 }
 
-export function fromResult<T>(r: ApiResult<T>, sampleFn: () => T): Loaded<T> {
+export function fromResult<T>(r: ApiResult<T>, _sampleFn?: () => T): Loaded<T> {
 	if (r.ok) return { data: r.data, sample: false, loadError: null, page: r.page as Loaded<T>['page'], summary: r.summary as Loaded<T>['summary'] };
-	if (isNotImplemented(r)) return { data: sampleFn(), sample: true, loadError: null };
 	if (r.error.status === 403) error(403, FORBIDDEN_MESSAGE, { code: 'forbidden' });
 	if (r.error.status === 404) error(404, 'Data tidak ditemukan.', { code: 'not_found' });
 	return { data: null, sample: false, loadError: r.error.message };

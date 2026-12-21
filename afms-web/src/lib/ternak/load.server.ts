@@ -1,9 +1,8 @@
 // Pembantu pemuatan data sisi server untuk halaman modul Ternak (hanya diimpor dari +page.server.ts).
+// Hanya data asli dari API; data contoh tidak pernah ditampilkan (parameter `_sampleFn` sisa kompatibilitas pemanggil).
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api, type ApiResult } from '#lib/server/api';
-import { isMissing, isNotImplemented, withoutActions } from '#lib/server/list';
-import { showDummy } from '#lib/server/empty-domain';
 import type { LookupOption, PageInfo } from './types';
 
 export const FORBIDDEN_MESSAGE =
@@ -23,26 +22,20 @@ export interface ListResult<T, S> {
 	rows: T[];
 	page: PageInfo;
 	summary: S | null;
-	/** true = API belum diimplementasikan (501) dan data berasal dari contoh. */
+	/** Selalu false: data contoh tidak lagi ditampilkan (sisa kompatibilitas UI). */
 	sample: boolean;
 	loadError: string | null;
 }
 
-/** Muat daftar. 501 → data contoh; galat lain tidak disamarkan (`loadError`). */
+/** Muat daftar dari API (kosong = keadaan kosong); galat apa pun tidak disamarkan (`loadError`). */
 export async function loadList<T, S>(
 	event: RequestEvent,
 	path: string,
 	query: Record<string, string>,
-	sampleFn: () => { items: T[]; page: PageInfo; summary: S }
+	_sampleFn?: () => { items: T[]; page: PageInfo; summary: S }
 ): Promise<ListResult<T, S>> {
 	const r = await api<T[]>(event, path, { query });
-	const dummy = await showDummy(event, r, query, path);
-	if (r.ok && !dummy) return { rows: r.data ?? [], page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
-	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI).
-	if (r.ok || isNotImplemented(r)) {
-		const s = sampleFn();
-		return { rows: s.items.map(withoutActions), page: s.page, summary: s.summary, sample: true, loadError: null };
-	}
+	if (r.ok) return { rows: r.data ?? [], page: (r.page ?? {}) as PageInfo, summary: (r.summary ?? null) as S | null, sample: false, loadError: null };
 	rethrowForbidden(r);
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message };
 }
@@ -52,15 +45,10 @@ export interface DetailResult<T> {
 	sample: boolean;
 }
 
-/** Muat satu catatan. 404 → error 404; 501 → contoh (null = tak ada contoh → 404). */
-export async function loadDetail<T>(event: RequestEvent, path: string, sampleFn: () => T | null): Promise<DetailResult<T>> {
+/** Muat satu catatan dari API. 404 → error 404; galat lain → halaman galat. */
+export async function loadDetail<T>(event: RequestEvent, path: string, _sampleFn?: () => T | null): Promise<DetailResult<T>> {
 	const r = await api<T>(event, path);
 	if (r.ok) return { item: r.data, sample: false };
-	if (isNotImplemented(r) || isMissing(r)) {
-		const s = sampleFn();
-		if (s) return { item: withoutActions(s), sample: true };
-		error(404, 'Data tidak ditemukan.', { code: 'not_found' });
-	}
 	rethrowForbidden(r);
 	if (r.error.status === 404) error(404, 'Data tidak ditemukan.', { code: 'not_found' });
 	error(r.error.status >= 400 && r.error.status < 600 ? r.error.status : 500, r.error.message, { code: r.error.code });

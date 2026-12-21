@@ -1,12 +1,11 @@
 // Pemuat bersama halaman Penjualan (hanya server): daftar, detail, dan aksi POST ber-konfirmasi.
-// Pola: izin → api() → 501 = data contoh (ditandai di UI) → galat lain tidak disamarkan.
+// Pola: izin → api() → hanya data asli (kosong = keadaan kosong) → galat apa pun tidak disamarkan.
+// Data contoh tidak pernah ditampilkan; opsi `sample` tersisa hanya agar pemanggil lama tetap terkompilasi.
 import { error, fail, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isMissing, isNotImplemented, pickQuery, withoutActions, type PageInfo } from '#lib/server/list';
-import { showDummy } from '#lib/server/empty-domain';
-import { jakartaToday } from './period';
-import { sampleLookupCustomers, type SampleQuery } from './sample';
+import { pickQuery, type PageInfo } from '#lib/server/list';
+import type { SampleQuery } from './sample';
 
 export const FORBIDDEN_MESSAGE =
 	'Anda tidak memiliki akses. Halaman ini tidak termasuk hak akses akun Anda. Hubungi admin farm bila Anda memerlukannya.';
@@ -38,7 +37,8 @@ export interface ListOptions<T, S> {
 	fixed?: Record<string, string>;
 	/** Perbaiki query sebelum dikirim (mis. buang `sort` 💰 tanpa izin). */
 	sanitize?: (query: Record<string, string>, permissions: string[]) => Record<string, string>;
-	sample: (permissions: string[], query: SampleQuery, today: string) => { rows: T[]; page: PageInfo; summary: S | undefined };
+	/** Tidak dipakai lagi (data contoh tidak ditampilkan). */
+	sample?: (permissions: string[], query: SampleQuery, today: string) => { rows: T[]; page: PageInfo; summary: S | undefined };
 }
 
 export async function loadList<T, S>(event: Ev, o: ListOptions<T, S>): Promise<ListResult<T, S>> {
@@ -57,14 +57,8 @@ export async function loadList<T, S>(event: Ev, o: ListOptions<T, S>): Promise<L
 
 	const r = await api<T[]>(event, o.path, { query: { ...query, ...(o.fixed ?? {}) } });
 	const base = { query, filtered, permissions };
-	const dummy = await showDummy(event, r, query, o.path);
-	if (r.ok && !dummy) {
-		return { rows: r.data, page: (r.page as PageInfo) ?? {}, summary: (r.summary as S) ?? null, sample: false, loadError: null, ...base };
-	}
-	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI, aksi dinonaktifkan).
-	if (r.ok || isNotImplemented(r)) {
-		const s = o.sample(permissions, { ...query, ...(o.fixed ?? {}) }, jakartaToday());
-		return { rows: s.rows.map(withoutActions), page: s.page, summary: s.summary ?? null, sample: true, loadError: null, ...base };
+	if (r.ok) {
+		return { rows: r.data ?? [], page: (r.page as PageInfo) ?? {}, summary: (r.summary as S) ?? null, sample: false, loadError: null, ...base };
 	}
 	if (r.error.status === 403) forbid();
 	return { rows: [], page: {}, summary: null, sample: false, loadError: r.error.message, ...base };
@@ -73,7 +67,8 @@ export async function loadList<T, S>(event: Ev, o: ListOptions<T, S>): Promise<L
 export interface DetailOptions<T> {
 	permission: string;
 	path: string;
-	sample: (permissions: string[]) => T | null;
+	/** Tidak dipakai lagi (data contoh tidak ditampilkan). */
+	sample?: (permissions: string[]) => T | null;
 	query?: Record<string, string>;
 }
 
@@ -82,16 +77,6 @@ export async function loadDetail<T>(event: Ev, o: DetailOptions<T>): Promise<{ d
 	if (!can(permissions, o.permission)) forbid();
 	const r = await api<T>(event, o.path, { query: o.query });
 	if (r.ok) return { data: r.data, sample: false, permissions };
-	if (isMissing(r)) {
-		// id milik data dummy (dibuka dari daftar dummy).
-		const s = o.sample(permissions);
-		if (s) return { data: withoutActions(s), sample: true, permissions };
-	}
-	if (isNotImplemented(r)) {
-		const s = o.sample(permissions);
-		if (s) return { data: withoutActions(s), sample: true, permissions };
-		error(404, 'Data dummy untuk dokumen ini belum tersedia.', { code: 'not_found' });
-	}
 	if (r.error.status === 403) forbid();
 	error(r.error.status || 503, r.error.message, { code: r.error.code });
 }
@@ -123,7 +108,5 @@ export async function runPost(event: RequestEvent, path: string, body: unknown, 
 export async function loadCustomerOptions(event: Pick<RequestEvent, 'cookies' | 'platform' | 'getClientAddress' | 'locals' | 'fetch'>, permissions: string[]): Promise<{ id: string; label: string }[]> {
 	if (!can(permissions, 'customer.view')) return [];
 	const r = await api<{ id: string; label: string }[]>(event, '/v1/lookups/customers', { query: { include_inactive: 'true', limit: 100 } });
-	if (r.ok) return r.data;
-	if (isNotImplemented(r)) return sampleLookupCustomers().map((c) => ({ id: c.id, label: c.label }));
-	return [];
+	return r.ok ? r.data : [];
 }

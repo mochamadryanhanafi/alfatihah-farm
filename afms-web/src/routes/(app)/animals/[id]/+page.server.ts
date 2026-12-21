@@ -1,10 +1,9 @@
 import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery } from '#lib/server/list';
+import { pickQuery } from '#lib/server/list';
 import { loadDetail, requirePermission } from '#lib/ternak/load.server';
 import { canAction } from '#lib/ternakform/forms';
-import { sampleLivestockDetail, sampleLivestockTab } from '#lib/ternak/sample';
 import type { HealthRecord, LivestockDetail, LivestockDocument, Movement, PageInfo, TabData, Weighing, WeighingsSummary } from '#lib/ternak/types';
 
 /** Tab yang datanya ada di kontrak 02 §5.3–5.8. Tab lain di DESIGN.md §5.1 (Pertumbuhan, Treatment, Pakan, Biaya, …) belum punya endpoint. */
@@ -40,41 +39,34 @@ export const load: PageServerLoad = async (event) => {
 	const tab: Tab = (TABS as readonly string[]).includes(rawTab ?? '') ? (rawTab as Tab) : 'ringkasan';
 	const id = params.id;
 
-	const { item, sample } = await loadDetail<LivestockDetail>(event, `/v1/livestock/${encodeURIComponent(id)}`, () => sampleLivestockDetail(id, permissions));
+	const { item, sample } = await loadDetail<LivestockDetail>(event, `/v1/livestock/${encodeURIComponent(id)}`);
 
 	let tabData: TabData = { tab: 'ringkasan' };
 	let tabError: string | null = null;
-	let tabSample = sample;
+	const tabSample = false;
 	if (tab !== 'ringkasan') {
-		if (sample) {
-			tabData = sampleLivestockTab(id, tab);
-		} else {
-			const query = pickQuery(url, ['cursor']);
-			const r = await api<unknown[]>(event, `/v1/livestock/${encodeURIComponent(id)}/${TAB_PATH[tab]}`, { query });
-			if (r.ok) {
-				const page = (r.page ?? null) as PageInfo | null;
-				const rows = r.data ?? [];
-				switch (tab) {
-					case 'bobot':
-						tabData = { tab, rows: rows as Weighing[], summary: (r.summary ?? null) as WeighingsSummary | null, page };
-						break;
-					case 'kesehatan':
-						tabData = { tab, rows: rows as HealthRecord[], episodes: ((r.summary as { quarantine_episode_count?: number } | undefined)?.quarantine_episode_count ?? null), page };
-						break;
-					case 'mutasi':
-						tabData = { tab, rows: rows as Movement[], page };
-						break;
-					case 'dokumen':
-						tabData = { tab, rows: rows as LivestockDocument[], page };
-						break;
-				}
-			} else if (isNotImplemented(r)) {
-				tabData = sampleLivestockTab(id, tab);
-				tabSample = true;
-			} else {
-				tabError = r.error.message;
-				tabData = emptyTab(tab);
+		const query = pickQuery(url, ['cursor']);
+		const r = await api<unknown[]>(event, `/v1/livestock/${encodeURIComponent(id)}/${TAB_PATH[tab]}`, { query });
+		if (r.ok) {
+			const page = (r.page ?? null) as PageInfo | null;
+			const rows = r.data ?? [];
+			switch (tab) {
+				case 'bobot':
+					tabData = { tab, rows: rows as Weighing[], summary: (r.summary ?? null) as WeighingsSummary | null, page };
+					break;
+				case 'kesehatan':
+					tabData = { tab, rows: rows as HealthRecord[], episodes: ((r.summary as { quarantine_episode_count?: number } | undefined)?.quarantine_episode_count ?? null), page };
+					break;
+				case 'mutasi':
+					tabData = { tab, rows: rows as Movement[], page };
+					break;
+				case 'dokumen':
+					tabData = { tab, rows: rows as LivestockDocument[], page };
+					break;
 			}
+		} else {
+			tabError = r.error.message;
+			tabData = emptyTab(tab);
 		}
 	}
 

@@ -2,9 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
 import { TRACE_TYPE } from '#lib/umum/labels';
-import { SAMPLE_SCAN_CODE, sampleScan, sampleTrace } from '#lib/umum/sample';
 import type { ScanMatch, TraceResult } from '#lib/umum/types';
 
 const TRACE_TYPES = Object.values(TRACE_TYPE);
@@ -24,17 +22,13 @@ export const load: PageServerLoad = async (event) => {
 	let matches: ScanMatch[] = [];
 	let notFound: string | null = null;
 	let hint: string | null = null;
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 
 	if (code) {
 		const r = await api<ScanMatch[]>(event, '/v1/scan/identify', { query: { code, source } });
-		if (r.ok) matches = r.data;
-		else if (isNotImplemented(r)) {
-			sample = true;
-			matches = sampleScan(code, permissions);
-			if (!matches.length) notFound = `Kode "${code.toUpperCase()}" tidak ditemukan.`;
-		} else if (r.error.status === 404) notFound = r.error.message;
+		if (r.ok) matches = r.data ?? [];
+		else if (r.error.status === 404) notFound = r.error.message;
 		else if (r.error.status === 422) hint = r.error.fields[0]?.message ?? r.error.message;
 		else loadError = r.error.message;
 	}
@@ -48,13 +42,9 @@ export const load: PageServerLoad = async (event) => {
 		} else {
 			const r = await api<TraceResult>(event, `/v1/traces/${traceType}/${encodeURIComponent(traceId)}`);
 			if (r.ok) trace = r.data;
-			else if (isNotImplemented(r)) {
-				sample = true;
-				trace = sampleTrace(traceType, traceId, permissions);
-				if (!trace) traceError = `Trace contoh hanya tersedia untuk kode ${SAMPLE_SCAN_CODE}.`;
-			} else traceError = r.error.status === 404 ? 'Data tidak ditemukan. Data yang Anda buka mungkin sudah dihapus atau dipindahkan.' : r.error.message;
+			else traceError = r.error.status === 404 ? 'Data tidak ditemukan. Data yang Anda buka mungkin sudah dihapus atau dipindahkan.' : r.error.message;
 		}
 	}
 
-	return { code, source, matches, notFound, hint, sample, loadError, trace, traceError, sampleCode: SAMPLE_SCAN_CODE };
+	return { code, source, matches, notFound, hint, sample, loadError, trace, traceError, sampleCode: '' };
 };

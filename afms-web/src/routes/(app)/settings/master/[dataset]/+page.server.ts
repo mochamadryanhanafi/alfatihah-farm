@@ -2,12 +2,10 @@ import { fail } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { parseListFormat, startExport } from '#lib/impor/export.server';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery } from '#lib/server/list';
-import { paginateSample } from '#lib/server/sample';
+import { pickQuery } from '#lib/server/list';
 import { loadDataset } from '#lib/pengaturan/dataset.server';
 import { failApi, fromResult, requirePermission } from '#lib/pengaturan/guard.server';
 import { canWriteDataset } from '#lib/pengaturan/master';
-import { sampleRecords } from '#lib/pengaturan/sample';
 import type { DatasetRecord } from '#lib/pengaturan/types';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -20,30 +18,13 @@ export const load: PageServerLoad = async (event) => {
 	let rows: DatasetRecord[] = [];
 	let page: { next_cursor?: string | null; has_more?: boolean; total?: number } = {};
 	let summary: { active_count?: number; inactive_count?: number } = {};
-	let sample = catalogSample;
+	const sample = catalogSample;
 	let loadError: string | null = null;
 	if (r.ok) {
-		rows = r.data;
+		rows = r.data ?? [];
 		page = (r.page ?? {}) as typeof page;
 		summary = (r.summary ?? {}) as typeof summary;
-	} else if (isNotImplemented(r)) {
-		sample = true;
-		const all = sampleRecords(dataset.key, permissions);
-		const sorted = [...all].sort((a, b) => {
-			if (query.sort === 'code') return String(a.code ?? '').localeCompare(String(b.code ?? ''));
-			if (query.sort === '-updated_at') return String(b.updated_at ?? '').localeCompare(String(a.updated_at ?? ''));
-			return a.name.localeCompare(b.name, 'id');
-		});
-		const p = paginateSample(sorted, {
-			q: query.q,
-			haystack: (x) => `${x.code ?? ''} ${x.name}`,
-			filter: (x) => (query.is_active === undefined || String(x.is_active) === query.is_active) && dataset.filters.every((f) => !query[f] || String(x[f]) === query[f]),
-			cursor: query.cursor
-		});
-		rows = p.items;
-		page = p.page;
-		summary = { active_count: all.filter((x) => x.is_active).length, inactive_count: all.filter((x) => !x.is_active).length };
-	} else loadError = fromResult(r, () => [] as DatasetRecord[]).loadError;
+	} else loadError = fromResult(r).loadError;
 
 	return {
 		dataset,

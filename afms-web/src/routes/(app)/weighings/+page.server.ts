@@ -4,11 +4,9 @@ import { can } from '#lib/auth/can';
 import { jakartaDate } from '#lib/dashboard/period';
 import { api } from '#lib/server/api';
 import { canExport, importKeys, listExport } from '#lib/ternakform/list.server';
-import { isNotImplemented, pickQuery, type PageInfo } from '#lib/server/list';
-import { showDummy } from '#lib/server/empty-domain';
+import { pickQuery, type PageInfo } from '#lib/server/list';
 import { apiFail, requirePermission, str, validationFail } from '#lib/kesehatan/actions';
 import { kgToGrams, label, WEIGHING_TYPE_LABEL } from '#lib/kesehatan/labels';
-import { SAMPLE_DATE, sampleOverdue, sampleWeighings } from '#lib/kesehatan/sample';
 import type { OverdueLivestock, Weighing, WeighingSummary } from '#lib/kesehatan/types';
 import { weight } from '#lib/format/index';
 
@@ -36,33 +34,20 @@ export const load: PageServerLoad = async (event) => {
 		api<OverdueLivestock[]>(event, '/v1/weighings/overdue', { query: { limit: 100 } })
 	]);
 
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
-	let date = dateParam ?? today;
+	const date = dateParam ?? today;
 	let rows: Weighing[] = [];
 	let page: PageInfo = {};
 	let summary: WeighingSummary | null = null;
 
-	const dummy = !dateParam && (await showDummy(event, list, query, '/v1/weighings'));
-	if (list.ok && !dummy) {
-		rows = list.data;
+	if (list.ok) {
+		rows = list.data ?? [];
 		page = (list.page ?? {}) as PageInfo;
 		summary = (list.summary ?? null) as WeighingSummary | null;
-	} else if (list.ok || isNotImplemented(list)) {
-		sample = true;
-		date = dateParam ?? SAMPLE_DATE;
-		const s = sampleWeighings({ date, q: query.q, includeSuperseded: query.include_superseded === 'true', cursor: query.cursor });
-		rows = s.items;
-		page = s.page;
-		summary = s.summary;
 	} else loadError = list.error.message;
 
-	let overdue: OverdueLivestock[] = [];
-	if (od.ok) overdue = od.data;
-	else if (isNotImplemented(od)) {
-		sample = true;
-		overdue = sampleOverdue().items;
-	}
+	const overdue: OverdueLivestock[] = od.ok ? od.data : [];
 
 	// Aksi terlarang dihilangkan: koreksi hanya bila izin ada DAN server mengizinkan baris ini.
 	rows = rows.map((r) => ({ ...r, allowed_actions: canManage ? r.allowed_actions : [] }));

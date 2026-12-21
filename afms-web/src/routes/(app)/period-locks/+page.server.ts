@@ -1,12 +1,11 @@
 import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { activeFilterCount, firstHref, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { activeFilterCount, firstHref, nextHref, pickQuery } from '#lib/server/list';
 import { periodKey, checkReason } from '#lib/keuangan/act';
 import { apiFailure, readForm, validationFailure, versionOf } from '#lib/keuangan/actions.server';
 import { requireAny } from '#lib/keuangan/guard';
 import { jakartaToday } from '#lib/keuangan/period';
-import { samplePeriods } from '#lib/keuangan/sample';
 import type { AccountingPeriod, PeriodClosePreview, PeriodSummary } from '#lib/keuangan/types';
 
 type Page = { next_cursor?: string | null; has_more?: boolean; total?: number };
@@ -26,19 +25,13 @@ export const load: PageServerLoad = async (event) => {
 	let rows: AccountingPeriod[] = [];
 	let page: Page = {};
 	let summary: PeriodSummary | null = null;
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 
 	if (r.ok) {
-		rows = r.data;
+		rows = r.data ?? [];
 		page = (r.page ?? {}) as Page;
 		summary = (r.summary ?? null) as PeriodSummary | null;
-	} else if (isNotImplemented(r)) {
-		const s = samplePeriods({ q: q.q, status: q.status, year: q.year, cursor: q.cursor });
-		rows = s.items;
-		page = s.page;
-		summary = s.summary;
-		sample = true;
 	} else loadError = r.error.message;
 
 	return {

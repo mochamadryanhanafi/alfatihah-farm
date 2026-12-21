@@ -3,9 +3,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { jakartaDate } from '#lib/dashboard/period';
 import { api } from '#lib/server/api';
-import { isMissing, isNotImplemented } from '#lib/server/list';
 import { apiFail, requirePermission, str, validationFail } from '#lib/kesehatan/actions';
-import { sampleQuarantineDetail } from '#lib/kesehatan/sample';
 import type { Quarantine } from '#lib/kesehatan/types';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -19,13 +17,9 @@ export const load: PageServerLoad = async (event) => {
 	const r = await api<Quarantine>(event, `/v1/quarantines/${encodeURIComponent(params.id)}`);
 
 	let q: Quarantine | null = null;
-	let sample = false;
+	const sample = false;
 	if (r.ok) q = r.data;
-	else if (isNotImplemented(r) || (isMissing(r) && sampleQuarantineDetail(params.id))) {
-		sample = true;
-		q = sampleQuarantineDetail(params.id);
-		if (!q) error(404, 'Data tidak ditemukan.', { code: 'not_found' });
-	} else if (r.error.status === 404) error(404, r.error.message, { code: 'not_found' });
+	else if (r.error.status === 404) error(404, r.error.message, { code: 'not_found' });
 	else if (r.error.status === 403) error(403, r.error.message, { code: 'forbidden' });
 	else error(r.error.status || 503, r.error.message, { code: r.error.code });
 

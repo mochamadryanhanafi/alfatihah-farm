@@ -2,12 +2,9 @@ import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { exportAction } from '#lib/dokumen/export.server';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
-import { sampleTrends } from '#lib/dashboard/sample';
 import type { Trends } from '#lib/dashboard/types';
 import { requireAny } from '#lib/keuangan/guard';
 import { resolvePeriod } from '#lib/keuangan/period';
-import { sampleProfitability } from '#lib/keuangan/sample';
 import type { ProfitabilityRow, ProfitabilitySummary } from '#lib/keuangan/types';
 
 export const load: PageServerLoad = async (event) => {
@@ -26,26 +23,16 @@ export const load: PageServerLoad = async (event) => {
 
 	let rows: ProfitabilityRow[] = [];
 	let summary: ProfitabilitySummary | null = null;
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 
 	if (r.ok) {
-		rows = r.data;
+		rows = r.data ?? [];
 		summary = (r.summary ?? null) as ProfitabilitySummary | null;
-	} else if (isNotImplemented(r)) {
-		const s = sampleProfitability(view);
-		rows = s.data;
-		summary = s.summary;
-		sample = true;
 	} else loadError = r.error.message;
 
-	let monthly: NonNullable<Trends['finance_monthly']> | null = null;
-	let monthlySample = false;
-	if (trends.ok) monthly = trends.data.finance_monthly ?? null;
-	else if (isNotImplemented(trends)) {
-		monthly = sampleTrends(permissions).finance_monthly ?? null;
-		monthlySample = monthly !== null;
-	}
+	const monthly: NonNullable<Trends['finance_monthly']> | null = trends.ok ? (trends.data.finance_monthly ?? null) : null;
+	const monthlySample = false;
 
 	return { rows, summary, sample, loadError, view, period: p, monthly, monthlySample, canExport: can(permissions, 'export.run') };
 };

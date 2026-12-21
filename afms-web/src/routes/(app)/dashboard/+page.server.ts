@@ -3,7 +3,6 @@ import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { isPeriodKey, jakartaDate, periodRange } from '#lib/dashboard/period';
-import { sampleDashboard, sampleTrends } from '#lib/dashboard/sample';
 import type { Dashboard, PeriodKey, Trends } from '#lib/dashboard/types';
 
 export const load: PageServerLoad = async (event) => {
@@ -36,24 +35,15 @@ export const load: PageServerLoad = async (event) => {
 		api<Trends>(event, '/v1/dashboard/trends', { query: { ...query, months: 6 } })
 	]);
 
-	// 501 = endpoint belum diimplementasikan di API → data contoh (ditandai jelas di UI). Galat lain tidak disamarkan.
-	const notImplemented = (r: { ok: boolean; error?: { status: number } }) => !r.ok && r.error?.status === 501;
-	let sample = false;
+	// Hanya data asli: galat apa pun (termasuk 501) tidak disamarkan dengan data contoh.
+	const sample = false;
 	let loadError: string | null = null;
 
 	let dashboard: Dashboard | null = null;
 	if (dash.ok) dashboard = dash.data;
-	else if (notImplemented(dash)) {
-		dashboard = sampleDashboard(permissions, key, range.from, range.to);
-		sample = true;
-	} else loadError = dash.error.message;
+	else loadError = dash.error.message;
 
-	let trendData: Trends = {};
-	if (trends.ok) trendData = trends.data;
-	else if (notImplemented(trends)) {
-		trendData = sampleTrends(permissions);
-		sample = true;
-	}
+	const trendData: Trends = trends.ok ? trends.data : {};
 
 	return { dashboard, trends: trendData, sample, loadError, key, range, customInvalid, today };
 };

@@ -114,7 +114,7 @@
 					<div><dt>Tanggal Potong</dt><dd>{date(b.slaughter_date)}</dd></div>
 					<div><dt>Alasan Potong</dt><dd>{lbl(REASON_LABEL, b.reason)}</dd></div>
 					<div><dt>Catatan</dt><dd>{b.note ?? dash}</dd></div>
-					<div><dt>Dibuat oleh</dt><dd>{b.created_by.name}</dd></div>
+					<div><dt>Dibuat oleh</dt><dd>{b.created_by?.name ?? '—'}</dd></div>
 					<div><dt>Dibuat</dt><dd>{dateTime(b.created_at)}</dd></div>
 					{#if b.completed_at}<div><dt>Selesai</dt><dd>{dateTime(b.completed_at)}</dd></div>{/if}
 					{#if b.completion_note}<div><dt>Catatan Penyelesaian</dt><dd>{b.completion_note}</dd></div>{/if}

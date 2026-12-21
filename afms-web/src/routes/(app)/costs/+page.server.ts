@@ -2,11 +2,10 @@ import type { Actions, PageServerLoad } from './$types';
 import { exportAction } from '#lib/dokumen/export.server';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { activeFilterCount, firstHref, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { activeFilterCount, firstHref, nextHref, pickQuery } from '#lib/server/list';
 import { requireAny } from '#lib/keuangan/guard';
 import { EXPENSE_GROUP_LABEL } from '#lib/keuangan/labels';
 import { resolvePeriod } from '#lib/keuangan/period';
-import { sampleExpenseCategories } from '#lib/keuangan/sample';
 import type { Expense, ExpenseSummary, LookupItem } from '#lib/keuangan/types';
 
 const STATUSES = ['posted', 'void'];
@@ -29,9 +28,7 @@ export const load: PageServerLoad = async (event) => {
 		api<LookupItem[]>(event, '/v1/lookups/expense-categories')
 	]);
 
-	let categories: LookupItem[] = [];
-	if (cats.ok) categories = cats.data;
-	else if (isNotImplemented(cats)) categories = sampleExpenseCategories(); // TODO(api): lookup belum ada di API; daftar contoh hanya untuk saringan.
+	const categories: LookupItem[] = cats.ok ? cats.data : [];
 
 	const filtered = Boolean(q.q || q.status || q.group || q.category_id || p.period !== 'this_month');
 

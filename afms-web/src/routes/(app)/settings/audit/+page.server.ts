@@ -1,10 +1,8 @@
 import { can } from '#lib/auth/can';
 import { parseListFormat, startExport } from '#lib/impor/export.server';
 import { api } from '#lib/server/api';
-import { activeFilterCount, isNotImplemented, pickQuery } from '#lib/server/list';
-import { paginateSample } from '#lib/server/sample';
+import { activeFilterCount, pickQuery } from '#lib/server/list';
 import { fromResult, requirePermission } from '#lib/pengaturan/guard.server';
-import { sampleAuditAll, sampleUsers } from '#lib/pengaturan/sample';
 import type { AuditLog, User } from '#lib/pengaturan/types';
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
@@ -19,30 +17,14 @@ export const load: PageServerLoad = async (event) => {
 	const r = await api<AuditLog[]>(event, '/v1/audit-logs', { query });
 	let rows: AuditLog[] = [];
 	let page: { next_cursor?: string | null; has_more?: boolean; total?: number } = {};
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 	if (r.ok) {
-		rows = r.data;
+		rows = r.data ?? [];
 		page = (r.page ?? {}) as typeof page;
-	} else if (isNotImplemented(r)) {
-		sample = true;
-		const actions = query.action ? query.action.split(',') : null;
-		const p = paginateSample(sampleAuditAll(permissions), {
-			q: query.q,
-			haystack: (a) => [a.record_label, a.actor?.name, a.reason, a.ip].filter(Boolean).join(' '),
-			filter: (a) =>
-				(!query.module || a.module === query.module) &&
-				(!actions || actions.includes(a.action)) &&
-				(!query.actor_id || a.actor?.id === query.actor_id) &&
-				(!query.from || a.occurred_at.slice(0, 10) >= query.from) &&
-				(!query.to || a.occurred_at.slice(0, 10) <= query.to),
-			cursor: query.cursor
-		});
-		rows = p.items;
-		page = p.page;
 	} else {
-		// 403/404 → halaman galat; galat lain → loadError (tidak disamarkan).
-		loadError = fromResult(r, () => [] as AuditLog[]).loadError;
+		// 403/404 → halaman galat; galat lain (termasuk 501) → loadError (tidak disamarkan).
+		loadError = fromResult(r).loadError;
 	}
 
 	// Pilihan User untuk saringan: hanya bila boleh melihat daftar user; kegagalan tidak menjatuhkan halaman.
@@ -50,7 +32,6 @@ export const load: PageServerLoad = async (event) => {
 	if (can(permissions, 'user.view')) {
 		const u = await api<User[]>(event, '/v1/users', { query: { limit: 100 } });
 		if (u.ok) actors = u.data.map((x) => ({ id: x.id, name: x.name }));
-		else if (isNotImplemented(u)) actors = sampleUsers().map((x) => ({ id: x.id, name: x.name }));
 	}
 
 	return { rows, page, sample, loadError, query, filtered: Object.keys(query).filter((k) => k !== 'cursor').length > 0, filterCount: activeFilterCount(query), actors, canExport: can(permissions, 'export.run') };

@@ -51,7 +51,8 @@ export interface SlaughterBatchDetail extends SlaughterBatch {
 	shrinkage_weight_g: number | null;
 	yield_percent: number | null;
 	receivable_carcass_count: number;
-	created_by: { id: string; name: string };
+	/** null untuk data impor (tanpa pencatat). */
+	created_by: { id: string; name: string } | null;
 	created_at: string;
 	completed_at: string | null;
 	completion_note: string | null;

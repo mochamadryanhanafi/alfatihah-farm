@@ -1,7 +1,6 @@
 import type { PageServerLoad } from './$types';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
-import { sampleSearch, searchScopes } from '#lib/umum/sample';
+import { searchScopes } from '#lib/umum/sample';
 import type { SearchResult } from '#lib/umum/types';
 
 /** Pesan kontrak 01 §5.13 (`q` 2–64 karakter). */
@@ -20,7 +19,6 @@ export const load: PageServerLoad = async (event) => {
 
 	const r = await api<SearchResult>(event, '/v1/search', { query: { q } });
 	if (r.ok) return { ...base, result: r.data };
-	if (isNotImplemented(r)) return { ...base, result: sampleSearch(permissions, q), sample: true };
 	if (r.error.status === 422) return { ...base, hint: r.error.fields.find((f) => f.field === 'q')?.message ?? TOO_SHORT };
 	return { ...base, loadError: r.error.message };
 };

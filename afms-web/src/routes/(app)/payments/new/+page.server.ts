@@ -3,10 +3,8 @@ import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { jakartaDate } from '#lib/dashboard/period';
 import { api } from '#lib/server/api';
-import { isNotImplemented } from '#lib/server/list';
 import { FORBIDDEN_MESSAGE } from '#lib/sales-docs/load';
 import { paymentBody, validatePayment, type PaymentErrors, type PaymentInput } from '#lib/sales-docs/payment-form';
-import { sampleOpenInvoices } from '#lib/sales-docs/sample';
 import type { OpenInvoiceOption, PaymentDetail } from '#lib/sales-docs/types';
 
 export const load: PageServerLoad = async (event) => {
@@ -15,13 +13,10 @@ export const load: PageServerLoad = async (event) => {
 
 	const r = await api<OpenInvoiceOption[]>(event, '/v1/lookups/open-invoices', { query: { limit: 100 } });
 	let invoices: OpenInvoiceOption[] = [];
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
-	if (r.ok) invoices = r.data;
-	else if (isNotImplemented(r)) {
-		invoices = sampleOpenInvoices(permissions);
-		sample = true;
-	} else loadError = r.error.message;
+	if (r.ok) invoices = r.data ?? [];
+	else loadError = r.error.message;
 
 	return {
 		invoices,

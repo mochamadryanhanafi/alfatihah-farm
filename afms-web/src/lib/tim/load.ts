@@ -1,9 +1,9 @@
-// Pembantu pemuatan data modul Tim Kandang (server). Pola: API dulu; 501 → data contoh (ditandai); galat lain tidak disamarkan.
+// Pembantu pemuatan data modul Tim Kandang (server). Pola: hanya data asli dari API; galat apa pun tidak disamarkan.
+// Data contoh tidak pernah ditampilkan; parameter `_fallback` tersisa hanya agar pemanggil lama tetap terkompilasi.
 import { error, type RequestEvent } from '@sveltejs/kit';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isMissing, isNotImplemented, withoutActions, type PageInfo } from '#lib/server/list';
-import { showDummy } from '#lib/server/empty-domain';
+import type { PageInfo } from '#lib/server/list';
 import type { FarmAccess } from '#lib/types';
 import type { Viewer } from './sample';
 
@@ -20,6 +20,7 @@ export interface Loaded<T, S> {
 	items: T[];
 	page: PageInfo;
 	summary: S | null;
+	/** Selalu false: data contoh tidak lagi ditampilkan (sisa kompatibilitas UI). */
 	sample: boolean;
 	loadError: string | null;
 }
@@ -28,16 +29,10 @@ export async function loadList<T, S>(
 	event: RequestEvent,
 	path: string,
 	query: Record<string, string>,
-	fallback: () => { items: T[]; page: PageInfo; summary: S | null }
+	_fallback?: () => { items: T[]; page: PageInfo; summary: S | null }
 ): Promise<Loaded<T, S>> {
 	const r = await api<T[]>(event, path, { query });
-	const dummy = await showDummy(event, r, query, path);
-	if (r.ok && !dummy) return { items: r.data, page: (r.page as PageInfo) ?? {}, summary: (r.summary as S) ?? null, sample: false, loadError: null };
-	// 501, atau daftar asli kosong tanpa saringan → data dummy (bertanda di UI).
-	if (r.ok || isNotImplemented(r)) {
-		const f = fallback();
-		return { ...f, items: f.items.map(withoutActions), sample: true, loadError: null };
-	}
+	if (r.ok) return { items: r.data ?? [], page: (r.page as PageInfo) ?? {}, summary: (r.summary as S) ?? null, sample: false, loadError: null };
 	if (r.error.status === 403) error(403, r.error.message, { code: r.error.code });
 	return { items: [], page: {}, summary: null, sample: false, loadError: r.error.message };
 }
@@ -48,15 +43,9 @@ export interface LoadedOne<T> {
 	loadError: string | null;
 }
 
-export async function loadOne<T>(event: RequestEvent, path: string, query: Record<string, string>, fallback: () => T | null): Promise<LoadedOne<T>> {
+export async function loadOne<T>(event: RequestEvent, path: string, query: Record<string, string>, _fallback?: () => T | null): Promise<LoadedOne<T>> {
 	const r = await api<T>(event, path, { query });
 	if (r.ok) return { item: r.data, sample: false, loadError: null };
-	if (isMissing(r) && fallback()) return { item: withoutActions(fallback()), sample: true, loadError: null };
-	if (isNotImplemented(r)) {
-		const item = fallback();
-		if (!item) error(404, 'Data tidak ditemukan.', { code: 'not_found' });
-		return { item: withoutActions(item), sample: true, loadError: null };
-	}
 	if (r.error.status === 404 || r.error.status === 403) error(r.error.status, r.error.message, { code: r.error.code });
 	return { item: null, sample: false, loadError: r.error.message };
 }

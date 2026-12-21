@@ -2,19 +2,11 @@ import { error } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { firstHref, isMissing, isNotImplemented, nextHref, pickQuery } from '#lib/server/list';
+import { firstHref, nextHref, pickQuery } from '#lib/server/list';
 import { apiFailure, readForm, validationFailure, versionOf } from '#lib/keuangan/actions.server';
 import { requireAny } from '#lib/keuangan/guard';
 import { jakartaToday } from '#lib/keuangan/period';
 import { buildClaim, buildContractCreate, buildContractUpdate, buildPay, buildSettlement, reasonError } from '#lib/keuangan/partner-actions';
-import {
-	samplePartner,
-	samplePartnerClaims,
-	samplePartnerContracts,
-	samplePartnerLedger,
-	samplePartnerLivestock,
-	samplePartnerSettlements
-} from '#lib/keuangan/sample';
 import { PARTNER_TABS, type PartnerTab } from '#lib/keuangan/tabs';
 import type {
 	ClaimSummary,
@@ -47,14 +39,9 @@ export const load: PageServerLoad = async (event) => {
 	const r = await api<Partner>(event, base);
 
 	let partner: Partner;
-	let sample = false;
+	const sample = false;
 	if (r.ok) partner = r.data;
-	else if (isNotImplemented(r) || (isMissing(r) && samplePartner(params.id, permissions))) {
-		const sp = samplePartner(params.id, permissions);
-		if (!sp) error(404, 'Mitra tidak ditemukan.', { code: 'not_found' });
-		partner = sp;
-		sample = true;
-	} else error(r.error.status || 503, r.error.message, { code: r.error.code });
+	else error(r.error.status || 503, r.error.message, { code: r.error.code });
 
 	// Tab yang boleh dilihat: Ledger hanya bila server mengirim aksi `view_ledger`; Settlement butuh uang.
 	const canLedger = partner.allowed_actions?.includes('view_ledger') ?? false;
@@ -69,14 +56,10 @@ export const load: PageServerLoad = async (event) => {
 		firstUrl: url.searchParams.has('cursor') ? firstHref(url) : undefined
 	});
 
-	/** Muat satu tab; 501 → contoh (dari fungsi sample), galat lain ditampilkan. */
-	async function load_<T, S>(path: string, fallback: () => ListResult<T, S> | null): Promise<Tab<T, S>> {
+	/** Muat satu tab dari API; galat apa pun ditampilkan (tanpa data contoh). */
+	async function load_<T, S>(path: string): Promise<Tab<T, S>> {
 		const t = await api<T[]>(event, `${base}${path}`, { query: cursor });
-		if (t.ok) return { rows: t.data, page: (t.page ?? {}) as Tab<T, S>['page'], summary: (t.summary ?? null) as S | null, sample: false, error: null };
-		if (isNotImplemented(t) || (sample && isMissing(t))) {
-			const s = fallback();
-			if (s) return { rows: s.data, page: s.page, summary: (s.summary ?? null) as S | null, sample: true, error: null };
-		}
+		if (t.ok) return { rows: t.data ?? [], page: (t.page ?? {}) as Tab<T, S>['page'], summary: (t.summary ?? null) as S | null, sample: false, error: null };
 		return { rows: [], page: {}, summary: null, sample: false, error: t.error.message };
 	}
 
@@ -86,11 +69,11 @@ export const load: PageServerLoad = async (event) => {
 	let claims: Tab<PartnerClaim, ClaimSummary> | null = null;
 	let settlements: Tab<Settlement, SettlementSummary> | null = null;
 
-	if (tab === 'kontrak' || tab === 'ringkasan') contracts = await load_('/contracts', () => samplePartnerContracts(params.id));
-	else if (tab === 'ternak') livestock = await load_('/livestock', () => samplePartnerLivestock(params.id));
-	else if (tab === 'ledger') ledger = await load_('/ledger', () => samplePartnerLedger(params.id));
-	else if (tab === 'klaim') claims = await load_('/claims', () => samplePartnerClaims(params.id, permissions));
-	else if (tab === 'settlement') settlements = await load_('/settlements', () => samplePartnerSettlements(params.id));
+	if (tab === 'kontrak' || tab === 'ringkasan') contracts = await load_('/contracts');
+	else if (tab === 'ternak') livestock = await load_('/livestock');
+	else if (tab === 'ledger') ledger = await load_('/ledger');
+	else if (tab === 'klaim') claims = await load_('/claims');
+	else if (tab === 'settlement') settlements = await load_('/settlements');
 
 	// Pilihan untuk dialog aksi tulis (kontrak untuk klaim/settlement, ternak mitra untuk kontrak/klaim).
 	const canManage = can(permissions, 'partner.manage');

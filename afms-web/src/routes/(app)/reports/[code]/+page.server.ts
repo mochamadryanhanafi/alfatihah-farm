@@ -5,7 +5,6 @@ import { startExport } from '#lib/impor/export.server';
 import { api } from '#lib/server/api';
 import { isNotImplemented } from '#lib/server/list';
 import { parseReportQuery } from '#lib/umum/report';
-import { sampleCatalog, sampleReport } from '#lib/umum/sample';
 import type { LookupItem, ReportCatalogItem, ReportResult } from '#lib/umum/types';
 
 const FORBIDDEN = 'Anda tidak memiliki akses. Halaman ini tidak termasuk hak akses akun Anda. Hubungi admin farm bila Anda memerlukannya.';
@@ -35,23 +34,14 @@ export const load: PageServerLoad = async (event) => {
 		api<ReportCatalogItem[]>(event, '/v1/reports')
 	]);
 
-	let sample = false;
-	let sampleMissing = false;
+	const sample = false;
+	const sampleMissing = false;
 	let loadError: string | null = null;
 	let result: ReportResult | null = null;
-	let catalog: ReportCatalogItem[] = cat.ok ? cat.data : [];
+	const catalog: ReportCatalogItem[] = cat.ok ? cat.data : [];
 
 	if (run.ok) result = run.data;
-	else if (isNotImplemented(run)) {
-		sample = true;
-		catalog = sampleCatalog(permissions);
-		result = sampleReport(id, permissions, q.filters);
-		if (!result) {
-			// Laporan ada di katalog contoh tetapi belum punya isi contoh → pesan jelas; tak ada di katalog → 404.
-			if (!catalog.some((r) => r.id === id)) error(404, NOT_FOUND, { code: 'not_found' });
-			sampleMissing = true;
-		}
-	} else if (run.error.status === 404) error(404, NOT_FOUND, { code: 'not_found' });
+	else if (run.error.status === 404) error(404, NOT_FOUND, { code: 'not_found' });
 	else if (run.error.status === 403) error(403, FORBIDDEN, { code: 'forbidden' });
 	else loadError = run.error.message;
 

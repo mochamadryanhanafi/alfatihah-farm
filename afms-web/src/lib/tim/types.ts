@@ -115,7 +115,8 @@ export interface StaffTransfer {
 	from: TransferSide | null;
 	to: TransferSide;
 	reason: string;
-	created_by: Ref;
+	/** null untuk data impor (tanpa pencatat). */
+	created_by: Ref | null;
 	created_at: string;
 }
 

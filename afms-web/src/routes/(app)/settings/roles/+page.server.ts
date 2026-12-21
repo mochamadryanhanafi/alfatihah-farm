@@ -1,8 +1,7 @@
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
-import { isNotImplemented, pickQuery } from '#lib/server/list';
+import { pickQuery } from '#lib/server/list';
 import { failApi, fromResult, requirePermission } from '#lib/pengaturan/guard.server';
-import { sampleRoles } from '#lib/pengaturan/sample';
 import type { Role } from '#lib/pengaturan/types';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -11,14 +10,10 @@ export const load: PageServerLoad = async (event) => {
 	const query = pickQuery(event.url, ['q']);
 	const r = await api<Role[]>(event, '/v1/roles', { query });
 	let roles: Role[] = [];
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
-	if (r.ok) roles = r.data;
-	else if (isNotImplemented(r)) {
-		sample = true;
-		const q = query.q?.trim().toLowerCase();
-		roles = sampleRoles().filter((x) => !q || x.name.toLowerCase().includes(q));
-	} else loadError = fromResult(r, () => [] as Role[]).loadError;
+	if (r.ok) roles = r.data ?? [];
+	else loadError = fromResult(r).loadError;
 	return { roles, sample, loadError, query, canManage: can(permissions, 'role.manage') };
 };
 

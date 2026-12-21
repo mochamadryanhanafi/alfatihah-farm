@@ -2,7 +2,6 @@ import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { api } from '#lib/server/api';
 import { firstHref, isNotImplemented, nextHref, type PageInfo } from '#lib/server/list';
-import { sampleNotifications } from '#lib/umum/sample';
 import type { AppNotification } from '#lib/umum/types';
 
 const NOT_READY = 'Belum tersedia: endpoint notifikasi belum diimplementasikan di API, jadi status baca belum dapat diubah.';
@@ -18,19 +17,13 @@ export const load: PageServerLoad = async (event) => {
 	let items: AppNotification[] = [];
 	let page: PageInfo = {};
 	let unread = 0;
-	let sample = false;
+	const sample = false;
 	let loadError: string | null = null;
 
 	if (r.ok) {
-		items = r.data;
+		items = r.data ?? [];
 		page = (r.page as PageInfo) ?? {};
 		unread = ((r.summary as { unread_count?: number } | undefined)?.unread_count) ?? 0;
-	} else if (isNotImplemented(r)) {
-		const s = sampleNotifications(permissions, { filter, cursor });
-		items = s.items;
-		page = s.page;
-		unread = s.unread;
-		sample = true;
 	} else loadError = r.error.message;
 
 	return {
