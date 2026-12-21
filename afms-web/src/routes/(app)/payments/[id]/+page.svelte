@@ -59,12 +59,12 @@
 			<!-- TODO(design): teks modal Void pembayaran mengikuti kontrak 07 §6.13.5; kalimat persisnya belum ada di DESIGN.md. -->
 			<ReasonDialog
 				name="void"
-				label="Void Pembayaran"
+				label="Batalkan Pembayaran"
 				triggerVariant="secondary"
-				title="Void pembayaran?"
+				title="Batalkan pembayaran?"
 				description="Nominal ini tidak lagi dihitung sebagai terbayar. Status invoice dan kwitansi dihitung ulang oleh server; bukti bayar tetap tersimpan."
 				action="?/void"
-				confirmLabel="Void Pembayaran"
+				confirmLabel="Batalkan Pembayaran"
 			/>
 		{/if}
 		<Button variant="ghost" href="/payments">Kembali</Button>

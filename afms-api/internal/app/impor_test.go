@@ -407,7 +407,7 @@ func TestImTernakMasuk(t *testing.T) {
 	}
 	if e.n(`SELECT count(*) FROM expenses WHERE farm_id = $1 AND description = 'Pembelian ternak IMP-001' AND amount = 2500000 AND status = 'posted'`, DevFarmID) != 1 ||
 		e.n(`SELECT count(*) FROM expenses WHERE farm_id = $1`, DevFarmID) != exp0+1 {
-		t.Fatal("biaya pembelian harus terposting tepat satu")
+		t.Fatal("biaya pembelian harus tercatat tepat satu")
 	}
 	if e.str(`SELECT d.eartag FROM livestock l JOIN livestock d ON d.id = l.dam_id WHERE l.eartag = 'IMP-003'`) != "IMP-002" {
 		t.Fatal("induk IMP-003 harus IMP-002 (baris sebelumnya di berkas yang sama)")
@@ -846,7 +846,7 @@ func TestImIzinLingkupDanUang(t *testing.T) {
 	if e.str(`SELECT coalesce(purchase_price_amount::text, 'null') FROM livestock WHERE eartag = 'IMP-301'`) != "null" || e.n(`SELECT count(*) FROM expenses WHERE farm_id = $1`, DevFarmID) != exp0 {
 		t.Fatal("kolom 💰 dari pengimpor tanpa izin harus diabaikan sepenuhnya")
 	}
-	// Dengan finance.view (super admin) harga tersimpan & biaya terposting; manajer yang membaca barisnya TIDAK melihat harga.
+	// Dengan finance.view (super admin) harga tersimpan & biaya tercatat; manajer yang membaca barisnya TIDAK melihat harga.
 	imp = e.createOK(imSuper, "livestock_intakes", "", imCSV(imIntakeHeader, imIntakeRow(imWith(imGood("IMP-302"), map[string]string{"purchase_price": "3000000"}))))
 	if imMap(imRow(e.rows(imSuper, imStr(imp, "id"), ""), 2), "data")["purchase_price_amount"].(float64) != 3000000 {
 		t.Fatal("super admin harus melihat harga di pratinjau")

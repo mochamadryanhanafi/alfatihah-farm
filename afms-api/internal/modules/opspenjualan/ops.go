@@ -117,7 +117,7 @@ var monthNames = [...]string{"Januari", "Februari", "Maret", "April", "Mei", "Ju
 // periodClosedErr membentuk galat period_closed dengan kalimat persis §5.1 / 06 §5.9.
 func periodClosedErr(date time.Time) error {
 	return apperr.Unprocessable(apperr.CodePeriodClosed,
-		fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", monthNames[date.Month()-1], date.Year()))
+		fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", monthNames[date.Month()-1], date.Year()))
 }
 
 // checkPeriod menolak tanggal di periode tertutup.

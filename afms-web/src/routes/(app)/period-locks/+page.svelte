@@ -38,15 +38,15 @@
 	];
 </script>
 
-<PageHeader title="Tutup Periode" subtitle="Periode yang CLOSED mengunci semua transaksi bertanggal di dalamnya — koreksi hanya melalui Adjustment.">
+<PageHeader title="Tutup Periode" subtitle="Periode yang ditutup mengunci semua transaksi bertanggal di dalamnya — perubahan hanya melalui koreksi.">
 	{#snippet actions()}
 		{#if data.canAdjustments}
-			<Button variant="secondary" href="/period-locks/adjustments">Adjustment ({data.summary?.pending_adjustment_count ?? 0} menunggu)</Button>
+			<Button variant="secondary" href="/period-locks/adjustments">Koreksi ({data.summary?.pending_adjustment_count ?? 0} menunggu)</Button>
 		{/if}
 		{#if data.canManage}
 			<FormDialog
 				title="Tutup Periode"
-				description="Periode yang ditutup mengunci semua transaksi bertanggal di dalamnya. Koreksi setelahnya hanya lewat Adjustment."
+				description="Periode yang ditutup mengunci semua transaksi bertanggal di dalamnya. Perubahan setelahnya hanya lewat koreksi."
 				action="?/close"
 				confirmLabel="Tutup Periode"
 				variant="danger"
@@ -98,7 +98,7 @@
 	<p class="banner kf-notice" role="status">{form.notice}</p>
 {/if}
 {#if data.flash === 'adjusted'}
-	<p class="banner kf-notice" role="status">Adjustment berhasil diajukan.</p>
+	<p class="banner kf-notice" role="status">Koreksi berhasil diajukan.</p>
 {/if}
 
 {#if data.sample}
@@ -118,9 +118,9 @@
 	{:else}
 		{#if s}
 			<div class="grid3">
-				<StatCard label="Periode Ditutup" value={s.closed_count.toLocaleString('id-ID')} sub="status CLOSED" />
+				<StatCard label="Periode Ditutup" value={s.closed_count.toLocaleString('id-ID')} sub="status ditutup" />
 				<StatCard label="Terakhir Ditutup" value={s.last_closed_period ? bucketLabel(s.last_closed_period) : '—'} />
-				<StatCard label="Adjustment Menunggu Persetujuan" value={s.pending_adjustment_count.toLocaleString('id-ID')} tone={s.pending_adjustment_count > 0 ? 'warning' : 'neutral'} />
+				<StatCard label="Koreksi Menunggu Persetujuan" value={s.pending_adjustment_count.toLocaleString('id-ID')} tone={s.pending_adjustment_count > 0 ? 'warning' : 'neutral'} />
 			</div>
 		{/if}
 

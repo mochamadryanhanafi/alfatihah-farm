@@ -349,7 +349,7 @@ func (s *Service) PayPayroll(ctx context.Context, p *auth.Principal, payrollID s
 		return nil, internal(err)
 	}
 	if closed {
-		msg := fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", monthNames[paid.Month()-1], paid.Year())
+		msg := fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", monthNames[paid.Month()-1], paid.Year())
 		return nil, apperr.Unprocessable(apperr.CodePeriodClosed, msg,
 			apperr.Field{Field: "paid_date", Code: apperr.FieldNotAllowed, Message: "Harus berada di periode yang masih terbuka."})
 	}

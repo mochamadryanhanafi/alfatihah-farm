@@ -20,5 +20,5 @@ export const load: PageServerLoad = async (event) => {
 // Aksi tulis di kontrak: dialog `Tandai berangkat?` (05 §5.6) dan Void Surat Jalan (07 §6.13.6).
 export const actions: Actions = {
 	depart: (e) => runPostWarn(e, `/v1/delivery-notes/${encodeURIComponent(e.params.id)}/depart`, {}, 'Pengiriman ditandai berangkat.'),
-	void: (e) => runReasonPost(e, `/v1/delivery-notes/${encodeURIComponent(e.params.id)}/void`, 'Surat jalan di-void.')
+	void: (e) => runReasonPost(e, `/v1/delivery-notes/${encodeURIComponent(e.params.id)}/void`, 'Surat jalan dibatalkan.')
 };

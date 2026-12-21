@@ -31,7 +31,7 @@ export const actions: Actions = {
 		const errors: Record<string, string> = {};
 		const delta = parseSignedAmount(values.amount_delta);
 		// Pesan dari kontrak 07 §6.6.
-		if (!KINDS.includes(values.kind)) errors.kind = 'Jenis adjustment wajib dipilih.';
+		if (!KINDS.includes(values.kind)) errors.kind = 'Jenis koreksi wajib dipilih.';
 		if (!values.source_id.trim()) errors.source_id = 'Dokumen sumber wajib dipilih.';
 		if (delta === null || delta === 0) errors.amount_delta = 'Nominal koreksi tidak boleh 0.';
 		const reason = checkReason(values.reason);

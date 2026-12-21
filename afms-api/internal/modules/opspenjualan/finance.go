@@ -14,7 +14,7 @@ const (
 	msgExpenseSystem  = "Biaya Sistem hanya dapat dikoreksi dari transaksi sumbernya."
 	msgExpenseAlready = "Biaya sudah dibatalkan."
 	msgRevenueInvoice = "Pendapatan dari invoice dikoreksi lewat invoice."
-	msgRevenueSystem  = "Pendapatan koreksi (Adjustment) tidak dapat dibatalkan."
+	msgRevenueSystem  = "Pendapatan koreksi tidak dapat dibatalkan."
 	msgRevenueAlready = "Pendapatan sudah dibatalkan."
 )
 

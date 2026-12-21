@@ -428,7 +428,7 @@ var (
 	aexCondL      = map[string]string{"healthy": "Sehat", "sick": "Sakit", "weak": "Lemah", "nursing": "Menyusui", "weaned": "Sapih", "adapting": "Adaptasi"}
 	aexOriginL    = map[string]string{"purchase": "Beli", "born_on_farm": "Lahir di Farm", "partner_consignment": "Titipan Mitra"}
 	aexExitCatL   = map[string]string{"sold": "Terjual", "slaughtered": "Dipotong", "dead": "Mati", "grant": "Hibah", "farm_transfer": "Pindah Farm", "other": "Lainnya"}
-	aexDocStatusL = map[string]string{"posted": "Terposting", "void": "Dibatalkan"}
+	aexDocStatusL = map[string]string{"posted": "Tercatat", "void": "Dibatalkan"}
 	aexGroupL     = map[string]string{"purchase": "Pembelian", "feed": "Pakan", "medical": "Kesehatan", "slaughter": "Pemotongan", "transport": "Transportasi", "labor": "Tenaga Kerja", "operational": "Operasional", "other": "Lainnya"}
 	aexKindL      = map[string]string{"feed": "Pakan", "medicine": "Obat", "vitamin": "Vitamin", "supplement": "Suplemen", "other": "Lainnya"}
 	aexPayStateL  = map[string]string{"unpaid": "Belum Dibayar", "paid": "Sudah Dibayar"}

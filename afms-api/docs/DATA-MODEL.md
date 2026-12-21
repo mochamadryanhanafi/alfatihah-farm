@@ -59,7 +59,7 @@ Katalog tabel PostgreSQL per modul. **DDL lengkap** baru ada untuk tabel inti da
 | | `delivery_notes`, `delivery_note_items` | nomor `SJ-…` |
 | | `shipments`, `shipment_receipts` | nomor `KIRIM-…`; penerima; selisih per item |
 | **Keuangan** | `expense_categories`, `expenses` | DDL sudah ada; `source` manual / sistem |
-| | `revenues` | terposting otomatis dari invoice |
+| | `revenues` | tercatat otomatis dari invoice |
 | | `partners`, `partner_contracts`, `partner_ledger_entries` | nomor `KTR-…`; hanya baca dari mobile |
 | **Umum** | `notifications`, `notification_reads` | `required_permission` untuk penyaringan; teks tanpa rupiah bagi yang tak berizin |
 | | `report_definitions` | katalog laporan + izin |

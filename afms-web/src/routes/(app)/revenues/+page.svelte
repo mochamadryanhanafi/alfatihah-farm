@@ -66,7 +66,7 @@
 	{:else}
 		{#if s}
 			<div class="grid">
-				<StatCard label="Total Pendapatan (posted, sesuai filter)" value={rupiah(s.total_amount)} sub="{s.posted_count.toLocaleString('id-ID')} transaksi terposting" tone="success" />
+				<StatCard label="Total Pendapatan (tercatat, sesuai filter)" value={rupiah(s.total_amount)} sub="{s.posted_count.toLocaleString('id-ID')} transaksi tercatat" tone="success" />
 				<!-- TODO(design): kartu "Per Kategori" (5 kategori teratas) tidak punya sumber di kontrak 06 §5.2 (summary hanya total_amount & posted_count). Dihitung di klien dari satu halaman akan salah, jadi tidak ditampilkan. -->
 			</div>
 		{/if}
@@ -117,12 +117,12 @@
 							<span class:struck={r.status === 'void'}>{rupiah(r.total_amount)}</span>
 						{:else if c.key === 'status'}
 							<Badge tone={revenueStatusTone(r.status)}>{label(REVENUE_STATUS_LABEL, r.status)}</Badge>
-							{#if r.status === 'void' && r.void_reason}<span class="sub">Alasan void: {r.void_reason}</span>{/if}
+							{#if r.status === 'void' && r.void_reason}<span class="sub">Alasan pembatalan: {r.void_reason}</span>{/if}
 						{:else if c.key === 'actions'}
 							<span class="kf-rowacts">
 								<!-- Void hanya untuk pendapatan manual lama yang masih posted; bila server mengirim allowed_actions, itu yang dipakai. -->
 								{#if data.canVoid && (r.allowed_actions ? r.allowed_actions.includes('void') : r.source === 'manual' && r.status === 'posted')}
-									<FormDialog title="Void Pendapatan {r.number}" description="Pendapatan manual yang di-void keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat." action="?/void" confirmLabel="Void Pendapatan" variant="danger" hidden={{ revenue_id: r.id }} trigger={{ label: 'Void', link: true, variant: 'danger', icon: 'trash', ariaLabel: 'Void pendapatan ' + r.number }}>
+									<FormDialog title="Batalkan Pendapatan {r.number}" description="Pendapatan manual yang dibatalkan keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat." action="?/void" confirmLabel="Batalkan Pendapatan" variant="danger" hidden={{ revenue_id: r.id }} trigger={{ label: 'Void', link: true, variant: 'danger', icon: 'trash', ariaLabel: 'Void pendapatan ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Alasan" error={errors.reason}>
 												{#snippet children(a)}
@@ -133,7 +133,7 @@
 									</FormDialog>
 								{/if}
 								{#if data.canAdjust && r.status === 'posted' && (r.allowed_actions?.includes('adjust') || data.closed.includes(r.date.slice(0, 7)))}
-									<ActionLink icon="pencil" label="Adjustment" href="/period-locks/adjustments/new?kind=revenue_correction&source_id={r.id}&source_number={r.number}" />
+									<ActionLink icon="pencil" label="Koreksi" href="/period-locks/adjustments/new?kind=revenue_correction&source_id={r.id}&source_number={r.number}" />
 								{/if}
 							</span>
 						{/if}
@@ -141,7 +141,7 @@
 					{#snippet footer()}
 						{#if s}
 							<tr>
-								<th scope="row" colspan="5" class="foot">Total posted</th>
+								<th scope="row" colspan="5" class="foot">Total tercatat</th>
 								<td class="r">{rupiah(s.total_amount)}</td>
 								<td></td>
 							</tr>

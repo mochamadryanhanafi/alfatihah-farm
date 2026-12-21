@@ -601,7 +601,7 @@ func (s *Service) DeletePurchase(ctx context.Context, p *auth.Principal, purchas
 	return s.deletePurchase(ctx, p, purchaseID, reason, "Pembelian tidak dapat dihapus")
 }
 
-// deletePurchase membatalkan pembelian: stok dikurangi, harga rata-rata dihitung ulang, Biaya sistem di-void.
+// deletePurchase membatalkan pembelian: stok dikurangi, harga rata-rata dihitung ulang, Biaya sistem dibatalkan.
 // msgPrefix membentuk pesan "<prefix>: stok X akan menjadi minus." bila stok sudah terpakai.
 func (s *Service) deletePurchase(ctx context.Context, p *auth.Principal, purchaseID, reason, msgPrefix string) error {
 	farm := p.FarmID

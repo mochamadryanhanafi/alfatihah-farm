@@ -32,20 +32,20 @@
 	const sourceHref = (t: string, id: string) => (t === 'expense' ? `/costs/${id}` : null);
 </script>
 
-<PageHeader title="Adjustment" subtitle="Koreksi dokumen di periode yang sudah ditutup. Mengajukan tidak mengubah angka apa pun; angka berubah setelah disetujui.">
+<PageHeader title="Koreksi" subtitle="Koreksi dokumen di periode yang sudah ditutup. Mengajukan tidak mengubah angka apa pun; angka berubah setelah disetujui.">
 	{#snippet actions()}
 		<Button variant="secondary" href="/period-locks">Kembali</Button>
-		{#if data.canAdjust}<Button href="/period-locks/adjustments/new">Ajukan Adjustment</Button>{/if}
+		{#if data.canAdjust}<Button href="/period-locks/adjustments/new">Ajukan Koreksi</Button>{/if}
 	{/snippet}
 </PageHeader>
 
 {#if form?.notice}<p class="banner kf-notice" role="status">{form.notice}</p>{/if}
-{#if data.flash === 'adjusted'}<p class="banner kf-notice" role="status">Adjustment berhasil diajukan.</p>{/if}
+{#if data.flash === 'adjusted'}<p class="banner kf-notice" role="status">Koreksi berhasil diajukan.</p>{/if}
 
 <div class="page" class:loading aria-busy={loading}>
 	{#if data.loadError}
 		<Card pad={false}>
-			<EmptyState icon="circle-alert" title={data.forbidden ? 'Adjustment tidak dapat dibuka' : 'Adjustment tidak dapat dimuat'} description={data.loadError}>
+			<EmptyState icon="circle-alert" title={data.forbidden ? 'Koreksi tidak dapat dibuka' : 'Koreksi tidak dapat dimuat'} description={data.loadError}>
 				<a class="retry" href={appPage.url.pathname + appPage.url.search}>Coba lagi</a>
 			</EmptyState>
 		</Card>
@@ -82,11 +82,11 @@
 		<Card pad={false}>
 			{#if data.rows.length === 0}
 				{#if data.filtered}
-					<EmptyState icon="search" title="Tidak ada adjustment yang cocok" description="Tidak ada adjustment yang cocok dengan pencarian atau saringan Anda. Ubah saringan atau setel ulang.">
+					<EmptyState icon="search" title="Tidak ada koreksi yang cocok" description="Tidak ada koreksi yang cocok dengan pencarian atau saringan Anda. Ubah saringan atau setel ulang.">
 						<a class="retry" href="/period-locks/adjustments">Reset</a>
 					</EmptyState>
 				{:else}
-					<EmptyState icon="circle-alert" title="Belum ada adjustment" description="Adjustment yang diajukan akan tampil di sini." />
+					<EmptyState icon="circle-alert" title="Belum ada koreksi" description="Koreksi yang diajukan akan tampil di sini." />
 				{/if}
 			{:else}
 				<DataTable {columns} rows={data.rows} rowKey={(r) => r.id}>
@@ -114,7 +114,7 @@
 						{:else if c.key === 'actions'}
 							<span class="kf-rowacts">
 								{#if r.allowed_actions.includes('approve')}
-									<FormDialog title="Setujui Adjustment {r.number}" description="Menyetujui membuat entri koreksi bertanggal {date(r.effective_date)} sebesar {rupiah(Math.abs(r.amount_delta))} ({r.amount_delta < 0 ? 'mengurangi' : 'menambah'})." action="?/approve" confirmLabel="Setujui" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, icon: 'check', ariaLabel: 'Setujui adjustment ' + r.number }}>
+									<FormDialog title="Setujui Koreksi {r.number}" description="Menyetujui membuat entri koreksi bertanggal {date(r.effective_date)} sebesar {rupiah(Math.abs(r.amount_delta))} ({r.amount_delta < 0 ? 'mengurangi' : 'menambah'})." action="?/approve" confirmLabel="Setujui" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Setujui', link: true, icon: 'check', ariaLabel: 'Setujui adjustment ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Catatan" optional error={errors.note} hint="Maksimal 300 karakter.">
 												{#snippet children(a)}
@@ -125,7 +125,7 @@
 									</FormDialog>
 								{/if}
 								{#if r.allowed_actions.includes('reject')}
-									<FormDialog title="Tolak Adjustment {r.number}" description="Tidak ada entri koreksi yang dibuat." action="?/reject" confirmLabel="Tolak Adjustment" variant="danger" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Tolak', link: true, variant: 'danger', icon: 'x', ariaLabel: 'Tolak adjustment ' + r.number }}>
+									<FormDialog title="Tolak Koreksi {r.number}" description="Tidak ada entri koreksi yang dibuat." action="?/reject" confirmLabel="Tolak Koreksi" variant="danger" hidden={{ adjustment_id: r.id, version: String(r.version) }} trigger={{ label: 'Tolak', link: true, variant: 'danger', icon: 'x', ariaLabel: 'Tolak adjustment ' + r.number }}>
 										{#snippet children({ errors })}
 											<Field label="Catatan" error={errors.note} hint="Wajib, 5–500 karakter.">
 												{#snippet children(a)}

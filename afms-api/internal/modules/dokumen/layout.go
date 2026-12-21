@@ -102,7 +102,7 @@ func badgeColor(b string) rgb {
 	switch b {
 	case "LUNAS":
 		return cOK
-	case "DIBATALKAN", "VOID", "JATUH TEMPO":
+	case "DIBATALKAN", "JATUH TEMPO":
 		return cDanger
 	}
 	return cBrandDark

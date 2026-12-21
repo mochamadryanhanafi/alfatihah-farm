@@ -49,7 +49,7 @@ export const actions: Actions = {
 			idempotencyKey: f.idem
 		});
 		if (!r.ok) return apiFailure(r.error);
-		return { notice: `Adjustment ${r.data.number} disetujui${r.data.result ? `; entri koreksi ${r.data.result.number} dibuat` : ''}.` };
+		return { notice: `Koreksi ${r.data.number} disetujui${r.data.result ? `; entri koreksi ${r.data.result.number} dibuat` : ''}.` };
 	},
 	reject: async (event) => {
 		const f = await readForm(event);
@@ -60,6 +60,6 @@ export const actions: Actions = {
 			idempotencyKey: f.idem
 		});
 		if (!r.ok) return apiFailure(r.error);
-		return { notice: `Adjustment ${r.data.number} ditolak.` };
+		return { notice: `Koreksi ${r.data.number} ditolak.` };
 	}
 };

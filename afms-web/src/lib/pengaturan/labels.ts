@@ -37,7 +37,7 @@ export const AUDIT_ACTION_LABEL: Record<string, string> = {
 	create: 'Buat',
 	update: 'Ubah',
 	delete: 'Hapus',
-	void: 'Void',
+	void: 'Batalkan',
 	cancel: 'Batal',
 	approve: 'Setujui',
 	reject: 'Tolak',

@@ -13,7 +13,7 @@ import (
 const (
 	msgSOShippedOrDone   = "Sales order yang sudah dikirim atau selesai tidak dapat dibatalkan."
 	msgSOAlreadyCanceled = "Sales order sudah dibatalkan."
-	msgSOPaid            = "Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu."
+	msgSOPaid            = "Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu."
 	msgShipmentDeparted  = "Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu."
 	msgSODeleteOnlyDraft = "Hanya sales order draft yang dapat dihapus. Batalkan sales order yang sudah diajukan."
 )

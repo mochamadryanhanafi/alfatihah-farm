@@ -197,7 +197,7 @@ func TestBiayaValidasiDanGalatBisnis(t *testing.T) {
 		t.Fatal(err)
 	}
 	r = post("v-2", map[string]any{"date": "2026-10-20", "category_id": DevCategoryOperational, "amount": 1000})
-	want := "Periode Oktober 2026 sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi."
+	want := "Periode Oktober 2026 sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi."
 	if r.Status != 422 || errCode(r) != "period_closed" || r.Body["error"].(map[string]any)["message"] != want {
 		t.Fatalf("periode tutup: %d %v", r.Status, r.Body)
 	}

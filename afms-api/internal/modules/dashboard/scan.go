@@ -71,7 +71,7 @@ var (
 	shipmentLabel   = map[string]string{"not_departed": "Belum Berangkat", "in_transit": "Dalam Perjalanan", "received": "Diterima Customer", "completed": "Selesai", "cancelled": "Dibatalkan"}
 	batchLabel      = map[string]string{"scheduled": "Terjadwal", "slaughtering": "Dipotong", "carcass_recorded": "Karkas Tercatat", "completed": "Selesai", "cancelled": "Dibatalkan"}
 	reasonLabel     = map[string]string{"sale": "Dijual", "sick": "Sakit"}
-	noteLabel       = map[string]string{"issued": "Terbit", "void": "Void"}
+	noteLabel       = map[string]string{"issued": "Terbit", "void": "Dibatalkan"}
 	noteTypeLabel   = map[string]string{"live_animal": "Ternak Hidup", "meat_product": "Produk Daging"}
 	stockCondLabel  = map[string]string{"in_stock": "Ada stok", "near_expiry": "Hampir Kedaluwarsa", "expired": "Kedaluwarsa", "out_of_stock": "Habis"}
 	monthShort      = [...]string{"Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"}

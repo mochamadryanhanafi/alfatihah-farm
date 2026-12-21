@@ -17,11 +17,11 @@ export const EXPENSE_GROUP_LABEL: Record<string, string> = {
 	other: 'Lainnya'
 };
 
-export const EXPENSE_STATUS_LABEL: Record<string, string> = { posted: 'Posted', void: 'Void' };
+export const EXPENSE_STATUS_LABEL: Record<string, string> = { posted: 'Tercatat', void: 'Dibatalkan' };
 export const EXPENSE_SOURCE_LABEL: Record<string, string> = { manual: 'Manual', system: 'Sistem' };
 
-/** Lencana tabel pendapatan: `Terposting` / `Dibatalkan` (chip `Posted`/`Void` hanya di aplikasi mobile). */
-export const REVENUE_STATUS_LABEL: Record<string, string> = { posted: 'Terposting', void: 'Dibatalkan' };
+/** Lencana tabel pendapatan: `Tercatat` / `Dibatalkan`. */
+export const REVENUE_STATUS_LABEL: Record<string, string> = { posted: 'Tercatat', void: 'Dibatalkan' };
 
 export const PRODUCT_GROUP_LABEL: Record<string, string> = {
 	live_animal: 'Hewan hidup',
@@ -49,7 +49,7 @@ export const SETTLEMENT_LINE_LABEL: Record<string, string> = {
 	manual: 'Manual'
 };
 
-export const PERIOD_STATUS_LABEL: Record<string, string> = { closed: 'Ditutup (CLOSED)', open: 'Dibuka kembali' };
+export const PERIOD_STATUS_LABEL: Record<string, string> = { closed: 'Ditutup', open: 'Dibuka kembali' };
 
 export type Tone = 'neutral' | 'danger' | 'warning' | 'success' | 'info';
 

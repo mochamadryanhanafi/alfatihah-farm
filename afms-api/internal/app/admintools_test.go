@@ -546,7 +546,7 @@ func TestAdjustmentAlurLengkap(t *testing.T) {
 	r = h.post("/v1/adjustments", fin, map[string]any{"amount_delta": 0, "reason": "x", "description": strings.Repeat("d", 201)})
 	want(t, r, 422, "validation_failed")
 	m := atFieldMsgs(r)
-	if m["kind"] != "Jenis adjustment wajib dipilih." || m["source_id"] != "Dokumen sumber wajib dipilih." ||
+	if m["kind"] != "Jenis koreksi wajib dipilih." || m["source_id"] != "Dokumen sumber wajib dipilih." ||
 		m["amount_delta"] != "Nominal koreksi tidak boleh 0." || m["reason"] != "Alasan wajib diisi (minimal 5 karakter)." ||
 		m["description"] != "Keterangan maksimal 200 karakter." {
 		t.Fatalf("validasi: %v", m)
@@ -627,7 +627,7 @@ func TestAdjustmentAlurLengkap(t *testing.T) {
 	selfID := atData(r)["id"].(string)
 	r = h.post("/v1/adjustments/"+selfID+"/approve", sa, map[string]any{"version": 1})
 	want(t, r, 403, "forbidden")
-	if errMsg(r) != "Pengaju tidak dapat menyetujui atau menolak adjustment sendiri." {
+	if errMsg(r) != "Pengaju tidak dapat menyetujui atau menolak koreksi sendiri." {
 		t.Fatalf("pesan: %s", errMsg(r))
 	}
 	want(t, h.post("/v1/adjustments/"+selfID+"/reject", sa, map[string]any{"note": "Tolak sendiri", "version": 1}), 403, "forbidden")
@@ -671,7 +671,7 @@ func TestAdjustmentAlurLengkap(t *testing.T) {
 	want(t, h.post("/v1/adjustments/"+adjID+"/approve", sa, map[string]any{"version": 2}), 409, "state_conflict")
 	r = h.post("/v1/adjustments/"+adjID+"/reject", sa, map[string]any{"note": "Terlambat menolak", "version": 2})
 	want(t, r, 409, "state_conflict")
-	if errMsg(r) != "Adjustment sudah diputuskan." {
+	if errMsg(r) != "Koreksi sudah diputuskan." {
 		t.Fatalf("pesan: %s", errMsg(r))
 	}
 	want(t, h.post("/v1/expenses", fin, map[string]any{"date": today, "category_id": DevCategoryOperational, "amount": -5}), 422, "validation_failed")

@@ -372,7 +372,7 @@ func TestOpsBatalSOProcessing(t *testing.T) {
 	// pembayaran posted menghalangi
 	pay := e.want(e.post(e.fin, "/v1/payments", map[string]any{"invoice_id": inv, "amount": 100000, "method": "cash"}), 201, "", "bayar")
 	rr := e.post(e.fin, "/v1/sales-orders/"+so+"/cancel", map[string]any{"reason": "customer batal", "version": ver})
-	if e.want(rr, 409, "state_conflict", "SO berbayar"); opsMsg(rr) != "Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu." {
+	if e.want(rr, 409, "state_conflict", "SO berbayar"); opsMsg(rr) != "Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu." {
 		t.Fatalf("pesan: %s", opsMsg(rr))
 	}
 	// void pembayaran → status invoice & kwitansi kembali
@@ -633,7 +633,7 @@ func TestOpsRevisiDanVoidInvoice(t *testing.T) {
 	}
 	// void invoice berbayar → 409 pesan persis; void bayar dulu
 	rr = e.post(e.fin, "/v1/invoices/"+inv+"/void", map[string]any{"reason": "salah terbit", "version": cur})
-	if e.want(rr, 409, "state_conflict", "void invoice berbayar"); opsMsg(rr) != "Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu." {
+	if e.want(rr, 409, "state_conflict", "void invoice berbayar"); opsMsg(rr) != "Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu." {
 		t.Fatalf("pesan: %s", opsMsg(rr))
 	}
 	// lunas → tak bisa direvisi
@@ -1053,7 +1053,7 @@ func TestOpsPeriodeTertutup(t *testing.T) {
 	closedMsg := func(r resp, what string) {
 		t.Helper()
 		e.want(r, 422, "period_closed", what)
-		if !strings.Contains(opsMsg(r), "sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.") {
+		if !strings.Contains(opsMsg(r), "sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.") {
 			t.Fatalf("%s pesan: %s", what, opsMsg(r))
 		}
 	}

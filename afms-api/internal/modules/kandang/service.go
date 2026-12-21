@@ -74,7 +74,7 @@ func (s *Service) checkPeriod(ctx context.Context, farmID string, date time.Time
 	if !closed {
 		return nil
 	}
-	msg := fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", bulan[date.Month()-1], date.Year())
+	msg := fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", bulan[date.Month()-1], date.Year())
 	return fieldErr(apperr.CodePeriodClosed, msg, field, apperr.FieldNotAllowed, "Harus berada di periode yang masih terbuka.")
 }
 

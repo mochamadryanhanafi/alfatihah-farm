@@ -181,7 +181,7 @@ func (s *AdjustmentService) Create(ctx context.Context, p *auth.Principal, in Ad
 	switch in.Kind {
 	case KindExpenseCorrection, KindRevenueCorrection:
 	default:
-		v.Add("kind", apperr.FieldRequired, "Jenis adjustment wajib dipilih.")
+		v.Add("kind", apperr.FieldRequired, "Jenis koreksi wajib dipilih.")
 	}
 	if !id.Valid(in.SourceID) {
 		v.Add("source_id", apperr.FieldRequired, "Dokumen sumber wajib dipilih.")
@@ -348,11 +348,11 @@ func (s *AdjustmentService) loadForDecision(ctx context.Context, p *auth.Princip
 	}
 	if a.RequestedBy.ID == p.UserID {
 		e := apperr.Forbidden()
-		e.Message = "Pengaju tidak dapat menyetujui atau menolak adjustment sendiri."
+		e.Message = "Pengaju tidak dapat menyetujui atau menolak koreksi sendiri."
 		return nil, e
 	}
 	if a.Status != AdjPending {
-		return nil, apperr.StateConflict("Adjustment sudah diputuskan.")
+		return nil, apperr.StateConflict("Koreksi sudah diputuskan.")
 	}
 	if a.Version != version {
 		return nil, apperr.StaleVersion()

@@ -251,7 +251,7 @@ Rujukan ringkas: `Ref` = `{ "id", "name" }`; `DocRef` = `{ "id", "number" }`; `P
 - Body aksi `POST …/void|cancel`: `{ "reason": string, "version": int }`. `reason` **wajib**, di-trim, 5–500 karakter: `Alasan wajib diisi (minimal 5 karakter).` ⚠ (`required` / `too_small`) · `Alasan maksimal 500 karakter.` ⚠ (`too_long`). `version` = `version` dari respons detail dokumen (tidak cocok → `409 stale_version`); wajib bila detail dokumen punya `version`, selain itu diabaikan.
 - Respons `200` + objek detail dokumen terbaru (status baru, `allowed_actions` baru). `DELETE` → `204`; versi di query `?version=` (opsional ⚠, bila ada dan tidak cocok → `409 stale_version`).
 - Seluruh efek ganda (dokumen turunan, stok, ternak, kwitansi, pendapatan) berjalan **dalam satu transaksi**; gagal di tengah → tidak ada yang berubah.
-- Tanggal dokumen di periode `closed` → `422 period_closed`, pesan persis `Periode {Bulan YYYY} sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.` (kalimat `06` §5.9). Koreksi hanya lewat Adjustment (§6.6).
+- Tanggal dokumen di periode `closed` → `422 period_closed`, pesan persis `Periode {Bulan YYYY} sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.` (kalimat `06` §5.9). Koreksi hanya lewat Adjustment (§6.6).
 - Setiap aksi dicatat di Audit Trail dengan `reason` (§6.5). Dokumen yang dibatalkan **tidak pernah dihapus fisik**; nomornya tetap dan tidak dipakai ulang.
 - `allowed_actions` baru pada detail dokumen lama (diminta di §7): `cancel`, `void`, `delete`, `revise`, `edit_chiller`, `receive`, `complete` — hanya bila status memungkinkan **dan** pengguna punya izinnya.
 
@@ -873,7 +873,7 @@ Seluruh Adjustment adalah uang: endpoint ini menuntut `finance.view` **di dalam 
 
 | Field | Tipe | Wajib | Validasi | Pesan galat ⚠ |
 |---|---|---|---|---|
-| `kind` | `adjustment_kind` | ya | | `Jenis adjustment wajib dipilih.` |
+| `kind` | `adjustment_kind` | ya | | `Jenis koreksi wajib dipilih.` |
 | `source_id` | UUID | ya | `expense` untuk `expense_correction`, `revenue` untuk `revenue_correction`; **di periode `closed`** | `Dokumen sumber wajib dipilih.` · `404`/`not_found` · `Dokumen sumber tidak berada di periode yang ditutup. Ubah langsung.` (`not_allowed`) |
 | `effective_date` | date | tidak | bawaan hari ini; ≤ hari ini; di periode **tidak** `closed` | `Tanggal efektif harus di periode yang masih terbuka.` (`period_closed`) |
 | `amount_delta` | integer | ya | ≠ 0; \|nilai\| ≤ 100.000.000.000 | `Nominal koreksi tidak boleh 0.` (`invalid`) |
@@ -888,8 +888,8 @@ Respons `201` + `Adjustment` (`status=pending`). Mengajukan **tidak** mengubah a
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
-| 403 | `forbidden` | tanpa `finance.view`; pemanggil = pengaju (`Pengaju tidak dapat menyetujui atau menolak adjustment sendiri.` ⚠) |
-| 409 | `state_conflict` | status bukan `pending` (`Adjustment sudah diputuskan.`) |
+| 403 | `forbidden` | tanpa `finance.view`; pemanggil = pengaju (`Pengaju tidak dapat menyetujui atau menolak koreksi sendiri.` ⚠) |
+| 409 | `state_conflict` | status bukan `pending` (`Koreksi sudah diputuskan.`) |
 | 409 | `stale_version` | |
 | 422 | `period_closed` | `effective_date` sudah masuk periode `closed` saat disetujui |
 | 422 | `validation_failed` | tabel di atas |
@@ -1243,7 +1243,7 @@ Semua endpoint bagian ini mengikuti **§5.1** (body `reason` + `version`, galat 
 | `shipped`, `completed` | tidak | `409 state_conflict` — `Sales order yang sudah dikirim atau selesai tidak dapat dibatalkan.` |
 | `cancelled` | tidak | `409 state_conflict` — `Sales order sudah dibatalkan.` |
 
-Syarat `processing`: tidak ada pembayaran `posted` pada invoicenya (`409 state_conflict`, `Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu.`) dan pengiriman belum berangkat (`409 state_conflict`, `Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu.`). Semua tanggal dokumen turunan diperiksa: ada yang di periode `closed` → `422 period_closed` (tidak ada yang berubah).
+Syarat `processing`: tidak ada pembayaran `posted` pada invoicenya (`409 state_conflict`, `Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu.`) dan pengiriman belum berangkat (`409 state_conflict`, `Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu.`). Semua tanggal dokumen turunan diperiksa: ada yang di periode `closed` → `422 period_closed` (tidak ada yang berubah).
 
 `DELETE /v1/sales-orders/{id}` — `sales.void`; hanya `draft` (belum pernah diajukan dan tanpa dokumen turunan) → `204` (hapus lunak; nomor tidak dipakai ulang; kunci dilepas). Selain itu `409 state_conflict` — `Hanya sales order draft yang dapat dihapus. Batalkan sales order yang sudah diajukan.`.
 
@@ -1281,7 +1281,7 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 | 422 | `validation_failed` | total baru < pembayaran yang sudah masuk (`Total baru lebih kecil dari pembayaran yang sudah masuk.`, field `items`) · tabel di atas |
 | 422 | `period_closed` | `invoice_date` di periode `closed` |
 
-`POST /v1/invoices/{id}/void` 🔁 — `invoice.void`. Body §5.1. Syarat: tidak ada pembayaran `posted` — **termasuk invoice lunas** (`409 state_conflict`, `Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu.`); status bukan `cancelled` (`Invoice sudah dibatalkan.`). Efek: invoice `cancelled` + `cancellation { by, at, reason }`; kwitansi → `cancelled`; baris Pendapatan sumber invoice → `void`; piutang customer dihitung ulang; `completion_state` SO → `no_invoice`. **Tidak** membatalkan SO, nota timbang, surat jalan, atau pengiriman (batalkan SO bila seluruh transaksi dibatalkan, §6.13.1) ⚠ WA-18. Respons `200` + `InvoiceDetail`.
+`POST /v1/invoices/{id}/void` 🔁 — `invoice.void`. Body §5.1. Syarat: tidak ada pembayaran `posted` — **termasuk invoice lunas** (`409 state_conflict`, `Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu.`); status bukan `cancelled` (`Invoice sudah dibatalkan.`). Efek: invoice `cancelled` + `cancellation { by, at, reason }`; kwitansi → `cancelled`; baris Pendapatan sumber invoice → `void`; piutang customer dihitung ulang; `completion_state` SO → `no_invoice`. **Tidak** membatalkan SO, nota timbang, surat jalan, atau pengiriman (batalkan SO bila seluruh transaksi dibatalkan, §6.13.1) ⚠ WA-18. Respons `200` + `InvoiceDetail`.
 
 `allowed_actions` baru: `revise` (status `unpaid`/`partially_paid`/`overdue` dan `invoice.manage`), `void` (`invoice.void`, tanpa pembayaran `posted`).
 

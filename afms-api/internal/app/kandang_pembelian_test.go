@@ -92,7 +92,7 @@ func TestPembelianAlurLengkap(t *testing.T) {
 	if avg, last := k.avgLast(itemKons); avg != 6109 || last == nil || *last != 6200 {
 		t.Fatalf("avg/last: %d %v", avg, last)
 	}
-	// Biaya sistem terposting (kelompok feed)
+	// Biaya sistem tercatat (kelompok feed)
 	if st, g, amt := k.expenseOf("stock-purchase-" + id1); st != "posted" || g != "feed" || amt != 3100000 {
 		t.Fatalf("expense: %s %s %d", st, g, amt)
 	}

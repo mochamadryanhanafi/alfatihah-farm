@@ -24,8 +24,8 @@ var (
 	aManage  = permAction{"manage", "Kelola"}
 	aApprove = permAction{"approve", "Setujui"}
 	aReceive = permAction{"receive", "Terima"}
-	aVoid    = permAction{"void", "Void"}
-	aAdjust  = permAction{"adjust", "Adjustment"}
+	aVoid    = permAction{"void", "Batalkan"}
+	aAdjust  = permAction{"adjust", "Koreksi"}
 	aUse     = permAction{"use", "Gunakan"}
 	aAdmin   = permAction{"admin", "Admin"}
 	aRun     = permAction{"run", "Jalankan"}
@@ -57,7 +57,7 @@ var catalog = []permModule{
 	{"partner", "Mitra", []permAction{aView, aManage}},
 	{"settlement", "Settlement Mitra", []permAction{aView, aManage}},
 	{"finance", "Keuangan", []permAction{aView, aManage, aVoid}},
-	{"period", "Periode & Adjustment", []permAction{aView, aManage, aAdjust, aApprove}},
+	{"period", "Periode & Koreksi", []permAction{aView, aManage, aAdjust, aApprove}},
 	{"report", "Laporan", []permAction{aView}},
 	{"master", "Master Data", []permAction{aView, aManage}},
 	{"employee", "Data ABK", []permAction{aView, aManage}},

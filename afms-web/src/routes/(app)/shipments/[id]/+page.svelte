@@ -96,8 +96,8 @@
 				triggerVariant="secondary"
 				title="Batalkan pengiriman?"
 				description={s.status === 'in_transit'
-					? 'Surat jalan menjadi void. Karena sudah berangkat, ternak, karkas, dan stok produk dikembalikan oleh server.'
-					: 'Surat jalan menjadi void.'}
+					? 'Surat jalan dibatalkan. Karena sudah berangkat, ternak, karkas, dan stok produk dikembalikan oleh server.'
+					: 'Surat jalan dibatalkan.'}
 				action="?/cancel"
 				confirmLabel="Batalkan Pengiriman"
 			/>

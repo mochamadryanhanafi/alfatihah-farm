@@ -121,7 +121,7 @@ func warningMessage(code string, n int) string {
 	case "unapproved_mortalities":
 		return fmt.Sprintf("%d kematian ternak belum disetujui pada periode ini.", n)
 	case "pending_adjustments":
-		return fmt.Sprintf("%d adjustment menunggu persetujuan pada periode ini.", n)
+		return fmt.Sprintf("%d koreksi menunggu persetujuan pada periode ini.", n)
 	}
 	return fmt.Sprintf("%d butir belum selesai pada periode ini.", n)
 }

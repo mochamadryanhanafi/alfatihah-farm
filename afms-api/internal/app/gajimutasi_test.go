@@ -261,7 +261,7 @@ func TestGmGajiBuat(t *testing.T) {
 	}
 }
 
-// Ubah draf & batal; slip dibayar → biaya gaji terposting lalu terbalik; periode tertutup menolak.
+// Ubah draf & batal; slip dibayar → biaya gaji tercatat lalu terbalik; periode tertutup menolak.
 func TestGmGajiUbahBatal(t *testing.T) {
 	e := gmNewEnv(t)
 	create := func(emp int, from, to string) map[string]any {
@@ -340,7 +340,7 @@ func TestGmGajiUbahBatal(t *testing.T) {
 	var st string
 	e.scan(`SELECT amount, status FROM expenses WHERE source = 'system' AND source_ref = $1`, []any{"payroll-" + id2}, &amt, &st)
 	if st != "posted" || amt != 2600000 {
-		t.Fatalf("biaya gaji terposting: %s %d", st, amt)
+		t.Fatalf("biaya gaji tercatat: %s %d", st, amt)
 	}
 
 	// periode tanggal bayar ditutup → batal ditolak, tak ada yang berubah

@@ -671,7 +671,7 @@ Body kosong `{}`. Berlaku dari `draft` atau `proposed`. Dalam **satu transaksi**
 4. Untuk ternak dengan `is_weight_overridden`: dibuat catatan penimbangan berjenis **Timbang Jual** pada `order_date` — riwayat timbang lama tidak ditimpa; bobot terakhir ternak menjadi bobot transaksi.
 5. **Invoice** `INV-…` berstatus `unpaid`: item = baris SO, biaya tambahan sebagai baris terpisah, `due_date = invoice_date + term_days` (⚠ A-7), `amount_in_words` dibuat server.
 6. **Kwitansi** `KW-…` berstatus `unpaid`, `amount` = grand total invoice, `kind = auto_from_sales_order`.
-7. **Pendapatan** terposting otomatis dari invoice (modul Keuangan, AFMS-603) pada tanggal invoice.
+7. **Pendapatan** tercatat otomatis dari invoice (modul Keuangan, AFMS-603) pada tanggal invoice.
 8. Stok produk cold storage yang dipesan ditandai **dipesan** (status produk `Dipesan`); stok fisik baru keluar saat `depart`.
 
 | HTTP | `error.code` | Kapan | Pesan |
@@ -1221,7 +1221,7 @@ Daftar tetap, tanpa paging: `[{ "id": "cash", "label": "Tunai" }, { "id": "trans
 |---|---|---|---|---|---|---|---|
 | `POST /sales-orders` `save_draft` | `draft` | — | — | — | — | — | ternak/karkas terkunci untuk order ini |
 | `…` `propose` / `POST …/propose` | `proposed` | — | — | — | — | — | — |
-| `…` `submit` / `POST …/submit` | `processing` | `completed` | `unpaid` | `unpaid` | — | — | Timbang Jual (bila bobot beda); stok produk *dipesan*; pendapatan terposting |
+| `…` `submit` / `POST …/submit` | `processing` | `completed` | `unpaid` | `unpaid` | — | — | Timbang Jual (bila bobot beda); stok produk *dipesan*; pendapatan tercatat |
 | `POST /payments` (sebagian) | — | — | `partially_paid` | `down_payment` | — | — | — |
 | `POST /payments` (lunas/lebih) | `completion_state` dievaluasi | — | `paid` | `paid` | — | — | `overpaid_amount` bila lebih |
 | *(waktu berjalan)* | — | — | `overdue` (turunan) | — | — | — | dihitung saat baca, tanpa job |

@@ -76,7 +76,7 @@ export const RECEIPT_STATUS: EntryMap = {
 
 export const DELIVERY_NOTE_STATUS: EntryMap = {
 	issued: { label: 'Terbit', tone: 'success' },
-	void: { label: 'Void', tone: 'danger' }
+	void: { label: 'Dibatalkan', tone: 'danger' }
 };
 
 export const DELIVERY_NOTE_TYPE: Record<string, string> = { live_animal: 'Hewan Hidup', meat_product: 'Daging / Produk' };
@@ -97,8 +97,8 @@ export const PAYMENT_METHOD: Record<string, string> = {
 	other: 'Lainnya'
 };
 
-/** Tab riwayat customer memakai pil `Closed` untuk pengiriman `completed` (kontrak §3, ⚠ A-17). */
-export const CUSTOMER_SHIPMENT_STATUS: EntryMap = { ...SHIPMENT_STATUS, completed: { label: 'Closed', tone: 'neutral' } };
+/** Tab riwayat customer memakai pil `Ditutup` untuk pengiriman `completed` (kontrak §3, ⚠ A-17). */
+export const CUSTOMER_SHIPMENT_STATUS: EntryMap = { ...SHIPMENT_STATUS, completed: { label: 'Ditutup', tone: 'neutral' } };
 
 /** Peta status per jenis dokumen untuk `DocRef.status` di Alur Dokumen & Dokumen Terkait. */
 export const DOC_STATUS: Record<string, EntryMap> = {

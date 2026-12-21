@@ -102,12 +102,12 @@ Catatan izin (rinci per endpoint di §5):
 | | `labor` | Tenaga Kerja/ABK |
 | | `operational` | Operasional |
 | | `other` | Lainnya |
-| `expense_status` | `posted` | Posted |
-| | `void` | Void |
+| `expense_status` | `posted` | Tercatat |
+| | `void` | Dibatalkan |
 | `expense_source` | `manual` | Manual |
 | | `system` | Sistem |
-| `revenue_status` | `posted` | chip `Posted` · lencana `Terposting` |
-| | `void` | chip `Void` · lencana `Dibatalkan` |
+| `revenue_status` | `posted` | Tercatat |
+| | `void` | Dibatalkan |
 | `revenue_source` | `invoice` | `Sumber: {nomor invoice}` (bisa dibuka) |
 | | `manual` | `Manual` |
 | `profitability_view` | `pen` | Kandang |
@@ -542,7 +542,7 @@ Respons `201` + `Expense` lengkap (termasuk `version`, `allowed_actions`). Toast
 | HTTP | `error.code` | Kapan | `error.message` / `fields` |
 |---|---|---|---|
 | 422 | `validation_failed` | isian tidak lolos tabel di atas | `Ada isian yang belum benar.` + `fields[]` |
-| 422 | `period_closed` | `date` jatuh di periode `CLOSED` | `Periode Oktober 2026 sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.` (`{Bulan YYYY}` dari `date`); `fields: [ { "field": "date", "code": "not_allowed", "message": "Harus berada di periode yang masih terbuka." } ]` |
+| 422 | `period_closed` | `date` jatuh di periode `CLOSED` | `Periode Oktober 2026 sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.` (`{Bulan YYYY}` dari `date`); `fields: [ { "field": "date", "code": "not_allowed", "message": "Harus berada di periode yang masih terbuka." } ]` |
 | 422 | `reference_not_found` | `eartag` tidak dikenal di farm | `Ternak dengan eartag "DMB-9999" tidak ditemukan.`; `fields: [ { "field": "eartag", "code": "not_found", "message": "Ternak dengan eartag ini tidak ditemukan." } ]` |
 | 403 | `forbidden` | tanpa `finance.manage` (mis. `management`) | — |
 
@@ -582,9 +582,9 @@ Respons `200` + `Expense` lengkap (`version` bertambah).
 | HTTP | `error.code` | Kapan | `error.message` |
 |---|---|---|---|
 | 409 | `state_conflict` | `source = system` | `Biaya ini dibuat otomatis oleh sistem ({source_ref}) dan tidak dapat diubah di sini. Koreksi dari transaksi sumbernya.` |
-| 409 | `state_conflict` | `status = void` | `Biaya yang sudah di-void tidak dapat diubah.` ⚠ |
+| 409 | `state_conflict` | `status = void` | `Biaya yang sudah dibatalkan tidak dapat diubah.` ⚠ |
 | 409 | `stale_version` | `version` tidak cocok | `Data sudah diubah pengguna lain. Muat ulang, lalu coba lagi.` ⚠ |
-| 422 | `period_closed` | tanggal **lama** atau tanggal **baru** berada di periode `CLOSED` | kalimat `Periode … sudah ditutup (CLOSED). …` dengan bulan periode yang tertutup |
+| 422 | `period_closed` | tanggal **lama** atau tanggal **baru** berada di periode `CLOSED` | kalimat `Periode … sudah ditutup. …` dengan bulan periode yang tertutup |
 | 422 | `reference_not_found` | `eartag` baru tidak dikenal | sama dengan `POST` |
 | 422 | `validation_failed` | isian tidak lolos | sama dengan `POST` |
 
@@ -607,7 +607,7 @@ Izin `finance.view`. Hanya-baca (pendapatan lahir dari invoice; tidak ada `POST`
 | `sort` | string | `-date` | pengikat `-number` |
 | `limit`, `cursor` | | 20 | |
 
-`summary`: `total_amount` 💰 (hanya `posted`), `posted_count` (`3 transaksi terposting`) — mengikuti `period` dan `q`, **tidak** mengikuti `status`.
+`summary`: `total_amount` 💰 (hanya `posted`), `posted_count` (`3 transaksi tercatat`) — mengikuti `period` dan `q`, **tidak** mengikuti `status`.
 
 ```json
 {
@@ -1294,7 +1294,7 @@ Efek (satu transaksi): status `paid`, `paid_by_name` / `paid_date` / `payment_me
 | 409 | `state_conflict` | status bukan `approved` | `Status gaji sudah berubah. Muat ulang untuk melihat keadaan terbaru.` ⚠ |
 | 409 | `stale_version` | versi tidak cocok | |
 | 422 | `validation_failed` | tabel di atas | |
-| 422 | `period_closed` | `paid_date` jatuh di periode akuntansi `CLOSED` | `Periode Oktober 2026 sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.` |
+| 422 | `period_closed` | `paid_date` jatuh di periode akuntansi `CLOSED` | `Periode Oktober 2026 sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.` |
 
 Aturan: tidak ada pembatalan persetujuan/pembayaran di API mobile (web).
 

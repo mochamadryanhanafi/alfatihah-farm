@@ -76,7 +76,7 @@
 		{#if s}
 			<div class="top">
 				<Card>
-					<div class="card-head"><h3>Total Biaya (posted, sesuai filter)</h3></div>
+					<div class="card-head"><h3>Total Biaya (tercatat, sesuai filter)</h3></div>
 					<p class="big">{rupiah(s.total_amount)}</p>
 					<p class="muted">{s.row_count.toLocaleString('id-ID')} baris · {range}</p>
 					<!-- TODO(design): grafik kecil pada kartu Total tidak punya sumber data di kontrak 06 §5.1 (summary tanpa deret waktu). -->
@@ -109,7 +109,7 @@
 							</table>
 						</div>
 					{:else}
-						<p class="muted padded">Belum ada biaya posted pada saringan ini.</p>
+						<p class="muted padded">Belum ada biaya tercatat pada saringan ini.</p>
 					{/if}
 				</Card>
 			</div>
@@ -170,7 +170,7 @@
 							<span class="sub">{label(EXPENSE_GROUP_LABEL, r.group)}</span>
 						{:else if c.key === 'description'}
 							{r.description ?? '—'}
-							{#if r.status === 'void' && r.void_reason}<span class="sub">Alasan void: {r.void_reason}</span>{/if}
+							{#if r.status === 'void' && r.void_reason}<span class="sub">Alasan pembatalan: {r.void_reason}</span>{/if}
 						{:else if c.key === 'allocation'}
 							{allocation(r)}
 						{:else if c.key === 'source'}
@@ -189,7 +189,7 @@
 					{#snippet footer()}
 						{#if s}
 							<tr>
-								<th scope="row" colspan="6" class="foot">Total posted (seluruh hasil filter)</th>
+								<th scope="row" colspan="6" class="foot">Total tercatat (seluruh hasil filter)</th>
 								<td class="r">{rupiah(s.total_amount)}</td>
 								<td colspan="2"></td>
 							</tr>
@@ -199,7 +199,7 @@
 				<Pagination shown={data.rows.length} total={data.page.total} hasMore={data.page.has_more} nextHref={data.nextUrl} firstHref={data.firstUrl} />
 			{/if}
 		</Card>
-		<p class="note">Biaya <strong>Sistem</strong> dan biaya di periode yang sudah ditutup hanya dikoreksi lewat Adjustment.</p>
+		<p class="note">Biaya <strong>Sistem</strong> dan biaya di periode yang sudah ditutup hanya dikoreksi lewat Koreksi.</p>
 	{/if}
 </div>
 

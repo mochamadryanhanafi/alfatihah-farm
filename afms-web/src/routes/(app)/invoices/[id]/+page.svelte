@@ -91,12 +91,12 @@
 			<!-- TODO(design): teks modal Void Invoice mengikuti kontrak 07 §6.13.3; kalimat persisnya belum ada di DESIGN.md. -->
 			<ReasonDialog
 				name="void"
-				label="Void Invoice"
+				label="Batalkan Invoice"
 				triggerVariant="secondary"
-				title="Void invoice?"
+				title="Batalkan invoice?"
 				description="Invoice dibatalkan dan kwitansinya ikut dibatalkan; pendapatan sumber dibalik dan piutang customer dihitung ulang oleh server. Sales order, nota timbang, surat jalan, dan pengiriman tidak ikut dibatalkan."
 				action="?/void"
-				confirmLabel="Void Invoice"
+				confirmLabel="Batalkan Invoice"
 				version={inv.version}
 			/>
 		{/if}

@@ -22,7 +22,7 @@ function toValues(e: Expense): CostValues {
 function blockedReason(e: Expense): string | null {
 	if (e.allowed_actions.includes('edit')) return null;
 	if (e.source === 'system') return `Biaya ini dibuat otomatis oleh sistem (${e.source_ref ?? '—'}) dan tidak dapat diubah di sini. Koreksi dari transaksi sumbernya.`;
-	if (e.status === 'void') return 'Biaya yang sudah di-void tidak dapat diubah.';
+	if (e.status === 'void') return 'Biaya yang sudah dibatalkan tidak dapat diubah.';
 	return 'Anda tidak dapat mengubah biaya ini.';
 }
 

@@ -122,7 +122,7 @@ func (s *Service) Update(ctx context.Context, p *auth.Principal, expenseID strin
 		return nil, apperr.StateConflict(fmt.Sprintf("Biaya ini dibuat otomatis oleh sistem (%s) dan tidak dapat diubah di sini. Koreksi dari transaksi sumbernya.", e.SourceRef))
 	}
 	if e.Status != StatusPosted {
-		return nil, apperr.StateConflict("Biaya yang sudah di-void tidak dapat diubah.")
+		return nil, apperr.StateConflict("Biaya yang sudah dibatalkan tidak dapat diubah.")
 	}
 	if e.Version != version {
 		return nil, apperr.StaleVersion()
@@ -271,7 +271,7 @@ func (s *Service) checkPeriod(ctx context.Context, farmID string, date time.Time
 		return nil
 	}
 	// Kalimat banner dari layar AFMS-602 (Form-Biaya-Tutup); pesan field = teks bantu field Tanggal.
-	msg := fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", bulan[date.Month()-1], date.Year())
+	msg := fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", bulan[date.Month()-1], date.Year())
 	return apperr.Unprocessable(apperr.CodePeriodClosed, msg,
 		apperr.Field{Field: "date", Code: apperr.FieldNotAllowed, Message: "Harus berada di periode yang masih terbuka."})
 }

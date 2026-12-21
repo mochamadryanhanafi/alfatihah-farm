@@ -118,7 +118,7 @@ func TestKlPenjualanAksiBaru(t *testing.T) {
 	}
 	klWant(t, "pengiriman batal", e.klActs(e.fin, "/v1/shipments/"+ship), nil, []string{"cancel", "depart"})
 
-	// void invoice → blok cancellation + nota timbang bisa di-void
+	// void invoice → blok cancellation + nota timbang bisa dibatalkan
 	e.want(e.post(e.fin, "/v1/invoices/"+inv+"/void", map[string]any{"reason": "invoice salah", "version": e.invVer(inv)}), 200, "", "void invoice")
 	vd := e.want(e.get(e.fin, "/v1/invoices/"+inv), 200, "", "invoice void").Body
 	if opsS(vd, "data", "cancellation", "reason") != "invoice salah" {

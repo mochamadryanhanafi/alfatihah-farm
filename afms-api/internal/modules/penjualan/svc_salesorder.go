@@ -460,7 +460,7 @@ func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID stri
 		return s.mapDocErr(err)
 	}
 
-	// 7) Pendapatan terposting (domain Keuangan) pada tanggal invoice.
+	// 7) Pendapatan tercatat (domain Keuangan) pada tanggal invoice.
 	if err := s.ports.Revenue.PostRevenue(ctx, RevenueEvent{FarmID: so.FarmID, Kind: "issued", InvoiceID: inv.ID, InvoiceNumber: inv.Number,
 		CustomerID: cust.ID, CustomerName: cust.Name, Date: so.OrderDate, Amount: inv.Total}); err != nil {
 		return internalErr(err)

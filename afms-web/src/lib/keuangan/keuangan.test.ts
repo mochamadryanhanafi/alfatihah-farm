@@ -29,7 +29,7 @@ describe('label', () => {
 		expect(label(EXPENSE_GROUP_LABEL, 'x_baru')).toBe('x_baru');
 		expect(label(REVENUE_STATUS_LABEL, 'void')).toBe('Dibatalkan');
 		expect(label(PARTNER_SCHEME_LABEL, 'custody')).toBe('Titip ternak');
-		expect(label(PERIOD_STATUS_LABEL, 'closed')).toBe('Ditutup (CLOSED)');
+		expect(label(PERIOD_STATUS_LABEL, 'closed')).toBe('Ditutup');
 		expect(label(PRODUCT_GROUP_LABEL, 'service')).toBe('Jasa aqiqah & pupuk');
 		expect(expenseStatusTone('void')).toBe('danger');
 	});
@@ -71,7 +71,7 @@ describe('mapCostError', () => {
 		const m = mapCostError({
 			...base,
 			code: 'period_closed',
-			message: 'Periode Oktober 2026 sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.',
+			message: 'Periode Oktober 2026 sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.',
 			fields: [{ field: 'date', code: 'not_allowed', message: 'Harus berada di periode yang masih terbuka.' }]
 		});
 		expect(m.fields.date).toBe('Harus berada di periode yang masih terbuka.');

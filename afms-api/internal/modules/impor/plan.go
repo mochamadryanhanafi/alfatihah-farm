@@ -122,7 +122,7 @@ func (rc *runCtx) closedErr(ctx context.Context, field, iso string) (*fieldErr, 
 		return nil, nil
 	}
 	return &fieldErr{Field: field, Code: string(apperr.CodePeriodClosed),
-		Message: fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", bulanID[d.Month()-1], d.Year())}, nil
+		Message: fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", bulanID[d.Month()-1], d.Year())}, nil
 }
 
 var bulanID = [...]string{"Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"}

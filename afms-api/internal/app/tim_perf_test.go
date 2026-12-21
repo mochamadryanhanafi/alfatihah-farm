@@ -402,7 +402,7 @@ func TestTimGajiSetujuiDanBayar(t *testing.T) {
 	}
 	r = pay("p-6", 2, map[string]any{"version": 1, "payment_method": "transfer", "paid_date": today})
 	mustStatus(t, r, 422, "period_closed")
-	if !strings.Contains(errMsg(r), "sudah ditutup (CLOSED)") {
+	if !strings.Contains(errMsg(r), "sudah ditutup") {
 		t.Fatalf("pesan periode: %s", errMsg(r))
 	}
 	var cnt int

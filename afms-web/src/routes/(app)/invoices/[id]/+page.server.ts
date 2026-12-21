@@ -29,7 +29,7 @@ const path = (id: string) => `/v1/invoices/${encodeURIComponent(id)}`;
 
 // Void & revisi invoice: 07 §6.13.3. `version` dikirim bila detail memuatnya (opsional untuk invoice).
 export const actions: Actions = {
-	void: (e) => runReasonPost(e, `${path(e.params.id)}/void`, 'Invoice di-void. Kwitansi ikut dibatalkan dan pendapatan sumber dibalik oleh server.'),
+	void: (e) => runReasonPost(e, `${path(e.params.id)}/void`, 'Invoice dibatalkan. Kwitansi ikut dibatalkan dan pendapatan sumber dibalik oleh server.'),
 	revise: async (e) => {
 		const fd = await e.request.formData();
 		const get = (n: string) => String(fd.get(n) ?? '');

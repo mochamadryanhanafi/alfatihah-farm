@@ -48,8 +48,8 @@
 	{#snippet actions()}
 		<Button variant="secondary" href="/costs">Kembali</Button>
 		{#if canEdit}<Button href="/costs/{e.id}/edit">Ubah Biaya</Button>{/if}
-		{#if canAdjust}<Button variant="secondary" href="/period-locks/adjustments/new?kind=expense_correction&source_id={e.id}&source_number={e.number}">Ajukan Adjustment</Button>{/if}
-		{#if canVoid}<Button variant="danger" onclick={() => dlg?.showModal()}>Void</Button>{/if}
+		{#if canAdjust}<Button variant="secondary" href="/period-locks/adjustments/new?kind=expense_correction&source_id={e.id}&source_number={e.number}">Ajukan Koreksi</Button>{/if}
+		{#if canVoid}<Button variant="danger" onclick={() => dlg?.showModal()}>Batalkan</Button>{/if}
 	{/snippet}
 </PageHeader>
 
@@ -60,7 +60,7 @@
 	<p class="banner ok" role="status">Biaya {e.number} berhasil diperbarui.</p>
 {:else if data.flash === 'voided'}
 	<!-- TODO(design): teks sukses void belum ada di dokumen -->
-	<p class="banner ok" role="status">Biaya {e.number} berhasil di-void.</p>
+	<p class="banner ok" role="status">Biaya {e.number} berhasil dibatalkan.</p>
 {/if}
 
 <div class="badges">
@@ -72,7 +72,7 @@
 	<p class="banner danger" role="note">
 		<Icon name="circle-alert" size={20} />
 		<span>
-			Biaya ini sudah di-void{e.void_reason ? `: ${e.void_reason}` : '.'}
+			Biaya ini sudah dibatalkan{e.void_reason ? `: ${e.void_reason}` : '.'}
 			{#if e.voided_at}<br />Dibatalkan {dateTime(e.voided_at)}.{/if}
 			Nilainya tidak dihitung di total biaya.
 		</span>
@@ -132,8 +132,8 @@
 {#if canVoid}
 	<dialog bind:this={dlg} aria-labelledby="void-title" class="modal">
 		<form method="POST" action="?/void" use:enhance={onVoid}>
-			<h2 id="void-title">Void Biaya {e.number}</h2>
-			<p class="muted">Biaya manual yang di-void keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat.</p>
+			<h2 id="void-title">Batalkan Biaya {e.number}</h2>
+			<p class="muted">Biaya manual yang dibatalkan keluar dari semua total dan tidak dapat dikembalikan. Nomor dokumen tetap tercatat.</p>
 			<input type="hidden" name="version" value={e.version ?? ''} />
 			<input type="hidden" name="idem" value={idem} />
 			{#if form?.banner}
@@ -143,7 +143,7 @@
 			<textarea id="void-reason" name="reason" rows="3" oninput={() => (idem = crypto.randomUUID())} aria-invalid={form?.error ? 'true' : undefined} aria-describedby={form?.error ? 'void-reason-e' : undefined}>{form?.reason ?? ''}</textarea>
 			{#if form?.error}<p class="err" id="void-reason-e" role="alert"><Icon name="circle-alert" size={16} /> {form.error}</p>{/if}
 			<div class="actions">
-				<Button type="submit" variant="danger" {busy}>Void Biaya</Button>
+				<Button type="submit" variant="danger" {busy}>Batalkan Biaya</Button>
 				<Button variant="secondary" onclick={() => dlg?.close()}>Batal</Button>
 			</div>
 		</form>

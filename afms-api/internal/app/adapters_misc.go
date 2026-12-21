@@ -869,7 +869,7 @@ func miscPeriodClosed(ctx context.Context, q db.Querier, farmID string, date tim
 		return nil
 	}
 	return apperr.Unprocessable(apperr.CodePeriodClosed,
-		fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", miscMonthNames[date.Month()-1], date.Year()))
+		fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", miscMonthNames[date.Month()-1], date.Year()))
 }
 
 func (r miscRevenue) PostRevenue(ctx context.Context, ev penjualan.RevenueEvent) error {

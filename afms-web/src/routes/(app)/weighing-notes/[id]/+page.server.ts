@@ -35,6 +35,6 @@ export const actions: Actions = {
 		return runPut(e, `${base(e.params.id)}/lines`, { lines }, 'Rincian penimbangan disimpan.');
 	},
 	complete: (e) => runPlainPost(e, `${base(e.params.id)}/complete`, 'Nota timbang diselesaikan.'),
-	void: (e) => runReasonPost(e, `${base(e.params.id)}/void`, 'Nota timbang di-void.'),
+	void: (e) => runReasonPost(e, `${base(e.params.id)}/void`, 'Nota timbang dibatalkan.'),
 	delete: (e) => runDelete(e, base(e.params.id), '/weighing-notes')
 };

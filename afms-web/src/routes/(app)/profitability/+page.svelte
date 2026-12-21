@@ -73,7 +73,7 @@
 		</Card>
 	{:else if isEmpty}
 		<Card pad={false}>
-			<EmptyState icon="chart-column" title="Belum ada data profitabilitas" description="Tidak ada pendapatan atau biaya posted pada periode ini. Coba ubah periode.">
+			<EmptyState icon="chart-column" title="Belum ada data profitabilitas" description="Tidak ada pendapatan atau biaya tercatat pada periode ini. Coba ubah periode.">
 				<a class="retry" href="/profitability?period=all">Lihat semua periode</a>
 			</EmptyState>
 		</Card>
@@ -153,7 +153,7 @@
 			</DataTable>
 		</Card>
 		<p class="note">
-			Hanya pendapatan dan biaya <strong>posted</strong> yang dihitung. Profit = pendapatan − biaya; margin = profit ÷ pendapatan.
+			Hanya pendapatan dan biaya <strong>tercatat</strong> yang dihitung. Profit = pendapatan − biaya; margin = profit ÷ pendapatan.
 			{#if data.view === 'pen'}Biaya dan pendapatan tanpa alokasi kandang digabung pada baris “Tanpa kandang (umum)”.{/if}
 		</p>
 	{/if}

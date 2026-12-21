@@ -28,7 +28,7 @@
 	};
 </script>
 
-<PageHeader title="Ajukan Adjustment" subtitle="Koreksi dokumen di periode yang sudah ditutup. Mengajukan tidak mengubah angka apa pun." />
+<PageHeader title="Ajukan Koreksi" subtitle="Koreksi dokumen di periode yang sudah ditutup. Mengajukan tidak mengubah angka apa pun." />
 
 <form method="POST" use:enhance={onSubmit} oninput={() => (idem = crypto.randomUUID())} novalidate>
 	<input type="hidden" name="idem" value={idem} />
@@ -36,7 +36,7 @@
 		<p class="banner danger" role="alert"><Icon name="circle-alert" size={20} /><span>{form.message}</span></p>
 	{/if}
 	<Card>
-		<h2 class="kf-sec">Data Adjustment</h2>
+		<h2 class="kf-sec">Data Koreksi</h2>
 		<div class="kf-grid two">
 			<Field label="Jenis" error={err.kind}>
 				{#snippet children(a)}
@@ -75,7 +75,7 @@
 		</div>
 	</Card>
 	<div class="actions">
-		<Button type="submit" {busy}>Ajukan Adjustment</Button>
+		<Button type="submit" {busy}>Ajukan Koreksi</Button>
 		<Button variant="secondary" href="/period-locks/adjustments">Batal</Button>
 	</div>
 </form>

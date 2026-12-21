@@ -37,7 +37,7 @@ export const actions: Actions = {
 			idempotencyKey: String(fd.get('idem') ?? '') || undefined
 		});
 		if (!r.ok) {
-			const msg = r.error.status === 501 ? 'Void biaya belum tersedia di server. Data belum diubah.' : r.error.message;
+			const msg = r.error.status === 501 ? 'Pembatalan biaya belum tersedia di server. Data belum diubah.' : r.error.message;
 			const fieldMsg = r.error.fields.find((f) => f.field === 'reason')?.message ?? null;
 			return fail(r.error.status === 0 ? 503 : r.error.status || 500, { reason, error: fieldMsg, banner: msg });
 		}

@@ -67,12 +67,12 @@
 			<!-- TODO(design): teks dialog Void Surat Jalan mengikuti kontrak 07 §6.13.6; kalimat persisnya belum ada di DESIGN.md. -->
 			<ReasonDialog
 				name="void"
-				label="Void Surat Jalan"
+				label="Batalkan Surat Jalan"
 				triggerVariant="secondary"
-				title="Void surat jalan?"
+				title="Batalkan surat jalan?"
 				description="Pengiriman dibatalkan dan barang dilepas sehingga dapat dimasukkan ke surat jalan baru."
 				action="?/void"
-				confirmLabel="Void Surat Jalan"
+				confirmLabel="Batalkan Surat Jalan"
 			/>
 		{/if}
 		<a class="back" href="/delivery-notes">Kembali ke daftar</a>
@@ -88,7 +88,7 @@
 	<p class="banner {form.ok ? 'info' : 'danger'}" role={form.ok ? 'status' : 'alert'}><Icon name="circle-alert" size={20} /><span>{form.message}</span></p>
 {/if}
 {#if d.status === 'void'}
-	<p class="banner danger" role="status"><Icon name="circle-alert" size={20} /><span><strong>Surat jalan void.</strong> {d.void_reason ?? ''}</span></p>
+	<p class="banner danger" role="status"><Icon name="circle-alert" size={20} /><span><strong>Surat jalan dibatalkan.</strong> {d.void_reason ?? ''}</span></p>
 {/if}
 
 <DetailLayout>

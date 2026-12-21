@@ -143,7 +143,7 @@ func (e *amiEnv) submitCarcass(t *testing.T, carcass string) (soID, invID string
 func TestAmiE2EPenjualanKeKeuanganGudang(t *testing.T) {
 	e := newAmiEnv(t)
 
-	// 1) SO submit → invoice terbit; stok DIPESAN (bukan berkurang); pendapatan terposting.
+	// 1) SO submit → invoice terbit; stok DIPESAN (bukan berkurang); pendapatan tercatat.
 	soID, invID, total := e.submitSO(t)
 	if total != 500000+1638000+100000 {
 		t.Fatalf("total invoice %d", total)

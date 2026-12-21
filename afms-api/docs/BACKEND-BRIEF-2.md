@@ -14,7 +14,7 @@ Lanjutan `BACKEND-BRIEF.md` (WAJIB dibaca dulu; semua aturannya tetap berlaku ke
 6. **Port**: variabel port ada di `wire_<modul>.go` milik modul konsumen (mis. `penjualanPorts`, `keuanganDeps`, `ternakPorts`, `newGudangLivestock`, `adminCore*`, `AdminTools*`). Agen adaptor TIDAK menyunting berkas itu; ia menetapkan variabelnya dari fungsi `adapt<X>(w wireDeps)` miliknya (dipanggil sebelum `registerAll`). Bila variabel itu tidak bisa ditetapkan dari luar (ditentukan sekali di `register`), laporkan — koordinator akan menyesuaikan.
 
 ## Verifikasi tambahan
-- Untuk agen adaptor: uji alur ujung-ke-ujung lintas domain (`testdb.NewIntegration`), mis. buat ternak masuk → SO → submit → invoice → pembayaran → surat jalan berangkat → ternak keluar + pendapatan terposting + stok produk berkurang; pemotongan batch → karkas → stok produk; mutasi → populasi blok; karantina; dengan FK utuh.
+- Untuk agen adaptor: uji alur ujung-ke-ujung lintas domain (`testdb.NewIntegration`), mis. buat ternak masuk → SO → submit → invoice → pembayaran → surat jalan berangkat → ternak keluar + pendapatan tercatat + stok produk berkurang; pemotongan batch → karkas → stok produk; mutasi → populasi blok; karantina; dengan FK utuh.
 - `go test ./... -count=1` penuh sebelum menyerahkan (sekarang ±5 menit; jalankan paket Anda dulu).
 
 ## Laporan akhir

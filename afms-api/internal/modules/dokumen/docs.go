@@ -396,7 +396,7 @@ func loadDeliveryNote(ctx context.Context, q db.Querier, farmID, docID string, _
 	m := &docModel{kop: loadLetterhead(ctx, q, farmID), title: "SURAT JALAN", number: number, fileName: "Surat-Jalan-" + number + ".pdf",
 		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(date)}}}
 	if status == "void" {
-		m.badge = "VOID"
+		m.badge = "DIBATALKAN"
 	}
 	jenis := "Ternak hidup"
 	if typ == "meat_product" {

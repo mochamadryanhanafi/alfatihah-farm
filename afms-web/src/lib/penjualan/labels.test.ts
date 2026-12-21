@@ -9,8 +9,8 @@ describe('label enum', () => {
 		expect(SALES_ORDER_STATUS.cancelled.label).toBe('Dibatalkan');
 		expect(SHIPMENT_STATUS.received.label).toBe('Diterima Customer');
 	});
-	it('tab riwayat customer menamai pengiriman selesai "Closed"', () => {
-		expect(CUSTOMER_SHIPMENT_STATUS.completed.label).toBe('Closed');
+	it('tab riwayat customer menamai pengiriman selesai "Ditutup"', () => {
+		expect(CUSTOMER_SHIPMENT_STATUS.completed.label).toBe('Ditutup');
 		expect(SHIPMENT_STATUS.completed.label).toBe('Selesai');
 	});
 	it('enum tak dikenal tampil apa adanya; kosong = —', () => {

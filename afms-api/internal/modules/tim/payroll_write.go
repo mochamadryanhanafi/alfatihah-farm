@@ -381,7 +381,7 @@ func (s *Service) UpdatePayroll(ctx context.Context, p *auth.Principal, payrollI
 	return s.payrollResult(ctx, p, pr.ID)
 }
 
-// CancelPayroll — payroll.Cancel (§6.17.3; pola §5.1). Slip paid: biaya sistem payroll-{id} di-void; periode
+// CancelPayroll — payroll.Cancel (§6.17.3; pola §5.1). Slip paid: biaya sistem payroll-{id} dibatalkan; periode
 // tanggal bayar tertutup → period_closed.
 func (s *Service) CancelPayroll(ctx context.Context, p *auth.Principal, payrollID string, version int, reason string) (*PayrollFull, error) {
 	pr, err := s.getPayroll(ctx, p.FarmID, payrollID, true)
@@ -421,7 +421,7 @@ func (s *Service) CancelPayroll(ctx context.Context, p *auth.Principal, payrollI
 			return nil, internal(err)
 		}
 		if closed {
-			msg := fmt.Sprintf("Periode %s %d sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.", monthNames[paid.Month()-1], paid.Year())
+			msg := fmt.Sprintf("Periode %s %d sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.", monthNames[paid.Month()-1], paid.Year())
 			return nil, apperr.Unprocessable(apperr.CodePeriodClosed, msg,
 				apperr.Field{Field: "paid_date", Code: apperr.FieldNotAllowed, Message: "Harus berada di periode yang masih terbuka."})
 		}

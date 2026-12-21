@@ -65,12 +65,12 @@
 			<!-- TODO(design): teks modal Void Nota Timbang mengikuti kontrak 07 §6.13.2; kalimat persisnya belum ada di DESIGN.md. -->
 			<ReasonDialog
 				name="void"
-				label="Void Nota Timbang"
+				label="Batalkan Nota Timbang"
 				triggerVariant="secondary"
-				title="Void nota timbang?"
+				title="Batalkan nota timbang?"
 				description="Nota yang dipakai invoice aktif tidak dapat dibatalkan."
 				action="?/void"
-				confirmLabel="Void Nota Timbang"
+				confirmLabel="Batalkan Nota Timbang"
 			/>
 		{/if}
 		{#if data.canVoid && isDraft}

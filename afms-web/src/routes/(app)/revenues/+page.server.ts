@@ -72,6 +72,6 @@ export const actions: Actions = {
 			idempotencyKey: f.idem
 		});
 		if (!r.ok) return apiFailure(r.error);
-		return { notice: `Pendapatan ${r.data.number} berhasil di-void.` };
+		return { notice: `Pendapatan ${r.data.number} berhasil dibatalkan.` };
 	}
 };
