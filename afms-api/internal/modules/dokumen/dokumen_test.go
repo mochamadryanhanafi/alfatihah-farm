@@ -203,9 +203,9 @@ func TestRSKnownVector(t *testing.T) {
 
 func TestPDFStrukturDanTeks(t *testing.T) {
 	m := &docModel{kop: letterhead{name: "Farm Uji", address: "Jl. Uji No. 1, Boyolali", phone: "0812", email: "uji@farm.test", city: "Boyolali",
-		signName: "Penandatangan Uji"}, title: "INVOICE", number: "INV-2026-10-0019", badge: "LUNAS",
+		signName: "Penandatangan Uji"}, title: "INVOICE", subtitle: "Invoice Penjualan", number: "INV-2026-10-0019", badge: "LUNAS",
 		headRight: []kv{{"No.", "INV-2026-10-0019"}, {"Tanggal", "13 Nov 2026"}},
-		meta:      []kv{{"Jatuh tempo", "13 Des 2026"}}, party: []kv{{"Kepada", "Budi (Hamba) \\ ( )"}},
+		meta:      []kv{{"Termin pembayaran", "Tempo 30 hari\n(jatuh tempo 13 Des 2026)"}}, strong: map[string]bool{"Termin pembayaran": true}, party: []kv{{"Kepada", "Budi (Hamba) \\ ( )"}},
 		cols:   []col{{"No", 30, false}, {"Deskripsi", 300, false}, {"Subtotal", 175.28, true}},
 		foot:   []string{"", "Total", fmtRupiah(3850000)},
 		totals: []kv{{"Grand Total", fmtRupiah(3850000)}}, words: "Tiga Juta Delapan Ratus Lima Puluh Ribu Rupiah",
@@ -224,7 +224,7 @@ func TestPDFStrukturDanTeks(t *testing.T) {
 	s := string(pdf)
 	for _, want := range []string{"INV-2026-10-0019", "Rp 3.850.000", "Halaman 1 dari ", "\\(", "/Count ", "FARM UJI", "Jl. Uji No. 1, Boyolali",
 		"TERBILANG", "Tiga Juta", "PEMBAYARAN MOHON DITRANSFER KE:", "1234567890", "Boyolali, 13 November 2026",
-		"Hormat kami,", "Penandatangan Uji", "Terima kasih.", "/Helvetica-BoldOblique"} {
+		"Hormat kami,", "Penandatangan Uji", "Terima kasih.", "/Helvetica-BoldOblique", "Invoice Penjualan", "Tempo 30 hari", "\\(jatuh"} {
 		if !strings.Contains(s, want) {
 			t.Fatalf("PDF tidak memuat %q", want)
 		}

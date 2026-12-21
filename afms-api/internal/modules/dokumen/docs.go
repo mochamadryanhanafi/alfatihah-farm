@@ -122,10 +122,13 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	default:
 		m.badge = "BELUM DIBAYAR"
 	}
-	m.party = []kv{{"Kepada", cName}}
-	if str(cCompany) != "" {
-		m.party = append(m.party, kv{"Perusahaan", str(cCompany)})
+	m.subtitle = "Invoice Penjualan"
+	m.strong = map[string]bool{"Jenis penjualan": true, "Termin pembayaran": true, "Jatuh tempo": true}
+	kepada := cName
+	if str(cCompany) != "" && str(cCompany) != cName {
+		kepada += "\n(" + str(cCompany) + ")"
 	}
+	m.party = []kv{{"Kepada", kepada}}
 	if str(cAddr) != "" {
 		m.party = append(m.party, kv{"Alamat", str(cAddr)})
 	}
@@ -135,13 +138,14 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	if str(shipAddr) != "" {
 		m.party = append(m.party, kv{"Kirim ke", str(shipAddr)})
 	}
+	if termDays > 0 {
+		m.party = append(m.party, kv{"Termin pembayaran", fmt.Sprintf("Tempo %d hari\n(jatuh tempo %s)", termDays, fmtDate(dueDate))})
+	} else {
+		m.party = append(m.party, kv{"Jatuh tempo", fmtDate(dueDate)})
+	}
 	if l, ok := saleTypeLabel[saleType]; ok {
 		m.meta = append(m.meta, kv{"Jenis penjualan", l})
 	}
-	if termDays > 0 {
-		m.meta = append(m.meta, kv{"Termin", fmt.Sprintf("%d hari", termDays)})
-	}
-	m.meta = append(m.meta, kv{"Jatuh tempo", fmtDate(dueDate)})
 	if str(po) != "" {
 		m.meta = append(m.meta, kv{"No. PO", str(po)})
 	}
@@ -158,48 +162,72 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 		return nil, apperr.Internal(err)
 	}
 	defer rows.Close()
-	n := 0
+	type item struct {
+		desc, bobot, qty, unit, pu string
+		price, subtotal            int64
+	}
+	var items []item
 	var sumG int64
 	var sumQty int
-	qtyUnit, qtySummable, weightAll := "", true, true
+	qtySummable, weightAll := true, true
 	for rows.Next() {
-		var title, qty, unit, pu string
+		var it item
+		var title string
 		var sub *string
 		var wg *int64
-		var price, subtotalRow int64
-		if err := rows.Scan(&title, &sub, &qty, &unit, &wg, &pu, &price, &subtotalRow); err != nil {
+		if err := rows.Scan(&title, &sub, &it.qty, &it.unit, &wg, &it.pu, &it.price, &it.subtotal); err != nil {
 			return nil, apperr.Internal(err)
 		}
-		n++
-		desc := title
+		it.desc = title
 		if s := str(sub); s != "" {
-			desc += "\n" + s
+			it.desc += "\n" + s
 		}
-		bobot := ""
 		if wg != nil && *wg > 0 {
-			bobot = strings.TrimSuffix(fmtKg(*wg), " kg")
+			it.bobot = strings.TrimSuffix(fmtKg(*wg), " kg")
 			sumG += *wg
 		} else {
 			weightAll = false
 		}
-		if q, err := strconv.Atoi(qty); err == nil && (qtyUnit == "" || qtyUnit == unit) {
+		if q, err := strconv.Atoi(it.qty); err == nil {
 			sumQty += q
-			qtyUnit = unit
 		} else {
 			qtySummable = false
 		}
-		m.rows = append(m.rows, []string{fmt.Sprint(n), desc, bobot, fmtQty(qty) + " " + unit, fmtRupiah(price) + priceUnitLabel(pu), fmtRupiah(subtotalRow)})
+		items = append(items, it)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, apperr.Internal(err)
+	}
+	// Satuan yang sama di semua baris dipindah ke judul kolom: "Qty (ekor)", "Harga / kg".
+	sameUnit, samePU := len(items) > 0, len(items) > 0
+	for _, it := range items {
+		sameUnit = sameUnit && it.unit == items[0].unit && it.unit != ""
+		samePU = samePU && it.pu == items[0].pu && it.pu != ""
+	}
+	if sameUnit {
+		m.cols[3].title = "Qty (" + items[0].unit + ")"
+	}
+	if samePU {
+		m.cols[4].title = "Harga " + strings.Replace(priceUnitLabel(items[0].pu), "/", "/ ", 1)
+	}
+	for i, it := range items {
+		qty := fmtQty(it.qty)
+		if !sameUnit {
+			qty += " " + it.unit
+		}
+		price := fmtRupiah(it.price)
+		if !samePU {
+			price += priceUnitLabel(it.pu)
+		}
+		m.rows = append(m.rows, []string{fmt.Sprint(i + 1), it.desc, it.bobot, qty, price, fmtRupiah(it.subtotal)})
 	}
 	// Baris total tabel: jumlah bobot/qty baris yang tercetak; nilai rupiah dari kolom tersimpan subtotal_amount.
 	foot := []string{"", "Total", "", "", "", fmtRupiah(subtotal)}
 	if weightAll && sumG > 0 {
 		foot[2] = strings.TrimSuffix(fmtKg(sumG), " kg")
 	}
-	if qtySummable && n > 0 {
-		foot[3] = fmt.Sprintf("%d %s", sumQty, qtyUnit)
+	if qtySummable && sameUnit {
+		foot[3] = fmt.Sprint(sumQty)
 	}
 	m.foot = foot
 	m.totals = []kv{{"Subtotal", fmtRupiah(subtotal)}}

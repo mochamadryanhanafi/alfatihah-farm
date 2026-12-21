@@ -32,11 +32,15 @@ type payInfo struct {
 type docModel struct {
 	kop       letterhead
 	title     string // "INVOICE"
+	subtitle  string // baris kecil di bawah judul (mis. "Invoice Penjualan"); boleh kosong
 	number    string
 	headRight []kv   // di bawah judul: No., Tanggal, …
 	badge     string // status tebal di kanan atas ("LUNAS", "DIBATALKAN"); boleh kosong
 	party     []kv   // kolom kiri (nilai pertama ditebalkan)
 	meta      []kv   // kolom kanan
+	// strong: label party/meta yang nilainya ditebalkan. Nilai tebal boleh "utama\nketerangan": keterangan
+	// dicetak biasa di belakangnya, mis. "Budi\n(CV Maju)" atau "Tempo 30 hari\n(jatuh tempo 9 Nov 2026)".
+	strong    map[string]bool
 	cols      []col
 	rows      [][]string // sel boleh berbaris "\n": baris pertama utama, berikutnya teks kecil abu
 	foot      []string   // baris total tabel; kosong = tanpa
@@ -123,6 +127,10 @@ func (l *layout) header() {
 	// Kanan: judul, label-nilai, status.
 	p.textFRight(marginR, top-16, 19, fBold, cText, m.title)
 	ry := top - 32
+	if m.subtitle != "" {
+		p.textFRight(marginR, ry, 9, fBold, cHeadText, m.subtitle)
+		ry -= 15
+	}
 	for _, it := range m.headRight {
 		vw := textWidth(it.v, 9, true)
 		p.textFRight(marginR, ry, 9, fBold, cText, it.v)
@@ -143,31 +151,69 @@ func (l *layout) kvBlock() {
 	if len(m.meta) == 0 && len(m.party) == 0 {
 		return
 	}
-	half := (marginR - marginL) / 2
-	const labelW, gap = 78.0, 10.0
-	draw := func(x float64, items []kv, boldFirst bool) float64 {
-		y := l.y
-		valW := half - labelW - gap - 14
-		for i, it := range items {
-			f := fReg
-			if boldFirst && i == 0 {
-				f = fBold
+	// Kolom kiri (pihak) sedikit lebih lebar dari kanan (meta), seperti invoice cetak pada umumnya.
+	leftW := (marginR - marginL) * 0.56
+	rightW := marginR - marginL - leftW
+	const labelW, gap, size, lh = 88.0, 8.0, 9.5, 12.0
+	type piece struct {
+		s string
+		f font
+		x float64 // geser dari awal kolom nilai
+	}
+	// valueLines menyusun baris nilai; nilai tebal dengan keterangan menaruh keterangan sebaris bila muat.
+	valueLines := func(v string, bold bool, w float64) [][]piece {
+		var out [][]piece
+		if !bold {
+			for _, ln := range wrapText(v, size, false, w) {
+				out = append(out, []piece{{ln, fReg, 0}})
 			}
-			lines := wrapText(it.v, 9.5, f.bold(), valW)
+			return out
+		}
+		main, note, _ := strings.Cut(v, "\n")
+		for _, ln := range wrapText(main, size, true, w) {
+			out = append(out, []piece{{ln, fBold, 0}})
+		}
+		words := strings.Fields(note)
+		// Kata-kata keterangan mengisi sisa baris terakhir dulu, sisanya dibungkus di baris berikutnya.
+		if n := len(out); n > 0 && len(words) > 0 {
+			x := textWidth(out[n-1][0].s, size, true) + textWidth(" ", size, false)
+			k := 0
+			for k < len(words) && x+textWidth(strings.Join(words[:k+1], " "), size, false) <= w {
+				k++
+			}
+			if k > 0 {
+				out[n-1] = append(out[n-1], piece{strings.Join(words[:k], " "), fReg, x})
+				words = words[k:]
+			}
+		}
+		for _, ln := range wrapText(strings.Join(words, " "), size, false, w) {
+			if ln != "" {
+				out = append(out, []piece{{ln, fReg, 0}})
+			}
+		}
+		return out
+	}
+	draw := func(x, colW float64, items []kv, boldFirst bool) float64 {
+		y := l.y
+		valW := colW - labelW - gap - 14
+		for i, it := range items {
+			lines := valueLines(it.v, (boldFirst && i == 0) || m.strong[it.k], valW)
 			if len(lines) == 0 {
-				lines = []string{"-"}
+				lines = [][]piece{{{"-", fReg, 0}}}
 			}
 			l.pg.textF(x, y-9, 8.5, fReg, cMuted, it.k)
 			l.pg.textF(x+labelW, y-9, 9, fReg, cMuted, ":")
 			for j, ln := range lines {
-				l.pg.textF(x+labelW+gap, y-9-float64(j)*12, 9.5, f, cText, ln)
+				for _, pc := range ln {
+					l.pg.textF(x+labelW+gap+pc.x, y-9-float64(j)*lh, size, pc.f, cText, pc.s)
+				}
 			}
-			y -= 14 + float64(len(lines)-1)*12
+			y -= 14 + float64(len(lines)-1)*lh
 		}
 		return y
 	}
-	y1 := draw(marginL, m.party, true)
-	y2 := draw(marginL+half+8, m.meta, false)
+	y1 := draw(marginL, leftW, m.party, true)
+	y2 := draw(marginL+leftW+8, rightW-8, m.meta, false)
 	l.y = min(y1, y2) - 8
 }
 
