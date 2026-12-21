@@ -2,7 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
 import { api } from '#lib/server/api';
 import { clearSession, hasSession, setFarm } from '#lib/server/session';
-import { NAV_MINI_COOKIE, NAV_MINI_VALUE } from '#lib/nav';
+import { NAV_MINI_COOKIE, NAV_WIDE_VALUE } from '#lib/nav';
 import type { Me } from '#lib/types';
 
 /** Semua halaman di (app) butuh sesi. Memuat profil, farm aktif, izin, dan jumlah notifikasi belum dibaca. */
@@ -38,6 +38,7 @@ export const load: LayoutServerLoad = async (event) => {
 		farms,
 		permissions: farm.permissions,
 		unread: unread.ok ? unread.data.unread_count : 0,
-		navMini: cookies.get(NAV_MINI_COOKIE) === NAV_MINI_VALUE
+		// Bawaan menu kecil; hanya lebar bila pengguna memilih melebarkannya.
+		navMini: cookies.get(NAV_MINI_COOKIE) !== NAV_WIDE_VALUE
 	};
 };

@@ -196,8 +196,10 @@ export function sectionFor(path: string): NavItem | undefined {
 }
 
 /**
- * Preferensi tampilan menu samping desktop ("mini" = hanya ikon). Disimpan di cookie biasa (bukan rahasia,
- * boleh dibaca JS) agar server langsung merender lebar yang benar tanpa kedip saat halaman dimuat.
+ * Preferensi tampilan menu samping desktop. Bawaan = kecil (hanya ikon); "wide" = lebar penuh.
+ * Disimpan di cookie biasa (bukan rahasia, boleh dibaca JS) agar server langsung merender lebar yang benar
+ * tanpa kedip saat halaman dimuat.
  */
 export const NAV_MINI_COOKIE = 'afms_nav';
+export const NAV_WIDE_VALUE = 'wide';
 export const NAV_MINI_VALUE = 'mini';

@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { can } from '#lib/auth/can';
 	import { isFieldManager } from '#lib/beranda/helpers';
-	import { isActive, NAV_MINI_COOKIE, NAV_MINI_VALUE, sectionFor, visibleNav } from '#lib/nav';
+	import { isActive, NAV_MINI_COOKIE, NAV_MINI_VALUE, NAV_WIDE_VALUE, sectionFor, visibleNav } from '#lib/nav';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sidebar from '#lib/ui/Sidebar.svelte';
 
@@ -27,15 +27,15 @@
 		].filter((t) => can(data.permissions, t.permission))
 	);
 
-	// Menu samping desktop bisa dikecilkan jadi ikon saja; pilihan diingat di cookie (dibaca server → tanpa kedip).
+	// Menu samping desktop: bawaan kecil (ikon saja), bisa dilebarkan; pilihan diingat di cookie (dibaca server → tanpa kedip).
 	let miniPref = $state<boolean | null>(null);
 	const mini = $derived(miniPref ?? data.navMini);
 	// TODO(design): label tombol "Kecilkan menu" / "Lebarkan menu" belum ada di DESIGN.md (fitur atas permintaan pemilik, 21 Des 2026).
 	const miniLabel = $derived(mini ? 'Lebarkan menu' : 'Kecilkan menu');
 	function toggleMini() {
 		miniPref = !mini;
-		const age = miniPref ? 60 * 60 * 24 * 365 : 0;
-		document.cookie = `${NAV_MINI_COOKIE}=${NAV_MINI_VALUE}; path=/; max-age=${age}; samesite=lax`;
+		const value = miniPref ? NAV_MINI_VALUE : NAV_WIDE_VALUE;
+		document.cookie = `${NAV_MINI_COOKIE}=${value}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
 	}
 
 	function closeOnEscape(e: KeyboardEvent) {
@@ -52,13 +52,7 @@
 	<aside class="sidebar" aria-label="Navigasi">
 		<a class="brand" href={isFieldManager(data.permissions) ? '/beranda' : '/dashboard'}><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></a>
 		<div class="scroll"><Sidebar {groups} {path} {mini} /></div>
-		<div class="side-foot">
-			<button type="button" class="collapse" aria-label={miniLabel} aria-expanded={!mini} title={mini ? miniLabel : undefined} onclick={toggleMini}>
-				<Icon name={mini ? 'panel-left-open' : 'panel-left-close'} size={18} />
-				{#if !mini}<span>{miniLabel}</span>{/if}
-			</button>
-			{#if !mini}<p class="ver">AFMS</p>{/if}
-		</div>
+		<p class="ver">AFMS</p>
 	</aside>
 
 	{#if drawer}
@@ -77,6 +71,10 @@
 
 	<div class="main">
 		<header class="topbar">
+			<!-- Desktop: tombol kecilkan/lebarkan menu tepat di sebelah logo (posisi sama di kedua mode). -->
+			<button type="button" class="icon-btn collapse-btn" aria-label={miniLabel} title={miniLabel} aria-expanded={!mini} onclick={toggleMini}>
+				<Icon name={mini ? 'panel-left-open' : 'panel-left-close'} />
+			</button>
 			<button class="icon-btn menu-btn" aria-label="Buka menu" aria-expanded={drawer} onclick={() => (drawer = true)}><Icon name="menu" /></button>
 			<h1 class="title">{title}</h1>
 
@@ -206,38 +204,9 @@
 		overflow-y: auto;
 		padding: 12px;
 	}
-	.side-foot {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		padding: 8px 12px;
-		border-top: var(--border-width) solid var(--color-border);
-	}
-	.collapse {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		min-height: 44px;
-		padding: 0 10px;
-		border: 0;
-		border-radius: var(--radius-control);
-		background: transparent;
-		color: var(--color-text-secondary);
-		font: 500 13px/18px var(--font-sans);
-		white-space: nowrap;
-		cursor: pointer;
-		transition: background-color 150ms ease-out, color 150ms ease-out;
-	}
-	.collapse:hover {
-		background: var(--gradient-hover-soft);
-		color: var(--color-brand-700);
-	}
-	.collapse:focus-visible {
-		outline: 2px solid var(--color-brand-600);
-		outline-offset: 2px;
-	}
 	.ver {
-		margin: 0 0 0 auto;
+		margin: 0;
+		padding: 12px 16px;
 		font: 400 12px/16px var(--font-sans);
 		color: var(--color-text-secondary);
 	}
@@ -279,6 +248,10 @@
 		text-overflow: ellipsis;
 	}
 	.search {
+		display: none;
+	}
+	/* Tombol kecilkan menu hanya untuk desktop (HP memakai laci Menu). */
+	.topbar .collapse-btn {
 		display: none;
 	}
 	.icon-btn {
@@ -541,14 +514,18 @@
 			object-fit: cover;
 			object-position: left center;
 		}
-		.mini .side-foot {
-			justify-content: center;
-			padding: 8px 0;
+		.mini .ver {
+			padding: 12px 0;
+			text-align: center;
 		}
-		.mini .collapse {
-			width: 44px;
-			justify-content: center;
-			padding: 0;
+		.topbar .collapse-btn {
+			display: grid;
+			flex: 0 0 auto;
+			margin-left: -12px;
+			color: var(--color-text-secondary);
+		}
+		.topbar .collapse-btn:hover {
+			color: var(--color-brand-700);
 		}
 	}
 	@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
