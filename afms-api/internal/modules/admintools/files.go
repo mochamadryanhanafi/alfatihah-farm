@@ -143,7 +143,12 @@ func FileHandler(store FileStore, s *Signer) http.Handler {
 			return
 		}
 		w.Header().Set("Content-Type", f.ContentType)
-		w.Header().Set("Content-Disposition", `attachment; filename="`+safeFilename(f.Filename)+`"`)
+		// PDF boleh dibuka di penampil browser (?inline=1, tombol "Cetak Laporan" di web); selain itu selalu unduhan.
+		disp := "attachment"
+		if f.ContentType == "application/pdf" && r.URL.Query().Get("inline") == "1" {
+			disp = "inline"
+		}
+		w.Header().Set("Content-Disposition", disp+`; filename="`+safeFilename(f.Filename)+`"`)
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Cache-Control", "private, no-store")
 		w.Header().Set("Content-Length", strconv.Itoa(len(f.Data)))

@@ -94,6 +94,26 @@ export const actions: Actions = {
 	},
 
 	/**
+	 * Cetak Laporan: PDF dibuat server (kop farm + logo), dibuka di tab baru untuk dilihat/dicetak — bukan cetak halaman
+	 * browser. Sama dengan ekspor PDF, hanya URL-nya ditandai `inline=1` agar tampil di penampil PDF.
+	 */
+	print: async (event) => {
+		const { q } = reportQuery(event.url);
+		const body: Record<string, unknown> = { format: 'pdf', period: q.period };
+		if (q.period === 'custom') {
+			body.from = q.from;
+			body.to = q.to;
+		}
+		if (Object.keys(q.filters).length) body.filters = q.filters;
+		const r = await api<{ url: string }>(event, `/v1/reports/${encodeURIComponent(event.params.code)}/exports`, { method: 'POST', body });
+		if (r.ok) {
+			if (!/^https?:\/\//.test(r.data.url)) return fail(502, { exportError: 'Berkas ekspor tidak dapat dibuka. Coba lagi.' });
+			redirect(303, r.data.url + (r.data.url.includes('?') ? '&' : '?') + 'inline=1', { external: true });
+		}
+		return fail(r.error.status || 500, { exportError: r.error.message });
+	},
+
+	/**
 	 * Ekspor besar (asinkron): POST /v1/reports/{id}/export-jobs → selalu 202 + Job (07 §6.9).
 	 * Halaman lalu polling /jobs/{id} dan mengunduh URL bertanda tangan saat `succeeded`.
 	 */

@@ -253,8 +253,9 @@ func (p *pdfPage) image(x, y, w, h float64) {
 // pdfDoc mengumpulkan halaman lalu menuliskannya sebagai berkas PDF 1.4. logo (boleh nil) ditanam sekali
 // sebagai /Im1 dan dirujuk sumber daya semua halaman.
 type pdfDoc struct {
-	pages []*pdfPage
-	logo  *pdfImage
+	pages     []*pdfPage
+	logo      *pdfImage
+	landscape bool // true = A4 lanskap (laporan); bawaan A4 potret
 }
 
 func (d *pdfDoc) addPage() *pdfPage {
@@ -286,13 +287,17 @@ func (d *pdfDoc) bytes() []byte {
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>")
 	writeObj("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-BoldOblique /Encoding /WinAnsiEncoding >>")
 	// Logo (bila ada) ditulis setelah semua halaman: objek 7+2n (gambar) dan 8+2n (SMask, bila transparan).
+	w, h := pageW, pageH
+	if d.landscape {
+		w, h = pageH, pageW
+	}
 	xobj := ""
 	if d.logo != nil {
 		xobj = fmt.Sprintf(" /XObject << /Im1 %d 0 R >>", 7+2*len(d.pages))
 	}
 	for i, p := range d.pages {
 		writeObj(fmt.Sprintf("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %s %s] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >>%s >> /Contents %d 0 R >>",
-			pdfNum(pageW), pdfNum(pageH), xobj, 8+i*2))
+			pdfNum(w), pdfNum(h), xobj, 8+i*2))
 		// Aliran tidak dikompres agar teks (mis. nomor dokumen) tetap terbaca alat sederhana; berkas kecil.
 		offsets = append(offsets, out.Len())
 		fmt.Fprintf(&out, "%d 0 obj\n<< /Length %d >>\nstream\n", len(offsets), p.b.Len())

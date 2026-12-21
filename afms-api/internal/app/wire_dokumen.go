@@ -28,6 +28,9 @@ var (
 	DokumenFileHandler   http.Handler
 )
 
+// dokumenSvc dipakai port PDF laporan (registerLaporan berjalan setelah registerDokumen).
+var dokumenSvc *dokumen.Service
+
 func registerDokumen(w wireDeps) {
 	secret := []byte(os.Getenv("AFMS_FILE_SIGNING_KEY"))
 	if len(secret) == 0 {
@@ -39,6 +42,7 @@ func registerDokumen(w wireDeps) {
 	signer := dokumen.NewSigner(secret, os.Getenv("AFMS_PUBLIC_BASE_URL"), time.Now)
 	svc := dokumen.NewService(w.DB, signer, time.Now, DokumenReceiptPrints)
 	svc.SetLogoLoader(dokumenLogo)
+	dokumenSvc = svc
 	dokumen.NewHandler(svc).Register(w.Handle)
 	DokumenFileHandler = svc.FileHandler()
 }

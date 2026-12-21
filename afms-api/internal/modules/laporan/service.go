@@ -32,6 +32,7 @@ type Service struct {
 	by       map[string]*Def
 	sink     FileSink
 	pdfLimit int
+	pdf      PDFRenderer // nil = writePDF polos
 }
 
 // NewService membuat layanan dengan katalog bawaan (44 laporan). sink boleh nil (Export → 501).

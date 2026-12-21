@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"afms-api/internal/modules/admintools"
+	"afms-api/internal/modules/dokumen"
 	"afms-api/internal/modules/laporan"
 	"afms-api/internal/platform/apperr"
 	"afms-api/internal/platform/auth"
@@ -107,6 +108,9 @@ func registerLaporan(w wireDeps) {
 		signer: admintools.NewSigner([]byte(os.Getenv("AFMS_FILE_SIGNING_KEY")), os.Getenv("AFMS_PUBLIC_BASE_URL")),
 	}
 	svc := laporan.NewService(w.DB, sink)
+	if dokumenSvc != nil {
+		svc.SetPDFRenderer(laporanPDF(dokumenSvc))
+	}
 	laporanReports.set(svc)
 	h := laporan.NewHandler(svc)
 	w.Handle("GET", "/v1/reports", h.List)
@@ -116,3 +120,17 @@ func registerLaporan(w wireDeps) {
 
 // Laporan tidak punya data contoh sendiri: ia membaca tabel domain lain.
 func seedLaporan(ctx context.Context, d *db.DB) error { return nil }
+
+// laporanPDF menerjemahkan laporan.PDFReport → dokumen.ReportInput (PDF laporan berkop farm + logo).
+func laporanPDF(d *dokumen.Service) laporan.PDFRenderer {
+	return func(ctx context.Context, farmID string, r laporan.PDFReport) ([]byte, error) {
+		in := dokumen.ReportInput{Title: r.Title, Period: r.Period, Filters: r.Filters, Rows: r.Rows, Totals: r.Totals, GeneratedAt: r.GeneratedAt}
+		for _, k := range r.KPIs {
+			in.KPIs = append(in.KPIs, dokumen.ReportKPI{Label: k.Label, Value: k.Value, Sub: k.Sub})
+		}
+		for _, c := range r.Columns {
+			in.Columns = append(in.Columns, dokumen.ReportColumn{Label: c.Label, Width: c.Width, Right: c.Right})
+		}
+		return d.RenderReport(ctx, farmID, in)
+	}
+}

@@ -879,6 +879,21 @@ func TestLpEkspor(t *testing.T) {
 	if fn := r.Body["data"].(map[string]any)["filename"].(string); !strings.HasSuffix(fn, ".pdf") || !strings.HasPrefix(fn, "laporan-invoice-") {
 		t.Errorf("nama berkas: %v", fn)
 	}
+	// PDF berkop farm (modul dokumen lewat port): A4 lanskap, kaki "… — AFMS · judul", nomor halaman.
+	for _, w := range []string{"/MediaBox [0 0 841.89 595.28]", " AFMS ", "Dicetak ", "Halaman 1 dari "} {
+		if !bytes.Contains(pb, []byte(w)) {
+			t.Errorf("PDF laporan tidak memuat %q", w)
+		}
+	}
+	// Unduhan bawaan = attachment; ?inline=1 (tombol Cetak Laporan) = dibuka di penampil browser.
+	pu, _ := url.Parse(r.Body["data"].(map[string]any)["url"].(string))
+	for q, want := range map[string]string{"": "attachment;", "&inline=1": "inline;"} {
+		rec := httptest.NewRecorder()
+		AdminToolsFileHandler.ServeHTTP(rec, httptest.NewRequest("GET", pu.RequestURI()+q, nil))
+		if rec.Code != 200 || !strings.HasPrefix(rec.Header().Get("Content-Disposition"), want) {
+			t.Errorf("disposition %q: %d %q", q, rec.Code, rec.Header().Get("Content-Disposition"))
+		}
+	}
 
 	// Batas PDF → 422 out_of_range; Excel/CSV tak terbatas.
 	svc := laporanReports.get()

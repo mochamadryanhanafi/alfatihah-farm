@@ -192,7 +192,14 @@ func (s *Service) Render(ctx context.Context, p *auth.Principal, id string, req 
 		err = writeXLSX(&buf, ds)
 	default:
 		f.ContentType = ContentTypePDF
-		err = writePDF(&buf, ds, s.now())
+		if s.pdf != nil {
+			var b []byte
+			if b, err = s.pdf(ctx, p.FarmID, s.pdfReport(ctx, p, ds)); err == nil {
+				buf.Write(b)
+			}
+		} else {
+			err = writePDF(&buf, ds, s.now())
+		}
 	}
 	if err != nil {
 		return nil, apperr.Internal(err)

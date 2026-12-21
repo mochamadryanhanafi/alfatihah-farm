@@ -160,7 +160,15 @@
 		</div>
 
 		<div class="outputs">
-			<button type="button" class="out" onclick={() => window.print()}>Cetak Laporan</button>
+			{#if r.export?.formats.some((f) => f.format === 'pdf')}
+				<!-- Cetak = PDF buatan server (kop farm + logo) di tab baru; bukan cetak halaman browser. Tanpa use:enhance agar
+				     formulir dikirim biasa ke tab baru dan pengalihan ke berkas PDF terjadi di sana. -->
+				<form method="POST" action="?/print&{exportQs}" target="_blank" class="print-form">
+					<button type="submit" class="out">Cetak Laporan</button>
+				</form>
+			{:else}
+				<button type="button" class="out" onclick={() => window.print()}>Cetak Laporan</button>
+			{/if}
 			{#if r.export}
 				<!-- Excel/CSV besar -> export-jobs (asinkron, polling /jobs/{id}); selebihnya ekspor langsung. -->
 				<ExportButtons
@@ -353,6 +361,9 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 8px;
+	}
+	.print-form {
+		display: contents;
 	}
 	.out {
 		min-height: var(--size-control);
