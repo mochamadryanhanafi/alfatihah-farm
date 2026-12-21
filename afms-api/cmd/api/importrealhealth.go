@@ -63,6 +63,9 @@ func runImportRealHealth(cfg config.Config) int {
 	fmt.Printf("Dilewati (sudah ada persis sama): %d\n", rep.SkippedExisting)
 	fmt.Printf("Jenis penanganan baru: %d %v\n", len(rep.TreatmentTypesCreated), rep.TreatmentTypesCreated)
 	fmt.Printf("Blok baru: %d %v\n", len(rep.BlocksCreated), rep.BlocksCreated)
+	if rep.Committed {
+		fmt.Printf("Karantina ternak yang sudah keluar, langsung ditutup: %d\n", rep.ClosedExited)
+	}
 	if !rep.Committed {
 		fmt.Println("\nIni baru pratinjau. Jalankan ulang dengan argumen \"--commit\" + AFMS_CONFIRM_IMPORT_REAL=yes untuk benar-benar menulis.")
 	}

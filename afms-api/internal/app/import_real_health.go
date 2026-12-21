@@ -40,7 +40,10 @@ type ImportRealHealthReport struct {
 	Inserted              int
 	TreatmentTypesCreated []string
 	BlocksCreated         []string
-	Committed             bool
+	// Karantina aktif milik ternak yang sudah keluar (mati/terjual) yang langsung ditutup setelah impor
+	// (CloseExitedQuarantines) — sheet sumber tidak pernah menandai ternak itu "sembuh".
+	ClosedExited int
+	Committed    bool
 }
 
 // ParseImportRealHealthCSV membaca data-real/staging/health-quarantine.csv.
@@ -257,7 +260,15 @@ func ImportRealHealthActive(ctx context.Context, d *db.DB, farmID string, rows [
 	}
 
 	if commit {
-		if err := d.InTx(ctx, run); err != nil {
+		if err := d.InTx(ctx, func(ctx context.Context) error {
+			if err := run(ctx); err != nil {
+				return err
+			}
+			// Ternak yang sudah keluar tidak boleh tetap "dikarantina aktif" (alur keluar di aplikasi menutupnya).
+			fx, err := closeExitedQuarantines(ctx, d.Q(ctx), farmID, true)
+			rep.ClosedExited = fx.ToDead + fx.ToCleared
+			return err
+		}); err != nil {
 			return rep, fmt.Errorf("import-real-health: %w", err)
 		}
 		rep.Committed = true
