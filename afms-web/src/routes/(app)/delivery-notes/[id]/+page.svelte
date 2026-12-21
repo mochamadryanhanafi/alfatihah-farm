@@ -52,7 +52,7 @@
 	{#snippet actions()}
 		<StatusBadge map={DELIVERY_NOTE_STATUS} value={d.status} />
 		{#if d.shipment_status}<StatusBadge map={SHIPMENT_STATUS} value={d.shipment_status} />{/if}
-		{#if !data.sample && d.allowed_actions.includes('view_pdf')}<Button variant="secondary" href="/delivery-notes/{d.id}/pdf">Cetak / PDF</Button>{/if}
+		{#if !data.sample && d.allowed_actions.includes('view_pdf')}<Button variant="secondary" file href="/delivery-notes/{d.id}/pdf">Cetak / PDF</Button>{/if}
 		{#if canDepart}
 			<ActionDialog
 				name="depart"

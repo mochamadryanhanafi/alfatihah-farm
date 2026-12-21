@@ -54,7 +54,7 @@
 	{#snippet actions()}
 		{#if p.status !== 'posted'}<Badge tone={docStatusTone(p.status)}>{label(PAYMENT_STATUS_LABEL, p.status)}</Badge>{/if}
 		{#if acts.includes('record_next_payment') && p.invoice.id}<Button href="/payments/new?invoice_id={p.invoice.id}">Catat Pembayaran Berikutnya</Button>{/if}
-		{#if acts.includes('view_receipt_pdf') && p.receipt?.can_open && p.receipt.id}<Button variant="secondary" href="/receipts/{p.receipt.id}/pdf">Cetak Kwitansi</Button>{/if}
+		{#if acts.includes('view_receipt_pdf') && p.receipt?.can_open && p.receipt.id}<Button variant="secondary" file href="/receipts/{p.receipt.id}/pdf">Cetak Kwitansi</Button>{/if}
 		{#if data.canVoid && !data.sample && p.status === 'posted'}
 			<!-- TODO(design): teks modal Void pembayaran mengikuti kontrak 07 §6.13.5; kalimat persisnya belum ada di DESIGN.md. -->
 			<ReasonDialog

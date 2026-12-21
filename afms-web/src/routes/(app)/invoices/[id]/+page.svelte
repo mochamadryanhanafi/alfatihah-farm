@@ -83,7 +83,7 @@
 	{#snippet actions()}
 		<Badge tone={docStatusTone(inv.status)}>{label(INVOICE_STATUS_LABEL, inv.status)}</Badge>
 		{#if acts.includes('record_payment')}<Button href="/payments/new?invoice_id={inv.id}">Catat Pembayaran</Button>{/if}
-		{#if acts.includes('view_pdf')}<Button variant="secondary" href="/invoices/{inv.id}/pdf">Cetak / PDF</Button>{/if}
+		{#if acts.includes('view_pdf')}<Button variant="secondary" file href="/invoices/{inv.id}/pdf">Cetak / PDF</Button>{/if}
 		{#if canRevise}
 			{#key reviseKey}<ReviseDialog {inv} canEditPrices={data.money} />{/key}
 		{/if}

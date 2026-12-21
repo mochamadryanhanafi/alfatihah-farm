@@ -50,7 +50,7 @@
 <PageHeader title={w.number} subtitle="Nota Timbang">
 	{#snippet actions()}
 		<StatusBadge map={WEIGH_NOTE_STATUS} value={w.status} />
-		{#if !data.sample && w.allowed_actions.includes('view_pdf')}<Button variant="secondary" href="/weighing-notes/{w.id}/pdf">Cetak / PDF</Button>{/if}
+		{#if !data.sample && w.allowed_actions.includes('view_pdf')}<Button variant="secondary" file href="/weighing-notes/{w.id}/pdf">Cetak / PDF</Button>{/if}
 		{#if canEdit}
 			<ActionDialog
 				name="complete"

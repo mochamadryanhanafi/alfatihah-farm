@@ -6,6 +6,7 @@
 		variant = 'primary',
 		type = 'button',
 		href,
+		file = false,
 		busy = false,
 		disabled = false,
 		block = false,
@@ -16,6 +17,11 @@
 		variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
 		type?: 'button' | 'submit';
 		href?: string;
+		/**
+		 * Tautan ke berkas dari endpoint server (+server.ts, mis. PDF): dibuka di tab baru sebagai navigasi biasa.
+		 * Tanpa ini router SvelteKit mencoba memuat rute sebagai halaman (…/__data.json) dan menampilkan 404.
+		 */
+		file?: boolean;
 		/** Proses berjalan: tombol dikunci dan menampilkan indikator (cegah ketukan ganda). */
 		busy?: boolean;
 		disabled?: boolean;
@@ -28,7 +34,7 @@
 </script>
 
 {#if href}
-	<a class="btn {variant}" class:block {href}>
+	<a class="btn {variant}" class:block {href} target={file ? '_blank' : undefined} rel={file ? 'noopener' : undefined} data-sveltekit-reload={file ? '' : undefined}>
 		{#if icon}<Icon name={icon} size={18} />{/if}
 		{@render children()}
 	</a>

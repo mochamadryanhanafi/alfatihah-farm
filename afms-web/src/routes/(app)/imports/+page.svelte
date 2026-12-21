@@ -68,8 +68,8 @@
 			<h2>Kolom template: {tpl.label}</h2>
 			<p class="note">
 				Kolom boleh ditulis dengan kunci atau label. Unduh template:
-				<a href={`/imports/templates/${encodeURIComponent(tpl.key)}`}>Excel (.xlsx)</a> ·
-				<a href={`/imports/templates/${encodeURIComponent(tpl.key)}?format=csv`}>CSV</a>
+				<a href={`/imports/templates/${encodeURIComponent(tpl.key)}`} data-sveltekit-reload>Excel (.xlsx)</a> ·
+				<a href={`/imports/templates/${encodeURIComponent(tpl.key)}?format=csv`} data-sveltekit-reload>CSV</a>
 			</p>
 			<ul class="cols">
 				{#each tpl.columns as c (c.key)}
