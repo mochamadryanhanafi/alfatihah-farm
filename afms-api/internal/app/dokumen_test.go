@@ -286,6 +286,24 @@ func TestDkDokumenPDF(t *testing.T) {
 	if err := e.h.app.DB.Pool().QueryRow(context.Background(), `SELECT count(*) FROM audit_log WHERE action = 'document.view' AND farm_id = $1 AND request_id IS NOT NULL`, DevFarmID).Scan(&audits); err != nil || audits != 5 {
 		t.Fatalf("audit document.view = %d (err %v), mau 5", audits, err)
 	}
+	// Kop: slogan dari Pengaturan → Umum di bawah nama; lokasi farm ditambahkan bila alamat belum menyebutnya.
+	ctx := context.Background()
+	if _, err := e.h.app.DB.Pool().Exec(ctx, `UPDATE farms SET location = 'Kabupaten Uji' WHERE id = $1`, DevFarmID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.h.app.DB.Pool().Exec(ctx, `INSERT INTO farm_settings (farm_id, key, value) VALUES ($1, 'general', $2)
+		ON CONFLICT (farm_id, key) DO UPDATE SET value = farm_settings.value || EXCLUDED.value`, DevFarmID,
+		`{"company":{"name":"Farm Kop Uji","tagline":"Slogan Kop Uji","address":"Dusun Uji, Kec. Uji"}}`); err != nil {
+		t.Fatal(err)
+	}
+	r = e.h.do("GET", "/v1/documents/invoice/"+e.invoice, fin, nil, nil)
+	dkWant(t, r, 200, "")
+	_, pdf, _ = dkDownload(t, dkStr(r.Body, "data", "url"))
+	for _, w := range []string{"FARM KOP UJI", "Slogan Kop Uji", "Dusun Uji, Kec. Uji, Kabupaten Uji"} {
+		if !bytes.Contains(pdf, []byte(w)) {
+			t.Errorf("kop: PDF tidak memuat %q", w)
+		}
+	}
 }
 
 func TestDkDokumenGalat(t *testing.T) {

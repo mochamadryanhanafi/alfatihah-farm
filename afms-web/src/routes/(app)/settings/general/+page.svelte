@@ -34,8 +34,9 @@
 				<div class="stack">
 					<FormSection title="Identitas Perusahaan (kop dokumen)">
 						<PgField label="Nama Perusahaan" name="company.name" required value={val('company.name', s.company.name)} error={err('company.name')} />
-						<PgField label="Tagline" name="company.tagline" value={val('company.tagline', s.company.tagline)} error={err('company.tagline')} />
-						<PgField label="Alamat" name="company.address" kind="textarea" value={val('company.address', s.company.address)} error={err('company.address')} />
+						<!-- TODO(design): label "Slogan / Tagline" & dua hint di bawah adalah teks baru (tidak ada di DESIGN.md). -->
+						<PgField label="Slogan / Tagline" name="company.tagline" value={val('company.tagline', s.company.tagline)} error={err('company.tagline')} hint="Tampil di bawah nama perusahaan pada kop dokumen (invoice, kwitansi, nota, surat jalan, slip gaji)." />
+						<PgField label="Alamat" name="company.address" kind="textarea" value={val('company.address', s.company.address)} error={err('company.address')} hint="Tulis alamat lengkap untuk kop: jalan/dusun, desa, kecamatan, kabupaten, kode pos, provinsi." />
 						<PgField label="Info Rekening Pembayaran" name="company.payment_info" kind="textarea" value={val('company.payment_info', s.company.payment_info)} error={err('company.payment_info')} />
 						<PgField label="Telepon/WhatsApp" name="company.phone" kind="tel" inputmode="tel" value={val('company.phone', s.company.phone)} error={err('company.phone')} />
 						<PgField label="Email" name="company.email" kind="email" inputmode="email" value={val('company.email', s.company.email)} error={err('company.email')} />

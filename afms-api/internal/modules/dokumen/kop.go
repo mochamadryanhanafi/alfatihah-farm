@@ -87,13 +87,19 @@ func loadLetterhead(ctx context.Context, q db.Querier, farmID string) letterhead
 		_ = json.Unmarshal(templates, &t)
 	}
 	c := g.Company
+	city := strings.TrimSpace(str(loc))
+	address := firstNonEmpty(str(c.Address), str(addr))
+	// Lokasi farm (farms.location) ikut di kop bila alamat belum menyebutnya, agar kop selalu memuat lokasi.
+	if city != "" && !strings.Contains(strings.ToLower(address), strings.ToLower(city)) {
+		address = joinNonEmpty(", ", address, city)
+	}
 	return letterhead{
 		name:          firstNonEmpty(str(c.Name), name),
-		tagline:       str(c.Tagline),
-		address:       firstNonEmpty(str(c.Address), str(addr)),
+		tagline:       strings.TrimSpace(str(c.Tagline)),
+		address:       address,
 		phone:         firstNonEmpty(str(c.Phone), str(phone)),
 		email:         strings.TrimSpace(str(c.Email)),
-		city:          strings.TrimSpace(str(loc)),
+		city:          city,
 		bankName:      strings.TrimSpace(str(t.Bank.Name)),
 		bankAccount:   strings.TrimSpace(str(t.Bank.AccountNumber)),
 		bankHolder:    strings.TrimSpace(str(t.Bank.AccountHolder)),
