@@ -194,3 +194,10 @@ export function sectionFor(path: string): NavItem | undefined {
 	for (const e of EXTRA_PAGES) consider(e);
 	return best;
 }
+
+/**
+ * Preferensi tampilan menu samping desktop ("mini" = hanya ikon). Disimpan di cookie biasa (bukan rahasia,
+ * boleh dibaca JS) agar server langsung merender lebar yang benar tanpa kedip saat halaman dimuat.
+ */
+export const NAV_MINI_COOKIE = 'afms_nav';
+export const NAV_MINI_VALUE = 'mini';

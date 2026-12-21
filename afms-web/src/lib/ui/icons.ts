@@ -37,6 +37,8 @@ import Pencil from '@lucide/svelte/icons/pencil';
 import Trash from '@lucide/svelte/icons/trash-2';
 import Check from '@lucide/svelte/icons/check';
 import ArrowRightLeft from '@lucide/svelte/icons/arrow-right-left';
+import PanelLeftClose from '@lucide/svelte/icons/panel-left-close';
+import PanelLeftOpen from '@lucide/svelte/icons/panel-left-open';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ICONS: Record<string, Component<any>> = {
@@ -76,5 +78,7 @@ export const ICONS: Record<string, Component<any>> = {
 	pencil: Pencil,
 	trash: Trash,
 	check: Check,
-	'arrow-right-left': ArrowRightLeft
+	'arrow-right-left': ArrowRightLeft,
+	'panel-left-close': PanelLeftClose,
+	'panel-left-open': PanelLeftOpen
 };

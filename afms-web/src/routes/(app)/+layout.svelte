@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { can } from '#lib/auth/can';
 	import { isFieldManager } from '#lib/beranda/helpers';
-	import { isActive, sectionFor, visibleNav } from '#lib/nav';
+	import { isActive, NAV_MINI_COOKIE, NAV_MINI_VALUE, sectionFor, visibleNav } from '#lib/nav';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sidebar from '#lib/ui/Sidebar.svelte';
 
@@ -27,6 +27,17 @@
 		].filter((t) => can(data.permissions, t.permission))
 	);
 
+	// Menu samping desktop bisa dikecilkan jadi ikon saja; pilihan diingat di cookie (dibaca server → tanpa kedip).
+	let miniPref = $state<boolean | null>(null);
+	const mini = $derived(miniPref ?? data.navMini);
+	// TODO(design): label tombol "Kecilkan menu" / "Lebarkan menu" belum ada di DESIGN.md (fitur atas permintaan pemilik, 21 Des 2026).
+	const miniLabel = $derived(mini ? 'Lebarkan menu' : 'Kecilkan menu');
+	function toggleMini() {
+		miniPref = !mini;
+		const age = miniPref ? 60 * 60 * 24 * 365 : 0;
+		document.cookie = `${NAV_MINI_COOKIE}=${NAV_MINI_VALUE}; path=/; max-age=${age}; samesite=lax`;
+	}
+
 	function closeOnEscape(e: KeyboardEvent) {
 		if (e.key === 'Escape') drawer = false;
 	}
@@ -37,11 +48,17 @@
 
 <a class="skip" href="#isi">Lewati ke isi halaman</a>
 
-<div class="shell">
+<div class="shell" class:mini>
 	<aside class="sidebar" aria-label="Navigasi">
 		<a class="brand" href={isFieldManager(data.permissions) ? '/beranda' : '/dashboard'}><img src="/brand/logo.png" alt="Alfatihah Farm" width="110" height="40" /></a>
-		<div class="scroll"><Sidebar {groups} {path} /></div>
-		<p class="ver">AFMS</p>
+		<div class="scroll"><Sidebar {groups} {path} {mini} /></div>
+		<div class="side-foot">
+			<button type="button" class="collapse" aria-label={miniLabel} aria-expanded={!mini} title={mini ? miniLabel : undefined} onclick={toggleMini}>
+				<Icon name={mini ? 'panel-left-open' : 'panel-left-close'} size={18} />
+				{#if !mini}<span>{miniLabel}</span>{/if}
+			</button>
+			{#if !mini}<p class="ver">AFMS</p>{/if}
+		</div>
 	</aside>
 
 	{#if drawer}
@@ -189,9 +206,38 @@
 		overflow-y: auto;
 		padding: 12px;
 	}
+	.side-foot {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 12px;
+		border-top: var(--border-width) solid var(--color-border);
+	}
+	.collapse {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding: 0 10px;
+		border: 0;
+		border-radius: var(--radius-control);
+		background: transparent;
+		color: var(--color-text-secondary);
+		font: 500 13px/18px var(--font-sans);
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 150ms ease-out, color 150ms ease-out;
+	}
+	.collapse:hover {
+		background: var(--gradient-hover-soft);
+		color: var(--color-brand-700);
+	}
+	.collapse:focus-visible {
+		outline: 2px solid var(--color-brand-600);
+		outline-offset: 2px;
+	}
 	.ver {
-		margin: 0;
-		padding: 12px 16px;
+		margin: 0 0 0 auto;
 		font: 400 12px/16px var(--font-sans);
 		color: var(--color-text-secondary);
 	}
@@ -467,6 +513,48 @@
 		}
 		.content {
 			padding: 24px 24px 32px;
+		}
+
+		/* Menu samping dikecilkan: hanya ikon. Logo dipotong ke lambangnya saja (aset tidak diubah). */
+		.sidebar,
+		.main {
+			transition:
+				width 200ms cubic-bezier(0.16, 1, 0.3, 1),
+				margin-left 200ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.sidebar {
+			overflow-x: hidden;
+		}
+		.mini .sidebar {
+			width: var(--size-sidebar-mini);
+		}
+		.mini .main {
+			margin-left: var(--size-sidebar-mini);
+		}
+		.mini .brand {
+			justify-content: center;
+			padding: 0;
+		}
+		.mini .brand img {
+			width: 36px;
+			height: 36px;
+			object-fit: cover;
+			object-position: left center;
+		}
+		.mini .side-foot {
+			justify-content: center;
+			padding: 8px 0;
+		}
+		.mini .collapse {
+			width: 44px;
+			justify-content: center;
+			padding: 0;
+		}
+	}
+	@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+		.sidebar,
+		.main {
+			transition: none;
 		}
 	}
 </style>

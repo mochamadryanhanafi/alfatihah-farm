@@ -89,6 +89,8 @@
 	/* Ukuran kerangka (DESIGN.md §2) */
 	--size-control: 40px;
 	--size-sidebar: 264px;
+	/* Menu samping yang dikecilkan: hanya kotak ikon. */
+	--size-sidebar-mini: 72px;
 	--size-topbar: 64px;
 	--size-appbar-mobile: 56px;
 	--size-content-max: 1440px;
