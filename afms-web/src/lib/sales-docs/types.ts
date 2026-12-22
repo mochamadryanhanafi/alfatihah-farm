@@ -130,6 +130,8 @@ export interface ReceiptSummary {
 export interface ReceiptDetail extends ReceiptRow {
 	amount_in_words?: string;
 	purpose: string;
+	/** Pembayaran yang menerbitkan kwitansi ini (05 §3); null = kwitansi lama. */
+	payment?: DocRef | null;
 	paid_amount?: number;
 	outstanding_amount?: number;
 	payments: InvoicePayment[];

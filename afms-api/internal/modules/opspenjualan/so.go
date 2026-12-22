@@ -173,7 +173,7 @@ func (s *Service) cascadeCancel(ctx context.Context, p *auth.Principal, so *soRo
 			i.ID, p.UserID, now, rsn); err != nil {
 			return internalErr(err)
 		}
-		if _, err := q.Exec(ctx, `UPDATE receipts SET is_void = true, void_reason = $2 WHERE invoice_id = $1 AND NOT is_void`, i.ID, rsn); err != nil {
+		if _, err := q.Exec(ctx, `UPDATE receipts SET is_void = true, void_reason = $2, voided_at = now() WHERE invoice_id = $1 AND NOT is_void`, i.ID, rsn); err != nil {
 			return internalErr(err)
 		}
 		if err := s.voidRevenue(ctx, p.FarmID, i); err != nil {

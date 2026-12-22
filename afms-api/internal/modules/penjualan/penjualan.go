@@ -302,6 +302,9 @@ type Receipt struct {
 	Purpose, Kind                      string
 	PrintCount                         int
 	ReceiverID, ReceiverName           string
+	PaymentID, PaymentNumber           string // pembayaran penerbit; kosong = kwitansi lama (05 §3)
+	PaymentStatus                      string
+	AmountInWords                      string // terbilang nominal kwitansi (disimpan saat terbit)
 	InvoiceID, InvoiceNumber           string
 	InvoiceStatus                      string
 	InvoiceTotal, InvoiceExtraShipping int64

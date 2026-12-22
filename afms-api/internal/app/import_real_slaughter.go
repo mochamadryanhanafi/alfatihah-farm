@@ -551,21 +551,23 @@ func importMeatInvoice(ctx context.Context, q db.Querier, rev miscRevenue, farmI
 		if err != nil {
 			return "", err
 		}
-		if _, err := q.Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id)
-			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'auto_from_sales_order',NULL)`,
-			id.New(), farmID, kw, invID, m.Customer, payDate, m.TotalBill,
-			fmt.Sprintf("Pelunasan Invoice %s (data historis; no. asli %s)", number, m.InvoiceNo)); err != nil {
-			return "", err
-		}
 		pay, err := docseq.Next(ctx, q, farmID, "BAYAR", payDate)
 		if err != nil {
 			return "", err
 		}
+		payID := id.New()
 		if _, err := q.Exec(ctx, `INSERT INTO payments
 			(id, farm_id, number, invoice_id, customer_id, payment_date, method, amount, outcome, note)
 			VALUES ($1,$2,$3,$4,$5,$6,'other',$7,'full',$8)`,
-			id.New(), farmID, pay, invID, custID, payDate, m.TotalBill,
+			payID, farmID, pay, invID, custID, payDate, m.TotalBill,
 			"Data historis Excel; metode bayar tidak tercatat di sumber."); err != nil {
+			return "", err
+		}
+		// Kwitansi per pembayaran (05 §3): tertaut ke pembayaran, terbilang nominalnya.
+		if _, err := q.Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id, payment_id, amount_in_words)
+			VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'payment',NULL,$9,$10)`,
+			id.New(), farmID, kw, invID, m.Customer, payDate, m.TotalBill,
+			fmt.Sprintf("Pelunasan Invoice %s (data historis; no. asli %s)", number, m.InvoiceNo), payID, penjualan.Terbilang(m.TotalBill)); err != nil {
 			return "", err
 		}
 	}

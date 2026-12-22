@@ -97,9 +97,6 @@ func TestStatusInvoiceTurunan(t *testing.T) {
 	if effInvoiceStatus(InvPaid, due(1), today) != InvPaid || effInvoiceStatus(InvCancelled, due(1), today) != InvCancelled {
 		t.Error("paid/cancelled tidak pernah overdue")
 	}
-	if receiptStatus(false, InvPartiallyPaid, 100) != RcDownPayment || receiptStatus(false, InvPaid, 1) != RcPaid || receiptStatus(false, InvUnpaid, 0) != RcUnpaid || receiptStatus(true, InvPaid, 1) != RcCancelled {
-		t.Error("status kwitansi turunan salah")
-	}
 }
 
 func TestSaleTypeDanTotal(t *testing.T) {

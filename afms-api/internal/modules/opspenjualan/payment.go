@@ -49,6 +49,11 @@ func (s *Service) VoidPayment(ctx context.Context, p *auth.Principal, payID, rea
 	if _, err := q.Exec(ctx, `UPDATE payments SET status = 'void', void_reason = $2, voided_at = $3, voided_by = $4 WHERE id = $1`, payID, rsn, s.now(), p.UserID); err != nil {
 		return internalErr(err)
 	}
+	// Kwitansi milik pembayaran ini ikut batal (05 §3); kwitansi pembayaran lain tidak berubah.
+	if _, err := q.Exec(ctx, `UPDATE receipts SET is_void = true, void_reason = $2, voided_at = $3 WHERE farm_id = $4 AND payment_id = $1 AND NOT is_void`,
+		payID, rsn, s.now(), p.FarmID); err != nil {
+		return internalErr(err)
+	}
 	sum, _, err := s.postedSum(ctx, inv.ID)
 	if err != nil {
 		return internalErr(err)

@@ -24,6 +24,8 @@
 		{ label: 'Diterima oleh', value: kw.receiver.name }
 	]);
 	const refs = $derived([
+		// Kwitansi per pembayaran (05 §3): tautan ke pembayaran penerbitnya. TODO(design): label baru.
+		...(kw.payment ? [{ label: 'Pembayaran', value: kw.payment.number, href: kw.payment.can_open ? docHref('payment', kw.payment.id) : null }] : []),
 		{ label: 'Invoice', value: kw.invoice.number, href: kw.invoice.can_open ? docHref('invoice', kw.invoice.id) : null },
 		{ label: 'Sales Order', value: kw.sales_order?.number ?? null, href: kw.sales_order?.can_open ? docHref('sales-order', kw.sales_order.id) : null },
 		{ label: 'Jatuh Tempo Invoice', value: date(kw.due_date) },
@@ -52,9 +54,10 @@
 
 <div class="stats">
 	{#if kw.amount !== undefined}<StatCard label="Nominal Kwitansi" value={rupiah(kw.amount)} />{/if}
-	{#if kw.paid_amount !== undefined}<StatCard label="Sudah Dibayar" value={rupiah(kw.paid_amount)} tone="success" />{/if}
+	<!-- Dua angka ini milik invoice (semua pembayaran), bukan kwitansi ini. TODO(design): label baru sejak kwitansi per pembayaran. -->
+	{#if kw.paid_amount !== undefined}<StatCard label="Terbayar (Invoice)" value={rupiah(kw.paid_amount)} tone="success" />{/if}
 	{#if kw.outstanding_amount !== undefined}
-		<StatCard label="Sisa" value={rupiah(kw.outstanding_amount)} tone={kw.outstanding_amount > 0 ? 'warning' : 'neutral'} />
+		<StatCard label="Sisa Tagihan Invoice" value={rupiah(kw.outstanding_amount)} tone={kw.outstanding_amount > 0 ? 'warning' : 'neutral'} />
 	{/if}
 	<StatCard label="Dicetak" value="{kw.print_count}×" />
 </div>

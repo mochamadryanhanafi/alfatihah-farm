@@ -325,6 +325,7 @@ type receiptDetailDTO struct {
 	receiptDTO
 	AmountInWords         *string             `json:"amount_in_words,omitempty"`
 	Purpose               string              `json:"purpose"`
+	Payment               *docRefDTO          `json:"payment"`
 	PaidAmount            *int64              `json:"paid_amount,omitempty"`
 	OutstandingAmount     *int64              `json:"outstanding_amount,omitempty"`
 	Payments              []invoicePaymentDTO `json:"payments"`
@@ -353,6 +354,7 @@ func (h *Handler) getReceipt(w http.ResponseWriter, r *http.Request) error {
 		outstanding = 0
 	}
 	return httpx.JSON(w, http.StatusOK, receiptDetailDTO{receiptDTO: toReceiptDTO(p, rc), AmountInWords: words, Purpose: rc.Purpose,
+		Payment:    docRef(p, "payment", rc.PaymentID, rc.PaymentNumber, rc.PaymentStatus),
 		PaidAmount: money(p, rc.InvoicePaid), OutstandingAmount: money(p, outstanding), Payments: paymentLines(p, rc.Payments),
 		SalesOrder:         docRef(p, "sales_order", rc.SalesOrderID, rc.SalesOrderNumber, rc.SalesOrderStatus),
 		InvoiceTotalAmount: money(p, rc.InvoiceTotal), InvoiceShippingAmount: money(p, rc.InvoiceExtraShipping), DueDate: dateStr(rc.DueDate), Kind: rc.Kind,

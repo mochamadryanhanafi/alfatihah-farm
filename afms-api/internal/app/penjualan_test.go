@@ -487,12 +487,13 @@ func testSOSubmit(p *ptest) {
 		t.Fatalf("SO: %v", so)
 	}
 	flow := sub(so, "document_flow")
-	nt, inv, rc := sub(flow, "weigh_note"), sub(flow, "invoice"), sub(flow, "receipt")
-	if str(nt, "status") != "completed" || num(nt, "head_count") != 2 || num(nt, "total_weight_g") != 78500 || str(inv, "status") != "unpaid" || str(rc, "status") != "unpaid" ||
-		num(inv, "total_amount") != 9413000 || num(rc, "amount") != 9413000 || str(flow, "completion_state") != "invoice_unpaid" {
+	nt, inv := sub(flow, "weigh_note"), sub(flow, "invoice")
+	// 05 §3: kwitansi baru terbit saat pembayaran — submit SO tidak membuat kwitansi.
+	if str(nt, "status") != "completed" || num(nt, "head_count") != 2 || num(nt, "total_weight_g") != 78500 || str(inv, "status") != "unpaid" || flow["receipt"] != nil ||
+		num(inv, "total_amount") != 9413000 || str(flow, "completion_state") != "invoice_unpaid" {
 		t.Fatalf("flow: %v", flow)
 	}
-	p.ids["inv"], p.ids["rc"], p.ids["nt"] = str(inv, "id"), str(rc, "id"), str(nt, "id")
+	p.ids["inv"], p.ids["nt"] = str(inv, "id"), str(nt, "id")
 	// replay idempoten: respons sama, tidak ada dokumen ganda
 	r2 := p.h.do("POST", "/v1/sales-orders", p.fin, body, key)
 	if r2.Header.Get("Idempotent-Replayed") != "true" || str(pjData(r2), "id") != p.ids["so"] {
@@ -500,10 +501,13 @@ func testSOSubmit(p *ptest) {
 	}
 	// submit ulang dengan kunci baru → 409, tetap satu set dokumen
 	pjWant(t, p.post(p.fin, "/v1/sales-orders/"+p.ids["so"]+"/submit", map[string]any{}), 409, "state_conflict")
-	for _, tbl := range []string{"weigh_notes", "invoices", "receipts"} {
-		if n := p.count(`SELECT count(*) FROM `+tbl+` x WHERE `+map[string]string{"weigh_notes": "x.sales_order_id", "invoices": "x.sales_order_id", "receipts": "(SELECT sales_order_id FROM invoices i WHERE i.id = x.invoice_id)"}[tbl]+` = $1`, p.ids["so"]); n != 1 {
+	for _, tbl := range []string{"weigh_notes", "invoices"} {
+		if n := p.count(`SELECT count(*) FROM `+tbl+` WHERE sales_order_id = $1`, p.ids["so"]); n != 1 {
 			t.Fatalf("%s = %d", tbl, n)
 		}
+	}
+	if n := p.count(`SELECT count(*) FROM receipts WHERE invoice_id = $1`, p.ids["inv"]); n != 0 {
+		t.Fatalf("kwitansi sebelum bayar = %d, want 0", n)
 	}
 	// efek lintas domain
 	if len(p.w.weighings) != 1 || p.w.weighings[0] != p.ids["ls2"] {
@@ -526,10 +530,6 @@ func testSOSubmit(p *ptest) {
 	r = p.h.do("GET", "/v1/weigh-notes/"+p.ids["nt"], p.fin, nil, nil)
 	if _, bad := pjData(r)["total_amount"]; bad || len(sub2(pjData(r), "lines")) != 2 {
 		t.Fatalf("nota: %v", pjData(r))
-	}
-	r = p.h.do("GET", "/v1/receipts/"+p.ids["rc"], p.fin, nil, nil)
-	if str(pjData(r), "kind") != "auto_from_sales_order" || !strings.HasPrefix(str(pjData(r), "purpose"), "Pembayaran Invoice INV-") {
-		t.Fatalf("kwitansi: %v", pjData(r))
 	}
 	// SO terkunci: ternak/karkas sama tidak dapat dipakai SO lain; sumber item tidak menampilkannya
 	r = p.post(p.fin, "/v1/sales-orders", map[string]any{"intent": "save_draft", "customer_id": p.custID, "items": []any{lsItem(p.ids["ls1"], nil)}})

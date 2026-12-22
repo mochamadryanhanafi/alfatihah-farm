@@ -162,9 +162,11 @@ Label Indonesia hanya untuk padanan; API tidak mengirim label.
 | `paid` | Lunas | `lunas` | |
 | `cancelled` | Dibatalkan | `batal` | web-only |
 
-**`receipt_status`** — `unpaid` Belum Lunas (`belum`) · `down_payment` DP (`dp`) · `paid` Lunas (`lunas`) · `cancelled` Dibatalkan (`batal`/void).
+**`receipt_status`** — `down_payment` DP (`dp`) · `paid` Lunas (`lunas`) · `cancelled` Dibatalkan (`batal`/void) · `unpaid` Belum Lunas (`belum`) — `unpaid` **hanya** pada kwitansi lama (`kind = auto_from_sales_order`) yang belum dirapikan; kwitansi baru tidak pernah `unpaid`.
 
-**`receipt_kind`** — `auto_from_sales_order` Otomatis dari sales order.
+**`receipt_kind`** — `payment` Dari pembayaran · `auto_from_sales_order` Otomatis dari sales order (**lama**, tidak diterbitkan lagi).
+
+**Aturan kwitansi (keputusan produk Des 2026, menggantikan "kwitansi otomatis dari sales order").** Kwitansi = bukti uang diterima: **terbit hanya saat pembayaran dicatat**, **satu kwitansi per pembayaran**, `amount` = nominal pembayaran itu, `date` = `payment_date`. Status ditetapkan saat terbit dan tidak berubah oleh pembayaran berikutnya: pembayaran `partial` → `down_payment`; `full` / `overpaid` → `paid`; pembayaran di-void (web), kwitansi di-void, atau invoice batal → `cancelled`. Submit sales order **tidak** lagi membuat kwitansi. Kwitansi lama (`auto_from_sales_order`, nominal = total invoice, bisa terbit sebelum dibayar) dirapikan sekali lewat perintah server `fix-receipts` (pratinjau → commit): ditautkan ke pembayaran bila cocok persis (satu pembayaran, nominal sama), selain itu dibatalkan dengan alasan dan diganti kwitansi per pembayaran.
 
 **`delivery_note_status`** — `issued` Terbit · `void` Void. **`delivery_note_type`** — `live_animal` Hewan Hidup · `meat_product` Daging / Produk.
 
@@ -264,7 +266,7 @@ Tipe mengikuti konvensi §2: `uuid`, `date`, `datetime`, `money` (int64 rupiah),
 | `qty_unit` | string \| null | `ekor` bila semua baris berekor; `null` → aplikasi menulis `qty` |
 | `total_weight_g` | gram | 0 → bobot disembunyikan |
 | `total_amount` 💰 | money | |
-| `has_documents` | bool | `true` → `Nota timbang, invoice, dan kwitansi sudah dibuat` |
+| `has_documents` | bool | `true` → `Nota timbang, invoice, dan kwitansi sudah dibuat` (teks prototipe; sejak aturan kwitansi per pembayaran, kwitansi baru ada setelah pembayaran pertama — ⚠ teks perlu disesuaikan desain) |
 
 `SalesOrderDetail` = di atas +
 
@@ -292,7 +294,7 @@ Tipe mengikuti konvensi §2: `uuid`, `date`, `datetime`, `money` (int64 rupiah),
 |---|---|---|
 | `weigh_note` | `DocRef` + `head_count`, `total_weight_g` \| null | |
 | `invoice` | `DocRef` + `total_amount` 💰 \| null | |
-| `receipt` | `DocRef` + `amount` 💰 \| null | |
+| `receipt` | `DocRef` + `amount` 💰 \| null | kwitansi terbaru yang tidak batal (dari pembayaran terakhir); `null` sampai ada pembayaran |
 | `delivery_note` | `DocRef` + `date` \| null | |
 | `shipment` | `DocRef` + `date` \| null | `number` = `KIRIM-…` (atau nomor SJ bila belum berangkat) |
 | `completion_state` | `completion_state` | aplikasi memetakan ke kalimat langkah 6 |
@@ -337,11 +339,11 @@ Detail menambah:
 | `subtotal_amount` 💰 | money | |
 | `extra_costs` 💰 | `[{kind, amount, note}]` | baris terpisah, mis. `Ongkir (antar ke lokasi)` = `kind` + `note` |
 | `amount_in_words` 💰 | string | terbilang grand total |
-| `payments` | `[{id, number, payment_date, method, reference_number, amount 💰, receipt: DocRef, can_open}]` | hanya `posted` |
+| `payments` | `[{id, number, payment_date, method, reference_number, amount 💰, receipt: DocRef, can_open}]` | hanya `posted`; `receipt` = kwitansi milik pembayaran itu |
 | `ship_date` | date \| null | `Tanggal kirim` |
 | `ship_address` | string \| null | |
 | `sale_type` | `sale_type` | |
-| `sales_order`, `weigh_note`, `receipt`, `delivery_note`, `shipment` | `DocRef` \| null | |
+| `sales_order`, `weigh_note`, `receipt`, `delivery_note`, `shipment` | `DocRef` \| null | `receipt` = kwitansi terbaru yang tidak batal; `null` sampai ada pembayaran |
 | `issued_at` | datetime | |
 | `created_by` | `UserRef` | |
 | `cancellation` | `{by: UserRef, at, reason}` \| null | |
@@ -356,10 +358,10 @@ Detail menambah:
 | `payer_name` | string | `Telah diterima dari` |
 | `date` | date | |
 | `invoice` | `DocRef` | |
-| `amount` 💰 | money | nominal kwitansi = grand total invoice |
+| `amount` 💰 | money | nominal kwitansi = nominal pembayaran yang menerbitkannya |
 | `print_count` | int | `dicetak 1×` |
 
-Detail menambah: `amount_in_words` 💰, `purpose` (string, mis. `Pembayaran Invoice INV-2026-10-0019 (Jantan Muda)`; dibuat server), `paid_amount` 💰, `outstanding_amount` 💰, `payments[]` (bentuk sama dengan invoice), `sales_order: DocRef`, `invoice_total_amount` 💰, `invoice_shipping_amount` 💰 (0 bila tak ada), `due_date`, `kind` (`receipt_kind`), `receiver: UserRef`, `allowed_actions` (`view_pdf`, `record_payment`).
+Detail menambah: `amount_in_words` 💰 (terbilang nominal kwitansi), `purpose` (string dibuat server: `Pembayaran sebagian Invoice INV-…` untuk pembayaran `partial`, `Pelunasan Invoice INV-…` untuk `full`/`overpaid`; kwitansi lama mis. `Pembayaran Invoice INV-2026-10-0019 (Jantan Muda)`), `payment: DocRef \| null` (pembayaran yang menerbitkan; `null` untuk kwitansi lama), `paid_amount` 💰, `outstanding_amount` 💰, `payments[]` (bentuk sama dengan invoice), `sales_order: DocRef`, `invoice_total_amount` 💰, `invoice_shipping_amount` 💰 (0 bila tak ada), `due_date`, `kind` (`receipt_kind`), `receiver: UserRef`, `allowed_actions` (`view_pdf`, `record_payment`).
 
 ### 4.8 `DeliveryNote` / `DeliveryNoteDetail`
 
@@ -596,7 +598,7 @@ Satu payload untuk tiga tombol langkah 4:
 |---|---|---|---|
 | `save_draft` | `Simpan sebagai Draft` | `draft` | tidak |
 | `propose` | `Simpan & Ajukan` | `proposed` | tidak |
-| `submit` | `Submit Sales Order` (setelah dialog) | `processing` | Nota Timbang + Invoice + Kwitansi dibuat dalam transaksi yang sama |
+| `submit` | `Submit Sales Order` (setelah dialog) | `processing` | Nota Timbang + Invoice dibuat dalam transaksi yang sama (kwitansi terbit saat pembayaran, §5.7) |
 
 Respons `201` + `SalesOrderDetail` (untuk `submit`, `document_flow` sudah terisi). `Idempotency-Key` yang sama + body sama → respons sama, **tidak ada dokumen ganda**.
 
@@ -670,7 +672,7 @@ Body kosong `{}`. Berlaku dari `draft` atau `proposed`. Dalam **satu transaksi**
 3. **Nota Timbang** `NT-…` berstatus `completed` — satu baris per ternak (bobot transaksi). Order tanpa ternak tetap mendapat nota (0 ekor) ⚠ A-6.
 4. Untuk ternak dengan `is_weight_overridden`: dibuat catatan penimbangan berjenis **Timbang Jual** pada `order_date` — riwayat timbang lama tidak ditimpa; bobot terakhir ternak menjadi bobot transaksi.
 5. **Invoice** `INV-…` berstatus `unpaid`: item = baris SO, biaya tambahan sebagai baris terpisah, `due_date = invoice_date + term_days` (⚠ A-7), `amount_in_words` dibuat server.
-6. **Kwitansi** `KW-…` berstatus `unpaid`, `amount` = grand total invoice, `kind = auto_from_sales_order`.
+6. ~~Kwitansi~~ — **tidak lagi dibuat saat submit**; kwitansi terbit per pembayaran (§5.7, aturan kwitansi §3).
 7. **Pendapatan** tercatat otomatis dari invoice (modul Keuangan, AFMS-603) pada tanggal invoice.
 8. Stok produk cold storage yang dipesan ditandai **dipesan** (status produk `Dipesan`); stok fisik baru keluar saat `depart`.
 
@@ -855,13 +857,13 @@ Status `draft` hanya ada pada nota lama (dibuat sebelum penggabungan ke SO); apl
 | `sort` | bawaan `-date,-number` |
 
 ```json
-{ "data": [ { "id": "0193…", "number": "KW-2026-11-0009", "status": "unpaid", "payer_name": "RM Sate Barokah",
+{ "data": [ { "id": "0193…", "number": "KW-2026-11-0009", "status": "paid", "payer_name": "RM Sate Barokah",
               "date": "2026-11-12", "invoice": { "id": "0193…", "number": "INV-2026-11-0009", "status": "unpaid", "can_open": true },
               "amount": 3200000, "print_count": 1 } ],
   "page": { "next_cursor": "eyJ…", "has_more": true, "total": 42 },
   "summary": { "receipt_count": 42, "total_amount": 312400000, "paid_amount": 276850000 } }
 ```
-`summary` ikut semua saringan: `total_amount` 💰 = Σ nominal kwitansi tidak batal; `paid_amount` 💰 (`Lunas`) = Σ nominal kwitansi berstatus `paid`.
+`summary` ikut semua saringan: `total_amount` 💰 = Σ nominal kwitansi tidak batal (= uang diterima); `paid_amount` 💰 (`Lunas`) = Σ nominal kwitansi berstatus `paid` (pelunasan).
 
 #### `GET /v1/receipts/{id}` — AFMS-512
 
@@ -879,7 +881,8 @@ Status `draft` hanya ada pada nota lama (dibuat sebelum penggabungan ke SO); apl
   "allowed_actions": ["view_pdf", "record_payment"] } }
 ```
 
-- Status kwitansi diturunkan dari invoice: belum ada pembayaran → `unpaid`; terbayar sebagian → `down_payment`; lunas → `paid`; invoice batal → `cancelled`.
+- Status kwitansi ditetapkan oleh pembayaran yang menerbitkannya (`partial` → `down_payment`, `full`/`overpaid` → `paid`); pembayaran di-void, kwitansi di-void, atau invoice batal → `cancelled`. Kwitansi lama (`auto_from_sales_order`) tetap memakai aturan lama (turunan status invoice) sampai dirapikan `fix-receipts`.
+- `payments[]` kwitansi baru = satu pembayaran penerbitnya.
 - `record_payment`: izin `payment.manage` dan `outstanding_amount > 0` dan status bukan `cancelled`.
 - `print_count` bertambah setiap PDF kwitansi diminta lewat `GET /v1/documents/receipt/{id}` ⚠ A-15.
 
@@ -1040,8 +1043,10 @@ Aturan & efek (satu transaksi, baris invoice dikunci):
 | < sisa | `partial` | `partially_paid` (atau tetap `overdue` bila lewat tempo) | `down_payment` | — |
 | > sisa | `overpaid` | `paid`; `overpaid_amount` = selisih | `paid` | `{ "code": "overpayment", "message": "Kelebihan bayar Rp 400.000. Tetap dapat disimpan dan dicatat sebagai kelebihan bayar." }` |
 
+Kolom *Kwitansi* = status kwitansi **baru** `KW-…` yang terbit untuk pembayaran ini (`kind = payment`, `amount` = `amount` pembayaran termasuk kelebihan, `date` = `payment_date`, `amount_in_words` = terbilang nominal itu). Kwitansi pembayaran sebelumnya tidak berubah.
+
 - Kelebihan bayar **tidak memblokir** (`201`), hanya `warnings`. Nominal kelebihan dicatat pada pembayaran dan invoice (`overpaid_amount`); penyelesaiannya (pengembalian/kredit) di luar aplikasi ⚠ A-16.
-- Toast `Pembayaran tersimpan. Kwitansi {no} menjadi Lunas. Status invoice: Lunas.` disusun aplikasi dari `receipt.status` + `invoice.status` respons.
+- Toast `Pembayaran tersimpan. Kwitansi {no} menjadi Lunas. Status invoice: Lunas.` disusun aplikasi dari `receipt.status` + `invoice.status` respons. ⚠ Sejak kwitansi per pembayaran, `{no}` adalah kwitansi baru milik pembayaran ini (kalimat "menjadi" dari prototipe dipertahankan sampai ada teks baru dari desain).
 - Setelah invoice `paid`, `completion_state` SO dievaluasi ulang (bisa menjadi `ready`). SO **tidak** otomatis selesai.
 - Galat khusus: `409 state_conflict` (invoice sudah lunas/batal — juga saat dua kasir membayar bersamaan), `422 period_closed`, `422 reference_not_found`.
 

@@ -243,8 +243,11 @@ func (s *store) historyPayments(ctx context.Context, farmID, custID string, p Pa
 	if err := s.q(ctx).QueryRow(ctx, `SELECT count(*) FROM payments WHERE farm_id = $1 AND customer_id = $2 AND status = 'posted'`, farmID, custID).Scan(&total); err != nil {
 		return nil, 0, err
 	}
-	rows, err := s.q(ctx).Query(ctx, `SELECT p.id, p.number, p.payment_date, p.method, i.number, coalesce(r.number, ''), p.amount
-		FROM payments p JOIN invoices i ON i.id = p.invoice_id LEFT JOIN receipts r ON r.invoice_id = i.id AND NOT r.is_void
+	// Kwitansi milik tiap pembayaran (05 §3); data lama tanpa tautan → kwitansi lama invoice.
+	rows, err := s.q(ctx).Query(ctx, `SELECT p.id, p.number, p.payment_date, p.method, i.number, coalesce(k.number, ''), p.amount
+		FROM payments p JOIN invoices i ON i.id = p.invoice_id
+		LEFT JOIN LATERAL (SELECT r.number FROM receipts r WHERE r.payment_id = p.id OR (r.payment_id IS NULL AND r.invoice_id = p.invoice_id AND NOT r.is_void)
+			ORDER BY (r.payment_id IS NULL), r.is_void, r.created_at DESC LIMIT 1) k ON true
 		WHERE p.farm_id = $1 AND p.customer_id = $2 AND p.status = 'posted'
 		ORDER BY p.payment_date DESC, p.number DESC LIMIT $3 OFFSET $4`, farmID, custID, p.Limit+1, p.Offset)
 	if err != nil {

@@ -91,11 +91,6 @@ func invoiceEffStatusSQL(alias, today string) string {
 	return fmt.Sprintf(`(CASE WHEN %[1]s.status IN ('paid', 'cancelled') THEN %[1]s.status WHEN %[1]s.due_date < %[2]s::date THEN 'overdue' ELSE %[1]s.status END)`, alias, today)
 }
 
-// Status kwitansi diturunkan dari invoice (alias invoice = i) dan kwitansi (alias = r).
-func receiptStatusSQL(r, i string) string {
-	return fmt.Sprintf(`(CASE WHEN %[1]s.is_void OR %[2]s.status = 'cancelled' THEN 'cancelled' WHEN %[2]s.status = 'paid' THEN 'paid' WHEN %[2]s.paid_amount > 0 THEN 'down_payment' ELSE 'unpaid' END)`, r, i)
-}
-
 // effInvoiceStatus menghitung status efektif di Go (sama persis dengan invoiceEffStatusSQL).
 func effInvoiceStatus(base string, due, today time.Time) string {
 	if base == InvPaid || base == InvCancelled {
@@ -107,16 +102,28 @@ func effInvoiceStatus(base string, due, today time.Time) string {
 	return base
 }
 
-func receiptStatus(isVoid bool, invBase string, invPaid int64) string {
-	switch {
-	case isVoid || invBase == InvCancelled:
-		return RcCancelled
-	case invBase == InvPaid:
-		return RcPaid
-	case invPaid > 0:
-		return RcDownPayment
+// receiptFrom = kwitansi (r) + invoice (i) + pembayaran penerbitnya (rp; NULL untuk kwitansi lama).
+const receiptFrom = ` FROM receipts r JOIN invoices i ON i.id = r.invoice_id LEFT JOIN payments rp ON rp.id = r.payment_id`
+
+// receiptStatusExpr — status kwitansi (05 §3 "Aturan kwitansi"): kwitansi per pembayaran ditetapkan oleh hasil
+// pembayarannya (partial → down_payment, full/overpaid → paid); pembayaran void, kwitansi void, atau invoice batal → cancelled.
+// Kwitansi lama (tanpa payment_id) masih turunan status invoice sampai dirapikan `fix-receipts`.
+const receiptStatusExpr = `(CASE WHEN r.is_void OR i.status = 'cancelled' OR rp.status = 'void' THEN 'cancelled'
+	WHEN r.payment_id IS NOT NULL THEN (CASE WHEN rp.outcome = 'partial' THEN 'down_payment' ELSE 'paid' END)
+	WHEN i.status = 'paid' THEN 'paid' WHEN i.paid_amount > 0 THEN 'down_payment' ELSE 'unpaid' END)`
+
+// receiptLinkSQL memilih DocRef kwitansi (id, number, status, amount); pemanggil menambah WHERE dan urutan.
+const receiptLinkSQL = `SELECT r.id, r.number, ` + receiptStatusExpr + `, r.amount` + receiptFrom
+
+// receiptLatest = urutan "kwitansi terbaru": yang tidak batal lebih dulu, lalu tanggal & waktu terbit terbaru.
+const receiptLatest = ` ORDER BY (r.is_void OR coalesce(rp.status = 'void', false)), r.date DESC, r.created_at DESC LIMIT 1`
+
+func scanReceiptLink(r rowScanner) (*DocLink, error) {
+	var l DocLink
+	if err := r.Scan(&l.ID, &l.Number, &l.Status, &l.Amount); err != nil {
+		return nil, err
 	}
-	return RcUnpaid
+	return &l, nil
 }
 
 // BumpReceiptPrintCount menambah `print_count` kwitansi tiap PDF kwitansi diminta (A-15). Dipanggil modul Dokumen

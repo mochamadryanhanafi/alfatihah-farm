@@ -35,7 +35,8 @@
 	]);
 </script>
 
-<PageHeader title="Kwitansi" subtitle="Mengikuti Sales Order dan pembayaran — Belum Lunas sampai invoice dibayar penuh." />
+<!-- TODO(design): subjudul & petunjuk kosong baru sejak aturan kwitansi per pembayaran (05 §3). -->
+<PageHeader title="Kwitansi" subtitle="Bukti uang diterima — satu kwitansi untuk setiap pembayaran, sebesar nominal yang dibayar." />
 
 {#if data.sample}<SampleBanner what="kwitansi" />{/if}
 
@@ -66,7 +67,7 @@
 				loadError={data.loadError}
 				filtered={data.filtered}
 				noun="kwitansi"
-				emptyHint="Kwitansi terbentuk otomatis bersama Sales Order."
+				emptyHint="Kwitansi terbit otomatis saat pembayaran dicatat."
 				retryHref={page.url.pathname + page.url.search}
 				resetHref="/receipts"
 			/>

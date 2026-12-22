@@ -17,11 +17,13 @@ func (s *store) getReceipt(ctx context.Context, farmID, rcID string, today time.
 	err := s.q(ctx).QueryRow(ctx, `SELECT r.id, r.number, `+receiptStatusExpr+`, r.payer_name, r.date, r.amount, r.purpose, r.kind, r.print_count,
 			coalesce(r.receiver_id::text, ''), coalesce(u.name, ''), i.id, i.number, i.status, i.due_date, i.total_amount, i.paid_amount,
 			coalesce((SELECT f.amount FROM invoice_fees f WHERE f.invoice_id = i.id AND f.kind = 'shipping'), 0),
-			coalesce(i.sales_order_id::text, ''), coalesce(so.number, ''), coalesce(so.status, '')
-		FROM receipts r JOIN invoices i ON i.id = r.invoice_id LEFT JOIN users u ON u.id = r.receiver_id LEFT JOIN sales_orders so ON so.id = i.sales_order_id
+			coalesce(i.sales_order_id::text, ''), coalesce(so.number, ''), coalesce(so.status, ''),
+			coalesce(rp.id::text, ''), coalesce(rp.number, ''), coalesce(rp.status, ''), coalesce(r.amount_in_words, '')
+		`+receiptFrom+` LEFT JOIN users u ON u.id = r.receiver_id LEFT JOIN sales_orders so ON so.id = i.sales_order_id
 		WHERE r.farm_id = $1 AND r.id = $2`, farmID, rcID).
 		Scan(&r.ID, &r.Number, &r.Status, &r.PayerName, &r.Date, &r.Amount, &r.Purpose, &r.Kind, &r.PrintCount, &r.ReceiverID, &r.ReceiverName,
-			&r.InvoiceID, &r.InvoiceNumber, &invBase, &due, &r.InvoiceTotal, &r.InvoicePaid, &r.InvoiceExtraShipping, &r.SalesOrderID, &r.SalesOrderNumber, &r.SalesOrderStatus)
+			&r.InvoiceID, &r.InvoiceNumber, &invBase, &due, &r.InvoiceTotal, &r.InvoicePaid, &r.InvoiceExtraShipping, &r.SalesOrderID, &r.SalesOrderNumber, &r.SalesOrderStatus,
+			&r.PaymentID, &r.PaymentNumber, &r.PaymentStatus, &r.AmountInWords)
 	if err != nil {
 		if db.IsNoRows(err) {
 			return nil, nil
@@ -30,7 +32,12 @@ func (s *store) getReceipt(ctx context.Context, farmID, rcID string, today time.
 	}
 	r.Date, r.DueDate = civil(r.Date), civil(due)
 	r.InvoiceStatus = effInvoiceStatus(invBase, due, today)
-	rows, err := s.q(ctx).Query(ctx, `SELECT id, number, payment_date, method, amount FROM payments WHERE invoice_id = $1 AND status = 'posted' ORDER BY payment_date, number`, r.InvoiceID)
+	// Kwitansi per pembayaran: hanya pembayaran penerbitnya. Kwitansi lama: semua pembayaran invoice.
+	payQ, payArg := `SELECT id, number, payment_date, method, amount FROM payments WHERE invoice_id = $1 AND status = 'posted' ORDER BY payment_date, number`, r.InvoiceID
+	if r.PaymentID != "" {
+		payQ, payArg = `SELECT id, number, payment_date, method, amount FROM payments WHERE id = $1 AND status = 'posted'`, r.PaymentID
+	}
+	rows, err := s.q(ctx).Query(ctx, payQ, payArg)
 	if err != nil {
 		return nil, err
 	}
@@ -137,18 +144,11 @@ func (s *store) getPayment(ctx context.Context, farmID, payID string, today time
 		}
 		return nil, err
 	}
-	p.Receipt, err = s.link(ctx, `SELECT r.id, r.number, r.is_void, i.status, i.paid_amount, r.amount FROM receipts r JOIN invoices i ON i.id = r.invoice_id
-		WHERE r.invoice_id = $1 AND NOT r.is_void ORDER BY r.created_at DESC LIMIT 1`, []any{p.InvoiceID}, func(r rowScanner) (*DocLink, error) {
-		var l DocLink
-		var void bool
-		var base string
-		var paid int64
-		if err := r.Scan(&l.ID, &l.Number, &void, &base, &paid, &l.Amount); err != nil {
-			return nil, err
-		}
-		l.Status = receiptStatus(void, base, paid)
-		return &l, nil
-	})
+	// Kwitansi milik pembayaran ini (05 §3); data lama tanpa tautan → kwitansi lama invoice.
+	p.Receipt, err = s.link(ctx, receiptLinkSQL+` WHERE r.payment_id = $1 ORDER BY r.is_void, r.created_at DESC LIMIT 1`, []any{p.ID}, scanReceiptLink)
+	if err == nil && p.Receipt == nil {
+		p.Receipt, err = s.link(ctx, receiptLinkSQL+` WHERE r.invoice_id = $1 AND r.payment_id IS NULL`+receiptLatest, []any{p.InvoiceID}, scanReceiptLink)
+	}
 	return p, err
 }
 

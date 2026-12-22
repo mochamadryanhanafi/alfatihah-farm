@@ -2,7 +2,6 @@ package penjualan
 
 import (
 	"context"
-	"fmt"
 	"strings"
 	"time"
 
@@ -451,14 +450,7 @@ func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID stri
 		return s.mapDocErr(err)
 	}
 
-	// 6) Kwitansi.
-	rc2 := &Receipt{ID: id.New(), InvoiceID: inv.ID, PayerName: cust.Name, Date: so.OrderDate, Amount: so.TotalAmount,
-		Purpose: fmt.Sprintf("Pembayaran Invoice %s (%s)", inv.Number, purposeLabel(so)), Kind: "auto_from_sales_order", ReceiverID: p.UserID}
-	if err := s.st.insertReceipt(ctx, rc2, so.FarmID, func() (string, error) {
-		return docseq.Next(ctx, s.d.Q(ctx), so.FarmID, "KW", so.OrderDate)
-	}); err != nil {
-		return s.mapDocErr(err)
-	}
+	// 6) Kwitansi TIDAK dibuat di sini: terbit per pembayaran (05 §3 "Aturan kwitansi", CreatePayment).
 
 	// 7) Pendapatan tercatat (domain Keuangan) pada tanggal invoice.
 	if err := s.ports.Revenue.PostRevenue(ctx, RevenueEvent{FarmID: so.FarmID, Kind: "issued", InvoiceID: inv.ID, InvoiceNumber: inv.Number,
@@ -474,12 +466,12 @@ func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID stri
 			}
 		}
 	}
-	return s.audit(ctx, "sales_order.submit", "sales_order", so.ID, map[string]any{"invoice": inv.Number, "weigh_note": wn.Number, "receipt": rc2.Number})
+	return s.audit(ctx, "sales_order.submit", "sales_order", so.ID, map[string]any{"invoice": inv.Number, "weigh_note": wn.Number})
 }
 
 // mapDocErr memetakan pelanggaran indeks unik dokumen (submit ganda) menjadi 409.
 func (s *Service) mapDocErr(err error) error {
-	if db.IsUnique(err, "weigh_notes_so_key") || db.IsUnique(err, "invoices_so_key") || db.IsUnique(err, "receipts_invoice_key") {
+	if db.IsUnique(err, "weigh_notes_so_key") || db.IsUnique(err, "invoices_so_key") {
 		return apperr.StateConflict("Sales order sudah di-submit.")
 	}
 	return internalErr(err)
@@ -542,30 +534,6 @@ func itemsToInputs(items []SOItem) []ItemInput {
 		out = append(out, in)
 	}
 	return out
-}
-
-// purposeLabel: keterangan jenis barang untuk kwitansi ("Jantan Muda").
-func purposeLabel(so *SalesOrder) string {
-	seen := map[string]bool{}
-	var names []string
-	for _, it := range so.Items {
-		n := it.Title
-		if it.Type == ItemLivestock {
-			n = it.CategoryName
-		}
-		if n != "" && !seen[n] {
-			seen[n] = true
-			names = append(names, n)
-		}
-	}
-	l := strings.Join(names, ", ")
-	if l == "" {
-		return "Penjualan"
-	}
-	if r := []rune(l); len(r) > 60 {
-		return string(r[:60])
-	}
-	return l
 }
 
 // CompleteSalesOrder: ready → completed (tombol Selesaikan Sales Order).

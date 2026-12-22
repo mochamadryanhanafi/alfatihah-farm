@@ -354,7 +354,10 @@ func TestOpsBatalSOProcessing(t *testing.T) {
 	// SO campuran: ternak + stok produk berbobot (reservasi gudang) — SO kedua murni ternak untuk skenario pembayaran
 	r := e.so("submit", opsLive(ls[0], 50000), map[string]any{"type": "product_weight", "stock_id": opsStockMeat, "weight_g": 5000, "unit_price": 100000})
 	so, inv := opsS(r.Body, "data", "id"), opsS(r.Body, "data", "document_flow", "invoice", "id")
-	wn, rc := opsS(r.Body, "data", "document_flow", "weigh_note", "id"), opsS(r.Body, "data", "document_flow", "receipt", "id")
+	wn := opsS(r.Body, "data", "document_flow", "weigh_note", "id")
+	if e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1`, inv) != 0 { // 05 §3: kwitansi baru terbit saat pembayaran
+		t.Fatal("submit SO tidak boleh membuat kwitansi")
+	}
 	ver := opsF(r.Body, "data", "version")
 	if e.n(`SELECT count(*) FROM product_reservations WHERE ref_type = 'sales_order' AND ref_id = $1`, so) != 1 || e.revenueStatus(inv) != "posted" {
 		t.Fatal("prasyarat: reservasi & pendapatan")
@@ -397,8 +400,8 @@ func TestOpsBatalSOProcessing(t *testing.T) {
 	if e.s(`SELECT cancel_reason FROM invoices WHERE id = $1`, inv) != "customer batal" || e.s(`SELECT status FROM weigh_notes WHERE id = $1`, wn) != "cancelled" {
 		t.Fatal("invoice/nota harus batal dengan alasan")
 	}
-	if e.s(`SELECT is_void::text FROM receipts WHERE id = $1`, rc) != "true" {
-		t.Fatal("kwitansi harus batal")
+	if e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1 AND NOT is_void`, inv) != 0 || e.s(`SELECT void_reason FROM receipts WHERE invoice_id = $1`, inv) != "salah catat" {
+		t.Fatal("kwitansi pembayaran yang di-void harus ikut batal; tidak ada kwitansi aktif")
 	}
 	if e.revenueStatus(inv) != "void" {
 		t.Fatalf("pendapatan harus void: %s", e.revenueStatus(inv))
@@ -416,10 +419,7 @@ func TestOpsBatalSOProcessing(t *testing.T) {
 	if recv() != 0 {
 		t.Fatal("piutang harus nol setelah batal")
 	}
-	// kwitansi tampil batal & ternak bebas
-	if opsS(e.get(e.fin, "/v1/receipts/"+rc).Body, "data", "status") != "cancelled" {
-		t.Fatal("status kwitansi")
-	}
+	// ternak bebas
 	e.so("save_draft", opsLive(ls[0], 50000))
 	// notifikasi tanpa rupiah; audit invoice/nota/surat jalan/SO
 	for _, a := range []string{"sales_order.cancel", "invoice.cancel", "weigh_note.cancel", "delivery_note.void"} {
@@ -612,8 +612,8 @@ func TestOpsRevisiDanVoidInvoice(t *testing.T) {
 		t.Fatalf("allowed_actions: %s", acts)
 	}
 	// kwitansi, pendapatan, SO tak berubah
-	if e.s(`SELECT amount::text FROM receipts WHERE invoice_id = $1 AND NOT is_void`, inv) != fmt.Sprint(int64(newTotal)) {
-		t.Fatal("nominal kwitansi harus ikut")
+	if e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1`, inv) != 0 { // 05 §3: belum dibayar → belum ada kwitansi
+		t.Fatal("revisi tidak boleh menerbitkan kwitansi")
 	}
 	if e.s(`SELECT total_amount::text FROM revenues WHERE source_ref = $1`, "invoice-"+inv) != fmt.Sprint(int64(newTotal)) ||
 		e.s(`SELECT coalesce(sum(amount),0)::text FROM revenue_lines WHERE revenue_id = (SELECT id FROM revenues WHERE source_ref = $1)`, "invoice-"+inv) != fmt.Sprint(int64(newTotal)) {
@@ -656,7 +656,7 @@ func TestOpsRevisiDanVoidInvoice(t *testing.T) {
 	if opsS(rr.Body, "data", "status") != "cancelled" || opsS(rr.Body, "data", "cancellation", "reason") != "salah terbit" {
 		t.Fatalf("detail void: %v", rr.Body)
 	}
-	if e.revenueStatus(inv) != "void" || e.s(`SELECT is_void::text FROM receipts WHERE invoice_id = $1`, inv) != "true" {
+	if e.revenueStatus(inv) != "void" || e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1 AND NOT is_void`, inv) != 0 {
 		t.Fatal("pendapatan void & kwitansi batal")
 	}
 	// SO, nota timbang, SJ TIDAK dibatalkan; completion_state = no_invoice
@@ -712,8 +712,13 @@ func TestOpsVoidPembayaran(t *testing.T) {
 	if st := e.s(`SELECT status || '/' || paid_amount::text || '/' || overpaid_amount::text FROM invoices WHERE id = $1`, inv); st != fmt.Sprintf("partially_paid/%d/0", total/2) {
 		t.Fatalf("invoice setelah void p2: %s", st)
 	}
-	if opsS(e.get(e.fin, "/v1/receipts/"+e.s(`SELECT id::text FROM receipts WHERE invoice_id = $1`, inv)).Body, "data", "status") != "down_payment" {
-		t.Fatal("kwitansi down_payment")
+	// 05 §3: kwitansi p1 tetap DP; kwitansi p2 ikut batal (is_void + alasan void pembayaran)
+	if opsS(e.get(e.fin, "/v1/receipts/"+e.s(`SELECT id::text FROM receipts WHERE payment_id = $1`, p1)).Body, "data", "status") != "down_payment" {
+		t.Fatal("kwitansi p1 down_payment")
+	}
+	if opsS(e.get(e.fin, "/v1/receipts/"+e.s(`SELECT id::text FROM receipts WHERE payment_id = $1`, p2)).Body, "data", "status") != "cancelled" ||
+		e.s(`SELECT is_void::text || '/' || void_reason FROM receipts WHERE payment_id = $1`, p2) != "true/salah nominal" {
+		t.Fatal("kwitansi p2 harus batal")
 	}
 	e.want(e.post(e.fin, "/v1/payments/"+p2+"/void", map[string]any{"reason": "salah nominal"}), 409, "state_conflict", "void ulang")
 	e.want(e.post(e.fin, "/v1/payments/"+p1+"/void", map[string]any{"reason": "ab"}), 422, "validation_failed", "alasan")
@@ -890,7 +895,7 @@ func TestOpsLampiranChiller(t *testing.T) {
 	if e.s(`SELECT revision::text FROM invoices WHERE id = $1`, inv) != "1" || e.s(`SELECT total_amount::text FROM invoices WHERE id = $1`, inv) == totalBefore {
 		t.Fatal("invoice direvisi")
 	}
-	if e.s(`SELECT amount::text FROM receipts WHERE invoice_id = $1`, inv) != e.s(`SELECT total_amount::text FROM invoices WHERE id = $1`, inv) ||
+	if e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1`, inv) != 0 || // belum dibayar → belum ada kwitansi (05 §3)
 		e.s(`SELECT total_amount::text FROM revenues WHERE source_ref = $1`, "invoice-"+inv) != e.s(`SELECT total_amount::text FROM invoices WHERE id = $1`, inv) {
 		t.Fatal("kwitansi & pendapatan ikut")
 	}
@@ -1262,4 +1267,91 @@ func (e *opsEnv) invVer(inv string) float64 {
 		e.t.Fatal(err)
 	}
 	return float64(v)
+}
+
+// fix-receipts (05 §3): kwitansi lama dirapikan — tautkan bila cocok persis, selain itu batalkan + terbitkan per pembayaran.
+func TestOpsFixReceiptsLama(t *testing.T) {
+	e := newOpsEnv(t)
+	ls := e.freeLivestock(3)
+	pay := func(inv string, amount int64) string {
+		return opsS(e.want(e.post(e.fin, "/v1/payments", map[string]any{"invoice_id": inv, "amount": amount, "method": "transfer"}), 201, "", "bayar").Body, "data", "id")
+	}
+	legacy := func(inv string) string { // kwitansi gaya lama: dari SO, nominal = total invoice, tanpa tautan pembayaran
+		rid := id.New()
+		e.exec(`INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind)
+			SELECT $1::uuid, farm_id, 'KW-LAMA-' || substr($1::text, 25), id, 'Toko Uji Ops', invoice_date, total_amount, 'Pembayaran Invoice ' || number, 'auto_from_sales_order'
+			FROM invoices WHERE id = $2`, rid, inv)
+		return rid
+	}
+	// A: belum dibayar sama sekali (kasus KW-2026-11-0001) → dibatalkan
+	invA := opsS(e.so("submit", opsLive(ls[0], 50000)).Body, "data", "document_flow", "invoice", "id")
+	rcA := legacy(invA)
+	// B: satu pembayaran lunas, nominal sama → ditautkan (nomor tetap)
+	invB := opsS(e.so("submit", opsLive(ls[1], 50000)).Body, "data", "document_flow", "invoice", "id")
+	totalB := int64(opsF(e.get(e.fin, "/v1/invoices/"+invB).Body, "data", "total_amount"))
+	payB := pay(invB, totalB)
+	e.exec(`DELETE FROM receipts WHERE payment_id = $1`, payB)
+	rcB := legacy(invB)
+	// C: dua pembayaran (DP + pelunasan) dengan satu kwitansi lama → kwitansi lama batal, dua kwitansi baru
+	invC := opsS(e.so("submit", opsLive(ls[2], 50000)).Body, "data", "document_flow", "invoice", "id")
+	totalC := int64(opsF(e.get(e.fin, "/v1/invoices/"+invC).Body, "data", "total_amount"))
+	payC1, payC2 := pay(invC, totalC/2), pay(invC, totalC-totalC/2)
+	e.exec(`DELETE FROM receipts WHERE payment_id IN ($1, $2)`, payC1, payC2)
+	rcC := legacy(invC)
+
+	dry, err := FixReceipts(e.ctx, e.d, DevFarmID, "finance@afms.test", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dry.Committed || e.s(`SELECT is_void::text FROM receipts WHERE id = $1`, rcA) != "false" {
+		t.Fatal("pratinjau tidak boleh menulis")
+	}
+	rep, err := FixReceipts(e.ctx, e.d, DevFarmID, "finance@afms.test", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !rep.Committed || len(rep.Linked) != len(dry.Linked) || len(rep.Voided) != len(dry.Voided) || len(rep.Issued) != len(dry.Issued) {
+		t.Fatalf("pratinjau ≠ commit: %+v vs %+v", dry, rep)
+	}
+	if rep.ActiveAfter != rep.PostedPayments {
+		t.Fatalf("nominal kwitansi aktif %d ≠ Σ pembayaran %d", rep.ActiveAfter, rep.PostedPayments)
+	}
+	if st := e.s(`SELECT is_void::text || '/' || coalesce(void_reason, '') FROM receipts WHERE id = $1`, rcA); st != "true/"+fixReceiptsVoidReason {
+		t.Fatalf("A harus batal: %s", st)
+	}
+	if opsS(e.get(e.fin, "/v1/receipts/"+rcA).Body, "data", "status") != "cancelled" || e.n(`SELECT count(*) FROM receipts WHERE invoice_id = $1 AND NOT is_void`, invA) != 0 {
+		t.Fatal("A: tanpa kwitansi aktif")
+	}
+	if st := e.s(`SELECT is_void::text || '/' || payment_id::text || '/' || kind FROM receipts WHERE id = $1`, rcB); st != "false/"+payB+"/payment" {
+		t.Fatalf("B harus tertaut: %s", st)
+	}
+	rb := opsJ(e.get(e.fin, "/v1/receipts/"+rcB).Body, "data")
+	if opsS(rb, "status") != "paid" || opsS(rb, "amount_in_words") == "" || opsS(rb, "payment", "id") != payB {
+		t.Fatalf("B detail: %v", rb)
+	}
+	if e.s(`SELECT is_void::text FROM receipts WHERE id = $1`, rcC) != "true" {
+		t.Fatal("C lama harus batal")
+	}
+	for _, x := range []struct {
+		pay    string
+		amount int64
+		status string
+	}{{payC1, totalC / 2, "down_payment"}, {payC2, totalC - totalC/2, "paid"}} {
+		rid := e.s(`SELECT id::text FROM receipts WHERE payment_id = $1 AND NOT is_void`, x.pay)
+		d := opsJ(e.get(e.fin, "/v1/receipts/"+rid).Body, "data")
+		if int64(opsF(d, "amount")) != x.amount || opsS(d, "status") != x.status || opsS(d, "kind") != "payment" {
+			t.Fatalf("C kwitansi baru: %v", d)
+		}
+	}
+	if e.n(`SELECT count(*) FROM audit_log WHERE entity_type = 'receipt' AND action IN ('receipt.void', 'receipt.link_payment', 'receipt.issue')`) < 4 {
+		t.Fatal("audit perapian")
+	}
+	// diulang: tidak ada lagi yang dirapikan
+	again, err := FixReceipts(e.ctx, e.d, DevFarmID, "finance@afms.test", true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(again.Linked)+len(again.Voided)+len(again.Issued) != 0 {
+		t.Fatalf("ulang harus kosong: %+v", again)
+	}
 }

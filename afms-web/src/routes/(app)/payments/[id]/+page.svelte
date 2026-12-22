@@ -62,7 +62,7 @@
 				label="Batalkan Pembayaran"
 				triggerVariant="secondary"
 				title="Batalkan pembayaran?"
-				description="Nominal ini tidak lagi dihitung sebagai terbayar. Status invoice dan kwitansi dihitung ulang oleh server; bukti bayar tetap tersimpan."
+				description="Nominal ini tidak lagi dihitung sebagai terbayar. Status invoice dihitung ulang oleh server dan kwitansi pembayaran ini ikut dibatalkan; bukti bayar tetap tersimpan."
 				action="?/void"
 				confirmLabel="Batalkan Pembayaran"
 			/>

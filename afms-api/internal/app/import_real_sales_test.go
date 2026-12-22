@@ -107,6 +107,11 @@ func TestImportRealSalesDryRunLaluCommitLaluIdempoten(t *testing.T) {
 	if n != 1 {
 		t.Fatalf("receipts seharusnya 1 (hanya invoice lunas): %d", n)
 	}
+	d.Pool().QueryRow(ctx, `SELECT count(*) FROM receipts r JOIN payments p ON p.id = r.payment_id
+		WHERE r.farm_id=$1 AND r.kind = 'payment' AND r.amount = p.amount AND r.amount_in_words <> ''`, farmID).Scan(&n)
+	if n != 1 {
+		t.Fatalf("kwitansi impor harus tertaut ke pembayarannya (05 §3): %d", n)
+	}
 	d.Pool().QueryRow(ctx, `SELECT count(*) FROM payments WHERE farm_id=$1`, farmID).Scan(&n)
 	if n != 1 {
 		t.Fatalf("payments seharusnya 1: %d", n)

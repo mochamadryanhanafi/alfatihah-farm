@@ -54,7 +54,8 @@ export const EXTRA_COST_LABEL: Record<string, string> = {
 };
 
 export const RECEIPT_KIND_LABEL: Record<string, string> = {
-	auto_from_sales_order: 'Otomatis dari sales order'
+	payment: 'Dari pembayaran',
+	auto_from_sales_order: 'Otomatis dari sales order (lama)'
 };
 
 /** Pilihan saringan status (urutan = siklus hidup). */

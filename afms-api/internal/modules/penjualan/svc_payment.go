@@ -157,6 +157,12 @@ func (s *Service) CreatePayment(ctx context.Context, p *auth.Principal, in Payme
 	if err := s.st.setInvoicePaid(ctx, inv.ID, paid, overpaid, status); err != nil {
 		return nil, internalErr(err)
 	}
+	// Kwitansi = bukti uang diterima (05 §3): satu per pembayaran, nominal = pembayaran ini, tanggal = tanggal bayar.
+	rc := &Receipt{ID: id.New(), InvoiceID: inv.ID, PaymentID: pay.ID, PayerName: inv.CustomerName, Date: date, Amount: amount,
+		AmountInWords: Terbilang(amount), Purpose: receiptPurpose(inv.Number, pay.Outcome), Kind: "payment", ReceiverID: p.UserID}
+	if err := s.st.insertReceipt(ctx, rc, p.FarmID, func() (string, error) { return docseq.Next(ctx, s.d.Q(ctx), p.FarmID, "KW", date) }); err != nil {
+		return nil, internalErr(err)
+	}
 	if err := s.ports.Revenue.PostRevenue(ctx, RevenueEvent{FarmID: p.FarmID, Kind: "payment", InvoiceID: inv.ID, InvoiceNumber: inv.Number,
 		CustomerID: inv.CustomerID, CustomerName: inv.CustomerName, PaymentID: pay.ID, Date: date, Amount: amount}); err != nil {
 		return nil, internalErr(err)
@@ -291,4 +297,12 @@ func (s *Service) LookupCustomers(ctx context.Context, p *auth.Principal, q stri
 		return nil, internalErr(err)
 	}
 	return &out, nil
+}
+
+// receiptPurpose — keterangan "Untuk pembayaran" kwitansi per pembayaran (05 §3), dibuat server.
+func receiptPurpose(invNumber, outcome string) string {
+	if outcome == "partial" {
+		return "Pembayaran sebagian Invoice " + invNumber
+	}
+	return "Pelunasan Invoice " + invNumber
 }

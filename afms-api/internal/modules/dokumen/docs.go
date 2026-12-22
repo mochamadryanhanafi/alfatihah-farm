@@ -339,23 +339,32 @@ func loadWeighNote(ctx context.Context, q db.Querier, farmID, docID string, _ ti
 func loadReceipt(ctx context.Context, q db.Querier, farmID, docID string, _ time.Time) (*docModel, error) {
 	var (
 		number, payer, purpose, invNumber, invStatus, words string
+		payNumber, payStatus, payOutcome                    string
 		date                                                time.Time
 		amount, paid                                        int64
 		isVoid                                              bool
 	)
-	err := q.QueryRow(ctx, `SELECT r.number, r.payer_name, r.purpose, r.date, r.amount, r.is_void, i.number, i.status, i.amount_in_words, i.paid_amount
+	// Kwitansi per pembayaran (05 §3): terbilang = nominal kwitansi (disimpan saat terbit), status dari pembayaran penerbit.
+	// Kwitansi lama (tanpa payment_id): terbilang & status turunan invoice seperti dulu.
+	err := q.QueryRow(ctx, `SELECT r.number, r.payer_name, r.purpose, r.date, r.amount, r.is_void, i.number, i.status,
+			coalesce(r.amount_in_words, i.amount_in_words), i.paid_amount, coalesce(rp.number, ''), coalesce(rp.status, ''), coalesce(rp.outcome, '')
 		FROM receipts r JOIN invoices i ON i.id = r.invoice_id AND i.farm_id = r.farm_id
-		WHERE r.farm_id = $1 AND r.id = $2`, farmID, docID).Scan(&number, &payer, &purpose, &date, &amount, &isVoid, &invNumber, &invStatus, &words, &paid)
+		LEFT JOIN payments rp ON rp.id = r.payment_id AND rp.farm_id = r.farm_id
+		WHERE r.farm_id = $1 AND r.id = $2`, farmID, docID).Scan(&number, &payer, &purpose, &date, &amount, &isVoid, &invNumber, &invStatus, &words, &paid,
+		&payNumber, &payStatus, &payOutcome)
 	if err != nil {
 		return nil, notFoundOr(err)
 	}
 	kop := loadLetterhead(ctx, q, farmID)
 	m := &docModel{kop: kop, title: "KWITANSI", number: number, fileName: "Kwitansi-" + number + ".pdf",
 		headRight: []kv{{"No.", number}, {"Tanggal", fmtDate(date)}}}
-	// Status kwitansi diturunkan dari invoice: unpaid / down_payment / paid / cancelled.
 	switch {
-	case isVoid || invStatus == "cancelled":
+	case isVoid || invStatus == "cancelled" || payStatus == "void":
 		m.badge = "DIBATALKAN"
+	case payNumber != "" && payOutcome == "partial":
+		m.badge = "PEMBAYARAN SEBAGIAN"
+	case payNumber != "":
+		m.badge = "LUNAS"
 	case invStatus == "paid":
 		m.badge = "LUNAS"
 	case paid > 0:
@@ -364,6 +373,9 @@ func loadReceipt(ctx context.Context, q db.Querier, farmID, docID string, _ time
 		m.badge = "BELUM DIBAYAR"
 	}
 	m.meta = []kv{{"Invoice", invNumber}}
+	if payNumber != "" {
+		m.meta = append(m.meta, kv{"Pembayaran", payNumber})
+	}
 	m.party = []kv{{"Diterima dari", payer}, {"Untuk pembayaran", purpose}}
 	m.big = fmtRupiah(amount)
 	m.words = words

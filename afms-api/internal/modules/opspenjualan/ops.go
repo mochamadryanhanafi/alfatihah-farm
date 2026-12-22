@@ -269,7 +269,8 @@ func paidState(total, sum int64) (paid, overpaid int64, status string) {
 	return 0, 0, "unpaid"
 }
 
-// setInvoiceMoney menulis ulang total & status invoice (+ nominal kwitansi) dalam satu UPDATE.
+// setInvoiceMoney menulis ulang total & status invoice dalam satu UPDATE. Kwitansi per pembayaran tidak berubah
+// (nominalnya = uang diterima, 05 §3); hanya kwitansi lama (tanpa payment_id) yang masih mengikuti total.
 func (s *Service) setInvoiceMoney(ctx context.Context, i *invRow, subtotal, extra int64, sum int64, bumpRevision bool) error {
 	total := subtotal + extra
 	paid, over, status := paidState(total, sum)
@@ -282,7 +283,7 @@ func (s *Service) setInvoiceMoney(ctx context.Context, i *invRow, subtotal, extr
 		i.ID, subtotal, extra, total, paid, over, status, penjualan.Terbilang(total), rev); err != nil {
 		return internalErr(err)
 	}
-	if _, err := s.q(ctx).Exec(ctx, `UPDATE receipts SET amount = $2 WHERE invoice_id = $1 AND NOT is_void`, i.ID, total); err != nil {
+	if _, err := s.q(ctx).Exec(ctx, `UPDATE receipts SET amount = $2 WHERE invoice_id = $1 AND NOT is_void AND payment_id IS NULL`, i.ID, total); err != nil {
 		return internalErr(err)
 	}
 	return nil

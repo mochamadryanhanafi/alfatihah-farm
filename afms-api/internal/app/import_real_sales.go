@@ -461,15 +461,10 @@ func ImportRealSalesLivestock(ctx context.Context, d *db.DB, farmID string, head
 			}
 
 			if h.IsPaid {
+				// Kwitansi per pembayaran (05 §3): nomor kwitansi tetap diambil lebih dulu (urutan nomor sama seperti impor lama).
 				kwNumber, err := docseq.Next(ctx, q, farmID, "KW", invDate)
 				if err != nil {
 					return fmt.Errorf("nomor kwitansi %s: %w", h.NoInvoice, err)
-				}
-				if _, err := q.Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id)
-					VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'auto_from_sales_order',NULL)`,
-					id.New(), farmID, kwNumber, invID, h.CustomerName, invDate, totalAmount,
-					fmt.Sprintf("Pelunasan Invoice %s (data historis; no. asli %s)", invNumber, h.NoInvoice)); err != nil {
-					return fmt.Errorf("kwitansi %s: %w", h.NoInvoice, err)
 				}
 				payNumber, err := docseq.Next(ctx, q, farmID, "BAYAR", invDate)
 				if err != nil {
@@ -481,12 +476,19 @@ func ImportRealSalesLivestock(ctx context.Context, d *db.DB, farmID string, head
 						payDate = t
 					}
 				}
+				payID := id.New()
 				if _, err := q.Exec(ctx, `INSERT INTO payments
 					(id, farm_id, number, invoice_id, customer_id, payment_date, method, amount, outcome, note)
 					VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'full',$9)`,
-					id.New(), farmID, payNumber, invID, custID, payDate, mapPaymentMethod(h.PayMethod), totalAmount,
+					payID, farmID, payNumber, invID, custID, payDate, mapPaymentMethod(h.PayMethod), totalAmount,
 					"Tanggal bayar historis tidak presisi di sumber; disamakan dengan tanggal invoice."); err != nil {
 					return fmt.Errorf("pembayaran %s: %w", h.NoInvoice, err)
+				}
+				if _, err := q.Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id, payment_id, amount_in_words)
+					VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'payment',NULL,$9,$10)`,
+					id.New(), farmID, kwNumber, invID, h.CustomerName, payDate, totalAmount,
+					fmt.Sprintf("Pelunasan Invoice %s (data historis; no. asli %s)", invNumber, h.NoInvoice), payID, penjualan.Terbilang(totalAmount)); err != nil {
+					return fmt.Errorf("kwitansi %s: %w", h.NoInvoice, err)
 				}
 			}
 

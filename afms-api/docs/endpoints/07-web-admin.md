@@ -1275,7 +1275,7 @@ Nota `draft` hanya ada pada data lama (SO baru langsung `completed`, `05`). Semu
 | `items` | `[{ id, unit_price }]` | tidak | `id` = baris invoice ini; `unit_price` 💰 integer ≥ 0 | `Harga satuan tidak boleh negatif.` · `Baris invoice tidak ditemukan.` (`not_found`, `items.{n}.id`) |
 | `extra_costs` | `[{ kind, amount, note }]` | tidak | **mengganti seluruhnya**; `kind` ∈ `extra_cost_kind`; `amount` ≥ 0; `note` ≤ 120 | `Biaya tambahan tidak valid.` |
 
-Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harga ÷ 1000`, bulat setengah ke atas per baris, `05` A-22), `total_amount`, `outstanding_amount`, `amount_in_words`, status (`unpaid`/`partially_paid`/`overdue`); nominal kwitansi dan baris Pendapatan sumber invoice menyesuaikan; `revision` +1 dan PDF `GET /v1/documents/invoice/{id}` memakai isi terbaru; audit `update` dengan alasan dan selisih. Respons `200` + `InvoiceDetail` (+ `revision`).
+Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harga ÷ 1000`, bulat setengah ke atas per baris, `05` A-22), `total_amount`, `outstanding_amount`, `amount_in_words`, status (`unpaid`/`partially_paid`/`overdue`); baris Pendapatan sumber invoice menyesuaikan; kwitansi **tidak** berubah (nominal kwitansi = uang yang sudah diterima per pembayaran, `05` §3; hanya kwitansi lama `auto_from_sales_order` yang masih mengikuti total); `revision` +1 dan PDF `GET /v1/documents/invoice/{id}` memakai isi terbaru; audit `update` dengan alasan dan selisih. Respons `200` + `InvoiceDetail` (+ `revision`).
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
@@ -1318,7 +1318,7 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 
 #### 6.13.5 Pembayaran — `payment.Void`
 
-`POST /v1/payments/{id}/void` 🔁 — `payment.void`. Body §5.1 (`version` diabaikan: detail pembayaran tidak punya `version`; `409 state_conflict` menjaga status). Status `posted` → `void` (`409 state_conflict`, `Pembayaran sudah dibatalkan.`). Efek: `void { reason, at, by }`; invoice `paid_amount`/`outstanding_amount`/`overpaid_amount`/`status` dihitung ulang (`paid` → `partially_paid`/`unpaid`/`overdue` menurut sisa dan jatuh tempo); kwitansi `paid_amount`/status (`paid` → `down_payment`/`unpaid`); pencatatan Pendapatan/kas dibalik; piutang customer naik; bukti bayar tetap tersimpan. `422 period_closed` bila `payment_date` di periode `closed`. Respons `200` + `PaymentDetail` (`allowed_actions` hanya `view_receipt_pdf`).
+`POST /v1/payments/{id}/void` 🔁 — `payment.void`. Body §5.1 (`version` diabaikan: detail pembayaran tidak punya `version`; `409 state_conflict` menjaga status). Status `posted` → `void` (`409 state_conflict`, `Pembayaran sudah dibatalkan.`). Efek: `void { reason, at, by }`; invoice `paid_amount`/`outstanding_amount`/`overpaid_amount`/`status` dihitung ulang (`paid` → `partially_paid`/`unpaid`/`overdue` menurut sisa dan jatuh tempo); kwitansi milik pembayaran ini → `cancelled` (di-void dengan alasan yang sama; kwitansi pembayaran lain tidak berubah — aturan kwitansi per pembayaran `05` §3); pencatatan Pendapatan/kas dibalik; piutang customer naik; bukti bayar tetap tersimpan. `422 period_closed` bila `payment_date` di periode `closed`. Respons `200` + `PaymentDetail` (`allowed_actions` hanya `view_receipt_pdf`).
 
 #### 6.13.6 Surat Jalan & Pengiriman — `deliverynote.Void`, `shipment.Cancel`
 

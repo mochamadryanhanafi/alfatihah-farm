@@ -47,18 +47,7 @@ func (s *store) docFlow(ctx context.Context, farmID, soID string, today time.Tim
 	if err != nil {
 		return nil, err
 	}
-	f.Receipt, err = s.link(ctx, `SELECT r.id, r.number, r.is_void, i.status, i.paid_amount, r.amount FROM receipts r JOIN invoices i ON i.id = r.invoice_id
-		WHERE r.farm_id = $1 AND i.sales_order_id = $2 ORDER BY r.created_at DESC LIMIT 1`, []any{farmID, soID}, func(r rowScanner) (*DocLink, error) {
-		var l DocLink
-		var void bool
-		var base string
-		var paid int64
-		if err := r.Scan(&l.ID, &l.Number, &void, &base, &paid, &l.Amount); err != nil {
-			return nil, err
-		}
-		l.Status = receiptStatus(void, base, paid)
-		return &l, nil
-	})
+	f.Receipt, err = s.link(ctx, receiptLinkSQL+` WHERE r.farm_id = $1 AND i.sales_order_id = $2`+receiptLatest, []any{farmID, soID}, scanReceiptLink)
 	if err != nil {
 		return nil, err
 	}
@@ -169,8 +158,9 @@ func (s *store) insertReceipt(ctx context.Context, r *Receipt, farmID string, ne
 		return err
 	}
 	r.Number = num
-	_, err = s.q(ctx).Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id)
-		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`, r.ID, farmID, r.Number, r.InvoiceID, r.PayerName, r.Date, r.Amount, r.Purpose, r.Kind, nilIfEmpty(r.ReceiverID))
+	_, err = s.q(ctx).Exec(ctx, `INSERT INTO receipts (id, farm_id, number, invoice_id, payer_name, date, amount, purpose, kind, receiver_id, payment_id, amount_in_words)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`, r.ID, farmID, r.Number, r.InvoiceID, r.PayerName, r.Date, r.Amount, r.Purpose, r.Kind,
+		nilIfEmpty(r.ReceiverID), nilIfEmpty(r.PaymentID), nilIfEmpty(r.AmountInWords))
 	return err
 }
 
@@ -289,18 +279,7 @@ func (s *store) getWeighNote(ctx context.Context, farmID, noteID string, today t
 		return nil, err
 	}
 	if n.Invoice != nil {
-		n.Receipt, err = s.link(ctx, `SELECT r.id, r.number, r.is_void, i.status, i.paid_amount, r.amount FROM receipts r JOIN invoices i ON i.id = r.invoice_id
-			WHERE r.farm_id = $1 AND i.weigh_note_id = $2 ORDER BY r.created_at DESC LIMIT 1`, []any{farmID, noteID}, func(r rowScanner) (*DocLink, error) {
-			var l DocLink
-			var void bool
-			var base string
-			var paid int64
-			if err := r.Scan(&l.ID, &l.Number, &void, &base, &paid, &l.Amount); err != nil {
-				return nil, err
-			}
-			l.Status = receiptStatus(void, base, paid)
-			return &l, nil
-		})
+		n.Receipt, err = s.link(ctx, receiptLinkSQL+` WHERE r.farm_id = $1 AND i.weigh_note_id = $2`+receiptLatest, []any{farmID, noteID}, scanReceiptLink)
 	}
 	return &n, err
 }
@@ -459,33 +438,28 @@ func (s *store) loadInvoiceDetail(ctx context.Context, inv *Invoice, farmID stri
 		return err
 	}
 	sortFees(inv.Fees)
-	// kwitansi invoice ini
-	inv.Receipt, err = s.link(ctx, `SELECT id, number, is_void, amount FROM receipts WHERE invoice_id = $1 AND NOT is_void ORDER BY created_at DESC LIMIT 1`, []any{inv.ID},
-		func(r rowScanner) (*DocLink, error) {
-			var l DocLink
-			var void bool
-			if err := r.Scan(&l.ID, &l.Number, &void, &l.Amount); err != nil {
-				return nil, err
-			}
-			l.Status = receiptStatus(void, inv.BaseStatus, inv.Paid)
-			return &l, nil
-		})
+	// kwitansi terbaru invoice ini (05 §3: satu kwitansi per pembayaran; null sampai ada pembayaran)
+	inv.Receipt, err = s.link(ctx, receiptLinkSQL+` WHERE r.invoice_id = $1`+receiptLatest, []any{inv.ID}, scanReceiptLink)
 	if err != nil {
 		return err
 	}
-	pr, err := s.q(ctx).Query(ctx, `SELECT id, number, payment_date, method, coalesce(reference_number, ''), amount FROM payments
-		WHERE invoice_id = $1 AND status = 'posted' ORDER BY payment_date, number`, inv.ID)
+	// tiap pembayaran membawa kwitansinya sendiri
+	pr, err := s.q(ctx).Query(ctx, `SELECT p.id, p.number, p.payment_date, p.method, coalesce(p.reference_number, ''), p.amount,
+			coalesce(k.id::text, ''), coalesce(k.number, ''), coalesce(k.status, '')
+		FROM payments p LEFT JOIN LATERAL (SELECT r.id, r.number, `+receiptStatusExpr+` AS status`+receiptFrom+`
+			WHERE r.payment_id = p.id ORDER BY r.is_void, r.created_at DESC LIMIT 1) k ON true
+		WHERE p.invoice_id = $1 AND p.status = 'posted' ORDER BY p.payment_date, p.number`, inv.ID)
 	if err != nil {
 		return err
 	}
 	for pr.Next() {
 		var pl PaymentLine
-		if err := pr.Scan(&pl.ID, &pl.Number, &pl.PaymentDate, &pl.Method, &pl.ReferenceNumber, &pl.Amount); err != nil {
+		if err := pr.Scan(&pl.ID, &pl.Number, &pl.PaymentDate, &pl.Method, &pl.ReferenceNumber, &pl.Amount, &pl.ReceiptID, &pl.ReceiptNumber, &pl.ReceiptStatus); err != nil {
 			pr.Close()
 			return err
 		}
 		pl.PaymentDate = civil(pl.PaymentDate)
-		if inv.Receipt != nil {
+		if pl.ReceiptID == "" && inv.Receipt != nil { // data lama: satu kwitansi per invoice
 			pl.ReceiptID, pl.ReceiptNumber, pl.ReceiptStatus = inv.Receipt.ID, inv.Receipt.Number, inv.Receipt.Status
 		}
 		inv.Payments = append(inv.Payments, pl)
@@ -548,8 +522,6 @@ type ReceiptSummary struct {
 	TotalAmount, PaidAmount int64
 }
 
-const receiptStatusExpr = `(CASE WHEN r.is_void OR i.status = 'cancelled' THEN 'cancelled' WHEN i.status = 'paid' THEN 'paid' WHEN i.paid_amount > 0 THEN 'down_payment' ELSE 'unpaid' END)`
-
 func (s *store) listReceipts(ctx context.Context, f ReceiptFilter) ([]Receipt, int, ReceiptSummary, error) {
 	b := &qb{}
 	b.add("r.farm_id = ?", f.FarmID)
@@ -566,13 +538,13 @@ func (s *store) listReceipts(ctx context.Context, f ReceiptFilter) ([]Receipt, i
 	if err := s.q(ctx).QueryRow(ctx, `SELECT count(*),
 			coalesce(sum(r.amount) FILTER (WHERE `+receiptStatusExpr+` <> 'cancelled'), 0)::bigint,
 			coalesce(sum(r.amount) FILTER (WHERE `+receiptStatusExpr+` = 'paid'), 0)::bigint
-		FROM receipts r JOIN invoices i ON i.id = r.invoice_id WHERE `+b.where(), b.args...).Scan(&total, &sum.TotalAmount, &sum.PaidAmount); err != nil {
+		`+receiptFrom+` WHERE `+b.where(), b.args...).Scan(&total, &sum.TotalAmount, &sum.PaidAmount); err != nil {
 		return nil, 0, sum, err
 	}
 	sum.ReceiptCount = total
 	rows, err := s.q(ctx).Query(ctx, fmt.Sprintf(`SELECT r.id, r.number, %s, r.payer_name, r.date, r.amount, r.print_count, i.id, i.number, i.status, i.paid_amount, i.due_date
-		FROM receipts r JOIN invoices i ON i.id = r.invoice_id WHERE %s ORDER BY r.date DESC, r.number DESC LIMIT %s OFFSET %s`,
-		receiptStatusExpr, b.where(), b.arg(f.Limit+1), b.arg(f.Offset)), b.args...)
+		%s WHERE %s ORDER BY r.date DESC, r.number DESC LIMIT %s OFFSET %s`,
+		receiptStatusExpr, receiptFrom, b.where(), b.arg(f.Limit+1), b.arg(f.Offset)), b.args...)
 	if err != nil {
 		return nil, 0, sum, err
 	}

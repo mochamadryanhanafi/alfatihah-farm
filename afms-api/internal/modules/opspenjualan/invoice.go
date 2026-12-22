@@ -363,7 +363,7 @@ func (s *Service) VoidInvoice(ctx context.Context, p *auth.Principal, invID, rea
 		inv.ID, p.UserID, s.now(), rsn); err != nil {
 		return internalErr(err)
 	}
-	if _, err := q.Exec(ctx, `UPDATE receipts SET is_void = true, void_reason = $2 WHERE invoice_id = $1 AND NOT is_void`, inv.ID, rsn); err != nil {
+	if _, err := q.Exec(ctx, `UPDATE receipts SET is_void = true, void_reason = $2, voided_at = now() WHERE invoice_id = $1 AND NOT is_void`, inv.ID, rsn); err != nil {
 		return internalErr(err)
 	}
 	if err := s.voidRevenue(ctx, p.FarmID, inv); err != nil {

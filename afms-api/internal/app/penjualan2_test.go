@@ -74,6 +74,14 @@ func testPembayaran(p *ptest) {
 	if !strings.HasPrefix(str(d, "number"), "BAYAR-") {
 		t.Fatal("nomor")
 	}
+	// 05 §3: kwitansi baru milik pembayaran ini, nominal = pembayaran, terbilang nominal itu.
+	p.ids["rc"] = str(sub(d, "receipt"), "id")
+	rcd := data(p.h.do("GET", "/v1/receipts/"+p.ids["rc"], p.fin, nil, nil))
+	if num(rcd, "amount") != 1000000 || str(rcd, "amount_in_words") != "satu juta rupiah" || str(rcd, "kind") != "payment" || str(rcd, "status") != "down_payment" ||
+		str(rcd, "purpose") != "Pembayaran sebagian Invoice "+str(sub(d, "invoice"), "number") || str(sub(rcd, "payment"), "id") != str(d, "id") ||
+		len(sub2(rcd, "payments")) != 1 || str(rcd, "date") != today() {
+		t.Fatalf("kwitansi DP: %v", rcd)
+	}
 	r2 := p.h.do("POST", "/v1/payments", p.fin, body, key)
 	if r2.Header.Get("Idempotent-Replayed") != "true" || p.count(`SELECT count(*) FROM payments WHERE invoice_id = $1`, inv) != 1 {
 		t.Fatal("replay pembayaran")
@@ -97,9 +105,26 @@ func testPembayaran(p *ptest) {
 		len(ws) != 1 || !strings.Contains(ws[0].(map[string]any)["message"].(string), "Rp 587.000") {
 		t.Fatalf("lebih: %v %v", d, ws)
 	}
+	rc2 := sub(d, "receipt")
+	if str(rc2, "id") == p.ids["rc"] || num(data(p.h.do("GET", "/v1/receipts/"+str(rc2, "id"), p.fin, nil, nil)), "amount") != 9000000 {
+		t.Fatalf("pelunasan harus kwitansi baru sebesar pembayaran: %v", rc2)
+	}
 	r = p.h.do("GET", "/v1/invoices/"+inv, p.fin, nil, nil)
 	if num(data(r), "paid_amount") != 9413000 || num(data(r), "outstanding_amount") != 0 || num(data(r), "overpaid_amount") != 587000 {
 		t.Fatalf("invoice lunas: %v", data(r))
+	}
+	// tiap pembayaran membawa kwitansinya sendiri; kwitansi DP tetap DP & nominalnya tidak berubah
+	pays := sub2(data(r), "payments")
+	if len(pays) != 2 || str(sub(pays[0].(map[string]any), "receipt"), "id") != p.ids["rc"] || str(sub(pays[1].(map[string]any), "receipt"), "id") != str(rc2, "id") ||
+		str(sub(data(r), "receipt"), "id") != str(rc2, "id") {
+		t.Fatalf("kwitansi per pembayaran: %v", data(r))
+	}
+	rcd = data(p.h.do("GET", "/v1/receipts/"+p.ids["rc"], p.fin, nil, nil))
+	if str(rcd, "status") != "down_payment" || num(rcd, "amount") != 1000000 {
+		t.Fatalf("kwitansi DP berubah: %v", rcd)
+	}
+	if n := p.count(`SELECT count(*) FROM receipts WHERE invoice_id = $1 AND NOT is_void`, inv); n != 2 {
+		t.Fatalf("kwitansi invoice = %d, want 2", n)
 	}
 	r = p.bayar(p.fin, inv, 1000, nil)
 	want(t, r, 409, "state_conflict")
@@ -207,11 +232,11 @@ func testPembayaran(p *ptest) {
 		t.Fatalf("ringkasan invoice: %v", r.Body["summary"])
 	}
 	r = p.h.do("GET", "/v1/receipts?status=paid", p.fin, nil, nil)
-	if len(arr(r)) != 3 { // inv, inv2 (lebih), inv3
+	if len(arr(r)) != 3 { // pelunasan inv, inv2 (lebih), inv3 — satu kwitansi per pembayaran
 		t.Fatalf("kwitansi paid: %v", len(arr(r)))
 	}
 	r = p.h.do("GET", "/v1/receipts?status=down_payment", p.fin, nil, nil)
-	if len(arr(r)) != 2 { // + kwitansi seed
+	if len(arr(r)) != 3 { // DP inv, sebagian invOld, + kwitansi seed lama
 		t.Fatalf("kwitansi dp: %v", len(arr(r)))
 	}
 }

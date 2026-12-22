@@ -270,6 +270,8 @@ func TestAmiPenomoranFormalBerlaku(t *testing.T) {
 	var n2, so, rc string
 	_ = e.d.Pool().QueryRow(context.Background(), `SELECT number FROM invoices WHERE id = $1`, inv2).Scan(&n2)
 	_ = e.d.Pool().QueryRow(context.Background(), `SELECT s.number FROM sales_orders s JOIN invoices i ON i.sales_order_id = s.id WHERE i.id = $1`, inv2).Scan(&so)
+	// kwitansi terbit saat pembayaran (05 §3)
+	amiWant(t, e.post(e.fin, "/v1/payments", map[string]any{"invoice_id": inv2, "amount": 1000, "method": "transfer", "payment_date": amiToday()}), 201, "")
 	_ = e.d.Pool().QueryRow(context.Background(), `SELECT number FROM receipts WHERE invoice_id = $1`, inv2).Scan(&rc)
 	romans := [...]string{"I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"}
 	now := time.Now().In(httpx.Jakarta)
