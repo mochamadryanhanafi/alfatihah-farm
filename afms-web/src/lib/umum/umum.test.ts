@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	MAIN_REPORT_IDS,
 	NOTIFICATION_TYPE_LABEL,
 	REPORT_GROUP_LABEL,
 	REPORT_GROUP_ORDER,
@@ -9,7 +10,7 @@ import {
 	searchHref,
 	TRACE_TYPE
 } from './labels';
-import { cellTone, formatValue, parseReportQuery, periodLabel, periodParams, pruneMoney, rowCountText, truncatedText } from './report';
+import { cellTone, formatValue, mainReports, parseReportQuery, periodLabel, periodParams, pruneMoney, rowCountText, truncatedText } from './report';
 import { sampleCatalog, sampleNotifications, sampleReport, sampleScan, sampleSearch, sampleTrace, searchScopes, stripMoney } from './sample';
 import type { ReportColumn } from './types';
 
@@ -194,5 +195,15 @@ describe('data contoh scan & trace', () => {
 		expect(limited.chain.find((n) => n.key === 'location')!.restricted).toBe(true);
 		expect(sampleTrace('livestock', m.id, ABK)).toBeNull();
 		expect(sampleTrace('livestock', 'lain', ADMIN)).toBeNull();
+	});
+});
+
+describe('Laporan Utama', () => {
+	const cat = [{ id: 'sales' }, { id: 'feed' }, { id: 'livestock-population' }, { id: 'feed-stock-card' }];
+	it('urut sesuai daftar, yang tidak ada di katalog (tanpa izin) dihilangkan', () => {
+		expect(mainReports(cat, MAIN_REPORT_IDS).map((r) => r.id)).toEqual(['livestock-population', 'sales', 'feed-stock-card']);
+	});
+	it('daftar utama tidak berduplikat', () => {
+		expect(new Set(MAIN_REPORT_IDS).size).toBe(MAIN_REPORT_IDS.length);
 	});
 });

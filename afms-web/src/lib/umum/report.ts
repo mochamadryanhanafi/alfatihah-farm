@@ -142,3 +142,9 @@ export function pruneMoney(r: ReportResult): ReportResult {
 		totals: r.totals ? pick(r.totals) : r.totals
 	};
 }
+
+/** Laporan Utama: id terpilih yang ada di katalog (yang tidak diizinkan otomatis hilang), urut sesuai `ids`. */
+export function mainReports<T extends { id: string }>(catalog: readonly T[], ids: readonly string[]): T[] {
+	const byId = new Map(catalog.map((r) => [r.id, r]));
+	return ids.map((id) => byId.get(id)).filter((r): r is T => r !== undefined);
+}

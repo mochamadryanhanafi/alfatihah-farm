@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { INDEX_QUICK_PERIODS, REPORT_GROUP_ICON, REPORT_GROUP_LABEL, REPORT_GROUP_ORDER, REPORT_PERIOD_LABEL } from '#lib/umum/labels';
-	import { periodLabel, periodParams } from '#lib/umum/report';
+	import { INDEX_QUICK_PERIODS, MAIN_REPORT_IDS, REPORT_GROUP_ICON, REPORT_GROUP_LABEL, REPORT_GROUP_ORDER, REPORT_PERIOD_LABEL } from '#lib/umum/labels';
+	import { mainReports, periodLabel, periodParams } from '#lib/umum/report';
 	import Card from '#lib/ui/Card.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -27,6 +27,9 @@
 			.map((g) => ({ group: g, items: shown.filter((r) => r.group === g) }))
 			.filter((s) => s.items.length > 0)
 	);
+
+	// Laporan Utama (TODO(design)): tetap juga tampil di kelompoknya; disembunyikan saat mencari agar hasil tidak dobel.
+	const mains = $derived(filtering ? [] : mainReports(data.catalog, MAIN_REPORT_IDS));
 
 	const qs = $derived(periodParams({ period: data.period, from: data.from, to: data.to }).toString());
 	const activeLabel = $derived(periodLabel(data.from, data.to));
@@ -87,6 +90,25 @@
 				<EmptyState icon="chart-column" title="Tidak ada laporan yang cocok" description="Coba kata lain, misalnya piutang, bobot, atau mitra." />
 			</Card>
 		{:else}
+			{#if mains.length}
+				<section class="group main" aria-labelledby="g-main">
+					<div class="g-head">
+						<h2 id="g-main">Laporan Utama</h2>
+						<span class="count">Paling sering dipakai</span>
+					</div>
+					<div class="grid">
+						{#each mains as r (r.id)}
+							<a class="rep" href="/reports/{r.id}?{qs}">
+								<span class="ico"><Icon name={REPORT_GROUP_ICON[r.group] ?? 'chart-column'} size={22} /></span>
+								<span class="txt">
+									<strong>{r.title}</strong>
+									<span>{r.description}</span>
+								</span>
+							</a>
+						{/each}
+					</div>
+				</section>
+			{/if}
 			{#each sections as s (s.group)}
 				<section class="group" aria-labelledby="g-{s.group}">
 					<div class="g-head">
@@ -290,6 +312,21 @@
 	.txt span {
 		font: 400 13px/18px var(--font-sans);
 		color: var(--color-text-secondary);
+	}
+	/* Laporan Utama: judul berwarna merek + kartu berlatar tint agar menonjol dari kelompok di bawahnya. */
+	.main h2 {
+		color: var(--color-brand-700);
+	}
+	.main .rep {
+		background: var(--color-brand-tint);
+		border-color: var(--color-brand-line);
+	}
+	.main .rep:hover {
+		border-color: var(--color-brand-600);
+	}
+	.main .ico {
+		background: var(--color-brand-600);
+		color: var(--color-on-brand);
 	}
 	.foot {
 		margin: 0;

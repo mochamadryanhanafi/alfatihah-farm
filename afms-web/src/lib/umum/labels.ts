@@ -8,6 +8,13 @@ export const label = (map: Record<string, string>, key: string): string => map[k
 // ---- Laporan ----
 export const REPORT_GROUP_ORDER: ReportGroup[] = ['livestock', 'operations', 'slaughter_warehouse', 'sales_finance', 'partner', 'control'];
 
+/**
+ * Laporan Utama di atas Pusat Laporan: yang paling sering dipakai, urutan tampil = urutan di sini.
+ * Hanya tampil bila ada di katalog server (izin tetap dari server). TODO(design): belum ada di DESIGN.md (usulan pemilik, Des 2026).
+ * "Arus Kas" diusulkan juga, tetapi laporannya belum ada — tambahkan id-nya di sini setelah laporan dibuat.
+ */
+export const MAIN_REPORT_IDS: readonly string[] = ['livestock-population', 'sales', 'receivables-aging', 'profit-loss', 'feed-stock-card'];
+
 export const REPORT_GROUP_LABEL: Record<string, string> = {
 	livestock: 'Ternak',
 	operations: 'Operasional',
