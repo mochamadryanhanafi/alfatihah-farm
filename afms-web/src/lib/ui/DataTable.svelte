@@ -18,6 +18,7 @@
 		rows,
 		rowKey,
 		cell,
+		head,
 		footer
 	}: {
 		columns: Column[];
@@ -25,6 +26,8 @@
 		rowKey: (row: T) => string;
 		/** Isi satu sel. Kembalikan teks/markup; tautan aksi diletakkan di kolom terakhir. */
 		cell: Snippet<[T, Column]>;
+		/** Isi judul kolom (mis. kotak centang "pilih semua"); bawaan = `label`. */
+		head?: Snippet<[Column]>;
 		/** Baris kaki (mis. total sesuai saringan); opsional. */
 		footer?: Snippet;
 	} = $props();
@@ -35,7 +38,7 @@
 		<thead>
 			<tr>
 				{#each columns as c (c.key)}
-					<th scope="col" class={c.align ?? 'left'} style={c.min ? `min-width:${c.min}` : undefined}>{c.label}</th>
+					<th scope="col" class={c.align ?? 'left'} style={c.min ? `min-width:${c.min}` : undefined}>{#if head}{@render head(c)}{:else}{c.label}{/if}</th>
 				{/each}
 			</tr>
 		</thead>
