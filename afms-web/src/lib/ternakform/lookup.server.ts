@@ -3,7 +3,7 @@
 import { json, type RequestEvent } from '@sveltejs/kit';
 import { api } from '#lib/server/api';
 
-const NAMES = new Set(['livestock', 'breeds', 'treatment-types', 'health-complaints', 'pens', 'blocks', 'suppliers', 'partners', 'employees', 'stock-items']);
+const NAMES = new Set(['livestock', 'breeds', 'treatment-types', 'health-complaints', 'mortality-causes', 'pens', 'blocks', 'suppliers', 'partners', 'employees', 'stock-items']);
 const PASS = ['q', 'limit', 'cursor', 'pen_id', 'with_occupancy', 'kind', 'status', 'sex', 'exclude_id', 'is_quarantined'];
 
 export async function lookupGet(event: RequestEvent, name: string): Promise<Response> {

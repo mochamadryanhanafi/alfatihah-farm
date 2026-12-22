@@ -22,6 +22,7 @@
 		describedby,
 		invalid,
 		disabled = false,
+		maxlength,
 		filter,
 		onselect
 	}: {
@@ -45,6 +46,8 @@
 		/** Saring butir di klien (mis. hanya blok karantina). */
 		filter?: (o: LookupOpt) => boolean;
 		onselect?: (o: LookupOpt | null) => void;
+		/** Batas panjang teks ketikan (mode `free`). */
+		maxlength?: number;
 	} = $props();
 
 	const uid = $props.id();
@@ -200,6 +203,7 @@
 		aria-invalid={invalid}
 		aria-describedby={describedby}
 		{placeholder}
+		{maxlength}
 		{disabled}
 		bind:value={query}
 		{oninput}

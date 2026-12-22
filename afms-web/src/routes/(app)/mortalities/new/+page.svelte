@@ -57,9 +57,11 @@
 				<strong>{loss === null ? '—' : rupiah(loss)}</strong>
 			</p>
 		{/if}
-		<Fld label="Penyebab" required error={err.cause}>
+		<!-- Saran dari master Penyebab Kematian; teks bebas tetap boleh (kontrak 02 §5.27: `cause` = teks). -->
+		<!-- TODO(design): hint & placeholder teks baru, mengikuti pola "Penyakit / Keluhan" di Catat Kesehatan. -->
+		<Fld label="Penyebab" required error={err.cause} hint="Pilih dari daftar atau ketik penyebab lain.">
 			{#snippet children({ id, describedby, invalid })}
-				<input {id} name="cause" type="text" autocomplete="off" maxlength="120" value={v.cause} aria-invalid={invalid} aria-describedby={describedby} />
+				<LookupPicker {id} name="cause" lookup="mortality-causes" valueKey="label" free maxlength={120} value={v.cause} placeholder="Cari atau ketik penyebab" {describedby} {invalid} />
 			{/snippet}
 		</Fld>
 		<Fld label="Petugas" required error={err.officer_id}>

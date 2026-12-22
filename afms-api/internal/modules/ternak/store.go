@@ -292,9 +292,7 @@ func (s *Store) getBreed(ctx context.Context, farmID, id string) (*breed, error)
 func (s *Store) lookupSimple(ctx context.Context, table, farmID, q string, p pageParams) ([]LookupItem, int, error) {
 	b := &qb{}
 	b.add(`farm_id = $#`, farmID)
-	if table != "health_complaints" {
-		b.add(`is_active`)
-	}
+	b.add(`is_active`) // semua tabel lookup kini punya is_active (0820, 0910): master nonaktif hilang dari pilihan
 	if q != "" {
 		b.add(`name ILIKE '%' || $# || '%' ESCAPE '\'`, likeEscape(q))
 	}

@@ -103,8 +103,8 @@ func TestMdKatalog(t *testing.T) {
 	e := mdNew(t)
 	r := e.do("GET", "/v1/master-data", e.manager, nil, nil)
 	rows := mdRows(t, r)
-	if len(rows) != 21 {
-		t.Fatalf("dataset = %d, want 21", len(rows))
+	if len(rows) != 23 {
+		t.Fatalf("dataset = %d, want 23", len(rows))
 	}
 	var keys []string
 	for _, x := range rows {
@@ -205,6 +205,8 @@ func TestMdCRUDSemuaDataset(t *testing.T) {
 		{"stock-categories", map[string]any{"name": "SK A", "kind": "medicine"}, map[string]any{"kind": "vitamin"}, "kind", "vitamin"},
 		{"positions", map[string]any{"name": "Mandor"}, map[string]any{"name": "Mandor 2"}, "name", "Mandor 2"},
 		{"diseases", map[string]any{"name": "Cacingan", "notes": "n"}, map[string]any{"notes": nil}, "notes", nil},
+		{"treatment-types", map[string]any{"name": "Cukur Bulu", "sort_order": 9}, map[string]any{"notes": "rutin"}, "notes", "rutin"},
+		{"mortality-causes", map[string]any{"name": "Tersedak", "notes": "n"}, map[string]any{"name": "Tersedak pakan"}, "name", "Tersedak pakan"},
 		{"medicines", map[string]any{"name": "Ivermectin", "unit": "ml", "stock_item_id": stockItem}, map[string]any{"unit": "cc"}, "unit", "cc"},
 		{"vaccines", map[string]any{"name": "PMK", "stock_item_id": stockItem}, map[string]any{"notes": "booster"}, "notes", "booster"},
 		{"breeds", map[string]any{"name": "Garut Uji"}, map[string]any{"notes": "c"}, "notes", "c"},
@@ -1036,5 +1038,64 @@ func TestMdRuteTerdaftar(t *testing.T) {
 	}
 	if n != 6 {
 		t.Errorf("rute masterdata di desain = %d, want 6", n)
+	}
+}
+
+// Master kesehatan baru: Penyebab Kematian & Jenis Kegiatan Kesehatan muncul di lookup; nonaktif → hilang dari pilihan.
+func TestMdKesehatanLookup(t *testing.T) {
+	e := mdNew(t)
+	labels := func(path, token string) []string {
+		t.Helper()
+		r := e.do("GET", path, token, nil, nil)
+		if r.Status != 200 {
+			t.Fatalf("GET %s: %d %v", path, r.Status, r.Body)
+		}
+		var out []string
+		for _, x := range mdRows(t, r) {
+			out = append(out, x.(map[string]any)["label"].(string))
+		}
+		return out
+	}
+	has := func(xs []string, s string) bool {
+		for _, x := range xs {
+			if x == s {
+				return true
+			}
+		}
+		return false
+	}
+	mc := e.mdPost("mortality-causes", map[string]any{"name": "Kembung Uji"})
+	if !strings.HasPrefix(mc["code"].(string), "PKM-") {
+		t.Errorf("kode penyebab: %v", mc["code"])
+	}
+	// ABK pelapor kematian juga butuh saran penyebab.
+	if got := labels("/v1/lookups/mortality-causes?q=kembung", e.abk); !has(got, "Kembung Uji") {
+		t.Errorf("lookup penyebab (abk): %v", got)
+	}
+	tt := e.mdPost("treatment-types", map[string]any{"name": "Cukur Uji", "sort_order": 99})
+	if !strings.HasPrefix(tt["code"].(string), "KKS-") {
+		t.Errorf("kode jenis kegiatan: %v", tt["code"])
+	}
+	if got := labels("/v1/lookups/treatment-types?limit=100", e.manager); !has(got, "Cukur Uji") || got[len(got)-1] != "Cukur Uji" {
+		t.Errorf("lookup jenis kegiatan (urut sort_order): %v", got)
+	}
+	dz := e.mdPost("diseases", map[string]any{"name": "Penyakit Uji"})
+	for _, x := range []struct {
+		ds  string
+		row map[string]any
+	}{{"mortality-causes", mc}, {"treatment-types", tt}, {"diseases", dz}} {
+		r := e.mdWrite("PATCH", "/v1/master-data/"+x.ds+"/"+x.row["id"].(string), e.manager, map[string]any{"is_active": false, "version": 1})
+		if r.Status != 200 {
+			t.Fatalf("nonaktifkan %s: %d %v", x.ds, r.Status, r.Body)
+		}
+	}
+	if got := labels("/v1/lookups/mortality-causes", e.manager); has(got, "Kembung Uji") {
+		t.Errorf("penyebab nonaktif masih muncul: %v", got)
+	}
+	if got := labels("/v1/lookups/treatment-types?limit=100", e.manager); has(got, "Cukur Uji") {
+		t.Errorf("jenis kegiatan nonaktif masih muncul: %v", got)
+	}
+	if got := labels("/v1/lookups/health-complaints?limit=100", e.manager); has(got, "Penyakit Uji") {
+		t.Errorf("penyakit nonaktif masih muncul: %v", got)
 	}
 }

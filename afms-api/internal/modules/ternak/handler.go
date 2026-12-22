@@ -59,6 +59,7 @@ func (h *Handler) Routes() []Route {
 		{"GET", "/v1/lookups/breeds", h.LookupBreeds},
 		{"GET", "/v1/lookups/treatment-types", h.LookupTreatmentTypes},
 		{"GET", "/v1/lookups/health-complaints", h.LookupHealthComplaints},
+		{"GET", "/v1/lookups/mortality-causes", h.LookupMortalityCauses},
 	}
 }
 
@@ -728,6 +729,11 @@ func (h *Handler) LookupTreatmentTypes(w http.ResponseWriter, r *http.Request) e
 }
 func (h *Handler) LookupHealthComplaints(w http.ResponseWriter, r *http.Request) error {
 	return h.lookupSimple("health_complaints")(w, r)
+}
+
+// LookupMortalityCauses — saran penyebab kematian (master Penyebab Kematian); form tetap mengirim teks bebas.
+func (h *Handler) LookupMortalityCauses(w http.ResponseWriter, r *http.Request) error {
+	return h.lookupSimple("mortality_causes")(w, r)
 }
 
 func (h *Handler) LookupLivestock(w http.ResponseWriter, r *http.Request) error {

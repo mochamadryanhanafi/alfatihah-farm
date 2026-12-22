@@ -201,7 +201,7 @@ Nilai dikirim API (`snake_case`); label Indonesia hanya padanan untuk web.
 
 | Enum | Nilai | Label |
 |---|---|---|
-| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
+| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `treatment-types` · `mortality-causes` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
 | `dataset_group` | `location` · `operations` · `health` · `livestock` · `relations` · `product_warehouse` · `finance` | Lokasi · Operasional · Kesehatan · Ternak · Relasi · Produk & Gudang · Keuangan |
 | `field_type` | `string` · `text` · `integer` · `decimal` · `boolean` · `date` · `time` · `enum` · `ref` · `money` 💰 · `gram` · `percent` | |
 | `numbering_style` | `simple` | Sederhana (`INV-2026-10-0001`) |
@@ -512,7 +512,7 @@ Aturan keamanan token API ⚠ (WA-7):
 
 ### 6.2 Master Data generik (Web §12.2)
 
-**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **21 set data referensi**, bukan 21 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
+**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **23 set data referensi**, bukan 23 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
 
 #### 6.2.1 `GET /v1/master-data` — `masterdata.ListDatasets`
 
@@ -550,7 +550,9 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 | `task-templates` | `operations` | `category_id:→task-categories!` · `description:text(≤500)` | `category_id` | `name` = JOBDESK (≤ 150 untuk dataset ini) |
 | `stock-categories` | `operations` | `kind:[feed\|medicine\|vitamin\|supplement\|other]!` | `kind` | `kind` tak dapat diubah bila ada item stok |
 | `kpi-definitions` | `operations` | `kpi_key:[task_completion\|punctuality\|shift_attendance]🔒` · `weight:integer!(0–100)` | — | `can_create=false`, `can_delete=false`; jumlah `weight` KPI aktif ≠ 100 → **peringatan** `kpi_weight_sum` (`Total bobot KPI aktif {n}; harus 100 agar skor dihitung tepat.`), bukan galat ⚠ WA-9 |
-| `diseases` | `health` | `notes:text(≤500)` | — | |
+| `diseases` | `health` | `notes:text(≤500)` | — | label `Master Penyakit`; sumber lookup `health-complaints` (`02` §5.30) — hanya butir aktif |
+| `treatment-types` | `health` | `sort_order:integer` · `notes:text(≤500)` | — | label `Jenis Kegiatan Kesehatan`; urutan di pilihan AFMS-110 = `sort_order` lalu nama; tabel `treatment_types` (wajib di tiap catatan kesehatan, `02` AFMS-110); sumber lookup `treatment-types`; kode bawaan `KKS-{nnn}`; tak dapat dihapus bila dipakai catatan kesehatan (nonaktifkan) |
+| `mortality-causes` | `health` | `notes:text(≤500)` | — | label `Penyebab Kematian`; sumber lookup `mortality-causes` (`02` §5.30); kode bawaan `PKM-{nnn}`. **Saran, bukan rujukan:** catatan kematian tetap menyimpan `cause` sebagai teks, sehingga mengubah/menghapus butir master tidak mengubah catatan lama; `usage_count` = jumlah catatan kematian dengan penyebab bernama sama (tanpa peka huruf) |
 | `medicines` | `health` | `unit:string(≤20)` · `stock_item_id:→stock-items` · `notes:text(≤500)` | — | `stock_item_id` merujuk item stok `03` (opsional) |
 | `vaccines` | `health` | `stock_item_id:→stock-items` · `notes:text(≤500)` | — | |
 | `breeds` | `livestock` | `notes:text(≤500)` | — | |

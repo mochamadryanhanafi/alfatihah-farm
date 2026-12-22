@@ -293,7 +293,7 @@ describe('data contoh menurut izin', () => {
 		expect(sampleGeneral().operations.max_weight_g).toBe(250_000);
 		expect(sampleRoles().find((r) => r.code === 'super_admin')!.permissions).toEqual(['*']);
 		expect(sampleUsers().map((u) => u.status)).toEqual(['active', 'active', 'invited', 'inactive']);
-		expect(sampleDatasets(['*'])).toHaveLength(21);
+		expect(sampleDatasets(['*'])).toHaveLength(23);
 	});
 });
 

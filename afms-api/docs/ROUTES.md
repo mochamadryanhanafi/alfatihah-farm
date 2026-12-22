@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh `go run ./tools/routegen` dari `docs/endpoints/*.md`. Jangan disunting tangan.
 
-Jumlah endpoint: **300**. 🔁 = wajib `Idempotency-Key`.
+Jumlah endpoint: **301**. 🔁 = wajib `Idempotency-Key`.
 
 ## [01-inti-umum.md](endpoints/01-inti-umum.md)
 
@@ -54,6 +54,7 @@ Jumlah endpoint: **300**. 🔁 = wajib `Idempotency-Key`.
 | GET | `/v1/lookups/breeds` | `livestock.view` | AFMS-101 (Filter), 103, 105 | `lookup.Breeds` |  |
 | GET | `/v1/lookups/health-complaints` | `health.view` | AFMS-110 | `lookup.HealthComplaints` |  |
 | GET | `/v1/lookups/livestock` | `livestock.view` | AFMS-103, 105, 115 (P-02) | `lookup.Livestock` |  |
+| GET | `/v1/lookups/mortality-causes` | `mortality.view` | AFMS-118 | `lookup.MortalityCauses` |  |
 | GET | `/v1/lookups/treatment-types` | `health.view` | AFMS-110 | `lookup.TreatmentTypes` |  |
 | GET | `/v1/mortalities` | `mortality.view` | AFMS-117 | `mortality.List` |  |
 | POST | `/v1/mortalities` | `mortality.manage` | AFMS-118 | `mortality.Create` | 🔁 |

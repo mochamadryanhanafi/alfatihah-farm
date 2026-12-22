@@ -149,6 +149,8 @@ const DATASET_SPEC: DsSpec[] = [
 	['kpi-definitions', 'operations', 'KPI ABK', [fld('kpi_key', 'Kunci KPI', 'enum', { read_only: true, enum: ['task_completion', 'punctuality', 'shift_attendance'] }), fld('weight', 'Bobot', 'integer', { required: true, min: 0, max: 100 })], { can_create: false, can_delete: false }],
 	['positions', 'operations', 'Jabatan ABK', []],
 	['diseases', 'health', 'Master Penyakit', [NOTES]],
+	['treatment-types', 'health', 'Jenis Kegiatan Kesehatan', [fld('sort_order', 'Urutan', 'integer'), NOTES]],
+	['mortality-causes', 'health', 'Penyebab Kematian', [NOTES]],
 	['medicines', 'health', 'Master Obat', [fld('unit', 'Satuan', 'string', { max_length: 20 }), fld('stock_item_id', 'Item Stok', 'ref', { ref: 'stock-items' }), NOTES]],
 	['vaccines', 'health', 'Master Vaksin', [fld('stock_item_id', 'Item Stok', 'ref', { ref: 'stock-items' }), NOTES]],
 	['breeds', 'livestock', 'Ras Ternak', [NOTES]],

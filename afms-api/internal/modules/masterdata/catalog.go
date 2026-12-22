@@ -41,7 +41,7 @@ const (
 	sysExpenseCat = `(t.is_system OR t.name LIKE '% (Sistem)' OR t.name = 'Gaji ABK / Karyawan')`
 )
 
-// Katalog adalah daftar 21 dataset berurutan (grup, lalu urutan tampil Master Data web).
+// Katalog adalah daftar 23 dataset berurutan (grup, lalu urutan tampil Master Data web).
 // Label mengikuti afms-web/src/lib/pengaturan/sample.ts (turunan DESIGN web §12.2).
 var catalog = buildCatalog()
 
@@ -117,6 +117,16 @@ func buildCatalog() []*Dataset {
 		},
 		{Key: "diseases", Group: "health", Label: "Master Penyakit", Table: "health_complaints", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
 			CodePrefix: "PNY", Fields: []Field{fNotes},
+		},
+		// Jenis kegiatan kesehatan = tabel treatment_types yang wajib di tiap catatan kesehatan (AFMS-110); lookup ternak ikut berubah.
+		{Key: "treatment-types", Group: "health", Label: "Jenis Kegiatan Kesehatan", Table: "treatment_types", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
+			CodePrefix: "KKS", Fields: []Field{fInt("sort_order", "Urutan").nullZero(), fNotes}, Usage: cnt("health_records", "treatment_type_id"),
+		},
+		// Penyebab kematian: SARAN untuk form Catat Kematian; catatan kematian tetap menyimpan teks `cause` (tanpa FK).
+		// Pemakaian = catatan kematian dengan penyebab bernama sama (tanpa peka huruf).
+		{Key: "mortality-causes", Group: "health", Label: "Penyebab Kematian", Table: "mortality_causes", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
+			CodePrefix: "PKM", Fields: []Field{fNotes},
+			Usage: `(SELECT count(*) FROM mortalities x WHERE x.farm_id = t.farm_id AND lower(btrim(x.cause)) = lower(t.name))`,
 		},
 		{Key: "medicines", Group: "health", Label: "Master Obat", Table: "medicines", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
 			CodePrefix: "OBT", Fields: []Field{fStr("unit", "Satuan", 20), fRef("stock_item_id", "Item Stok", "stock-items"), fNotes},

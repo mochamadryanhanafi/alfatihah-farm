@@ -47,6 +47,7 @@ var designedRoutes = []httpx.Route{
 	{Method: "GET", Path: "/v1/lookups/breeds", Permission: "livestock.view", Screen: "AFMS-101 (Filter), 103, 105", Handler: "lookup.Breeds", Idempotent: false},
 	{Method: "GET", Path: "/v1/lookups/health-complaints", Permission: "health.view", Screen: "AFMS-110", Handler: "lookup.HealthComplaints", Idempotent: false},
 	{Method: "GET", Path: "/v1/lookups/livestock", Permission: "livestock.view", Screen: "AFMS-103, 105, 115 (P-02)", Handler: "lookup.Livestock", Idempotent: false},
+	{Method: "GET", Path: "/v1/lookups/mortality-causes", Permission: "mortality.view", Screen: "AFMS-118", Handler: "lookup.MortalityCauses", Idempotent: false},
 	{Method: "GET", Path: "/v1/lookups/treatment-types", Permission: "health.view", Screen: "AFMS-110", Handler: "lookup.TreatmentTypes", Idempotent: false},
 	{Method: "GET", Path: "/v1/mortalities", Permission: "mortality.view", Screen: "AFMS-117", Handler: "mortality.List", Idempotent: false},
 	{Method: "POST", Path: "/v1/mortalities", Permission: "mortality.manage", Screen: "AFMS-118", Handler: "mortality.Create", Idempotent: true},

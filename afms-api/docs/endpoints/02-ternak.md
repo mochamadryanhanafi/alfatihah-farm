@@ -58,6 +58,7 @@ Semua endpoint di dokumen ini berlingkup farm (`X-Farm-Id` wajib). Tidak ada lin
 | GET | `/v1/lookups/breeds` | `livestock.view` | AFMS-101 (Filter), 103, 105 | `lookup.Breeds` | |
 | GET | `/v1/lookups/treatment-types` | `health.view` | AFMS-110 | `lookup.TreatmentTypes` | |
 | GET | `/v1/lookups/health-complaints` | `health.view` | AFMS-110 | `lookup.HealthComplaints` | |
+| GET | `/v1/lookups/mortality-causes` | `mortality.view` | AFMS-118 | `lookup.MortalityCauses` | |
 
 Catatan izin (rinci di §6): `livestock.manage` dan `mortality.approve` tidak tertulis harfiah di `RBAC.md` tetapi tercakup wildcard `livestock.*` / `mortality.*` milik `farm-manager` dan `*` milik `super-admin`; `abk` (hanya `livestock.view`, `mortality.view`, `mortality.manage`) dan `finance` (hanya `livestock.view`) otomatis tidak lolos — sesuai `bolehTambah`, `bolehUbah`, dan tombol `Setujui` di prototipe.
 
@@ -1003,7 +1004,8 @@ Pola §10 konvensi: `GET /v1/lookups/{name}?q=&limit=&cursor=` → `[{ id, label
 | `livestock` | `status` (bawaan `active`), `sex`, `pen_id`, `exclude_id`, `is_quarantined` | eartag · `{kelamin} · {ras} · {kandang}` dirangkai server (`Jantan · Garut · Kandang 2`) + field tambahan `last_weight_g` (integer \| null) dan `pen_name` | AFMS-115 `Pilih Ternak` (chip kandang → `pen_id`); AFMS-103 `ID induk` & AFMS-105 `Induk` (`sex=female`, `exclude_id`) |
 | `breeds` | – | nama ras · – | Filter AFMS-101, AFMS-103, AFMS-105 |
 | `treatment-types` | – | nama jenis penanganan (Pengobatan, Pemeriksaan, Health Clearance, Obat Cacing, Potong Kuku, Vitamin, …) · – | AFMS-110 |
-| `health-complaints` | – | nama penyakit/keluhan · –; `q` tanpa hasil → aplikasi menawarkan nilai ketikan sebagai teks baru (dikirim sebagai `complaint` string, bukan ID) | AFMS-110 |
+| `health-complaints` | – | nama penyakit/keluhan · – (hanya butir aktif; master `Penyakit` dinonaktifkan → hilang dari pilihan); `q` tanpa hasil → aplikasi menawarkan nilai ketikan sebagai teks baru (dikirim sebagai `complaint` string, bukan ID) | AFMS-110 |
+| `mortality-causes` | – | nama penyebab kematian (master `Penyebab Kematian`, `07` §6.2.1) · –; hanya butir aktif; urut nama. **Saran, bukan rujukan:** form tetap mengirim `cause` sebagai teks (§5.27) — `q` tanpa hasil → nilai ketikan dikirim apa adanya. Kontrak §5.27 tidak berubah (aplikasi lama tetap valid) | AFMS-118 (web: form Catat Kematian) |
 
 `q` pada `livestock` mencari eartag. `disabled=true` tidak dipakai di AFMS-115 (ternak tidak aktif tidak dikembalikan sama sekali).
 
