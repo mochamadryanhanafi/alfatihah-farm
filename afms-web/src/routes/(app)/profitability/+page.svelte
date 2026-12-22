@@ -9,6 +9,7 @@
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import FilterBar from '#lib/ui/FilterBar.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import StatCard from '#lib/ui/StatCard.svelte';
@@ -54,15 +55,10 @@
 	</p>
 {/if}
 
-<form class="filters" method="GET" role="search" aria-label="Filter periode">
-	<input type="hidden" name="view" value={data.view} />
+<FilterBar search={false} hiddenFields={{ view: data.view }} activeCount={data.period.period !== 'this_month' ? 1 : 0} resetHref="/profitability?view={data.view}">
 	<PeriodFields period={data.period.period} from={data.period.from} to={data.period.to} />
 	<!-- TODO(design): saringan Farm (DESIGN.md §10.4) menunggu lookup farm. -->
-	<div class="act">
-		<button type="submit" class="go">Tampilkan</button>
-		<a href="/profitability">Reset</a>
-	</div>
-</form>
+</FilterBar>
 
 <div class="page" class:loading aria-busy={loading}>
 	{#if data.loadError}
@@ -162,42 +158,6 @@
 <style>
 	.banner {
 		margin: 0 0 12px;
-	}
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 12px;
-		margin-bottom: 16px;
-	}
-	.filters :global(label) {
-		display: grid;
-		gap: 4px;
-		font: 500 13px/18px var(--font-sans);
-		color: var(--color-text-strong);
-	}
-	.filters :global(select),
-	.filters :global(input[type='date']) {
-		min-height: var(--size-control);
-		padding: 0 10px;
-		border: var(--border-width) solid var(--color-input-border);
-		border-radius: var(--radius-control);
-		background: var(--color-surface);
-	}
-	.act {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-	.go {
-		min-height: var(--size-control);
-		padding: 0 16px;
-		border: 0;
-		border-radius: var(--radius-control);
-		background: var(--color-brand-600);
-		color: var(--color-on-brand);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
 	}
 	.page {
 		display: grid;

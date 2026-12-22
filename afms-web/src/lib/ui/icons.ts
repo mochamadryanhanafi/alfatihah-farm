@@ -39,6 +39,8 @@ import Check from '@lucide/svelte/icons/check';
 import ArrowRightLeft from '@lucide/svelte/icons/arrow-right-left';
 import PanelLeftClose from '@lucide/svelte/icons/panel-left-close';
 import PanelLeftOpen from '@lucide/svelte/icons/panel-left-open';
+import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
+import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const ICONS: Record<string, Component<any>> = {
@@ -80,5 +82,7 @@ export const ICONS: Record<string, Component<any>> = {
 	check: Check,
 	'arrow-right-left': ArrowRightLeft,
 	'panel-left-close': PanelLeftClose,
-	'panel-left-open': PanelLeftOpen
+	'panel-left-open': PanelLeftOpen,
+	'sliders-horizontal': SlidersHorizontal,
+	'rotate-ccw': RotateCcw
 };

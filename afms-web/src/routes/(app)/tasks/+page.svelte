@@ -13,6 +13,7 @@
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import FilterBar from '#lib/ui/FilterBar.svelte';
 	import TimBanner from '#lib/tim/TimBanner.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -71,7 +72,7 @@
 	</div>
 {/if}
 
-<form class="filters" method="GET" role="search">
+<FilterBar search={false} activeCount={(group !== 'open' ? 1 : 0) + (data.query.scope ? 1 : 0)} resetHref="/tasks">
 	<label>
 		<span>Status</span>
 		<select name="status_group">
@@ -88,9 +89,7 @@
 			<option value="all" selected={data.query.scope === 'all'}>Semua</option>
 		</select>
 	</label>
-	<button type="submit" class="go">Tampilkan</button>
-	<a href="/tasks" class="reset">Reset</a>
-</form>
+</FilterBar>
 
 <div class="body" class:loading aria-busy={loading}>
 	{#if data.loadError}
@@ -171,36 +170,6 @@
 		font: 600 14px/20px var(--font-sans);
 		text-decoration: none;
 		color: var(--color-text);
-	}
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 12px;
-		margin-bottom: 16px;
-	}
-	.filters label {
-		display: grid;
-		gap: 4px;
-		font: 500 13px/18px var(--font-sans);
-		color: var(--color-text-strong);
-	}
-	.filters select {
-		min-height: var(--size-control);
-		padding: 0 10px;
-		border: var(--border-width) solid var(--color-input-border);
-		border-radius: var(--radius-control);
-		background: var(--color-surface);
-	}
-	.go {
-		min-height: var(--size-control);
-		padding: 0 16px;
-		border: 0;
-		border-radius: var(--radius-control);
-		background: var(--color-brand-600);
-		color: var(--color-on-brand);
-		font: 600 14px/20px var(--font-sans);
-		cursor: pointer;
 	}
 	.sub {
 		display: block;

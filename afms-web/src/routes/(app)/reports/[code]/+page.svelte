@@ -6,6 +6,7 @@
 	import { cellTone, formatValue, isNumericType, periodLabel, periodParams, rowCountText, truncatedText } from '#lib/umum/report';
 	import Card from '#lib/ui/Card.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import FilterBar from '#lib/ui/FilterBar.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import StatCard from '#lib/ui/StatCard.svelte';
@@ -90,7 +91,8 @@
 {:else if r}
 	<div class="page" class:loading aria-busy={loading}>
 		<Card>
-			<form class="filters" method="GET" action={base}>
+			<!-- Pola filter ringkas: Filter lanjutan (popup: tanggal + saringan laporan) · Reset; saringan aktif tetap tampil sebagai chip. -->
+			<FilterBar search={false} action={base} layout="tight" activeCount={r.active_filters.length + (data.q.period === 'custom' ? 1 : 0)} resetHref={base}>
 				{#if !from && !to}<input type="hidden" name="period" value={data.q.period} />{/if}
 				<label>Tanggal Mulai <input type="date" name="from" bind:value={from} /></label>
 				<label>Tanggal Akhir <input type="date" name="to" bind:value={to} /></label>
@@ -135,11 +137,7 @@
 						</label>
 					{/if}
 				{/each}
-				<div class="act">
-					<button type="submit" class="apply">Tampilkan</button>
-					<a href={base} class="reset">Reset Filter</a>
-				</div>
-			</form>
+			</FilterBar>
 			{#if r.active_filters.length}
 				<ul class="chips" aria-label="Saringan aktif">
 					{#each r.active_filters as a (a.key)}
@@ -254,30 +252,7 @@
 		opacity: 0.55;
 		pointer-events: none;
 	}
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: end;
-		gap: 12px;
-	}
-	.filters label {
-		display: grid;
-		gap: 4px;
-		font: 500 13px/18px var(--font-sans);
-		color: var(--color-text-strong);
-	}
-	.filters input,
-	.filters select {
-		min-height: var(--size-control);
-		max-width: 260px;
-		padding: 0 10px;
-		border: var(--border-width) solid var(--color-input-border);
-		border-radius: var(--radius-control);
-		background: var(--color-surface);
-		font: 400 14px/20px var(--font-sans);
-	}
 	.help {
-		max-width: 260px;
 		font: 400 12px/16px var(--font-sans);
 		color: var(--color-text-secondary);
 	}
@@ -287,12 +262,6 @@
 		font: 400 13px/18px var(--font-sans);
 		color: var(--color-text-secondary);
 	}
-	.act {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-	}
-	.apply,
 	.retry {
 		min-height: var(--size-control);
 		padding: 0 16px;
@@ -305,9 +274,6 @@
 		font: 600 14px/20px var(--font-sans);
 		text-decoration: none;
 		cursor: pointer;
-	}
-	.reset {
-		font: 500 14px/20px var(--font-sans);
 	}
 	.chips {
 		display: flex;
