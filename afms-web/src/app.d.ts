@@ -9,6 +9,8 @@ declare global {
 		interface Locals {
 			/** Farm aktif dari cookie (belum tentu valid; divalidasi di layout (app)). */
 			farmId: string | undefined;
+			/** Tema tampilan dari cookie (lib/theme.ts). */
+			theme: import('./lib/theme').Theme;
 		}
 		interface Platform {
 			env?: Record<string, string | undefined>;

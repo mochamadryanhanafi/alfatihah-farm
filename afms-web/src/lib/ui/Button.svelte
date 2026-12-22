@@ -89,7 +89,7 @@
 		color: var(--color-brand-700);
 	}
 	.danger {
-		background: var(--color-danger);
+		background: var(--color-danger-solid);
 		color: var(--color-on-brand);
 	}
 	.btn:focus-visible {

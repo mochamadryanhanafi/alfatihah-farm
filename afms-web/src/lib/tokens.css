@@ -2,7 +2,8 @@
  * Token desain AFMS Web.
  * Sumber: ../../DESIGN.md §1 (nilai warna dasar, Inter, radius kartu 14, tombol 40/8)
  * dan ../../../docs/spec/DESIGN.md §2.4 (warna status — web tidak memberi nilai, dipakai nilai Android agar konsisten).
- * Tema terang saja.
+ * Tema terang (bawaan) + tema gelap (`:root[data-theme='dark']` di bawah; dipilih lewat tombol di topbar, lib/theme.ts).
+ * Kontras pasangan teks/latar penting diuji otomatis untuk kedua tema (lib/theme.test.ts, WCAG AA).
  */
 :root {
 	/* Aksen */
@@ -10,6 +11,12 @@
 	--color-brand-700: #99394e; /* teks aksen/tautan (nilai Android PrimaryDark) */
 	--color-brand-100: #f9e5ea;
 	--color-on-brand: #ffffff;
+	/* Latar pekat pembawa teks putih: SAMA di kedua tema (token teks brand-700/danger menjadi terang di tema gelap). */
+	--color-brand-deep: #99394e;
+	--color-danger-solid: #b91c1c;
+	/* Panel identitas login (marun) tetap sama di kedua tema: nada dasarnya tidak ikut tema. */
+	--color-ink-fixed: #1f2937;
+	--color-warm-fixed: #fbf7f2;
 
 	/* Permukaan */
 	--color-bg: #f8f9fb;
@@ -18,9 +25,9 @@
 
 	/* Teks & garis */
 	--color-text: #1f2937;
-	--color-text-secondary: #6b7280;
+	--color-text-secondary: #666d7a; /* sedikit digelapkan dari #6b7280 agar ≥ 4,5:1 juga di surface-muted (uji kontras) */
 	--color-border: #e5e7eb;
-	--color-input-border: #8a92a0; /* Android InputBorder: kontras non-teks ≥ 3:1 */
+	--color-input-border: #88909e; /* dari Android InputBorder #8a92a0, sedikit digelapkan agar ≥ 3:1 juga di --color-bg */
 	--color-text-strong: #374151;
 	--color-warm: #fbf7f2; /* Android SurfaceWarm */
 	--color-warm-border: #ede4d8;
@@ -48,8 +55,8 @@
 
 	/* Gradasi (tombol primary, aksen aktif, menu samping, dan panel identitas login — kartu/latar lain tetap flat per DESIGN.md §1).
 	   Disusun dari token warna yang sudah ada, tanpa hex baru. */
-	--gradient-primary: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-700) 100%);
-	--gradient-primary-hover: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-700) 100%);
+	--gradient-primary: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-deep) 100%);
+	--gradient-primary-hover: linear-gradient(135deg, var(--color-brand-deep) 0%, var(--color-brand-deep) 100%);
 	--gradient-accent-soft: linear-gradient(135deg, var(--color-brand-100) 0%, var(--color-surface) 100%);
 	/* Menu samping (permintaan pemilik produk 18 Des 2026: menu jangan monoton): semburat brand tipis di atas sidebar,
 	   kotak ikon menu lembut, dan hover bergradasi. Tetap dari token warna yang ada. */
@@ -69,14 +76,14 @@
 	/* Halaman login — panel identitas "Terasering" (DESIGN.md §13.5): satu-satunya latar bergradasi + berpola,
 	   atas permintaan pemilik produk; halaman lain tetap flat. Semua nada diturunkan dari token di atas lewat
 	   color-mix(), tanpa hex baru. Peramban tanpa color-mix() memakai jalur cadangan di halaman login. */
-	--login-ground-deep: color-mix(in oklab, var(--color-brand-700) 80%, var(--color-text)); /* marun tua, dasar selubung */
-	--login-lip: color-mix(in oklab, var(--color-brand-600) 52%, var(--color-warm)); /* bibir teras & baris tanam */
+	--login-ground-deep: color-mix(in oklab, var(--color-brand-deep) 80%, var(--color-ink-fixed)); /* marun tua, dasar selubung */
+	--login-lip: color-mix(in oklab, var(--color-brand-600) 52%, var(--color-warm-fixed)); /* bibir teras & baris tanam */
 	--login-tread-1: color-mix(in oklab, var(--color-brand-600) 92%, var(--color-brand-100)); /* pijakan terang + latar panel */
-	--login-tread-2: color-mix(in oklab, var(--color-brand-600) 50%, var(--color-brand-700)); /* pijakan tengah */
+	--login-tread-2: color-mix(in oklab, var(--color-brand-600) 50%, var(--color-brand-deep)); /* pijakan tengah */
 	--login-veil-soft: color-mix(in srgb, var(--login-ground-deep) 20%, transparent);
 	--login-veil-mid: color-mix(in srgb, var(--login-ground-deep) 60%, transparent);
 	--login-veil-full: color-mix(in srgb, var(--login-ground-deep) 94%, transparent); /* nada di balik sapaan */
-	--login-text-soft: color-mix(in oklab, var(--color-warm) 90%, var(--color-brand-700)); /* teks moto di atas marun */
+	--login-text-soft: color-mix(in oklab, var(--color-warm-fixed) 90%, var(--color-brand-deep)); /* teks moto di atas marun */
 
 	/* Bentuk */
 	--radius-card: 14px;
@@ -84,7 +91,7 @@
 	--border-width: 1px;
 	/* Tampilan lebih tegas (keputusan pemilik produk 19 Des 2026, DESIGN.md §1 "Penegasan"): bayangan kartu sedikit lebih terasa. */
 	--shadow-card: 0 1px 2px rgb(17 24 39 / 0.05), 0 6px 16px -10px rgb(17 24 39 / 0.14);
-	--shadow-primary: 0 6px 14px -6px color-mix(in srgb, var(--color-brand-700) 60%, transparent);
+	--shadow-primary: 0 6px 14px -6px color-mix(in srgb, var(--color-brand-deep) 60%, transparent);
 
 	/* Ukuran kerangka (DESIGN.md §2) */
 	--size-control: 40px;
@@ -97,6 +104,51 @@
 
 	/* Huruf */
 	--font-sans: 'Inter', system-ui, sans-serif;
+}
+
+/*
+ * Tema gelap. Hanya token DASAR yang diganti; gradasi, tint, kartu ringkasan, menu samping, dan palet grafik di atas
+ * diturunkan dari token dasar lewat var()/color-mix(), jadi ikut menyesuaikan. Aturan peran warna:
+ * - token teks (text*, brand-700, danger/warning/success/info) = TERANG di atas latar gelap;
+ * - latar pekat pembawa teks putih memakai --color-brand-600 / --color-brand-deep / --color-danger-solid (tidak ikut tema);
+ * - *-bg = latar status gelap bernuansa, *-border = garis status sedang.
+ * Pasangan penting diuji kontrasnya (WCAG AA: teks ≥ 4,5:1, garis/kontrol ≥ 3:1) di lib/theme.test.ts.
+ */
+:root[data-theme='dark'] {
+	color-scheme: dark; /* kontrol bawaan (select, kalender, scrollbar) ikut gelap */
+
+	--color-brand-700: #f4a3b7; /* teks aksen/tautan di atas latar gelap */
+	--color-brand-100: #3d1f29;
+
+	--color-bg: #0f1217;
+	--color-surface: #181c23;
+	--color-surface-muted: #232932;
+
+	--color-text: #e7e9ed;
+	--color-text-secondary: #a3aab5;
+	--color-border: #2f3642;
+	--color-input-border: #737c8a;
+	--color-text-strong: #d3d7de;
+	--color-warm: #1c1a17;
+	--color-warm-border: #3a342c;
+
+	--color-danger: #fca5a5;
+	--color-danger-bg: #3a1618;
+	--color-danger-border: #7f2d2d;
+	--color-warning: #fcd34d;
+	--color-warning-bg: #33270c;
+	--color-warning-border: #7a5b14;
+	--color-success: #6ee7b7;
+	--color-success-bg: #0f2c23;
+	--color-success-border: #1f6a50;
+	--color-info: #7dd3fc;
+	--color-info-bg: #0c2737;
+	--color-info-border: #1d5e80;
+
+	--shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px -10px rgb(0 0 0 / 0.6);
+}
+:root[data-theme='light'] {
+	color-scheme: light;
 }
 
 body {

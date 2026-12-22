@@ -138,7 +138,7 @@
 		height: 20px;
 		padding: 0 5px;
 		border-radius: 999px;
-		background: var(--color-danger);
+		background: var(--color-danger-solid);
 		color: var(--color-on-brand);
 		font: 700 11px/1 var(--font-sans);
 		font-variant-numeric: tabular-nums;

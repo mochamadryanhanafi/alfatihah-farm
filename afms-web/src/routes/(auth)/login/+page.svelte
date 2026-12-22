@@ -119,7 +119,7 @@
 	}
 	/* Tepi terjauh tiap teras membawa bibirnya (garis kontur). */
 	.terraces .tread-3 {
-		fill: var(--color-brand-700);
+		fill: var(--color-brand-deep);
 		stroke: var(--login-lip);
 		stroke-width: 1;
 	}
@@ -171,7 +171,7 @@
 		 */
 		font-size: clamp(36px, min(9.6cqi, 7.6vh), 88px);
 		letter-spacing: -0.022em;
-		color: var(--color-warm);
+		color: var(--color-warm-fixed);
 	}
 	.greeting span,
 	.greeting strong {
@@ -195,14 +195,14 @@
 	 */
 	@supports not (color: color-mix(in oklab, currentColor, transparent)) {
 		.identity {
-			background: var(--color-brand-700);
+			background: var(--color-brand-deep);
 		}
 		.terraces,
 		.identity::before {
 			display: none;
 		}
 		.motto {
-			color: var(--color-warm);
+			color: var(--color-warm-fixed);
 		}
 	}
 
@@ -211,8 +211,8 @@
 		color: var(--color-text);
 	}
 	.identity :global(::selection) {
-		background: var(--color-warm);
-		color: var(--color-brand-700);
+		background: var(--color-warm-fixed);
+		color: var(--color-brand-deep);
 	}
 
 	/* ---------- Sisi formulir ---------- */

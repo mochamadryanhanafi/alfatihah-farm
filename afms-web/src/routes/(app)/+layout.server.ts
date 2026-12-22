@@ -39,6 +39,8 @@ export const load: LayoutServerLoad = async (event) => {
 		permissions: farm.permissions,
 		unread: unread.ok ? unread.data.unread_count : 0,
 		// Bawaan menu kecil; hanya lebar bila pengguna memilih melebarkannya.
-		navMini: cookies.get(NAV_MINI_COOKIE) !== NAV_WIDE_VALUE
+		navMini: cookies.get(NAV_MINI_COOKIE) !== NAV_WIDE_VALUE,
+		// Tema dari cookie (dibaca di hooks.server.ts) untuk ikon tombol tema saat render server.
+		theme: event.locals.theme
 	};
 };

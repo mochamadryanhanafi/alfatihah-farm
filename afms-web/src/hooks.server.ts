@@ -1,10 +1,15 @@
 import type { Handle } from '@sveltejs/kit/hooks';
 import { COOKIE } from '#lib/server/session';
+import { THEME_COOKIE, applyThemeToHtml, parseTheme } from '#lib/theme';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.farmId = event.cookies.get(COOKIE.farm);
 
-	let response = await resolve(event);
+	const theme = parseTheme(event.cookies.get(THEME_COOKIE));
+	event.locals.theme = theme;
+
+	// Tema dari cookie langsung ke <html data-theme> (tanpa kedip putih di tema gelap).
+	let response = await resolve(event, { transformPageChunk: ({ html }) => applyThemeToHtml(html, theme) });
 
 	// Header keamanan dasar. TODO(security): CSP ketat dengan nonce (kit.csp) setelah komponen UI stabil.
 	const apply = (r: Response) => {

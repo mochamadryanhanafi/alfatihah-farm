@@ -78,7 +78,7 @@
 		{#if line}
 			<polyline points={linePoints} fill="none" stroke={line.color} stroke-width="2.5" stroke-linejoin="round" />
 			{#each line.values as v, i (i)}
-				<circle cx={gx(i)} cy={y(v)} r="3.5" fill={line.color} stroke="white" stroke-width="1.5">
+				<circle cx={gx(i)} cy={y(v)} r="3.5" fill={line.color} stroke="var(--color-surface)" stroke-width="1.5">
 					<title>{line.name} · {labels[i]}: {format(v)}</title>
 				</circle>
 			{/each}

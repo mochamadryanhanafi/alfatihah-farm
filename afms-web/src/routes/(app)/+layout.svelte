@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { can } from '#lib/auth/can';
 	import { isFieldManager } from '#lib/beranda/helpers';
+	import { THEME_COOKIE, THEME_MAX_AGE, otherTheme, themeToggleLabel, type Theme } from '#lib/theme';
 	import { isActive, NAV_MINI_COOKIE, NAV_MINI_VALUE, NAV_WIDE_VALUE, sectionFor, visibleNav } from '#lib/nav';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sidebar from '#lib/ui/Sidebar.svelte';
@@ -36,6 +37,16 @@
 		miniPref = !mini;
 		const value = miniPref ? NAV_MINI_VALUE : NAV_WIDE_VALUE;
 		document.cookie = `${NAV_MINI_COOKIE}=${value}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+	}
+
+	// Tema terang/gelap: pilihan disimpan di cookie (dibaca server → <html data-theme> tanpa kedip), langsung diterapkan di halaman.
+	let themePref = $state<Theme | null>(null);
+	const theme = $derived(themePref ?? data.theme);
+	const themeLabel = $derived(themeToggleLabel(theme));
+	function toggleTheme() {
+		themePref = otherTheme(theme);
+		document.documentElement.dataset.theme = themePref;
+		document.cookie = `${THEME_COOKIE}=${themePref}; path=/; max-age=${THEME_MAX_AGE}; samesite=lax`;
 	}
 
 	function closeOnEscape(e: KeyboardEvent) {
@@ -100,6 +111,9 @@
 			{/if}
 
 			<!-- TODO(W-8): sakelar bahasa ID | EN (DESIGN.md §2) menunggu keputusan i18n. -->
+			<button type="button" class="icon-btn" aria-label={themeLabel} title={themeLabel} onclick={toggleTheme}>
+				<Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+			</button>
 			{#if canScan}
 				<a class="icon-btn" href="/scan" aria-label="Scan QR"><Icon name="scan-line" /></a>
 			{/if}
@@ -281,7 +295,7 @@
 		height: 18px;
 		padding: 0 4px;
 		border-radius: 9px;
-		background: var(--color-danger);
+		background: var(--color-danger-solid);
 		color: var(--color-on-brand);
 		font: 700 11px/18px var(--font-sans);
 		text-align: center;

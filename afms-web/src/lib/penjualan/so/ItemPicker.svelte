@@ -449,8 +449,8 @@
 		cursor: pointer;
 	}
 	.tabs button.on {
-		color: var(--color-brand-600);
-		border-bottom-color: var(--color-brand-600);
+		color: var(--color-brand-700);
+		border-bottom-color: var(--color-brand-700);
 	}
 	.panel {
 		display: grid;
@@ -533,7 +533,7 @@
 		border: 0;
 		background: none;
 		padding: 0;
-		color: var(--color-brand-600);
+		color: var(--color-brand-700);
 		text-decoration: underline;
 		cursor: pointer;
 		font: inherit;
