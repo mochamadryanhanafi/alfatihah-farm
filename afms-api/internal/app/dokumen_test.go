@@ -148,7 +148,12 @@ func dkEnvNew(t *testing.T) *dkEnv {
 		exec(`INSERT INTO invoice_items (id, farm_id, invoice_id, seq, item_type, title, qty, unit, price_unit, unit_price, subtotal_amount)
 			VALUES ($1, $2, $3, $4, 'livestock', $5, $6::numeric, 'ekor', 'per_head', $7, $8)`, id.New(), DevFarmID, e.invoice, i+1, it.title, it.qty, it.price, it.sub)
 	}
-	exec(`INSERT INTO invoice_fees (id, farm_id, invoice_id, kind, amount) VALUES ($1, $2, $3, 'shipping', 350000)`, id.New(), DevFarmID, e.invoice)
+	for _, f := range []struct {
+		kind, note string
+		amount     int64
+	}{{"other", "vhs", 100000}, {"driver_overtime", "", 60000}, {"driver", "", 40000}, {"shipping", "antar ke lokasi", 150000}} {
+		exec(`INSERT INTO invoice_fees (id, farm_id, invoice_id, kind, amount, note) VALUES ($1, $2, $3, $4, $5, NULLIF($6, ''))`, id.New(), DevFarmID, e.invoice, f.kind, f.amount, f.note)
+	}
 	e.wnote, e.wnoteDraft = id.New(), id.New()
 	exec(`INSERT INTO weigh_notes (id, farm_id, number, status, customer_id, date, head_count, total_weight_g) VALUES ($1, $2, 'NT-2026-11-0007', 'completed', $3, '2026-11-13', 2, 77000)`, e.wnote, DevFarmID, cust)
 	exec(`INSERT INTO weigh_note_items (id, farm_id, weigh_note_id, seq, eartag, category_name, weight_g) VALUES ($1, $2, $3, 1, 'ET-001', 'Jantan', 38500), ($4, $2, $3, 2, 'ET-002', 'Jantan', 38500)`, id.New(), DevFarmID, e.wnote, id.New())
@@ -231,7 +236,7 @@ func TestDkDokumenPDF(t *testing.T) {
 		typ, id, number, fileName string
 		wantText                  []string
 	}{
-		{"invoice", e.invoice, "INV-2026-11-0019", "Invoice-INV-2026-11-0019.pdf", []string{"Rp 3.850.000", "Tiga juta delapan ratus lima puluh ribu rupiah", "PT Berkah Sentosa", "Ongkos kirim", "Domba Garut 38,5 kg"}},
+		{"invoice", e.invoice, "INV-2026-11-0019", "Invoice-INV-2026-11-0019.pdf", []string{"Rp 3.850.000", "Tiga juta delapan ratus lima puluh ribu rupiah", "PT Berkah Sentosa", `Ongkir \(antar ke lokasi\)`, "Biaya driver di luar jam kerja", `Biaya lainnya \(vhs\)`, "Domba Garut 38,5 kg"}},
 		{"weighing-note", e.wnote, "NT-2026-11-0007", "Nota-Timbang-NT-2026-11-0007.pdf", []string{"ET-001", "38,5 kg", "77 kg"}},
 		{"receipt", e.receipt, "KW-2026-11-0003", "Kwitansi-KW-2026-11-0003.pdf", []string{"Rp 3.850.000", "Tiga juta delapan ratus lima puluh ribu rupiah", "BELUM DIBAYAR"}},
 		{"delivery-note", e.dnote, "SJ-2026-11-0005", "Surat-Jalan-SJ-2026-11-0005.pdf", []string{"AD 1234 XY", "Pak Sopir", "115,5 kg"}},
@@ -264,6 +269,21 @@ func TestDkDokumenPDF(t *testing.T) {
 		for _, w := range c.wantText {
 			if !bytes.Contains(pdf, []byte(w)) {
 				t.Errorf("%s: PDF tidak memuat %q", c.typ, w)
+			}
+		}
+		if c.typ == "invoice" { // nama & urutan biaya sama dengan layar (05 §3 extra_cost_kind)
+			last := -1
+			for _, w := range []string{`Ongkir \(`, "(Biaya driver)", "(Biaya driver di luar jam kerja)", `Biaya lainnya \(`} {
+				at := bytes.Index(pdf, []byte(w))
+				if at <= last {
+					t.Errorf("urutan biaya di PDF salah pada %q (%d ≤ %d)", w, at, last)
+				}
+				last = at
+			}
+			for _, old := range []string{"sopir", "Ongkos kirim", "Biaya lain)"} {
+				if bytes.Contains(pdf, []byte(old)) {
+					t.Errorf("PDF masih memakai nama lama %q", old)
+				}
 			}
 		}
 	}

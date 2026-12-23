@@ -3,6 +3,7 @@ package dokumen
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"afms-api/internal/platform/apperr"
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/id"
+	"afms-api/internal/platform/salesfee"
 )
 
 // docSpec mendefinisikan satu jenis dokumen (docs/endpoints/01-inti-umum.md §3.11).
@@ -66,20 +68,6 @@ func priceUnitLabel(u string) string {
 		return ""
 	}
 	return "/" + u
-}
-
-func feeLabel(kind string) string {
-	switch kind {
-	case "shipping":
-		return "Ongkos kirim"
-	case "chiller":
-		return "Biaya chiller"
-	case "driver":
-		return "Biaya sopir"
-	case "driver_overtime":
-		return "Lembur sopir"
-	}
-	return "Biaya lain"
 }
 
 // --- invoice -----------------------------------------------------------------------------------
@@ -231,21 +219,30 @@ func loadInvoice(ctx context.Context, q db.Querier, farmID, docID string, now ti
 	}
 	m.foot = foot
 	m.totals = []kv{{"Subtotal", fmtRupiah(subtotal)}}
-	frows, err := q.Query(ctx, `SELECT kind, amount FROM invoice_fees WHERE farm_id = $1 AND invoice_id = $2 ORDER BY kind`, farmID, docID)
+	frows, err := q.Query(ctx, `SELECT kind, amount, coalesce(note, '') FROM invoice_fees WHERE farm_id = $1 AND invoice_id = $2`, farmID, docID)
 	if err != nil {
 		return nil, apperr.Internal(err)
 	}
 	defer frows.Close()
+	type fee struct {
+		kind, note string
+		amt        int64
+	}
+	var fees []fee
 	for frows.Next() {
-		var kind string
-		var amt int64
-		if err := frows.Scan(&kind, &amt); err != nil {
+		var f fee
+		if err := frows.Scan(&f.kind, &f.amt, &f.note); err != nil {
 			return nil, apperr.Internal(err)
 		}
-		m.totals = append(m.totals, kv{feeLabel(kind), fmtRupiah(amt)})
+		fees = append(fees, f)
 	}
 	if err := frows.Err(); err != nil {
 		return nil, apperr.Internal(err)
+	}
+	// Nama, keterangan, dan urutan biaya sama dengan layar (05 §3 extra_cost_kind).
+	slices.SortStableFunc(fees, func(a, b fee) int { return salesfee.Rank(a.kind) - salesfee.Rank(b.kind) })
+	for _, f := range fees {
+		m.totals = append(m.totals, kv{salesfee.LabelNote(f.kind, f.note), fmtRupiah(f.amt)})
 	}
 	m.totals = append(m.totals, kv{"Grand Total", fmtRupiah(total)})
 	m.words = words

@@ -25,5 +25,5 @@ export const load: PageServerLoad = async (event) => {
 
 // Void pembayaran (07 §6.13.5): invoice/kwitansi dihitung ulang server; detail pembayaran tak punya `version`.
 export const actions: Actions = {
-	void: (e) => runReasonPost(e, `/v1/payments/${encodeURIComponent(e.params.id)}/void`, 'Pembayaran dibatalkan. Status invoice dan kwitansi dihitung ulang.')
+	void: (e) => runReasonPost(e, `/v1/payments/${encodeURIComponent(e.params.id)}/void`, 'Pembayaran dibatalkan. Status invoice dihitung ulang dan kwitansi pembayaran ini ikut dibatalkan.')
 };

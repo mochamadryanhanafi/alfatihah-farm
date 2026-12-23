@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { date, dateTime, rupiah, weight } from '#lib/format/index';
+	import FeeWarning from '#lib/penjualan/FeeWarning.svelte';
+	import { feeName, lowFeeMessages } from '#lib/penjualan/fees';
 	import ReasonDialog from '#lib/penjualan/ReasonDialog.svelte';
 	import DocLink from '#lib/sales-docs/DocLink.svelte';
 	import InfoList from '#lib/sales-docs/InfoList.svelte';
@@ -8,7 +10,6 @@
 	import {
 		docHref,
 		docStatusTone,
-		EXTRA_COST_LABEL,
 		INVOICE_STATUS_LABEL,
 		label,
 		PAYMENT_METHOD_LABEL,
@@ -29,6 +30,8 @@
 	const acts = $derived(inv.allowed_actions ?? []);
 	// Revisi/Void belum ada di allowed_actions GET detail → izin + status dokumen; server tetap memvalidasi.
 	const canRevise = $derived(data.canRevise && !data.sample && ['unpaid', 'partially_paid', 'overdue'].includes(inv.status));
+	// Biaya di bawah Rp 1.000 hanya diingatkan bila masih bisa diperbaiki lewat Revisi Invoice.
+	const lowFees = $derived(canRevise ? lowFeeMessages(inv.extra_costs) : []);
 	const canVoid = $derived(data.canVoid && !data.sample && inv.status !== 'cancelled' && inv.payments.length === 0);
 	// Harga satuan baris hanya dapat direvisi bila API mengirim id baris (belum di kontrak 05 §4.6).
 	const reviseKey = $derived(JSON.stringify([inv.due_date, inv.customer_po, inv.ship_date, inv.ship_address, inv.extra_costs, inv.items.map((i) => [i.id, i.unit_price]), inv.version]));
@@ -171,11 +174,12 @@
 				<dl class="totals">
 					{#if inv.subtotal_amount !== undefined}<div><dt>Subtotal</dt><dd>{rupiah(inv.subtotal_amount)}</dd></div>{/if}
 					{#each inv.extra_costs ?? [] as x, idx (idx)}
-						<div><dt>{label(EXTRA_COST_LABEL, x.kind)}{x.note ? ` (${x.note})` : ''}</dt><dd>{rupiah(x.amount)}</dd></div>
+						<div><dt>{feeName(x.kind, x.note)}</dt><dd>{rupiah(x.amount)}</dd></div>
 					{/each}
 					<div class="grand"><dt>Total</dt><dd>{rupiah(inv.total_amount)}</dd></div>
 					{#if inv.overpaid_amount}<div><dt>Kelebihan bayar</dt><dd>{rupiah(inv.overpaid_amount)}</dd></div>{/if}
 				</dl>
+				{#if lowFees.length}<div class="fee-warn">{#each lowFees as m (m)}<FeeWarning message={m} />{/each}</div>{/if}
 				{#if inv.amount_in_words}<p class="words"><span class="muted">Terbilang:</span> <em>{inv.amount_in_words}</em></p>{/if}
 			{/if}
 		</Card>
@@ -276,6 +280,11 @@
 		padding-top: 8px;
 		border-top: var(--border-width) solid var(--color-border);
 		font-weight: 700;
+	}
+	.fee-warn {
+		display: grid;
+		gap: 6px;
+		padding: 0 20px 8px;
 	}
 	.words {
 		margin: 0;

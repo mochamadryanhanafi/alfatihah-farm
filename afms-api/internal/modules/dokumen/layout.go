@@ -374,7 +374,25 @@ func (l *layout) summary() {
 	if len(wl) > 0 {
 		wordsH = 24 + float64(len(wl))*13
 	}
-	totH := float64(len(m.totals)) * rowH
+	// Nama biaya bisa membawa keterangan (≤ 120 karakter): label dilipat agar tidak menabrak nominalnya.
+	type totRow struct {
+		lines []string
+		size  float64
+		f     font
+		h     float64
+	}
+	totRows := make([]totRow, len(m.totals))
+	totH := 0.0
+	for i, t := range m.totals {
+		r := totRow{size: 9, f: fReg}
+		if i == len(m.totals)-1 {
+			r.size, r.f = 11, fBold
+		}
+		r.lines = wrapText(t.k, r.size, r.f.bold(), totW-16-textWidth(t.v, r.size, r.f.bold())-8)
+		r.h = max(rowH, float64(len(r.lines))*11+9)
+		totRows[i] = r
+		totH += r.h
+	}
 	l.ensure(max(wordsH, totH) + 4)
 	top := l.y
 	if len(wl) > 0 {
@@ -388,18 +406,16 @@ func (l *layout) summary() {
 		x := marginR - totW
 		y := top
 		for i, t := range m.totals {
-			last := i == len(m.totals)-1
-			if last {
-				l.pg.box(x, y-rowH, totW, rowH, &cSoftFill, nil, 0)
+			r := totRows[i]
+			if i == len(m.totals)-1 {
+				l.pg.box(x, y-r.h, totW, r.h, &cSoftFill, nil, 0)
 			}
-			l.pg.box(x, y-rowH, totW, rowH, nil, &cBorder, 0.5)
-			size, f := 9.0, fReg
-			if last {
-				size, f = 11, fBold
+			l.pg.box(x, y-r.h, totW, r.h, nil, &cBorder, 0.5)
+			for j, ln := range r.lines {
+				l.pg.textF(x+8, y-13.5-float64(j)*11, r.size, r.f, cText, ln)
 			}
-			l.pg.textF(x+8, y-13.5, size, f, cText, t.k)
-			l.pg.textFRight(marginR-8, y-13.5, size, f, cText, t.v)
-			y -= rowH
+			l.pg.textFRight(marginR-8, y-13.5, r.size, r.f, cText, t.v)
+			y -= r.h
 		}
 	}
 	l.y = top - max(wordsH, totH) - 14

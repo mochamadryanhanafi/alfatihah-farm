@@ -12,6 +12,7 @@ import (
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/httpx"
 	"afms-api/internal/platform/id"
+	"afms-api/internal/platform/salesfee"
 )
 
 // Pesan persis §6.13.4.
@@ -198,7 +199,7 @@ func (s *Service) loadChiller(ctx context.Context, soID string) (*Chiller, error
 
 // SaveChiller — PUT /v1/sales-orders/{id}/chiller-details (salesorder.SaveChillerDetails). Nominal & jam lembur
 // dihitung server. Efek: extra_costs SO bertipe chiller & driver_overtime DIGANTI (nol → baris dihapus), total SO
-// dihitung ulang; bila SO punya invoice aktif berlaku semua aturan & efek revisi invoice (kwitansi, Pendapatan,
+// dihitung ulang; bila SO punya invoice aktif berlaku semua aturan & efek revisi invoice (Pendapatan,
 // revision, total tak boleh < pembayaran, periode). Mengembalikan lampiran baru (nil bila dihapus) + peringatan.
 func (s *Service) SaveChiller(ctx context.Context, p *auth.Principal, soID string, in ChillerInput) (*Chiller, []httpx.Warning, error) {
 	so, err := s.lockSO(ctx, p.FarmID, soID)
@@ -296,6 +297,16 @@ func (s *Service) SaveChiller(ctx context.Context, p *auth.Principal, soID strin
 		otAmt = roundDiv(otH*rates.Overtime, 100)
 		if rates.PerKm == 0 || (otH > 0 && rates.Overtime == 0) {
 			warnings = append(warnings, httpx.Warning{Code: "chiller_rate_missing", Message: msgChillerRateMissing})
+		}
+		if p.Can(permFinanceView) { // nominal hasil hitung 💰: tanpa izin, tak ada petunjuk apa pun tentangnya
+			for _, f := range []struct {
+				kind string
+				amt  int64
+			}{{"chiller", chillerAmt}, {"driver_overtime", otAmt}} {
+				if w, low := salesfee.LowWarning(f.kind, f.amt, salesfee.HintChiller); low {
+					warnings = append(warnings, w)
+				}
+			}
 		}
 		if _, err := q.Exec(ctx, `INSERT INTO sales_order_chiller_details (sales_order_id, farm_id, route, distance_km, depart_at, return_at, overtime_hours,
 				chiller_amount, overtime_amount, rate_per_km_amount, driver_overtime_rate_per_hour_amount, work_start_time, work_end_time, updated_by, updated_at)

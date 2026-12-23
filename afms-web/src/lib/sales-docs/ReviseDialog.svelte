@@ -1,8 +1,11 @@
 <script lang="ts">
 	import ActionDialog from '#lib/penjualan/ActionDialog.svelte';
+	import { createFeeFocus } from '#lib/penjualan/feeFocus';
+	import FeeWarning from '#lib/penjualan/FeeWarning.svelte';
+	import { isLowFee, lowFeeMessage } from '#lib/penjualan/fees';
 	import Field from '#lib/penjualan/Field.svelte';
 	import { EXTRA_COST_LABEL } from './labels';
-	import { currentFees, FEE_KINDS } from './revise';
+	import { currentFees, FEE_KINDS, parseRupiah } from './revise';
 	import type { InvoiceDetail } from './types';
 
 	// Revisi invoice terbatas (07 §6.13.3). Hanya hal yang tidak memengaruhi stok/ternak: jatuh tempo, PO, tanggal & alamat
@@ -25,6 +28,7 @@
 	let shipAddr = $state(init.shipAddr);
 	let fees = $state(init.fees);
 	let prices = $state(init.prices);
+	const feeFocus = createFeeFocus();
 
 	const hidden = $derived<Record<string, string>>(inv.version === undefined ? {} : { version: String(inv.version) });
 	const priceEditable = $derived(canEditPrices && inv.items.length > 0 && inv.items.every((i) => Boolean(i.id)));
@@ -46,7 +50,7 @@
 	label="Revisi Invoice"
 	triggerVariant="secondary"
 	title="Revisi invoice"
-	description="Revisi terbatas: tidak mengubah stok atau ternak. Total, terbilang, dan status pembayaran dihitung ulang oleh server; kwitansi dan pendapatan menyesuaikan."
+	description="Revisi terbatas: tidak mengubah stok atau ternak. Total, terbilang, dan status pembayaran dihitung ulang oleh server; pendapatan menyesuaikan. Kwitansi pembayaran yang sudah terbit tidak berubah."
 	action="?/revise"
 	confirmLabel="Simpan Revisi"
 	variant="primary"
@@ -82,9 +86,22 @@
 			<legend>Biaya Tambahan (Rp) — mengganti seluruhnya; kosongkan nominal bila tidak ada</legend>
 			{#each FEE_KINDS as k (k)}
 				{@const idx = feeIndex(k)}
+				{@const ferr = idx >= 0 ? errors[`extra_costs.${idx}`] : undefined}
+				{@const low = !ferr && !feeFocus.holds(k) && isLowFee(parseRupiah(fees[k].amount))}
 				<div class="fee">
-					<Field label={EXTRA_COST_LABEL[k]} id="rv-fee-{k}" error={idx >= 0 ? errors[`extra_costs.${idx}`] : undefined}>
-						<input id="rv-fee-{k}" name="fee_{k}_amount" inputmode="numeric" autocomplete="off" bind:value={fees[k].amount} aria-invalid={idx >= 0 && errors[`extra_costs.${idx}`] ? 'true' : undefined} aria-describedby={idx >= 0 && errors[`extra_costs.${idx}`] ? `rv-fee-${k}-err` : undefined} />
+					<Field label={EXTRA_COST_LABEL[k]} id="rv-fee-{k}" error={ferr}>
+						<input
+							id="rv-fee-{k}"
+							name="fee_{k}_amount"
+							inputmode="numeric"
+							autocomplete="off"
+							bind:value={fees[k].amount}
+							aria-invalid={ferr ? 'true' : undefined}
+							aria-describedby={ferr ? `rv-fee-${k}-err` : low ? `rv-fee-${k}-warn` : undefined}
+							onfocus={() => feeFocus.enter(k)}
+							onblur={() => feeFocus.leave(k)}
+						/>
+						{#if low}<FeeWarning id="rv-fee-{k}-warn" message={lowFeeMessage(k)} />{/if}
 					</Field>
 					<Field label="Keterangan" id="rv-fee-{k}-note">
 						<input id="rv-fee-{k}-note" name="fee_{k}_note" bind:value={fees[k].note} autocomplete="off" />

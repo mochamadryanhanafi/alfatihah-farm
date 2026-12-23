@@ -183,6 +183,60 @@ func TestPenjualan(t *testing.T) {
 	}
 }
 
+// Biaya 1–999 rupiah tetap tersimpan, tetapi preview/POST/PATCH memberi satu peringatan per biaya (05 §5.2).
+func TestPenjualanBiayaTerlaluKecil(t *testing.T) {
+	p := setupPenjualan(t)
+	custID := str(pjData(p.post(p.fin, "/v1/customers", map[string]any{"name": "Customer Biaya", "type": "retail"})), "id")
+	if custID == "" {
+		t.Fatal("customer tidak dibuat")
+	}
+	codes := func(r resp) string {
+		out := []string{}
+		ws, _ := r.Body["warnings"].([]any)
+		for _, w := range ws {
+			m := w.(map[string]any)
+			out = append(out, str(m, "code")+": "+str(m, "message"))
+		}
+		return strings.Join(out, " | ")
+	}
+	const hint = " di bawah Rp 1.000. Periksa lagi, mungkin kurang tiga angka nol."
+	want := "extra_cost_low: Ongkir" + hint + " | extra_cost_low: Biaya lainnya" + hint
+	body := func(ec map[string]any) map[string]any {
+		return map[string]any{"customer_id": custID, "items": []any{map[string]any{"type": "custom", "description": "Paket", "qty": 1, "unit_price": 100000}}, "extra_costs": ec}
+	}
+	low := map[string]any{"shipping_amount": 150, "chiller_amount": 1000, "driver_amount": 0, "driver_overtime_amount": 8445, "other_amount": 999, "other_note": "vhs"}
+
+	r := p.h.do("POST", "/v1/sales-orders/preview", p.fin, body(low), nil)
+	pjWant(t, r, 200, "")
+	if g := codes(r); g != want {
+		t.Fatalf("preview: %q", g)
+	}
+	b := body(low)
+	b["intent"] = "save_draft"
+	r = p.post(p.fin, "/v1/sales-orders", b)
+	pjWant(t, r, 201, "")
+	if g := codes(r); g != want || len(sub2(pjData(r), "extra_costs")) != 4 {
+		t.Fatalf("POST: %q %v", g, pjData(r)["extra_costs"])
+	}
+	so, ver := str(pjData(r), "id"), pjData(r)["version"]
+	// tanpa extra_costs di body → biaya tersimpan tidak dibocorkan lewat peringatan (peran tanpa finance.view)
+	r = p.h.do("PATCH", "/v1/sales-orders/"+so, p.nofin, map[string]any{"version": ver, "note": "catatan"}, nil)
+	pjWant(t, r, 200, "")
+	if g := codes(r); g != "" {
+		t.Fatalf("peringatan bocor: %q", g)
+	}
+	r = p.h.do("PATCH", "/v1/sales-orders/"+so, p.fin, map[string]any{"version": pjData(r)["version"], "extra_costs": map[string]any{"shipping_amount": 1}}, nil)
+	pjWant(t, r, 200, "")
+	if g := codes(r); g != "extra_cost_low: Ongkir"+hint {
+		t.Fatalf("PATCH: %q", g)
+	}
+	r = p.h.do("PATCH", "/v1/sales-orders/"+so, p.fin, map[string]any{"version": pjData(r)["version"], "extra_costs": map[string]any{"shipping_amount": 150000}}, nil)
+	pjWant(t, r, 200, "")
+	if g := codes(r); g != "" {
+		t.Fatalf("biaya wajar diberi peringatan: %q", g)
+	}
+}
+
 func i64(v int64) *int64 { return &v }
 
 // --- rute -----------------------------------------------------------------------------------------------------------

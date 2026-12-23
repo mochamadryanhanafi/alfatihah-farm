@@ -146,7 +146,7 @@ Label Indonesia hanya untuk padanan; API tidak mengirim label.
 
 **`service_kind`** — `aqiqah` Jasa Potong Aqiqah (satuan `ekor`) · `fertilizer` Pupuk Kandang (Kohe) (satuan `karung`).
 
-**`extra_cost_kind`** — `shipping` Ongkir · `chiller` Biaya chiller · `driver` Biaya driver · `driver_overtime` Biaya driver di luar jam kerja · `other` Biaya lainnya.
+**`extra_cost_kind`** — `shipping` Ongkir · `chiller` Biaya chiller · `driver` Biaya driver · `driver_overtime` Biaya driver di luar jam kerja · `other` Biaya lainnya. **Nama ini satu-satunya**: layar, PDF invoice, dan pesan server memakainya persis sama (sumber di server: `internal/platform/salesfee`). Bila `note` terisi, keterangannya ditulis dalam kurung sesudah nama — di layar **dan** di PDF, mis. `Biaya lainnya (e-toll)`; urutan baris = urutan daftar ini.
 
 **`completion_state`** (langkah 6 *Alur Dokumen*) — `no_invoice` · `invoice_unpaid` · `not_delivered` ⚠ · `ready` · `completed` · `cancelled`.
 
@@ -564,6 +564,8 @@ Baris `items[]` — field bersama: `type` (wajib), `unit_price` (money \| null; 
 |---|---|---|---|
 | `shipping_amount`, `chiller_amount`, `driver_amount`, `driver_overtime_amount`, `other_amount` | money | ≥ 0, bawaan 0 | ⚠ `Biaya tidak boleh kurang dari 0.` |
 | `shipping_note`, `other_note` | string \| null | ≤ 120 | ⚠ `Keterangan terlalu panjang.` |
+
+**Peringatan biaya terlalu kecil (Des 2026).** Biaya yang dikirim dengan nominal **1–999 rupiah** (di bawah Rp 1.000) tetap **disimpan**, tetapi respons `preview`, `POST`, dan `PATCH` memuat satu `warnings[]` per biaya: `{ "code": "extra_cost_low", "message": "Ongkir di bawah Rp 1.000. Periksa lagi, mungkin kurang tiga angka nol." }` ⚠. `0`/kosong = tidak ada biaya, tanpa peringatan. Pesan tidak memuat nominalnya. Aplikasi menampilkan `warnings[].message` apa adanya (dialog submit memakai hasil `preview`).
 
 **Aturan hitung (server adalah sumber angka):**
 
@@ -1226,9 +1228,9 @@ Daftar tetap, tanpa paging: `[{ "id": "cash", "label": "Tunai" }, { "id": "trans
 |---|---|---|---|---|---|---|---|
 | `POST /sales-orders` `save_draft` | `draft` | — | — | — | — | — | ternak/karkas terkunci untuk order ini |
 | `…` `propose` / `POST …/propose` | `proposed` | — | — | — | — | — | — |
-| `…` `submit` / `POST …/submit` | `processing` | `completed` | `unpaid` | `unpaid` | — | — | Timbang Jual (bila bobot beda); stok produk *dipesan*; pendapatan tercatat |
-| `POST /payments` (sebagian) | — | — | `partially_paid` | `down_payment` | — | — | — |
-| `POST /payments` (lunas/lebih) | `completion_state` dievaluasi | — | `paid` | `paid` | — | — | `overpaid_amount` bila lebih |
+| `…` `submit` / `POST …/submit` | `processing` | `completed` | `unpaid` | — (terbit per pembayaran, §3) | — | — | Timbang Jual (bila bobot beda); stok produk *dipesan*; pendapatan tercatat |
+| `POST /payments` (sebagian) | — | — | `partially_paid` | terbit baru: `down_payment` | — | — | — |
+| `POST /payments` (lunas/lebih) | `completion_state` dievaluasi | — | `paid` | terbit baru: `paid` | — | — | `overpaid_amount` bila lebih |
 | *(waktu berjalan)* | — | — | `overdue` (turunan) | — | — | — | dihitung saat baca, tanpa job |
 | `POST /delivery-notes` | — | — | — | — | `issued` | `not_departed` | — |
 | `POST …/depart` | `shipped` | — | — | — | — | `in_transit` | stok cold storage keluar; karkas terjual; ternak keluar (`KELUAR-…`) |

@@ -7,6 +7,9 @@
 	import Card from '#lib/ui/Card.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import StatCard from '#lib/ui/StatCard.svelte';
+	import { createFeeFocus } from '../feeFocus';
+	import FeeWarning from '../FeeWarning.svelte';
+	import { EXTRA_COST_KIND, FEE_KINDS, isLowFee, LOW_FEE_CODE, lowFeeMessage } from '../fees';
 	import { PRICE_BASIS, qtyText } from '../labels';
 	import type { SalesOrderDetail } from '../types';
 	import ItemPicker from './ItemPicker.svelte';
@@ -17,6 +20,7 @@
 		lineFromDetail,
 		lineMessages,
 		mapFieldErrors,
+		parseMoney,
 		type ExtraCostsValues,
 		type FieldError,
 		type HeaderValues,
@@ -111,6 +115,7 @@
 	// Biaya pengiriman & chiller opsional: dilipat, terbuka sendiri bila sudah berisi atau ada galat
 	// (field galat harus terlihat agar fokus ke galat pertama berhasil).
 	let extraOpen = $state(Object.values(extra).some((v) => String(v ?? '').trim() !== ''));
+	const feeFocus = createFeeFocus();
 	const extraErr = $derived(Object.keys(errs.top).some((k) => k.startsWith('extra_costs.')));
 	$effect(() => {
 		if (extraErr) extraOpen = true;
@@ -162,9 +167,13 @@
 			// Alasan dari server (pesan field bila ada); total baru tampil setelah isian benar.
 			const why = [...new Set((j.fields ?? []).map((f) => f.message))];
 			preview = null;
+			warnings = []; // peringatan lama milik isian sebelumnya
 			previewNote = why.length ? why.join(' ') : (j.message ?? 'Pratinjau belum dapat dihitung.');
 		} catch {
-			if (my === ptick) previewNote = 'Server tidak dapat dihubungi. Coba lagi beberapa saat lagi.';
+			if (my === ptick) {
+				warnings = [];
+				previewNote = 'Server tidak dapat dihubungi. Coba lagi beberapa saat lagi.';
+			}
 		} finally {
 			if (my === ptick) previewBusy = false;
 		}
@@ -370,7 +379,8 @@
 		</div>
 		{#if previewBusy}<p class="muted" role="status" aria-live="polite">Menghitung…</p>{/if}
 		{#if previewNote}<p class="muted" role="status">{previewNote}</p>{/if}
-		{#each warnings as w (w.message)}
+		<!-- Peringatan biaya kecil tampil di bawah isiannya sendiri, tidak diulang di sini. Kunci = urutan: pesan bobot dua ternak bisa sama persis. -->
+		{#each warnings.filter((w) => w.code !== LOW_FEE_CODE) as w, i (i)}
 			<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>{w.message}</span></p>
 		{/each}
 
@@ -455,12 +465,25 @@
 			<details class="fold" bind:open={extraOpen}>
 			<summary><h2 class="sec">Biaya Pengiriman & Chiller <span class="opt">(opsional)</span></h2><Icon name="chevron-down" size={18} /></summary>
 			<div class="grid">
-				{#each [['shipping_amount', 'Ongkir (Rp)'], ['chiller_amount', 'Biaya chiller (Rp)'], ['driver_amount', 'Biaya driver (Rp)'], ['driver_overtime_amount', 'Biaya driver di luar jam kerja (Rp)'], ['other_amount', 'Biaya lainnya (Rp)']] as [k, l] (k)}
+				{#each FEE_KINDS as kind (kind)}
+					{@const k = `${kind}_amount` as const}
 					{@const ek = topErr(`extra_costs.${k}`)}
+					<!-- Peringatan baru muncul setelah isian ditinggalkan: mengetik 150000 melewati 1, 15, 150. -->
+					{@const low = !ek && !feeFocus.holds(k) && isLowFee(parseMoney(extra[k]))}
 					<div class="f">
-						<label for="x-{k}">{l}</label>
-						<input id="x-{k}" bind:value={extra[k as keyof ExtraCostsValues]} inputmode="numeric" autocomplete="off" aria-invalid={ek ? 'true' : undefined} aria-describedby={ek ? `x-${k}-e` : undefined} />
+						<label for="x-{k}">{EXTRA_COST_KIND[kind]} (Rp)</label>
+						<input
+							id="x-{k}"
+							bind:value={extra[k]}
+							inputmode="numeric"
+							autocomplete="off"
+							aria-invalid={ek ? 'true' : undefined}
+							aria-describedby={ek ? `x-${k}-e` : low ? `x-${k}-w` : undefined}
+							onfocus={() => feeFocus.enter(k)}
+							onblur={() => feeFocus.leave(k)}
+						/>
 						{#if ek}<p class="err" id="x-{k}-e" role="alert"><Icon name="circle-alert" size={16} /> {ek}</p>{/if}
+						{#if low}<FeeWarning id="x-{k}-w" message={lowFeeMessage(kind)} />{/if}
 					</div>
 				{/each}
 				{#each [['shipping_note', 'Keterangan ongkir'], ['other_note', 'Keterangan biaya lainnya']] as [k, l] (k)}
@@ -486,8 +509,8 @@
 
 	<dialog bind:this={dlg} aria-labelledby="dlg-submit" oncancel={(e) => busy && e.preventDefault()}>
 		<h2 id="dlg-submit">Submit sales order?</h2>
-		<!-- TODO(design): teks dialog Submit mengikuti halaman Detail (kalimat persis belum ada di DESIGN.md). -->
-		<p>Nota Timbang, Invoice, dan Kwitansi akan dibuat otomatis. Setelah di-submit, sales order tidak dapat diubah.</p>
+		<!-- TODO(design): teks dialog Submit sama dengan halaman Detail; disesuaikan dengan aturan kwitansi per pembayaran (05 §3). -->
+		<p>Nota Timbang dan Invoice akan dibuat otomatis; Kwitansi terbit saat pembayaran dicatat. Setelah di-submit, sales order tidak dapat diubah.</p>
 		{#if preview}
 			<dl class="sum">
 				<div><dt>Jumlah Ekor/Qty</dt><dd>{qtyText(preview.total_qty, preview.qty_unit)}</dd></div>
@@ -496,7 +519,9 @@
 			</dl>
 		{/if}
 		{#if previewNote}<p class="err" role="alert"><Icon name="circle-alert" size={16} /> {previewNote}</p>{/if}
-		{#each warnings as w (w.message)}<p class="muted">{w.message}</p>{/each}
+		{#each warnings as w, i (i)}
+			{#if w.code === LOW_FEE_CODE}<FeeWarning message={w.message ?? ''} />{:else}<p class="muted">{w.message}</p>{/if}
+		{/each}
 		<div class="actions">
 			<Button variant="ghost" onclick={() => !busy && dlg?.close()} disabled={busy}>Batal</Button>
 			<button class="btn-pri" type="submit" name="intent" value="submit" disabled={busy} aria-busy={busy}>Submit Sales Order</button>

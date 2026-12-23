@@ -3,6 +3,7 @@
 	import ActionDialog from './ActionDialog.svelte';
 	import type { ChillerDetails } from './chiller';
 	import { toLocalInput } from './chiller';
+	import { EXTRA_COST_KIND } from './fees';
 	import Field from './Field.svelte';
 	import Card from '#lib/ui/Card.svelte';
 
@@ -98,8 +99,8 @@
 			<div><dt>Kembali</dt><dd>{dateTime(chiller.return_at)}</dd></div>
 			<div><dt>Jam kerja</dt><dd>{chiller.work_start_time}–{chiller.work_end_time}</dd></div>
 			<div><dt>Jam lembur</dt><dd>{chiller.overtime_hours.replace('.', ',')} jam</dd></div>
-			{#if chiller.chiller_amount !== undefined}<div><dt>Biaya chiller</dt><dd>{rupiah(chiller.chiller_amount)}</dd></div>{/if}
-			{#if chiller.overtime_amount !== undefined}<div><dt>Biaya lembur driver</dt><dd>{rupiah(chiller.overtime_amount)}</dd></div>{/if}
+			{#if chiller.chiller_amount !== undefined}<div><dt>{EXTRA_COST_KIND.chiller}</dt><dd>{rupiah(chiller.chiller_amount)}</dd></div>{/if}
+			{#if chiller.overtime_amount !== undefined}<div><dt>{EXTRA_COST_KIND.driver_overtime}</dt><dd>{rupiah(chiller.overtime_amount)}</dd></div>{/if}
 			{#if chiller.rate_per_km_amount !== undefined}<div><dt>Tarif per km</dt><dd>{rupiah(chiller.rate_per_km_amount)}</dd></div>{/if}
 			{#if chiller.driver_overtime_rate_per_hour_amount !== undefined}
 				<div><dt>Tarif lembur per jam</dt><dd>{rupiah(chiller.driver_overtime_rate_per_hour_amount)}</dd></div>

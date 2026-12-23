@@ -607,6 +607,9 @@ func TestOpsRevisiDanVoidInvoice(t *testing.T) {
 	if opsS(nd, "amount_in_words") == "" || opsF(nd, "version") != ver+1 {
 		t.Fatalf("terbilang/versi: %v", nd)
 	}
+	if rr.Body["warnings"] != nil {
+		t.Fatalf("biaya wajar tanpa peringatan: %v", rr.Body["warnings"])
+	}
 	acts := fmt.Sprint(opsJ(nd, "allowed_actions"))
 	if !strings.Contains(acts, "revise") || !strings.Contains(acts, "void") {
 		t.Fatalf("allowed_actions: %s", acts)
@@ -631,6 +634,17 @@ func TestOpsRevisiDanVoidInvoice(t *testing.T) {
 	if opsFields(rr)["items"] != "Total baru lebih kecil dari pembayaran yang sudah masuk." {
 		t.Fatalf("galat: %v", rr.Body)
 	}
+	// biaya < Rp 1.000 tersimpan dengan peringatan (05 §5.2); 0 dan ≥ 1.000 tidak
+	rr = e.want(e.call("PATCH", e.fin, "/v1/invoices/"+inv, map[string]any{"version": cur, "reason": "koreksi biaya", "extra_costs": []any{
+		map[string]any{"kind": "shipping", "amount": 250000}, map[string]any{"kind": "driver_overtime", "amount": 999},
+		map[string]any{"kind": "chiller", "amount": 1000}, map[string]any{"kind": "driver", "amount": 0}}}), 200, "", "biaya kecil")
+	if ws, _ := rr.Body["warnings"].([]any); len(ws) != 1 || opsS(rr.Body, "warnings", 0, "code") != "extra_cost_low" ||
+		opsS(rr.Body, "warnings", 0, "message") != "Biaya driver di luar jam kerja di bawah Rp 1.000. Periksa lagi, mungkin kurang tiga angka nol." {
+		t.Fatalf("peringatan biaya kecil: %v", rr.Body["warnings"])
+	}
+	cur = e.invVer(inv)
+	e.want(e.call("PATCH", e.fin, "/v1/invoices/"+inv, map[string]any{"version": cur, "reason": "koreksi biaya", "extra_costs": []any{map[string]any{"kind": "shipping", "amount": 250000, "note": "ongkir"}}}), 200, "", "kembalikan biaya")
+	cur = e.invVer(inv)
 	// void invoice berbayar → 409 pesan persis; void bayar dulu
 	rr = e.post(e.fin, "/v1/invoices/"+inv+"/void", map[string]any{"reason": "salah terbit", "version": cur})
 	if e.want(rr, 409, "state_conflict", "void invoice berbayar"); opsMsg(rr) != "Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu." {
@@ -878,6 +892,19 @@ func TestOpsLampiranChiller(t *testing.T) {
 	g = e.want(e.get(e.fin, "/v1/sales-orders/"+so+"/chiller-details"), 200, "", "chiller berizin")
 	if opsF(g.Body, "data", "chiller_amount") != 602500 {
 		t.Fatalf("GET: %v", g.Body)
+	}
+
+	// hasil hitung < Rp 1.000 → peringatan, hanya bagi finance.view (nominalnya 💰)
+	small := map[string]any{"route": "A", "distance_km": "0.1", "depart_at": "2026-11-26T09:00:00+07:00", "return_at": "2026-11-26T10:00:00+07:00", "version": ver}
+	rr = e.want(e.call("PUT", e.fin, "/v1/sales-orders/"+so+"/chiller-details", small), 200, "", "chiller kecil")
+	if ws, _ := rr.Body["warnings"].([]any); len(ws) != 1 || opsS(rr.Body, "warnings", 0, "code") != "extra_cost_low" ||
+		opsS(rr.Body, "warnings", 0, "message") != "Biaya chiller di bawah Rp 1.000. Periksa lagi jarak, jam, dan tarif di Template Dokumen." {
+		t.Fatalf("peringatan chiller kecil: %v", rr.Body)
+	}
+	small["version"] = ver + 1
+	rr = e.want(e.call("PUT", noMoney, "/v1/sales-orders/"+so+"/chiller-details", small), 200, "", "chiller kecil tanpa finance.view")
+	if ws, _ := rr.Body["warnings"].([]any); len(ws) != 0 {
+		t.Fatalf("petunjuk nominal bocor: %v", rr.Body)
 	}
 
 	// SO diproses dengan invoice → butuh alasan; aturan revisi invoice

@@ -115,8 +115,8 @@ Efek lintas modul yang harus **atomik dalam satu transaksi** (dijalankan service
 
 | Aksi | Efek |
 |---|---|
-| Submit Sales Order | buat Nota Timbang + Invoice + Kwitansi; tandai ternak/stok *dipesan*; catat Timbang Jual bila bobot berbeda |
-| Catat pembayaran | perbarui sisa invoice & status; kwitansi → Lunas bila penuh |
+| Submit Sales Order | buat Nota Timbang + Invoice (kwitansi terbit saat pembayaran dicatat); tandai ternak/stok *dipesan*; catat Timbang Jual bila bobot berbeda |
+| Catat pembayaran | perbarui sisa invoice & status; terbitkan satu kwitansi untuk pembayaran itu |
 | Pengiriman berangkat | kurangi stok cold storage (tidak boleh minus); status SO → dikirim |
 | Invoice terbit | pendapatan terposting; ternak tercatat keluar |
 | Input bobot potong | buat karkas *fresh*; ternak tercatat keluar (pemotongan) |

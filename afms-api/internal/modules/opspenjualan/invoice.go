@@ -12,6 +12,7 @@ import (
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/httpx"
 	"afms-api/internal/platform/id"
+	"afms-api/internal/platform/salesfee"
 )
 
 // Pesan persis §6.13.3.
@@ -20,8 +21,6 @@ const (
 	msgInvAlreadyVoid   = "Invoice sudah dibatalkan."
 	msgInvTotalBelowPay = "Total baru lebih kecil dari pembayaran yang sudah masuk."
 )
-
-var feeKinds = map[string]bool{"shipping": true, "chiller": true, "driver": true, "driver_overtime": true, "other": true}
 
 // OptString membedakan "tidak dikirim", null, dan nilai (PATCH parsial).
 type OptString struct {
@@ -131,9 +130,26 @@ func (s *Service) invoiceFees(ctx context.Context, invID string) ([]feeRow, erro
 	return out, rows.Err()
 }
 
+// feeWarnings: peringatan biaya di bawah Rp 1.000 pada revisi yang sudah tersimpan (05 §5.2).
+func (s *Service) feeWarnings(in ReviseInput) []httpx.Warning {
+	if in.ExtraCosts == nil {
+		return nil
+	}
+	var out []httpx.Warning
+	for _, f := range *in.ExtraCosts {
+		if f.Amount == nil {
+			continue
+		}
+		if w, low := salesfee.LowWarning(f.Kind, *f.Amount, salesfee.HintTyped); low {
+			out = append(out, w)
+		}
+	}
+	return out
+}
+
 // ReviseInvoice — PATCH /v1/invoices/{id} (invoice.Revise). Revisi TERBATAS: jatuh tempo, PO, tanggal/alamat kirim,
 // harga satuan baris, dan biaya tambahan. Tidak menyentuh stok/ternak. Server menghitung ulang subtotal baris,
-// total, terbilang, status; nominal kwitansi dan baris Pendapatan sumber invoice menyesuaikan; revision +1.
+// total, terbilang, status; baris Pendapatan sumber invoice menyesuaikan (kwitansi per pembayaran tidak berubah); revision +1.
 // Mengembalikan nomor revisi baru.
 func (s *Service) ReviseInvoice(ctx context.Context, p *auth.Principal, invID string, in ReviseInput) (revision, version int, err error) {
 	inv, err := s.lockInvoice(ctx, p.FarmID, invID)
@@ -212,7 +228,7 @@ func (s *Service) ReviseInvoice(ctx context.Context, p *auth.Principal, invID st
 		seen := map[string]bool{}
 		for i, f := range *in.ExtraCosts {
 			fld := fmt.Sprintf("extra_costs.%d", i)
-			if !feeKinds[f.Kind] || f.Amount == nil || *f.Amount < 0 || *f.Amount > 1_000_000_000_000 || seen[f.Kind] || len([]rune(strings.TrimSpace(f.Note))) > 120 {
+			if !salesfee.Valid(f.Kind) || f.Amount == nil || *f.Amount < 0 || *f.Amount > 1_000_000_000_000 || seen[f.Kind] || len([]rune(strings.TrimSpace(f.Note))) > 120 {
 				v.Add(fld, apperr.FieldInvalid, "Biaya tambahan tidak valid.")
 				continue
 			}

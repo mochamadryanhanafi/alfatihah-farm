@@ -201,6 +201,21 @@ func TestRSKnownVector(t *testing.T) {
 	}
 }
 
+// Keterangan biaya boleh 120 karakter: label dilipat, seluruh teks tercetak, tak ada baris yang menabrak nominal.
+func TestTotalLabelPanjangDilipat(t *testing.T) {
+	note := strings.TrimSpace(strings.Repeat("keterangan panjang ", 6))
+	m := &docModel{kop: letterhead{name: "Farm Uji"}, title: "INVOICE", number: "INV-1",
+		totals: []kv{{"Biaya lainnya (" + note + " akhir)", fmtRupiah(1250000)}, {"Grand Total", fmtRupiah(3850000)}}}
+	pdf, pages := renderModel(m)
+	s := string(pdf)
+	if pages != 1 || !strings.Contains(s, "Biaya lainnya") || !strings.Contains(s, "akhir\\)") || !strings.Contains(s, "Rp 1.250.000") {
+		t.Fatalf("label panjang tidak tercetak utuh (halaman %d)", pages)
+	}
+	if strings.Contains(s, note) {
+		t.Fatal("label panjang seharusnya dilipat, bukan satu baris")
+	}
+}
+
 func TestPDFStrukturDanTeks(t *testing.T) {
 	m := &docModel{kop: letterhead{name: "Farm Uji", address: "Jl. Uji No. 1, Boyolali", phone: "0812", email: "uji@farm.test", city: "Boyolali",
 		signName: "Penandatangan Uji"}, title: "INVOICE", subtitle: "Invoice Penjualan", number: "INV-2026-10-0019", badge: "LUNAS",

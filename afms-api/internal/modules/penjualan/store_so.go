@@ -3,10 +3,12 @@ package penjualan
 import (
 	"context"
 	"fmt"
+	"slices"
 	"time"
 
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/id"
+	"afms-api/internal/platform/salesfee"
 )
 
 // nilUUID dipakai bila tidak ada baris yang dikecualikan.
@@ -100,15 +102,7 @@ func (s *store) getSO(ctx context.Context, farmID, soID string, forUpdate bool) 
 }
 
 func sortFees(f []Fee) {
-	rank := map[string]int{}
-	for i, k := range feeKinds {
-		rank[k] = i
-	}
-	for i := 1; i < len(f); i++ {
-		for j := i; j > 0 && rank[f[j].Kind] < rank[f[j-1].Kind]; j-- {
-			f[j], f[j-1] = f[j-1], f[j]
-		}
-	}
+	slices.SortStableFunc(f, func(a, b Fee) int { return salesfee.Rank(a.Kind) - salesfee.Rank(b.Kind) })
 }
 
 // insertSO menyimpan header + baris + biaya. Nomor dibuat di sini (docseq, tanggal order).

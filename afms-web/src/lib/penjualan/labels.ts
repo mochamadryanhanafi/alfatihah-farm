@@ -45,13 +45,7 @@ export const ITEM_TYPE: Record<string, string> = {
 
 export const SERVICE_KIND: Record<string, string> = { aqiqah: 'Jasa Potong Aqiqah', fertilizer: 'Pupuk Kandang (Kohe)' };
 
-export const EXTRA_COST_KIND: Record<string, string> = {
-	shipping: 'Ongkir',
-	chiller: 'Biaya chiller',
-	driver: 'Biaya driver',
-	driver_overtime: 'Biaya driver di luar jam kerja',
-	other: 'Biaya lainnya'
-};
+export { EXTRA_COST_KIND } from './fees';
 
 export const WEIGH_NOTE_STATUS: EntryMap = {
 	draft: { label: 'Draft', tone: 'neutral' },

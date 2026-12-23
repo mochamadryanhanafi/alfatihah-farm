@@ -120,6 +120,11 @@ func (h *Handler) readDetail(r *http.Request, path string) (map[string]any, erro
 
 // respondDetail menulis 200 + detail terbaru dokumen (setelah aksi). patch boleh menambah/mengubah field.
 func (h *Handler) respondDetail(w http.ResponseWriter, r *http.Request, path, id string, patch func(d map[string]any)) error {
+	return h.respondDetailWarn(w, r, path, id, nil, patch)
+}
+
+// respondDetailWarn seperti respondDetail, ditambah `warnings[]` (dihilangkan bila kosong).
+func (h *Handler) respondDetailWarn(w http.ResponseWriter, r *http.Request, path, id string, warns []httpx.Warning, patch func(d map[string]any)) error {
 	d, err := h.readDetail(r, path)
 	if err != nil {
 		return err
@@ -130,7 +135,7 @@ func (h *Handler) respondDetail(w http.ResponseWriter, r *http.Request, path, id
 	if patch != nil {
 		patch(d)
 	}
-	return httpx.JSON(w, http.StatusOK, d)
+	return httpx.JSONWithWarnings(w, http.StatusOK, d, warns)
 }
 
 func actions(d map[string]any) []string {
@@ -321,7 +326,7 @@ func (h *Handler) reviseInvoice(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	return h.respondDetail(w, r, "/v1/invoices/"+id, id, func(d map[string]any) {
+	return h.respondDetailWarn(w, r, "/v1/invoices/"+id, id, h.svc.feeWarnings(in), func(d map[string]any) {
 		d["revision"] = rev
 		d["version"] = ver
 		var add []string

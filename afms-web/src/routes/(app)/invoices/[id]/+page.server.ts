@@ -39,6 +39,6 @@ export const actions: Actions = {
 		const inv: InvoiceDetail = { ...cur.data, items: cur.data.items.map((it, i) => ({ ...it, id: it.id ?? (get(`item_${i}_id`) || undefined) })) };
 		const withItems = inv.items.length > 0 && inv.items.every((i) => Boolean(i.id)) && fd.has('item_0_price');
 		const body = buildReviseBody(inv, get, withItems, true);
-		return runPatch(e, path(e.params.id), body, 'Invoice direvisi. Total, kwitansi, dan pendapatan dihitung ulang oleh server.');
+		return runPatch(e, path(e.params.id), body, 'Invoice direvisi. Total dan pendapatan dihitung ulang oleh server.');
 	}
 };

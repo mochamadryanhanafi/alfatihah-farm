@@ -96,7 +96,7 @@
 				{:else if c.key === 'total'}
 					{r.total_amount === undefined ? '—' : rupiah(r.total_amount)}
 				{:else if c.key === 'docs'}
-					{#if r.has_documents}<span title="Nota timbang, invoice, dan kwitansi sudah dibuat"><Badge tone="success">Sudah dibuat</Badge></span>{:else}<span class="muted">—</span>{/if}
+					{#if r.has_documents}<span title="Nota timbang dan invoice sudah dibuat"><Badge tone="success">Sudah dibuat</Badge></span>{:else}<span class="muted">—</span>{/if}
 				{:else if c.key === 'status'}
 					<StatusBadge map={SALES_ORDER_STATUS} value={r.status} />
 				{:else}

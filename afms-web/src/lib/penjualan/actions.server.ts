@@ -53,20 +53,24 @@ export async function runDelete(event: RequestEvent, path: string, redirectTo: s
 	redirect(303, `${redirectTo}?dihapus=1`);
 }
 
-/** `PUT` dengan body JSON siap kirim; sukses mengembalikan `warnings` API (mis. tarif chiller belum diatur). */
+/** Pesan sukses + `warnings[].message` API apa adanya (mis. tarif chiller belum diatur, biaya di bawah Rp 1.000). */
+function withWarnings(okMessage: string, warnings: unknown[] | undefined): string {
+	const extra = ((warnings ?? []) as { message?: string }[]).map((w) => w.message).filter(Boolean).join(' ');
+	return extra ? `${okMessage} ${extra}` : okMessage;
+}
+
+/** `PUT` dengan body JSON siap kirim. */
 export async function runPut(event: RequestEvent, path: string, body: unknown, okMessage: string) {
 	const r = await api<unknown>(event, path, { method: 'PUT', body });
 	if (!r.ok) return toFailure(r.error);
-	const warnings = (r.warnings ?? []) as { code?: string; message?: string }[];
-	const extra = warnings.map((w) => w.message).filter(Boolean).join(' ');
-	return { ok: true, message: extra ? `${okMessage} ${extra}` : okMessage } satisfies ActionResult;
+	return { ok: true, message: withWarnings(okMessage, r.warnings) } satisfies ActionResult;
 }
 
 /** `PATCH` dengan body JSON. */
 export async function runPatch(event: RequestEvent, path: string, body: unknown, okMessage: string) {
 	const r = await api<unknown>(event, path, { method: 'PATCH', body });
 	if (!r.ok) return toFailure(r.error);
-	return { ok: true, message: okMessage } satisfies ActionResult;
+	return { ok: true, message: withWarnings(okMessage, r.warnings) } satisfies ActionResult;
 }
 
 /** POST tanpa alasan (mis. `complete`), pesan galat dari API. */

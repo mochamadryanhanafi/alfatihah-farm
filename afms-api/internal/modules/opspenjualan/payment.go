@@ -10,7 +10,7 @@ import (
 )
 
 // VoidPayment — POST /v1/payments/{id}/void (payment.Void). posted → void; invoice dihitung ulang (paid_amount,
-// overpaid, status dasar; overdue tetap turunan), kwitansi mengikuti invoice (status turunan), piutang customer naik.
+// overpaid, status dasar; overdue tetap turunan), kwitansi milik pembayaran itu dibatalkan, piutang customer naik.
 // Pendapatan diakui saat invoice terbit (basis akrual), jadi pembayaran tidak punya baris Pendapatan sendiri yang
 // perlu dibalik. Bukti bayar tetap tersimpan. Kunci: invoice DULU, baru pembayaran (urutan sama dengan CreatePayment
 // agar tidak deadlock).

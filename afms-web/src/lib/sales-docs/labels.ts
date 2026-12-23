@@ -45,13 +45,7 @@ export const SALE_TYPE_LABEL: Record<string, string> = {
 	mixed: 'Campuran'
 };
 
-export const EXTRA_COST_LABEL: Record<string, string> = {
-	shipping: 'Ongkir',
-	chiller: 'Biaya chiller',
-	driver: 'Biaya driver',
-	driver_overtime: 'Biaya driver di luar jam kerja',
-	other: 'Biaya lainnya'
-};
+export { EXTRA_COST_KIND as EXTRA_COST_LABEL } from '../penjualan/fees';
 
 export const RECEIPT_KIND_LABEL: Record<string, string> = {
 	payment: 'Dari pembayaran',

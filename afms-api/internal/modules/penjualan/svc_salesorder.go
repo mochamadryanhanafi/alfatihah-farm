@@ -10,6 +10,7 @@ import (
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/docseq"
 	"afms-api/internal/platform/id"
+	"afms-api/internal/platform/salesfee"
 )
 
 // Maksud simpan (intent) pada POST /v1/sales-orders.
@@ -175,6 +176,12 @@ func (s *Service) compose(ctx context.Context, p *auth.Principal, so *SalesOrder
 	}
 	if feesSent {
 		so.Fees = fees
+		// Hanya biaya yang dikirim pemanggil: tidak pernah membocorkan biaya tersimpan ke peran tanpa finance.view.
+		for _, f := range fees {
+			if w, low := salesfee.LowWarning(f.Kind, f.Amount, salesfee.HintTyped); low {
+				warnings = append(warnings, w)
+			}
+		}
 	}
 	finalizeSO(so, in.Items != nil)
 	return warnings, nil
@@ -327,7 +334,7 @@ func (s *Service) ProposeSalesOrder(ctx context.Context, p *auth.Principal, soID
 	return s.loadSODetail(ctx, p, so.ID)
 }
 
-// SubmitSalesOrder: draft/proposed → processing + Nota Timbang + Invoice + Kwitansi dalam satu transaksi.
+// SubmitSalesOrder: draft/proposed → processing + Nota Timbang + Invoice dalam satu transaksi (kwitansi terbit per pembayaran).
 func (s *Service) SubmitSalesOrder(ctx context.Context, p *auth.Principal, soID string) (*SODetailResult, error) {
 	if !validUUID(soID) {
 		return nil, apperr.NotFound()
@@ -339,7 +346,7 @@ func (s *Service) SubmitSalesOrder(ctx context.Context, p *auth.Principal, soID 
 }
 
 // submitLocked menjalankan seluruh efek submit dalam transaksi pemanggil (router membuka satu transaksi per POST).
-// Idempoten di basis data: indeks unik parsial weigh_notes_so_key / invoices_so_key / receipts_invoice_key menjamin
+// Idempoten di basis data: indeks unik parsial weigh_notes_so_key / invoices_so_key menjamin
 // satu SO tak pernah punya dokumen ganda walau dua permintaan berkunci berbeda berlomba (yang kedua menunggu kunci
 // baris SO lalu melihat status processing → 409).
 func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID string) error {

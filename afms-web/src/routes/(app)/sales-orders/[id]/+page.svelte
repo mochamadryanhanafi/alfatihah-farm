@@ -6,8 +6,10 @@
 	import DetailLayout from '#lib/penjualan/DetailLayout.svelte';
 	import DocLink from '#lib/penjualan/DocLink.svelte';
 	import DocumentFlow from '#lib/penjualan/DocumentFlow.svelte';
+	import FeeWarning from '#lib/penjualan/FeeWarning.svelte';
+	import { feeName, lowFeeMessages } from '#lib/penjualan/fees';
 	import InfoList from '#lib/penjualan/InfoList.svelte';
-	import { EXTRA_COST_KIND, ITEM_TYPE, label, PRICE_BASIS, qtyText, SALE_TYPE, SALES_ORDER_STATUS } from '#lib/penjualan/labels';
+	import { ITEM_TYPE, label, PRICE_BASIS, qtyText, SALE_TYPE, SALES_ORDER_STATUS } from '#lib/penjualan/labels';
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import { page as pg } from '$app/state';
@@ -36,6 +38,9 @@
 		...(money ? [{ key: 'price', label: 'Harga', align: 'right' as const }, { key: 'subtotal', label: 'Subtotal', align: 'right' as const }] : [])
 	]);
 
+	// Biaya di bawah Rp 1.000 hanya diingatkan selama masih bisa diperbaiki di sales order ini.
+	const lowFees = $derived(['draft', 'proposed'].includes(o.status) ? lowFeeMessages(o.extra_costs, data.chiller) : []);
+
 	const info = $derived([
 		{ label: 'Customer', ref: { base: '/customers', number: o.customer.name, id: o.customer.id, canOpen: o.customer.can_open } },
 		{ label: 'Tanggal Order', text: date(o.order_date) },
@@ -49,6 +54,10 @@
 		{ label: 'Dibatalkan', text: o.cancelled_at ? dateTime(o.cancelled_at) : undefined }
 	]);
 </script>
+
+{#snippet feeWarnings()}
+	{#each lowFees as m (m)}<FeeWarning message={m} />{/each}
+{/snippet}
 
 <PageHeader title={o.number} subtitle="Sales Order">
 	{#snippet actions()}
@@ -68,14 +77,15 @@
 			/>
 		{/if}
 		{#if allowed('submit')}
-			<!-- TODO(design): teks dialog Submit mengikuti spesifikasi "Dokumen dibuat otomatis"; kalimat persisnya belum ada di DESIGN.md. -->
+			<!-- TODO(design): teks dialog Submit disesuaikan dengan aturan kwitansi per pembayaran (05 §3); kalimat persisnya belum ada di DESIGN.md. -->
 			<ActionDialog
 				name="submit"
 				label="Submit Sales Order"
 				title="Submit sales order?"
-				description="Nota Timbang, Invoice, dan Kwitansi akan dibuat otomatis. Setelah di-submit, sales order tidak dapat diubah."
+				description="Nota Timbang dan Invoice akan dibuat otomatis; Kwitansi terbit saat pembayaran dicatat. Setelah di-submit, sales order tidak dapat diubah."
 				action="?/submit"
 				confirmLabel="Submit Sales Order"
+				children={lowFees.length ? feeWarnings : undefined}
 			/>
 		{/if}
 		{#if canCancel}
@@ -126,7 +136,7 @@
 {/if}
 {#if pg.url.searchParams.get('disimpan')}
 	<!-- TODO(design): teks sukses simpan sales order belum ada di DESIGN.md. -->
-	<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>{pg.url.searchParams.get('disimpan') === 'submit' ? 'Sales order di-submit. Nota Timbang, Invoice, dan Kwitansi dibuat otomatis.' : pg.url.searchParams.get('disimpan') === 'propose' ? 'Sales order disimpan dan diajukan.' : 'Sales order disimpan.'}</span></p>
+	<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>{pg.url.searchParams.get('disimpan') === 'submit' ? 'Sales order di-submit. Nota Timbang dan Invoice dibuat otomatis.' : pg.url.searchParams.get('disimpan') === 'propose' ? 'Sales order disimpan dan diajukan.' : 'Sales order disimpan.'}</span></p>
 {/if}
 {#if o.submitted_at}
 	<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>Dokumen dibuat otomatis pada {dateTime(o.submitted_at)}.</span></p>
@@ -188,12 +198,13 @@
 					<div><dt>Subtotal produk</dt><dd>{rupiah(o.subtotal_amount)}</dd></div>
 					{#each o.extra_costs ?? [] as x (x.kind)}
 						<div>
-							<dt>{label(EXTRA_COST_KIND, x.kind)}{#if x.note} ({x.note}){/if}</dt>
+							<dt>{feeName(x.kind, x.note)}</dt>
 							<dd>{x.amount === undefined ? '—' : rupiah(x.amount)}</dd>
 						</div>
 					{/each}
 					{#if o.total_amount !== undefined}<div class="grand"><dt>Total</dt><dd>{rupiah(o.total_amount)}</dd></div>{/if}
 				</dl>
+				{#if lowFees.length}<div class="fee-warn">{@render feeWarnings()}</div>{/if}
 			{/if}
 		</Card>
 	{/snippet}
@@ -238,6 +249,12 @@
 	.totals dd {
 		margin: 0;
 		font-variant-numeric: tabular-nums;
+	}
+	.fee-warn {
+		display: grid;
+		gap: 6px;
+		justify-items: end;
+		padding: 0 16px 12px;
 	}
 	.grand {
 		padding-top: 6px;

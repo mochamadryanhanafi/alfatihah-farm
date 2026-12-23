@@ -1,9 +1,9 @@
 // Revisi invoice terbatas (07 §6.13.3): `PATCH /v1/invoices/{id}` hanya berisi field yang berubah.
 // Server menghitung ulang subtotal/total/terbilang/status — klien tidak menghitung apa pun.
+import { FEE_KINDS } from '../penjualan/fees';
 import type { InvoiceDetail } from './types';
 
-export const FEE_KINDS = ['shipping', 'chiller', 'driver', 'driver_overtime', 'other'] as const;
-export type FeeKind = (typeof FEE_KINDS)[number];
+export { FEE_KINDS };
 
 const MONEY = /^\d+$/;
 

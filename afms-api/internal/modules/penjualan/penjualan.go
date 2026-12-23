@@ -2,8 +2,9 @@
 // pembayaran, pengiriman, dan jasa (AFMS-501…521, P-02, P-11). Kontrak: docs/endpoints/05-penjualan.md.
 //
 // Inti aturan (semuanya dihitung SERVER, bilangan bulat):
-//   - SUBMIT sales order membuat Nota Timbang + Invoice + Kwitansi sekaligus dalam satu transaksi dan idempoten
+//   - SUBMIT sales order membuat Nota Timbang + Invoice sekaligus dalam satu transaksi dan idempoten
 //     (indeks unik parsial per SO di basis data; kirim ulang tidak menggandakan dokumen).
+//   - kwitansi terbit saat pembayaran dicatat, satu per pembayaran (docs §3).
 //   - total / sisa / terbilang dihitung server; status invoice dihitung dari pembayaran & jatuh tempo (overdue = turunan).
 //   - pembayaran mengurangi sisa; kelebihan bayar dicatat (overpaid_amount), tidak memblokir.
 //   - satu ternak / karkas hanya di satu SO aktif (indeks unik parsial sales_order_items).
@@ -60,7 +61,7 @@ const (
 	InvCancelled     = "cancelled"
 )
 
-// Status kwitansi (turunan dari invoice).
+// Status kwitansi (docs §3): ditetapkan hasil pembayarannya; RcUnpaid hanya pada kwitansi lama sebelum fix-receipts.
 const (
 	RcUnpaid      = "unpaid"
 	RcDownPayment = "down_payment"
@@ -104,7 +105,6 @@ var (
 	dnTypes       = map[string]bool{"live_animal": true, "meat_product": true}
 	soStatuses    = map[string]bool{SODraft: true, SOProposed: true, SOProcessing: true, SOShipped: true, SOCompleted: true, SOCancelled: true}
 	invStatuses   = map[string]bool{InvUnpaid: true, InvPartiallyPaid: true, InvOverdue: true, InvPaid: true, InvCancelled: true}
-	feeKinds      = []string{"shipping", "chiller", "driver", "driver_overtime", "other"}
 )
 
 // Customer adalah master customer.
