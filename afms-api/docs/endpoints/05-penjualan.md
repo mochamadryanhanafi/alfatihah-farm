@@ -144,7 +144,7 @@ Label Indonesia hanya untuk padanan; API tidak mengirim label.
 | `service` | Jasa Aqiqah & Pupuk | tidak |
 | `custom` | Paket / Lainnya (P-11) | tidak |
 
-**`service_kind`** — `aqiqah` Jasa Potong Aqiqah (satuan `ekor`) · `fertilizer` Pupuk Kandang (Kohe) (satuan `karung`).
+**`service_kind`** — `aqiqah` Jasa Potong Aqiqah · `fertilizer` Pupuk Kandang (Kohe). **Satuan tidak melekat pada jenis** (Des 2026): tiap jasa punya `unit` teks bebas (≤ 20, mis. `ekor`, `karung`, `plastik PE`) yang diatur di Master Data `sales-services` (`07` §6.2.1). Klien menampilkan `unit` dari server apa adanya dan tidak menulis `karung`/`ekor` sendiri.
 
 **`extra_cost_kind`** — `shipping` Ongkir · `chiller` Biaya chiller · `driver` Biaya driver · `driver_overtime` Biaya driver di luar jam kerja · `other` Biaya lainnya. **Nama ini satu-satunya**: layar, PDF invoice, dan pesan server memakainya persis sama (sumber di server: `internal/platform/salesfee`). Bila `note` terisi, keterangannya ditulis dalam kurung sesudah nama — di layar **dan** di PDF, mis. `Biaya lainnya (e-toll)`; urutan baris = urutan daftar ini.
 
@@ -243,7 +243,7 @@ Tipe mengikuti konvensi §2: `uuid`, `date`, `datetime`, `money` (int64 rupiah),
 | `livestock` | `{id, eartag, can_open}` \| null | hanya `livestock` |
 | `stock_id` / `product_id` / `carcass_id` / `service_id` | uuid \| null | rujukan sumber sesuai `type` |
 | `qty` | qty | ternak & karkas selalu `"1"` |
-| `unit` | string | `ekor` \| `kg` \| `pcs` \| `set` \| `karung` \| `paket` \| teks bebas (`custom`) |
+| `unit` | string | `ekor` \| `kg` \| `pcs` \| `set` \| `paket` \| teks bebas (`custom`, dan `service` = satuan di master jasa, mis. `karung`, `plastik PE`) |
 | `weight_g` | gram \| null | bobot transaksi (ternak), berat (produk berat, karkas); `null` untuk satuan/jasa/custom |
 | `last_weight_g` | gram \| null | bobot terakhir ternak saat disimpan |
 | `is_weight_overridden` | bool | `weight_g` ≠ `last_weight_g` → dicatat sebagai Timbang Jual saat submit |
@@ -577,18 +577,20 @@ Baris `items[]` — field bersama: `type` (wajib), `unit_price` (money \| null; 
 
 #### `POST /v1/sales-orders/preview` — AFMS-505 (bilah bawah & langkah 4)
 
-Body = body sales order tanpa `intent`. **Tidak menyimpan apa pun**, tanpa `Idempotency-Key`. Validasi rujukan dan angka tetap berjalan; kelengkapan (`customer_id`, minimal satu item) **tidak** dipaksakan agar bisa dipanggil sejak langkah 2.
+Body = body sales order tanpa `intent`. **Tidak menyimpan apa pun**, tanpa `Idempotency-Key`. Query opsional `exclude_sales_order_id` (Des 2026): saat mengubah draft, isi dengan id draft itu supaya ternak dan karkas miliknya sendiri tidak dianggap terpakai order lain; bukan UUID → `400 bad_request`. Validasi rujukan dan angka tetap berjalan; kelengkapan (`customer_id`, minimal satu item) **tidak** dipaksakan agar bisa dipanggil sejak langkah 2.
 
 ```json
 { "data": { "sale_type": "live_animal", "item_count": 3, "total_qty": "3", "qty_unit": "ekor", "total_weight_g": 120600,
     "items": [ { "index": 0, "type": "livestock", "title": "DMB-0142", "subtitle": "Jantan Muda · Garut · Kandang 2",
                  "weight_g": 38500, "last_weight_g": 38500, "is_weight_overridden": false,
-                 "price_unit": "kg", "unit_price": 50000, "price_source": "default", "subtotal_amount": 1925000 } ],
+                 "unit": "ekor", "price_unit": "kg", "unit_price": 50000, "price_source": "default", "subtotal_amount": 1925000 } ],
     "subtotal_amount": 6616500,
     "extra_costs": [ { "kind": "shipping", "amount": 150000, "note": null } ],
     "extra_cost_total_amount": 150000, "total_amount": 6766500 },
   "warnings": [ { "code": "weight_overridden", "message": "Bobot terakhir 43,2 kg · berbeda, dicatat sebagai Timbang Jual" } ] }
 ```
+
+`items[].unit` (Des 2026) = satuan yang akan disimpan. Untuk jasa isinya satuan master saat ini, yang bisa berbeda dari satuan draft lama yang sedang diubah.
 
 Aplikasi boleh menghitung reaktif sambil mengetik; angka langkah 4 dan dialog `Submit sales order?` memakai hasil endpoint ini.
 
@@ -663,7 +665,7 @@ Ternak/karkas yang dikeluarkan dari order dilepas kuncinya dalam transaksi yang 
 
 #### `POST /v1/sales-orders/{id}/propose` 🔁 — tombol `Ajukan`
 
-Body kosong `{}`. `draft` → `proposed`. Validasi kelengkapan dijalankan ulang (`Customer wajib dipilih.`, `Tambahkan minimal satu item.`). Belum membuat dokumen. Status lain → `409 state_conflict` ⚠ `Sales order sudah diajukan.` Respons `200` + `SalesOrderDetail`.
+Body kosong `{}`. `draft` → `proposed`. Validasi kelengkapan dijalankan ulang (`Customer wajib dipilih.`, `Tambahkan minimal satu item.`), dan jasa yang sudah dinonaktifkan ditolak (`422 reference_not_found`, `items.N.service_id`: `Jasa tidak ditemukan.`) seperti pada submit draft. Belum membuat dokumen. Status lain → `409 state_conflict` ⚠ `Sales order sudah diajukan.` Respons `200` + `SalesOrderDetail`.
 
 #### `POST /v1/sales-orders/{id}/submit` 🔁 — tombol `Submit Sales Order`
 
@@ -743,7 +745,9 @@ Sheet `Pilih Karkas`. Karkas yang belum terjual dan belum ada di SO lain. Query:
 
 #### `GET /v1/services/catalog` — sheet `Jasa Aqiqah & Pupuk`
 
-Tanpa query. Harga bawaan dari master harga (web).
+Tanpa query. Sumber: Master Data `sales-services` (`07` §6.2.1), hanya butir aktif, urut `kind` lalu nama. Nama, satuan, dan harga bawaan diatur di sana; farm yang belum mengisinya menerima `[]`.
+
+**Satuan dicuplik ke baris SO saat disimpan.** Mengubah satuan di master tidak mengubah sales order, invoice, atau laporan yang sudah ada. Submit memakai nama, satuan, jumlah, dan harga yang tersimpan di draft; `service_name` di `GET /v1/services` juga nama yang tersimpan. `PATCH` yang mengirim `items` (dan `preview`) memakai satuan master **saat itu**.
 
 ```json
 { "data": [ { "service_id": "0193…", "kind": "aqiqah", "name": "Jasa Potong Aqiqah", "unit": "ekor", "default_price": 150000 },
@@ -1179,12 +1183,14 @@ Daftar **baris jasa** (`item_type = service`) di sales order, satu butir per bar
               "qty": "2", "unit": "ekor", "unit_price": 150000, "subtotal_amount": 300000, "invoice": null } ],
   "page": { "next_cursor": "eyJ…", "has_more": true, "total": 18 },
   "summary": {
-    "aqiqah_this_month": { "amount": 1050000, "order_count": 2, "qty": "7", "unit": "ekor" },
-    "fertilizer_this_month": { "amount": 1500000, "order_count": 1, "qty": "100", "unit": "karung" },
-    "filtered": { "order_count": 18, "qty": "63", "amount": 9450000 } } }
+    "aqiqah_this_month": { "amount": 1050000, "order_count": 2, "qty": "7", "unit": "ekor", "quantities": [ { "qty": "7", "unit": "ekor" } ] },
+    "fertilizer_this_month": { "amount": 1500000, "order_count": 2, "qty": "100", "unit": "karung/plastik PE",
+                               "quantities": [ { "qty": "60", "unit": "karung" }, { "qty": "40", "unit": "plastik PE" } ] },
+    "filtered": { "order_count": 18, "qty": "63", "unit": "ekor", "quantities": [ { "qty": "63", "unit": "ekor" } ], "amount": 9450000 } } }
 ```
 - `invoice`: `DocRef` bila SO sudah di-submit; `null` → `Belum di-submit, belum ada invoice`.
 - `summary.*_this_month` (2 kartu atas) selalu untuk bulan berjalan dan **kedua** jenis, tidak ikut `kind`/`q`; `summary.filtered` ikut `kind` + `q`. SO `cancelled` tidak dihitung dan tidak ditampilkan. Semua `amount`, `unit_price`, `subtotal_amount` 💰.
+- **Satuan di `summary`** mengikuti satuan yang tersimpan di baris SO, bukan nilai tetap. `quantities` = jumlah per satuan (terbesar dulu; `[]` bila tanpa order). `qty` = jumlah semuanya; `unit` = satuan yang dipakai, digabung `/` bila lebih dari satu (mis. `karung/plastik PE`) supaya jumlah campuran tidak berlabel satu satuan. Tanpa order, `unit` = satuan jasa aktif jenis itu di master; master kosong → `""`. `order_count` tidak menghitung ganda order yang memuat dua satuan. `quantities` dan `filtered.unit` baru (Des 2026), tambahan saja.
 - Tanpa endpoint tulis: order baru dibuat lewat `POST /v1/sales-orders` dengan baris `service` (FAB dari izin `sales.manage`). Catatan lama pra-penggabungan hanya di web.
 
 ---

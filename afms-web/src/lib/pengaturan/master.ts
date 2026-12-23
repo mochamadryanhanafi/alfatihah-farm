@@ -30,7 +30,14 @@ export const ENUM_VALUE_LABEL: Record<string, string> = {
 	night: 'Malam',
 	task_completion: 'Penyelesaian Tugas',
 	punctuality: 'Ketepatan Waktu',
-	shift_attendance: 'Kehadiran Shift'
+	shift_attendance: 'Kehadiran Shift',
+	aqiqah: 'Jasa Aqiqah',
+	fertilizer: 'Pupuk'
+};
+
+/** Petunjuk di bawah isian tertentu (`dataset.field`). TODO(design): teks baru, belum ada di DESIGN.md. */
+export const FIELD_HINT: Record<string, string> = {
+	'sales-services.unit': 'Contoh: ekor, karung, plastik PE. Dipakai juga sebagai satuan harga. Order yang sudah tersimpan tidak berubah.'
 };
 
 /** Nilai satu field → teks tampilan. Uang hanya bila nilainya ada (tidak pernah "Rp 0" pengganti). */

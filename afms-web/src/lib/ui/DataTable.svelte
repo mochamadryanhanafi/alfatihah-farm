@@ -23,7 +23,8 @@
 	}: {
 		columns: Column[];
 		rows: readonly T[];
-		rowKey: (row: T) => string;
+		/** Kunci unik per baris (kunci ganda menjatuhkan halaman). Tanpa id unik, sertakan `index`. */
+		rowKey: (row: T, index: number) => string;
 		/** Isi satu sel. Kembalikan teks/markup; tautan aksi diletakkan di kolom terakhir. */
 		cell: Snippet<[T, Column]>;
 		/** Isi judul kolom (mis. kotak centang "pilih semua"); bawaan = `label`. */
@@ -43,7 +44,7 @@
 			</tr>
 		</thead>
 		<tbody>
-			{#each rows as r (rowKey(r))}
+			{#each rows as r, i (rowKey(r, i))}
 				<tr>
 					{#each columns as c (c.key)}
 						<td class="{c.align ?? 'left'}" class:hide={c.hideOnMobile} data-label={c.label}>{@render cell(r, c)}</td>

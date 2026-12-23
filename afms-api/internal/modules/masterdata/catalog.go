@@ -41,7 +41,7 @@ const (
 	sysExpenseCat = `(t.is_system OR t.name LIKE '% (Sistem)' OR t.name = 'Gaji ABK / Karyawan')`
 )
 
-// Katalog adalah daftar 23 dataset berurutan (grup, lalu urutan tampil Master Data web).
+// Katalog adalah daftar 24 dataset berurutan (grup, lalu urutan tampil Master Data web).
 // Label mengikuti afms-web/src/lib/pengaturan/sample.ts (turunan DESIGN web §12.2).
 var catalog = buildCatalog()
 
@@ -168,6 +168,18 @@ func buildCatalog() []*Dataset {
 			},
 			InsertExtra: map[string]any{"category_name": "Lainnya"},
 			Usage:       sum(cnt("product_stocks", "product_type_id"), cnt("cold_storage_receipts", "product_type_id"), cnt("expenses", "product_id"), cnt("invoice_items", "product_id")),
+		},
+		// Jasa di sales order. Nama, satuan, dan harga dicuplik ke baris SO, jadi mengubah master tidak mengubah dokumen lama.
+		{Key: "sales-services", Group: "product_warehouse", Label: "Jasa Aqiqah & Pupuk", Table: "sales_services", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
+			CodePrefix: "JSA",
+			Fields: []Field{
+				fEnum("kind", "Jenis", "aqiqah", "fertilizer").req(),
+				fStr("unit", "Satuan", 20).req(),
+				{Key: "default_price_amount", Label: "Harga Bawaan", Type: TMoney, Required: true, Min: i64(1), Col: "default_price"},
+			},
+			Filters: []Filter{{Key: "kind", Col: "kind", Enum: []string{"aqiqah", "fertilizer"}}},
+			Usage:   `(SELECT count(*) FROM sales_order_items x WHERE x.farm_id = t.farm_id AND x.service_id = t.id)`,
+			hooks:   salesServiceHooks,
 		},
 		{Key: "warehouses", Group: "product_warehouse", Label: "Storage/Gudang", Table: "warehouses", Scope: "farm", CanCreate: true, CanDelete: true, WritePerm: PermManage,
 			CodePrefix: "GDG",

@@ -41,6 +41,7 @@ var DatasetKeys = map[string]bool{
 	"stock-categories": true, "kpi-definitions": true, "diseases": true, "medicines": true, "vaccines": true, "breeds": true,
 	"weight-grades": true, "animal-types": true, "suppliers": true, "products": true, "warehouses": true,
 	"storage-locations": true, "expense-categories": true, "revenue-categories": true, "positions": true,
+	"treatment-types": true, "mortality-causes": true, "sales-services": true,
 }
 
 // ExportRequest adalah permintaan ekspor yang sudah divalidasi bentuknya.

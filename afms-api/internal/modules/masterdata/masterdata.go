@@ -1,4 +1,4 @@
-// Package masterdata melayani 6 endpoint Master Data generik (docs/endpoints/07-web-admin.md §6.2) untuk 21 dataset
+// Package masterdata melayani 6 endpoint Master Data generik (docs/endpoints/07-web-admin.md §6.2) untuk 24 dataset
 // referensi. Modul ini bertipe AGREGAT: ia membaca lintas tabel (jumlah pemakaian `usage_count`, populasi blok, stok
 // gudang) dengan SQL read-only, dan MENULIS hanya ke tabel master yang dimiliki tiap dataset (lihat catalog.go:
 // kolom Table). Kolom/tabel tambahan dibuat migrasi 0820_masterdata.sql.

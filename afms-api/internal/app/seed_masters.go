@@ -225,6 +225,7 @@ func SeedMasters(ctx context.Context, d *db.DB, farmID, actorEmail string, commi
 		// --- sengaja tidak diisi ---
 		for _, s := range []struct{ label, table, reason string }{
 			{"Jenis Hewan & Harga", "animal_types", "harga bawaan wajib dan tidak boleh dikarang — isi oleh Finance/Manajemen"},
+			{"Jasa Aqiqah & Pupuk", "sales_services", "satuan & harga bawaan wajib dan tidak boleh dikarang — isi oleh Finance/Manajemen"},
 			{"Storage/Gudang", "warehouses", "nama fasilitas & kapasitas fisik hanya diketahui tim lapangan"},
 			{"Master Obat", "medicines", "belum ada daftar obat resmi farm — isi dari stok/apotek farm"},
 			{"Master Vaksin", "vaccines", "belum ada daftar vaksin resmi farm — isi dari program vaksinasi farm"},

@@ -343,9 +343,10 @@ func (s *store) reservedQtyMilli(ctx context.Context, farmID, productID, exclude
 
 // --- master jasa ---------------------------------------------------------------------------------------------
 
-func (s *store) findService(ctx context.Context, farmID, serviceID string) (*ServiceCatalogItem, error) {
+// findService mencari jasa aktif; includeInactive hanya untuk submit SO yang sudah diajukan (barisnya tidak dapat diganti lagi).
+func (s *store) findService(ctx context.Context, farmID, serviceID string, includeInactive bool) (*ServiceCatalogItem, error) {
 	var sc ServiceCatalogItem
-	err := s.q(ctx).QueryRow(ctx, `SELECT id, kind, name, unit, default_price FROM sales_services WHERE farm_id = $1 AND id = $2 AND is_active`, farmID, serviceID).
+	err := s.q(ctx).QueryRow(ctx, `SELECT id, kind, name, unit, default_price FROM sales_services WHERE farm_id = $1 AND id = $2 AND (is_active OR $3)`, farmID, serviceID, includeInactive).
 		Scan(&sc.ID, &sc.Kind, &sc.Name, &sc.Unit, &sc.DefaultPrice)
 	if err != nil {
 		if db.IsNoRows(err) {

@@ -184,6 +184,14 @@ describe('validasi master data menurut katalog', () => {
 		expect(r.errors.side).toBe('Sisi tidak valid.');
 		expect(r.errors.pen_id).toBe('Kandang wajib diisi.');
 	});
+	it('rupiah dengan titik ribuan tidak dibaca sebagai desimal', () => {
+		const price = (text: string) => parseDatasetRecord({ name: 'Pupuk', kind: 'fertilizer', unit: 'plastik PE', default_price_amount: text }, field('sales-services'));
+		for (const text of ['15000', '15.000', 'Rp 15.000']) expect(price(text)).toMatchObject({ errors: {}, body: { default_price_amount: 15_000, unit: 'plastik PE' } });
+		for (const text of ['12,5', '-1', 'abc']) expect(price(text).errors.default_price_amount).toBe('Harga Bawaan tidak valid.');
+		expect(price('0').errors.default_price_amount).toBe('Harga Bawaan di luar batas (1–).');
+		const t = parseTemplates({ default_tax_percent: '11', 'chiller.work_start_time': '08:00', 'chiller.work_end_time': '17:00', 'chiller.rate_per_km_amount': '5.000', 'chiller.driver_overtime_rate_per_hour_amount': 'Rp 25.000' }, true);
+		expect(t).toMatchObject({ errors: {}, body: { chiller: { rate_per_km_amount: 5000, driver_overtime_rate_per_hour_amount: 25_000 } } });
+	});
 	it('gram dari kg, kode kosong = null, boolean', () => {
 		const r = parseDatasetRecord({ name: 'Grade X', min_weight_g: '25', max_weight_g: '' }, field('weight-grades'));
 		expect(r.errors).toEqual({});
@@ -293,7 +301,7 @@ describe('data contoh menurut izin', () => {
 		expect(sampleGeneral().operations.max_weight_g).toBe(250_000);
 		expect(sampleRoles().find((r) => r.code === 'super_admin')!.permissions).toEqual(['*']);
 		expect(sampleUsers().map((u) => u.status)).toEqual(['active', 'active', 'invited', 'inactive']);
-		expect(sampleDatasets(['*'])).toHaveLength(23);
+		expect(sampleDatasets(['*'])).toHaveLength(24);
 	});
 });
 

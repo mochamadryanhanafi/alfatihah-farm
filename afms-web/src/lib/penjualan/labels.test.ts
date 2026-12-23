@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildReceiveBody, jakartaIso, parseKg, parseQty } from './receive';
-import { COMPLETION_STATE, CUSTOMER_SHIPMENT_STATUS, docEntry, entry, label, qtyText, SALES_ORDER_STATUS, SHIPMENT_STATUS, signed } from './labels';
+import { COMPLETION_STATE, CUSTOMER_SHIPMENT_STATUS, docEntry, entry, label, qtyText, SALES_ORDER_STATUS, serviceQty, SHIPMENT_STATUS, signed } from './labels';
 import { dateRange, isPeriodKey, jakartaToday } from './period';
 
 describe('label enum', () => {
@@ -93,5 +93,15 @@ describe('penyusun badan penerimaan pengiriman', () => {
 		const bad = buildReceiveBody({ recipient_name: 'Ani', mode: 'total_only' }, []);
 		expect(bad.ok).toBe(false);
 		if (!bad.ok) expect(bad.errors.map((e) => e.message)).toEqual(['Total qty diterima wajib diisi.', 'Total bobot diterima wajib diisi.']);
+	});
+});
+
+describe('serviceQty', () => {
+	it('menampilkan jumlah per satuan apa adanya dari server', () => {
+		expect(serviceQty({ qty: '1050.5', unit: 'karung/plastik PE', quantities: [{ qty: '1000', unit: 'karung' }, { qty: '50.5', unit: 'plastik PE' }] })).toBe('1.000 karung · 50,5 plastik PE');
+	});
+	it('tanpa order: satuan dari master; master kosong: angka saja, tidak mengarang satuan', () => {
+		expect(serviceQty({ qty: '0', unit: 'plastik PE', quantities: [] })).toBe('0 plastik PE');
+		expect(serviceQty({ qty: '0', unit: '' })).toBe('0');
 	});
 });

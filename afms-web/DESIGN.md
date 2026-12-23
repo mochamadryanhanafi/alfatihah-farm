@@ -568,7 +568,7 @@ Sembilan halaman. **Sales Order** adalah satu-satunya pintu input; dokumen lain 
 
 **Aksi header:** **[Primary] Order Jasa Aqiqah / Order Pupuk** · Laporan
 
-1. **Stat (4):** Aqiqah Bulan Ini · Pupuk Bulan Ini · Total (sesuai filter) · Jumlah Order
+1. **Stat (3):** Aqiqah Bulan Ini · Pupuk Bulan Ini · Total (sesuai filter). Jumlah memakai satuan yang tersimpan di order (`100 karung · 50 plastik PE`); kartu Jumlah Order dihapus (Des 2026), angkanya ada di kaki tabel: `Total {n} order (sesuai filter) · {jumlah} {satuan}`. Tombol header **Atur Jasa & Satuan** membuka Master Data bagi yang boleh mengubahnya
 2. **Tab:** Jasa Aqiqah · Pupuk
 3. **Filter:** cari no. SO/customer, tanggal, customer
 4. **Tabel (per baris item SO):** No. SO · Tanggal · Nama Customer · Item · Jumlah · Harga · Subtotal · Status · Invoice (tanpa aksi baris); kartu tambahan bersyarat: Riwayat Sebelum Digabung ke Sales Order
@@ -785,7 +785,7 @@ Satu menu berisi **sepuluh tab**. Baris tab tampil di atas judul halaman dan bis
 | Kesehatan | Master Penyakit, Master Obat, Master Vaksin |
 | Ternak | Ras Ternak, Grade Bobot, Jenis Hewan & Harga |
 | Relasi | Supplier |
-| Produk & Gudang | Produk, Storage/Gudang, Lokasi Simpan (Rak/Bin) |
+| Produk & Gudang | Produk, Jasa Aqiqah & Pupuk (jenis, satuan bebas, harga bawaan), Storage/Gudang, Lokasi Simpan (Rak/Bin) |
 | Keuangan | Kategori Biaya, Kategori Pendapatan |
 | Diatur di Menu Lain | Customer, Mitra, Stok & Persediaan |
 

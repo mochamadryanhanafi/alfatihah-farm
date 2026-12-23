@@ -315,10 +315,19 @@ export interface ServiceRow {
 	invoice: DocRef | null;
 }
 
+export interface ServiceStat {
+	amount?: number;
+	order_count: number;
+	qty: string;
+	unit: string;
+	/** Jumlah per satuan; satuan jasa bisa diganti di Master Data, jadi satu periode bisa memuat beberapa satuan. */
+	quantities?: { qty: string; unit: string }[];
+}
+
 export interface ServiceSummary {
-	aqiqah_this_month: { amount?: number; order_count: number; qty: string; unit: string };
-	fertilizer_this_month: { amount?: number; order_count: number; qty: string; unit: string };
-	filtered: { order_count: number; qty: string; amount?: number };
+	aqiqah_this_month: ServiceStat;
+	fertilizer_this_month: ServiceStat;
+	filtered: ServiceStat;
 }
 
 export interface LookupCustomer {

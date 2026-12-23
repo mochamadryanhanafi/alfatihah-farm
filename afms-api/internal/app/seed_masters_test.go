@@ -65,7 +65,7 @@ func TestSeedMastersPratinjauCommitUlang(t *testing.T) {
 	if s := sec["Shift Kerja"]; len(s.Added) != 3 {
 		t.Errorf("shift: %+v", s)
 	}
-	if len(dry.NotSeeded) != 4 {
+	if len(dry.NotSeeded) != 5 {
 		t.Errorf("tidak diisi: %+v", dry.NotSeeded)
 	}
 

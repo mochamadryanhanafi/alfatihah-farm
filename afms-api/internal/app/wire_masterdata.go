@@ -8,7 +8,7 @@ import (
 	"afms-api/internal/platform/db"
 )
 
-// Dimiliki oleh agen modul "masterdata": 6 endpoint /v1/master-data (21 dataset generik, docs/endpoints/07 §6.2).
+// Dimiliki oleh agen modul "masterdata": 6 endpoint /v1/master-data (24 dataset generik, docs/endpoints/07 §6.2).
 func registerMasterData(w wireDeps) {
 	registerMasterDataLookups(w.DB) // lookup generik dataset master data baru (lookups_masterdata.go)
 	h := masterdata.NewHandler(masterdata.NewService(w.DB))

@@ -1,3 +1,5 @@
+import type { ServiceStat } from './types';
+
 // Label Indonesia untuk enum modul Penjualan (API tidak mengirim label) — 05-penjualan.md §3.
 // Enum yang tidak dikenal ditampilkan apa adanya (`label()`).
 
@@ -133,6 +135,12 @@ export function docEntry(kind: string, key: string | null | undefined): Entry {
 /** Satuan tampilan untuk total qty: `qty_unit` bila ada, jika tidak hanya angka (kontrak §4.4). */
 export function qtyText(qty: string, unit: string | null | undefined): string {
 	return unit ? `${qty} ${unit}` : qty;
+}
+
+/** Jumlah jasa per satuan: "100 karung · 50 plastik PE" (satuan apa adanya dari server, angka format Indonesia). */
+export function serviceQty(s: Pick<ServiceStat, 'qty' | 'unit' | 'quantities'>): string {
+	const parts = s.quantities?.length ? s.quantities : [{ qty: s.qty, unit: s.unit }];
+	return parts.map((p) => qtyText(Number(p.qty).toLocaleString('id-ID'), p.unit)).join(' · ');
 }
 
 /** Selisih bertanda: "-1", "0", "1" → "−1", "0", "+1" (angka dari server, hanya diberi tanda tampil). */

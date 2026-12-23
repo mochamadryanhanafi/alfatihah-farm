@@ -199,6 +199,21 @@ func TestAexSemuaResourceCSVDanXLSX(t *testing.T) {
 	if rows[0][0] != "Produk" {
 		t.Fatalf("profitabilitas produk: %v", rows[0])
 	}
+	// Setiap dataset Master Data harus dikenal ekspor: tombol Export Excel tampil di semua halamannya.
+	cat := h.do("GET", "/v1/master-data", sa, nil, nil)
+	keys, _ := cat.Body["data"].([]any)
+	if len(keys) != len(admintools.DatasetKeys) {
+		t.Errorf("katalog %d dataset, ekspor mengenal %d", len(keys), len(admintools.DatasetKeys))
+	}
+	for _, k := range keys {
+		if key, _ := k.(map[string]any)["key"].(string); !admintools.DatasetKeys[key] {
+			t.Errorf("dataset %q tidak dikenal ekspor", key)
+		}
+	}
+	svc := h.aexExportCSV(sa, map[string]any{"resource": "master_data", "dataset": "sales-services", "filters": map[string]any{"kind": "fertilizer"}})
+	if len(svc) != 2 || strings.Join(svc[1], "|") != "JSA-002|Pupuk Kandang (Kohe)|Pupuk|karung|Aktif" {
+		t.Errorf("ekspor jasa: %v", svc)
+	}
 	implemented, deferred := 0, 0
 	for key := range admintools.DatasetKeys {
 		r := h.aexPost("/v1/exports", sa, map[string]any{"resource": "master_data", "dataset": key, "format": "csv"})
@@ -211,8 +226,8 @@ func TestAexSemuaResourceCSVDanXLSX(t *testing.T) {
 			t.Errorf("master_data/%s: %d %v", key, r.Status, r.Body)
 		}
 	}
-	if implemented != 14 || deferred != 7 {
-		t.Fatalf("dataset: %d tersedia, %d menunggu tabel masterdata (mau 14/7)", implemented, deferred)
+	if implemented != 17 || deferred != 7 {
+		t.Fatalf("dataset: %d tersedia, %d menunggu tabel masterdata (mau 17/7)", implemented, deferred)
 	}
 }
 

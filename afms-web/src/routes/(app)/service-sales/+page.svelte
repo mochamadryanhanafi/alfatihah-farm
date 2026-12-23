@@ -4,10 +4,11 @@
 	import DocLink from '#lib/penjualan/DocLink.svelte';
 	import ListCard from '#lib/penjualan/ListCard.svelte';
 	import SampleBanner from '#lib/penjualan/SampleBanner.svelte';
-	import { docEntry } from '#lib/penjualan/labels';
+	import { docEntry, qtyText, serviceQty } from '#lib/penjualan/labels';
 	import { firstHref, nextHref } from '#lib/penjualan/paging';
 	import type { LegacyServiceNote } from '#lib/penjualan/types';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import FilterBar from '#lib/ui/FilterBar.svelte';
@@ -56,7 +57,12 @@
 	];
 </script>
 
-<PageHeader title="Jasa Aqiqah & Pupuk" subtitle="Ringkasan order jasa potong aqiqah dan pupuk — order baru dibuat lewat Sales Order." />
+<PageHeader title="Jasa Aqiqah & Pupuk" subtitle="Ringkasan order jasa potong aqiqah dan pupuk — order baru dibuat lewat Sales Order.">
+	{#snippet actions()}
+		<!-- TODO(design): tombol ini belum ada di DESIGN.md -->
+		{#if data.canSetServices}<Button href="/settings/master/sales-services" variant="secondary">Atur Jasa & Satuan</Button>{/if}
+	{/snippet}
+</PageHeader>
 
 {#if data.sample}<SampleBanner what="Jasa Aqiqah & Pupuk" />{/if}
 
@@ -64,16 +70,15 @@
 	<div class="stats">
 		<StatCard
 			label="Aqiqah Bulan Ini"
-			value="{n(s.aqiqah_this_month.qty)} {s.aqiqah_this_month.unit}"
+			value={serviceQty(s.aqiqah_this_month)}
 			sub="{n(s.aqiqah_this_month.order_count)} order{s.aqiqah_this_month.amount === undefined ? '' : ' · ' + rupiah(s.aqiqah_this_month.amount)}"
 		/>
 		<StatCard
 			label="Pupuk Bulan Ini"
-			value="{n(s.fertilizer_this_month.qty)} {s.fertilizer_this_month.unit}"
+			value={serviceQty(s.fertilizer_this_month)}
 			sub="{n(s.fertilizer_this_month.order_count)} order{s.fertilizer_this_month.amount === undefined ? '' : ' · ' + rupiah(s.fertilizer_this_month.amount)}"
 		/>
 		{#if s.filtered.amount !== undefined}<StatCard label="Total (sesuai filter)" value={rupiah(s.filtered.amount)} />{/if}
-		<StatCard label="Jumlah Order" value={n(s.filtered.order_count)} sub="sesuai filter" />
 	</div>
 {/if}
 
@@ -98,7 +103,7 @@
 		filteredDescription="Coba ubah kata kunci."
 		resetHref="/service-sales?kind={data.kind}"
 	>
-		<DataTable {columns} rows={data.rows} rowKey={(r) => r.sales_order.number}>
+		<DataTable {columns} rows={data.rows} rowKey={(r, i) => `${r.sales_order.number}-${i}`}>
 			{#snippet cell(r, c)}
 				{#if c.key === 'so'}
 					<DocLink base="/sales-orders" number={r.sales_order.number} id={r.sales_order.id} canOpen={r.sales_order.can_open} />
@@ -109,7 +114,7 @@
 				{:else if c.key === 'item'}
 					{r.service_name}
 				{:else if c.key === 'qty'}
-					{r.qty} {r.unit}
+					{qtyText(n(r.qty), r.unit)}
 				{:else if c.key === 'price'}
 					{r.unit_price === undefined ? '—' : rupiah(r.unit_price)}
 				{:else if c.key === 'subtotal'}
@@ -123,6 +128,7 @@
 				{/if}
 			{/snippet}
 		</DataTable>
+		{#if s}<p class="foot"><strong>Total {n(s.filtered.order_count)} order</strong> (sesuai filter) · {serviceQty(s.filtered)}</p>{/if}
 		<Pagination
 			shown={data.rows.length}
 			total={data.page.total}
@@ -191,10 +197,26 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		margin-bottom: 16px;
 	}
+	/* 2 kartu tanpa izin keuangan, 3 dengan izin: kartu ketiga selebar baris di layar sempit, sejajar di layar lebar. */
+	.stats > :global(:nth-child(3)) {
+		grid-column: 1 / -1;
+	}
 	@media (min-width: 1000px) {
 		.stats {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
 		}
+		.stats > :global(:nth-child(3)) {
+			grid-column: auto;
+		}
+	}
+	.foot {
+		margin: 0;
+		padding: 12px 16px;
+		background: var(--color-bg);
+		border-top: var(--border-width) solid var(--color-border);
+		font: 400 14px/20px var(--font-sans);
 	}
 	.tabs {
 		display: flex;

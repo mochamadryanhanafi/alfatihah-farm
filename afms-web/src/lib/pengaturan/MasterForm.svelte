@@ -2,7 +2,7 @@
 	import { enhance } from '$app/forms';
 	import { submitWith } from './enhance';
 	import FormSection from './FormSection.svelte';
-	import { ENUM_VALUE_LABEL, inputValue } from './master';
+	import { ENUM_VALUE_LABEL, FIELD_HINT, inputValue } from './master';
 	import PgField from './PgField.svelte';
 	import type { Dataset, DatasetRecord } from './types';
 	import Button from '#lib/ui/Button.svelte';
@@ -70,6 +70,7 @@
 						required={f.required}
 						inputmode={f.type === 'string' ? undefined : 'decimal'}
 						suffix={suffixOf(f.type)}
+						hint={FIELD_HINT[`${dataset.key}.${f.key}`]}
 						value={val(f.key, inputValue(f, record))}
 						error={err(f.key)}
 					/>

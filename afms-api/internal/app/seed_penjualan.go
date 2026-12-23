@@ -42,8 +42,8 @@ var seedCustomers = []struct {
 // sudah ada. Berjalan di dalam transaksi SeedDev.
 func seedPenjualan(ctx context.Context, d *db.DB) error {
 	q := d.Q(ctx)
-	if _, err := q.Exec(ctx, `INSERT INTO sales_services (id, farm_id, kind, name, unit, default_price) VALUES
-		($1, $3, 'aqiqah', 'Jasa Potong Aqiqah', 'ekor', 150000), ($2, $3, 'fertilizer', 'Pupuk Kandang (Kohe)', 'karung', 15000)
+	if _, err := q.Exec(ctx, `INSERT INTO sales_services (id, farm_id, code, kind, name, unit, default_price) VALUES
+		($1, $3, 'JSA-001', 'aqiqah', 'Jasa Potong Aqiqah', 'ekor', 150000), ($2, $3, 'JSA-002', 'fertilizer', 'Pupuk Kandang (Kohe)', 'karung', 15000)
 		ON CONFLICT (id) DO NOTHING`, seedServiceAqiqah, seedServiceFertilizer, DevFarmID); err != nil {
 		return err
 	}

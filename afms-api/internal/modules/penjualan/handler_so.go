@@ -300,6 +300,7 @@ type previewItemDTO struct {
 	WeightG          *int64  `json:"weight_g"`
 	LastWeightG      *int64  `json:"last_weight_g"`
 	WeightOverridden bool    `json:"is_weight_overridden"`
+	Unit             string  `json:"unit"`
 	PriceUnit        string  `json:"price_unit"`
 	UnitPrice        *int64  `json:"unit_price,omitempty"`
 	PriceSource      string  `json:"price_source"`
@@ -326,7 +327,7 @@ func (h *Handler) previewSalesOrder(w http.ResponseWriter, r *http.Request) erro
 		return err
 	}
 	req.Intent = ""
-	res, err := h.svc.PreviewSalesOrder(r.Context(), p, req.input())
+	res, err := h.svc.PreviewSalesOrder(r.Context(), p, req.input(), r.URL.Query().Get("exclude_sales_order_id"))
 	if err != nil {
 		return err
 	}
@@ -334,7 +335,7 @@ func (h *Handler) previewSalesOrder(w http.ResponseWriter, r *http.Request) erro
 	items := make([]previewItemDTO, 0, len(so.Items))
 	for i, it := range so.Items {
 		items = append(items, previewItemDTO{Index: i, Type: it.Type, Title: it.Title, Subtitle: strPtr(it.Subtitle), WeightG: it.WeightG, LastWeightG: it.LastWeightG,
-			WeightOverridden: it.WeightOverridden, PriceUnit: it.PriceUnit, UnitPrice: money(p, it.UnitPrice), PriceSource: it.PriceSource, Subtotal: money(p, it.Subtotal)})
+			WeightOverridden: it.WeightOverridden, Unit: it.Unit, PriceUnit: it.PriceUnit, UnitPrice: money(p, it.UnitPrice), PriceSource: it.PriceSource, Subtotal: money(p, it.Subtotal)})
 	}
 	dto := previewDTO{SaleType: so.SaleType, ItemCount: len(so.Items), TotalQty: qtyStr(so.TotalQtyMilli), QtyUnit: strPtr(so.QtyUnit), TotalWeightG: so.TotalWeightG,
 		Items: items, SubtotalAmount: money(p, so.SubtotalAmount), ExtraCosts: feesDTO(p, so.Fees), ExtraCostTotal: money(p, so.ExtraCostAmount), TotalAmount: money(p, so.TotalAmount)}

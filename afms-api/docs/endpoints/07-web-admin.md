@@ -12,7 +12,7 @@
 | Butir (permintaan) | Halaman web (`DESIGN.md`) | Bagian | Jumlah endpoint |
 |---|---|---|---|
 | A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API | §12.1, 12.6–12.10 | §6.1 | 13 |
-| B. Master Data (21 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
+| B. Master Data (24 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
 | C. User, Role, Hak Akses, undangan/atur kata sandi, Audit Trail | §12.3–12.5, AFMS-ABK-Form | §6.3–§6.5 | 17 |
 | D. Tutup Periode, Buka Kembali, Adjustment (+ persetujuan) | §10.5 | §6.6 | 9 |
 | E. Dashboard web, Scan & Trace, ekspor, impor, pekerjaan latar, aksi massal ternak, label cetak | §4, §5.1, §8.2, §11, §13.1 | §6.7–§6.12 | 18 |
@@ -201,7 +201,7 @@ Nilai dikirim API (`snake_case`); label Indonesia hanya padanan untuk web.
 
 | Enum | Nilai | Label |
 |---|---|---|
-| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `treatment-types` · `mortality-causes` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
+| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `treatment-types` · `mortality-causes` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `sales-services` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
 | `dataset_group` | `location` · `operations` · `health` · `livestock` · `relations` · `product_warehouse` · `finance` | Lokasi · Operasional · Kesehatan · Ternak · Relasi · Produk & Gudang · Keuangan |
 | `field_type` | `string` · `text` · `integer` · `decimal` · `boolean` · `date` · `time` · `enum` · `ref` · `money` 💰 · `gram` · `percent` | |
 | `numbering_style` | `simple` | Sederhana (`INV-2026-10-0001`) |
@@ -512,7 +512,7 @@ Aturan keamanan token API ⚠ (WA-7):
 
 ### 6.2 Master Data generik (Web §12.2)
 
-**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **23 set data referensi**, bukan 23 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
+**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **24 set data referensi**, bukan 24 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
 
 #### 6.2.1 `GET /v1/master-data` — `masterdata.ListDatasets`
 
@@ -560,6 +560,7 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 | `animal-types` | `livestock` | `default_price_basis:[per_kg\|per_head]!` · `default_price_amount:money💰!(≥0)` | — | harga bawaan = sumber `price_source=default` di Sales Order (`05`) |
 | `suppliers` | `relations` | `contact_name:string(≤100)` · `phone:string(≤30)` · `address:text(≤300)` · `notes:text(≤500)` | — | |
 | `products` | `product_warehouse` | `unit:[kg\|pcs]!` · `shelf_life_days:integer(0–3650)` · `default_price_amount:money💰(≥0)` | — | `kg` = stok berbobot, `pcs` = satuan (`item_type` di `05`); `shelf_life_days` dipakai server menghitung tanggal kedaluwarsa (`04`) |
+| `sales-services` | `product_warehouse` | `kind:[aqiqah\|fertilizer]!` · `unit:string!(≤20)` · `default_price_amount:money💰!(≥1)` | `kind` | label `Jasa Aqiqah & Pupuk`; sumber `GET /v1/services/catalog` (`05` §5.2), hanya butir aktif; `unit` teks bebas (mis. `ekor`, `karung`, `plastik PE`) dan juga penyebut harga; kode bawaan `JSA-{nnn}`. Perubahan nama/satuan/harga **tidak** mengubah sales order dan invoice yang sudah tersimpan (dicuplik di barisnya). `kind` tak dapat diubah bila sudah dipakai baris sales order → `409 in_use` (`Jenis tidak dapat diubah karena jasa sudah dipakai di {n} baris sales order.` ⚠). Dinonaktifkan → hilang dari pilihan; draft yang masih memakainya ditolak saat itemnya disimpan ulang, diajukan, atau di-submit (`Jasa tidak ditemukan.`) sampai barisnya diganti; order yang sudah **diajukan** sebelum jasanya dinonaktifkan tetap dapat di-submit dengan nama, satuan, dan harga tersimpan karena barisnya tidak dapat diganti lagi. Tanpa lookup: pemilih jasa memakai `GET /v1/services/catalog` |
 | `warehouses` | `product_warehouse` | `type:[cold_storage\|chiller\|freezer]!` · `capacity_weight_g:gram!(>0)` · `location_note:string(≤200)` | `type` | kapasitas < stok saat ini → `422` |
 | `storage-locations` | `product_warehouse` | `warehouse_id:→warehouses!` · `zone:string!(≤20)` · `rack:string!(≤20)` · `bin:string(≤20)` · `capacity_weight_g:gram` · `code:string🔒` (`{zone}-{rack}-{bin}`) | `warehouse_id` | unik per gudang (`zone`+`rack`+`bin`) |
 | `expense-categories` | `finance` | `group:[purchase\|feed\|medical\|slaughter\|transport\|labor\|operational\|other]!` · `is_system:boolean🔒` | `group` | `is_system=true` (mis. `Gaji ABK / Karyawan`, kategori posting otomatis): tak dapat dihapus, `group` tak dapat diubah → `409 system_protected` |
@@ -1558,7 +1559,7 @@ Semua butir di bawah adalah keputusan dokumen ini (⚠) sampai dijawab produk/ba
 1. **WA-1 ⚠ Matriks peran web belum resmi (W-3).** Tabel §3 adalah asumsi; `management`, `cold_storage`, `auditor` belum punya daftar izin resmi (OPEN-QUESTIONS A1). Sahkan nama 28 izin di §3 (26 benar-benar baru; `period.manage` sudah ada di `RBAC.md`, `audit.view` sudah ditandai BARU di `PERMISSIONS.md`) dan siapa memegangnya. Khususnya: apakah Finance boleh `settings.view`, dan `period.approve` hanya Super Admin (pemisahan tugas dengan `period.adjust`)?
 2. **WA-2 ⚠ Bentuk API.** Master data memakai pola generik (§6.2) alih-alih 21 × 5 endpoint — setujui? `DELETE`/`PUT` dipakai (belum ada di konvensi; semua dokumen lama memakai `POST …/delete`); apakah harus diseragamkan ke `POST …/delete`?
 3. **WA-3 ⚠ Role global atau per farm.** Diasumsikan satu definisi role per organisasi dengan penugasan per farm (`memberships`). Bila role harus per farm, `role.*` dan `user.*` berlingkup `X-Farm-Id` murni dan `farms` tak dapat dikelola dari satu sesi.
-4. **WA-8 ⚠ Rupiah di master data.** Harga bawaan (`animal-types`, `products`) dikirim bila `finance.view` **atau** `master.manage` — berarti Farm Manager (pemegang `master.manage`) melihat harga, bertentangan dengan A3 "konservatif". Alternatif: hanya `finance.view` (maka Farm Manager tidak dapat mengubah harga). Pilih satu.
+4. **WA-8 ⚠ Rupiah di master data.** Harga bawaan (`animal-types`, `products`, `sales-services`) dikirim bila `finance.view` **atau** `master.manage` — berarti Farm Manager (pemegang `master.manage`) melihat harga, bertentangan dengan A3 "konservatif". Alternatif: hanya `finance.view` (maka Farm Manager tidak dapat mengubah harga). Pilih satu.
 
 **Pengaturan & akun**
 

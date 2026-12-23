@@ -3,6 +3,7 @@
 // Tanda `// TODO(design)`: pesan tidak ada di kontrak/DESIGN.
 import { NUMBERING_DOC_ORDER } from './labels';
 import type { DatasetField } from './types';
+import { parseRupiah } from '#lib/kandang/formkit';
 
 export type Values = Record<string, string>;
 export type Errors = Record<string, string>;
@@ -28,6 +29,8 @@ export function parseDecimal(v: string | undefined): number {
 	if (s === '' || !/^-?\d+(\.\d+)?$/.test(s)) return NaN;
 	return Number(s);
 }
+/** Rupiah: titik = pemisah ribuan, "15.000" → 15000 (parseDecimal membacanya 15); salah → NaN. */
+const parseMoney = (v: string | undefined) => parseRupiah(trim(v)) ?? NaN;
 const isInt = (n: number) => Number.isInteger(n);
 
 const PHONE = /^[0-9+\- ]{1,30}$/;
@@ -77,7 +80,7 @@ export function parseGeneral(v: Values, withMortalityPrice: boolean): Parsed {
 		if (raw === '') {
 			mortalityPrice = null;
 		} else {
-			const n = parseDecimal(raw);
+			const n = parseMoney(raw);
 			if (!(isInt(n) && n >= 0)) errors['operations.mortality_default_price_per_kg_amount'] = 'Harga per kg tidak valid.';
 			else mortalityPrice = n;
 		}
@@ -165,7 +168,7 @@ export function parseTemplates(v: Values, withChiller: boolean): Parsed {
 	const chiller: Record<string, unknown> = {};
 	if (withChiller) {
 		for (const k of ['rate_per_km_amount', 'driver_overtime_rate_per_hour_amount']) {
-			const n = parseDecimal(v[`chiller.${k}`]);
+			const n = parseMoney(v[`chiller.${k}`]);
 			if (!(isInt(n) && n >= 0)) errors[`chiller.${k}`] = 'Tarif harus 0 atau lebih.';
 			chiller[k] = n;
 		}
@@ -322,7 +325,7 @@ export function parseDatasetRecord(v: Values, fields: readonly DatasetField[]): 
 			case 'money':
 			case 'percent':
 			case 'decimal': {
-				const n = parseDecimal(text);
+				const n = f.type === 'money' ? parseMoney(text) : parseDecimal(text);
 				const intOnly = f.type === 'integer' || f.type === 'money';
 				if (Number.isNaN(n) || (intOnly && !isInt(n))) errors[f.key] = `${L} tidak valid.`;
 				else if ((f.min !== null && n < f.min) || (f.max !== null && n > f.max)) errors[f.key] = `${L} di luar batas (${f.min ?? ''}–${f.max ?? ''}).`;

@@ -369,7 +369,11 @@
 				<p class="muted" role="status" aria-live="polite">Memuat…</p>
 			{:else if rows.length === 0}
 				<!-- TODO(design): teks kosong pemilih item belum ada di DESIGN.md -->
-				<p class="muted" role="status">{q.trim() || pen ? 'Tidak ada item yang cocok dengan pencarian.' : 'Belum ada item yang dapat ditambahkan.'}</p>
+				<p class="muted" role="status">{tab === 'service'
+						? 'Belum ada jasa. Nama, satuan, dan harganya diatur di Pengaturan → Master Data → Jasa Aqiqah & Pupuk.'
+						: q.trim() || pen
+							? 'Tidak ada item yang cocok dengan pencarian.'
+							: 'Belum ada item yang dapat ditambahkan.'}</p>
 			{:else}
 				<ul class="list" class:dim={loading}>
 					{#each rows as r, i (r.id + i)}

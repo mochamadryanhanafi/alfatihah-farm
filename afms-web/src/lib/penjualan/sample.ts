@@ -334,6 +334,7 @@ export function sampleServices(permissions: Perms, kind: string, q: SampleQuery)
 	const filtered = {
 		order_count: rows.length,
 		qty: String(sum(rows.map((r) => Number(r.qty)))),
+		unit: [...new Set(rows.map((r) => r.unit))].join('/'),
 		amount: sum(rows.map((r) => r.subtotal_amount ?? 0))
 	};
 	const summary: ServiceSummary = { ...SV.summary, filtered };

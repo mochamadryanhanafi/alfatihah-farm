@@ -103,8 +103,8 @@ func TestMdKatalog(t *testing.T) {
 	e := mdNew(t)
 	r := e.do("GET", "/v1/master-data", e.manager, nil, nil)
 	rows := mdRows(t, r)
-	if len(rows) != 23 {
-		t.Fatalf("dataset = %d, want 23", len(rows))
+	if len(rows) != 24 {
+		t.Fatalf("dataset = %d, want 24", len(rows))
 	}
 	var keys []string
 	for _, x := range rows {
@@ -214,6 +214,7 @@ func TestMdCRUDSemuaDataset(t *testing.T) {
 		{"animal-types", map[string]any{"name": "Kambing Uji", "default_price_basis": "per_head", "default_price_amount": 1500000}, map[string]any{"default_price_amount": 1600000}, "default_price_amount", float64(1600000)},
 		{"suppliers", map[string]any{"name": "CV Uji", "contact_name": "Budi", "phone": "0812"}, map[string]any{"address": "Jl. Uji"}, "address", "Jl. Uji"},
 		{"products", map[string]any{"name": "Hati", "unit": "kg", "shelf_life_days": 30, "default_price_amount": 90000}, map[string]any{"unit": "pcs"}, "unit", "pcs"},
+		{"sales-services", map[string]any{"name": "Pupuk Uji", "kind": "fertilizer", "unit": "karung", "default_price_amount": 12000}, map[string]any{"unit": "plastik PE", "kind": "aqiqah"}, "unit", "plastik PE"},
 		{"warehouses", map[string]any{"name": "Freezer Uji", "type": "freezer", "capacity_weight_g": 100000, "location_note": "Belakang"}, map[string]any{"capacity_weight_g": 200000}, "capacity_weight_g", float64(200000)},
 		{"storage-locations", map[string]any{"name": "Rak Uji", "warehouse_id": wh["id"], "zone": "A", "rack": "1", "bin": "x"}, map[string]any{"bin": "y"}, "bin", "y"},
 		{"expense-categories", map[string]any{"name": "Biaya Uji", "group": "other"}, map[string]any{"group": "operational"}, "group", "operational"},
@@ -341,6 +342,12 @@ func TestMdValidasi(t *testing.T) {
 	}
 	if fe := mdFieldErrs(post("products", map[string]any{"name": "P", "unit": "ekor", "shelf_life_days": 4000})); fe["unit"] != "invalid|Satuan tidak valid." || fe["shelf_life_days"] != "out_of_range|Masa Simpan (hari) di luar batas (0–3650)." {
 		t.Errorf("products: %v", fe)
+	}
+	if fe := mdFieldErrs(post("sales-services", map[string]any{"name": "J", "kind": "lain", "unit": "  ", "default_price_amount": 0})); fe["kind"] != "invalid|Jenis tidak valid." || fe["unit"] != "required|Satuan wajib diisi." || fe["default_price_amount"] != "out_of_range|Harga Bawaan di luar batas (minimal 1)." {
+		t.Errorf("sales-services: %v", fe)
+	}
+	if fe := mdFieldErrs(post("sales-services", map[string]any{"name": "J", "kind": "fertilizer", "unit": strings.Repeat("k", 21), "default_price_amount": 1})); fe["unit"] != "too_long|Satuan maksimal 20 karakter." {
+		t.Errorf("satuan jasa panjang: %v", fe)
 	}
 	// Field tak dikenal / hanya-baca / code terkunci → 400.
 	for _, c := range []struct {
@@ -680,6 +687,9 @@ func TestMdUangHilangTanpaIzin(t *testing.T) {
 	}
 	if r := e.do("GET", "/v1/master-data/products/"+pr["id"].(string), viewOnly, nil, nil); has(r, "default_price_amount") {
 		t.Error("products membocorkan uang")
+	}
+	if r := e.do("GET", "/v1/master-data/sales-services", viewOnly, nil, nil); has(r, "default_price_amount") || has(r, "default_price") || !has(r, "unit") {
+		t.Errorf("sales-services membocorkan uang: %v", r.Body)
 	}
 	// Audit Trail: perubahan harga disamarkan bagi yang tanpa finance.view (diatur admincore); data lain tetap.
 	e.mdWrite("PATCH", atPath, e.manager, map[string]any{"version": 1, "default_price_amount": 70000})

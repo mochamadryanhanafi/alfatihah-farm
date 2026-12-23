@@ -778,6 +778,15 @@ func aexDatasets() map[string]aexDS {
 			cols:  []aexCol{{"Nama", "x.name"}, {"Kelompok", aexLbl(`x."group"`, aexGroupL)}, st},
 			extra: map[string]string{"group": `x."group" = ?`}, enumVal: map[string][]string{"group": {"purchase", "feed", "medical", "slaughter", "transport", "labor", "operational", "other"}}},
 		"positions": {from: "positions x", name: "x.name", active: "x.is_active", cols: []aexCol{{"Nama", "x.name"}, st}},
+		"treatment-types": {from: "treatment_types x", code: "x.code", name: "x.name", updated: "x.updated_at", active: "x.is_active",
+			cols: []aexCol{{"Kode", "coalesce(x.code, '')"}, {"Nama", "x.name"}, {"Urutan", "x.sort_order"}, {"Catatan", "coalesce(x.notes, '')"}, st}},
+		"mortality-causes": {from: "mortality_causes x", code: "x.code", name: "x.name", updated: "x.updated_at", active: "x.is_active",
+			cols: []aexCol{{"Kode", "coalesce(x.code, '')"}, {"Nama", "x.name"}, {"Catatan", "coalesce(x.notes, '')"}, st}},
+		// Harga bawaan 💰 tidak diekspor, sama seperti products.
+		"sales-services": {from: "sales_services x", code: "x.code", name: "x.name", updated: "x.updated_at", active: "x.is_active",
+			cols: []aexCol{{"Kode", "coalesce(x.code, '')"}, {"Nama", "x.name"}, {"Jenis", aexLbl("x.kind", map[string]string{"aqiqah": "Jasa Aqiqah", "fertilizer": "Pupuk"})},
+				{"Satuan", "x.unit"}, st},
+			extra: map[string]string{"kind": "x.kind = ?"}, enumVal: map[string][]string{"kind": {"aqiqah", "fertilizer"}}},
 	}
 }
 

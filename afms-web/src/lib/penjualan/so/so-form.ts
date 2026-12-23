@@ -26,6 +26,8 @@ export interface Line {
 	unitPrice: string;
 	defaultPrice: number | null;
 	priceUnit: string;
+	/** Jasa di draft lama: harga bawaan yang tersimpan (dihitung ulang dari master bila draft disimpan lagi). */
+	savedPrice: number | null;
 }
 
 export interface ExtraCostsValues {
@@ -90,7 +92,8 @@ const blank = (): Omit<Line, 'key' | 'type'> => ({
 	description: '',
 	unitPrice: '',
 	defaultPrice: null,
-	priceUnit: ''
+	priceUnit: '',
+	savedPrice: null
 });
 
 export function newLine(type: LineType, init: Partial<Line> = {}): Line {
@@ -267,7 +270,7 @@ export function lineFromDetail(it: DetailItemLike, canMoney: boolean): Line | nu
 		case 'carcass':
 			return newLine('carcass', { ...common, refId: it.carcass_id ?? '', lockedWeightG: it.weight_g });
 		case 'service':
-			return newLine('service', { ...common, refId: it.service_id ?? '' });
+			return newLine('service', { ...common, refId: it.service_id ?? '', savedPrice: canMoney && it.price_source !== 'item' ? (it.unit_price ?? null) : null });
 		case 'custom':
 			return newLine('custom', { ...common, description: it.title });
 		default:

@@ -113,6 +113,25 @@ var stockCategoryHooks = hooks{
 	},
 }
 
+// ---- sales-services --------------------------------------------------------------------------
+
+// Jenis menentukan tab, kartu, dan laporan order lama (tidak dicuplik di baris SO), jadi terkunci setelah dipakai.
+var salesServiceHooks = hooks{
+	validate: func(sc *saveCtx) error {
+		if sc.create || !sc.changed("kind") {
+			return nil
+		}
+		n, err := countOne(sc.ctx, sc.q, `SELECT count(*) FROM sales_order_items WHERE farm_id = $1 AND service_id = $2`, sc.farmID, sc.rowID)
+		if err != nil {
+			return err
+		}
+		if n > 0 {
+			return inUse(fmt.Sprintf("Jenis tidak dapat diubah karena jasa sudah dipakai di %d baris sales order.", n))
+		}
+		return nil
+	},
+}
+
 // ---- kpi-definitions -------------------------------------------------------------------------
 
 var kpiHooks = hooks{

@@ -42,6 +42,8 @@ type resolveCtx struct {
 	lock       bool // kunci stok (submit)
 	strict     bool // submit: pesan galat gaya "tidak tersedia"
 	today      time.Time
+
+	inactiveService bool // terima jasa nonaktif (submit SO yang sudah diajukan)
 }
 
 const (
@@ -374,7 +376,7 @@ func (s *Service) resolveItems(ctx context.Context, rc *resolveCtx, in []ItemInp
 
 		case ItemService:
 			qty, _ := ParseQty(it.Qty)
-			sc, err := s.st.findService(ctx, rc.farmID, it.ServiceID)
+			sc, err := s.st.findService(ctx, rc.farmID, it.ServiceID, rc.inactiveService)
 			if err != nil {
 				return nil, nil, internalErr(err)
 			}

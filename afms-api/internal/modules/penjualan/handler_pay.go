@@ -160,11 +160,17 @@ type serviceLineDTO struct {
 	Invoice      *docRefDTO `json:"invoice"`
 }
 
-type monthStatDTO struct {
-	Amount     *int64 `json:"amount,omitempty"`
-	OrderCount int    `json:"order_count"`
-	Qty        string `json:"qty"`
-	Unit       string `json:"unit"`
+type unitQtyDTO struct {
+	Qty  string `json:"qty"`
+	Unit string `json:"unit"`
+}
+
+type serviceStatDTO struct {
+	Amount     *int64       `json:"amount,omitempty"`
+	OrderCount int          `json:"order_count"`
+	Qty        string       `json:"qty"`
+	Unit       string       `json:"unit"`
+	Quantities []unitQtyDTO `json:"quantities"`
 }
 
 func (h *Handler) listServices(w http.ResponseWriter, r *http.Request) error {
@@ -183,19 +189,18 @@ func (h *Handler) listServices(w http.ResponseWriter, r *http.Request) error {
 			OrderDate: dateStr(l.OrderDate), Kind: l.Kind, ServiceName: l.ServiceName, Qty: qtyStr(l.QtyMilli), Unit: l.Unit, UnitPrice: money(p, l.UnitPrice),
 			Subtotal: money(p, l.Subtotal), Invoice: linkRef(p, "invoice", l.Invoice)})
 	}
-	ms := func(m MonthStat) monthStatDTO {
-		return monthStatDTO{Amount: money(p, m.Amount), OrderCount: m.OrderCount, Qty: qtyStr(m.QtyMilli), Unit: m.Unit}
+	st := func(m ServiceStat) serviceStatDTO {
+		qs := make([]unitQtyDTO, 0, len(m.ByUnit))
+		for _, u := range m.ByUnit {
+			qs = append(qs, unitQtyDTO{Qty: qtyStr(u.QtyMilli), Unit: u.Unit})
+		}
+		return serviceStatDTO{Amount: money(p, m.Amount), OrderCount: m.OrderCount, Qty: qtyStr(m.QtyMilli), Unit: m.Unit, Quantities: qs}
 	}
 	sum := struct {
-		Aqiqah     monthStatDTO `json:"aqiqah_this_month"`
-		Fertilizer monthStatDTO `json:"fertilizer_this_month"`
-		Filtered   struct {
-			OrderCount int    `json:"order_count"`
-			Qty        string `json:"qty"`
-			Amount     *int64 `json:"amount,omitempty"`
-		} `json:"filtered"`
-	}{Aqiqah: ms(res.Summary.Aqiqah), Fertilizer: ms(res.Summary.Fertilizer)}
-	sum.Filtered.OrderCount, sum.Filtered.Qty, sum.Filtered.Amount = res.Summary.FilteredOrders, qtyStr(res.Summary.FilteredQtyMilli), money(p, res.Summary.FilteredAmount)
+		Aqiqah     serviceStatDTO `json:"aqiqah_this_month"`
+		Fertilizer serviceStatDTO `json:"fertilizer_this_month"`
+		Filtered   serviceStatDTO `json:"filtered"`
+	}{Aqiqah: st(res.Summary.Aqiqah), Fertilizer: st(res.Summary.Fertilizer), Filtered: st(res.Summary.Filtered)}
 	return httpx.List(w, out, lp.page(res.Total, res.HasMore), sum)
 }
 

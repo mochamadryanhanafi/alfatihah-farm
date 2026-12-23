@@ -95,7 +95,9 @@ export async function previewProxy(event: RequestEvent): Promise<Response> {
 	}
 	const body = sanitizeBody(raw, can(permissions, 'finance.view'));
 	if (!body) return json({ ok: false, message: 'Permintaan tidak valid.', code: 'bad_request', fields: [] }, { status: 400 });
-	const r = await api<unknown>(event, '/v1/sales-orders/preview', { method: 'POST', body });
+	// Mengubah draft: ternak/karkas/stok milik draft itu sendiri tidak dianggap terpakai order lain.
+	const exclude = event.url.searchParams.get('exclude_sales_order_id') || undefined;
+	const r = await api<unknown>(event, '/v1/sales-orders/preview', { method: 'POST', body, query: { exclude_sales_order_id: exclude } });
 	if (!r.ok) {
 		return json({ ok: false, message: r.error.message, code: r.error.code, fields: r.error.fields }, { status: r.error.status || 500 });
 	}

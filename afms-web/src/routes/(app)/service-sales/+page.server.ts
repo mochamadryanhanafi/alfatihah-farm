@@ -27,5 +27,7 @@ export const load: PageServerLoad = async (event) => {
 		if (r.ok) legacy = { rows: r.data, page: (r.page as PageInfo) ?? {}, error: null };
 		else if (r.error.status !== 501) legacy = { rows: [], page: {}, error: r.error.message };
 	}
-	return { ...result, kind, canSeeMoney: can(result.permissions, 'finance.view'), legacy, legacyCursor: event.url.searchParams.get('lc') };
+	// Nama, satuan, dan harga jasa diatur di Master Data `sales-services`.
+	const canSetServices = can(result.permissions, 'master.view') && can(result.permissions, 'master.manage');
+	return { ...result, kind, canSetServices, canSeeMoney: can(result.permissions, 'finance.view'), legacy, legacyCursor: event.url.searchParams.get('lc') };
 };

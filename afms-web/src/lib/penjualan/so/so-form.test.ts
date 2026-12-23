@@ -76,6 +76,12 @@ describe('lineFromDetail', () => {
 		expect(lineFromDetail({ ...it, price_source: 'item' }, false)?.unitPrice).toBe('');
 		expect(lineFromDetail(it, true)?.weightKg).toBe('38,5');
 	});
+	it('jasa: harga bawaan tersimpan dicatat untuk pemberitahuan, tanpa rupiah bila tidak berizin', () => {
+		const it = { type: 'service', title: 'Pupuk', subtitle: null, service_id: 's', qty: '100', unit: 'karung', weight_g: null, last_weight_g: null, price_unit: 'karung', unit_price: 15000, price_source: 'default' };
+		expect(lineFromDetail(it, true)).toMatchObject({ refId: 's', unit: 'karung', unitPrice: '', savedPrice: 15000 });
+		expect(lineFromDetail(it, false)?.savedPrice).toBeNull();
+		expect(lineFromDetail({ ...it, price_source: 'item' }, true)).toMatchObject({ unitPrice: '15000', savedPrice: null });
+	});
 });
 
 describe('customerBody', () => {

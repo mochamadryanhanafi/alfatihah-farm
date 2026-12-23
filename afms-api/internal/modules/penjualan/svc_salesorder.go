@@ -193,13 +193,17 @@ func (s *Service) newSO(p *auth.Principal) *SalesOrder {
 		CreatedByID: p.UserID, CreatedByName: p.Name}
 }
 
-// PreviewSalesOrder menghitung tanpa menyimpan.
-func (s *Service) PreviewSalesOrder(ctx context.Context, p *auth.Principal, in SOInput) (*SOPreview, error) {
+// PreviewSalesOrder menghitung tanpa menyimpan. excludeSO = draft yang sedang diubah ("" = order baru): barang miliknya
+// sendiri tidak dianggap terpakai order lain.
+func (s *Service) PreviewSalesOrder(ctx context.Context, p *auth.Principal, in SOInput, excludeSO string) (*SOPreview, error) {
+	if excludeSO != "" && !validUUID(excludeSO) {
+		return nil, apperr.BadRequest("Parameter exclude_sales_order_id tidak valid.")
+	}
 	so := s.newSO(p)
 	var w []Warning
 	err := s.read(ctx, func(ctx context.Context) error {
 		var err error
-		w, err = s.compose(ctx, p, so, in, composeOpts{preview: true})
+		w, err = s.compose(ctx, p, so, in, composeOpts{preview: true, excludeSO: excludeSO})
 		return err
 	})
 	if err != nil {
@@ -325,6 +329,19 @@ func (s *Service) ProposeSalesOrder(ctx context.Context, p *auth.Principal, soID
 	if !so.CustomerActive {
 		return nil, fieldErr(apperr.CodeValidationFailed, "customer_id", apperr.FieldNotAllowed, "Customer nonaktif tidak dapat dipakai untuk sales order baru.")
 	}
+	// Setelah diajukan barisnya tidak dapat diganti, jadi jasa nonaktif harus ditolak di sini (submit menerimanya untuk SO diajukan).
+	for i, it := range so.Items {
+		if it.Type != ItemService {
+			continue
+		}
+		sc, err := s.st.findService(ctx, so.FarmID, it.ServiceID, false)
+		if err != nil {
+			return nil, internalErr(err)
+		}
+		if sc == nil {
+			return nil, fieldErr(apperr.CodeReferenceNotFound, itemField(i, "service_id"), apperr.FieldNotFound, "Jasa tidak ditemukan.")
+		}
+	}
 	if err := s.st.setSOStatus(ctx, so.ID, SOProposed, nil); err != nil {
 		return nil, internalErr(err)
 	}
@@ -386,7 +403,7 @@ func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID stri
 	if err := s.st.serviceKinds(ctx, so); err != nil {
 		return internalErr(err)
 	}
-	rc := &resolveCtx{farmID: so.FarmID, excludeSO: so.ID, priceBasis: so.PriceBasis, basePrice: so.BasePrice, lock: true, strict: true, today: s.today()}
+	rc := &resolveCtx{farmID: so.FarmID, excludeSO: so.ID, priceBasis: so.PriceBasis, basePrice: so.BasePrice, lock: true, strict: true, today: s.today(), inactiveService: so.Status == SOProposed}
 	fresh, _, err := s.resolveItems(ctx, rc, itemsToInputs(so.Items))
 	if err != nil {
 		return err
@@ -394,6 +411,10 @@ func (s *Service) submitLocked(ctx context.Context, p *auth.Principal, soID stri
 	for i := range fresh { // harga yang disimpan di draft tetap berlaku; sumber harga dipertahankan
 		fresh[i].PriceSource = so.Items[i].PriceSource
 		fresh[i].ID = so.Items[i].ID
+		if old := so.Items[i]; old.Type == ItemService {
+			// Jumlah, satuan, dan harga draft satu paket: satuan master yang diganti sesudahnya tidak boleh mengubah arti "100 karung".
+			fresh[i].Title, fresh[i].Unit, fresh[i].PriceUnit = old.Title, old.Unit, old.PriceUnit
+		}
 	}
 	so.Items = fresh
 

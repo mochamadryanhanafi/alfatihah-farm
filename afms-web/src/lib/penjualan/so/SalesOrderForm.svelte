@@ -127,12 +127,24 @@
 		qty_unit: string | null;
 		total_weight_g: number;
 		item_count: number;
-		items: { index: number; subtotal_amount?: number; price_source?: string }[];
+		items: { index: number; unit?: string; unit_price?: number; subtotal_amount?: number; price_source?: string }[];
 		subtotal_amount?: number;
 		extra_cost_total_amount?: number;
 		total_amount?: number;
 	}
 	let preview = $state<Preview | null>(null);
+	/** Satuan & harga bawaan jasa di Master Data saat ini per `service_id` (dari pratinjau); draft lama bisa masih memakai yang sebelumnya. */
+	let serviceNow = $state<Record<string, { unit: string; price?: number }>>({});
+	const unitOf = (l: Line) => (l.type === 'service' ? serviceNow[l.refId]?.unit : undefined) ?? l.unit;
+	const priceUnitOf = (l: Line) => (l.type === 'service' ? unitOf(l) : l.priceUnit);
+	// TODO(design): teks pemberitahuan jasa yang berubah belum ada di DESIGN.md
+	function serviceNotice(l: Line): string | null {
+		if (l.type !== 'service') return null;
+		if (unitOf(l) !== l.unit) return `Satuan jasa ini sudah diganti dari ${l.unit} menjadi ${unitOf(l)}. Periksa lagi jumlah dan harganya sebelum menyimpan.`;
+		const price = serviceNow[l.refId]?.price;
+		if (l.savedPrice === null || price === undefined || price === l.savedPrice || l.unitPrice.trim() !== '') return null;
+		return `Harga bawaan jasa ini sudah berubah dari ${rupiah(l.savedPrice)} menjadi ${rupiah(price)}. Bila disimpan, order memakai harga baru.`;
+	}
 	let warnings = $state<{ code?: string; message?: string }[]>([]);
 	let previewNote = $state<string | null>(null);
 	let previewBusy = $state(false);
@@ -155,11 +167,16 @@
 		const my = ++ptick;
 		previewBusy = true;
 		try {
-			const res = await fetch('/sales-orders/form-api/preview', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: p });
+			const res = await fetch(`/sales-orders/form-api/preview${o?.id ? `?exclude_sales_order_id=${o.id}` : ''}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: p });
 			const j = (await res.json()) as { ok: boolean; data?: Preview; warnings?: { code?: string; message?: string }[]; message?: string; fields?: FieldError[] };
 			if (my !== ptick) return false;
 			if (j.ok && j.data) {
 				preview = j.data;
+				const sent = (JSON.parse(p) as { items?: { service_id?: string }[] }).items ?? [];
+				for (const it of j.data.items) {
+					const sid = sent[it.index]?.service_id;
+					if (sid && it.unit) serviceNow[sid] = { unit: it.unit, price: it.price_source === 'default' ? it.unit_price : serviceNow[sid]?.price };
+				}
 				warnings = j.warnings ?? [];
 				previewNote = null;
 				return true;
@@ -393,6 +410,7 @@
 			<ul class="cart">
 				{#each lines as l, i (l.key)}
 					{@const msgs = lineMessages(errs.lines[i])}
+					{@const notice = serviceNotice(l)}
 					<li>
 						<div class="row">
 							<div class="who">
@@ -432,12 +450,12 @@
 									<input id="l-{l.key}-u" bind:value={l.unit} maxlength="20" autocomplete="off" placeholder="paket" aria-invalid={lineErr(i, 'unit') ? 'true' : undefined} />
 								</div>
 							{:else if l.type === 'service' || l.type === 'product_unit'}
-								<div class="f"><span class="lbl">Satuan</span><span>{l.unit}</span></div>
+								<div class="f"><span class="lbl">Satuan</span><span>{unitOf(l)}</span></div>
 							{/if}
 
 							{#if canMoney}
 								<div class="f">
-									<label for="l-{l.key}-p">Harga (Rp{l.priceUnit ? ` / ${l.priceUnit}` : ''})</label>
+									<label for="l-{l.key}-p">Harga (Rp{priceUnitOf(l) ? ` / ${priceUnitOf(l)}` : ''})</label>
 									<input
 										id="l-{l.key}-p"
 										bind:value={l.unitPrice}
@@ -452,6 +470,7 @@
 
 							<button type="button" class="rm" onclick={() => removeLine(i)} aria-label="Hapus {l.title || l.description || 'item'} dari keranjang" disabled={busy}><Icon name="x" size={20} /></button>
 						</div>
+						{#if notice}<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>{notice}</span></p>{/if}
 						{#each msgs as m (m)}<p class="err" role="alert"><Icon name="circle-alert" size={16} /> {m}</p>{/each}
 					</li>
 				{/each}
