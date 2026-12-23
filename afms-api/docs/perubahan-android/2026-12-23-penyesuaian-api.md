@@ -9,7 +9,7 @@ Singkatan path: `net/` = `core/network/`, `sales/` = `feature/sales/`, keduanya 
 
 | # | Tugas | Jenis | Menunggu deploy API? |
 |---|---|---|---|
-| 0 | Perbarui salinan kontrak API | persiapan | tidak |
+| 0 | Baca kontrak API yang baru | persiapan | tidak |
 | 1 | Form tersangkut setelah ditolak server | **bug** | tidak |
 | 2 | Bukti bayar dan foto gagal diunggah ulang | **bug** | tidak |
 | 3 | Pilihan obat dan blok karantina salah isi | **bug** | tidak |
@@ -21,9 +21,9 @@ Singkatan path: `net/` = `core/network/`, `sales/` = `feature/sales/`, keduanya 
 
 Kerjakan 0–3 dulu. "Sudah di `main`" berarti kodenya sudah di-push; pastikan server produksi sudah memakainya sebelum menguji ke sana.
 
-## 0. Perbarui salinan kontrak
+## 0. Baca kontrak yang baru
 
-`docs/paket-android/afms-api/docs/` di repo Android sudah tertinggal. Salin versi terbaru dari repo API (`afms-api/docs/`):
+Salinan di `docs/paket-android/afms-api/docs/` sudah diperbarui dari repo API pada 23 Des 2026. Yang berubah:
 
 - `endpoints/02-ternak.md`
 - `endpoints/05-penjualan.md`
@@ -31,7 +31,7 @@ Kerjakan 0–3 dulu. "Sudah di `main`" berarti kodenya sudah di-push; pastikan s
 - `endpoints/07-web-admin.md`
 - `MOBILE-ALIGNMENT.md`
 
-Dokumen kontrak lain yang ada di salinan itu masih sama.
+Commit salinan ini terpisah dari perubahan kode.
 
 ## 1. Form tersangkut setelah ditolak server
 

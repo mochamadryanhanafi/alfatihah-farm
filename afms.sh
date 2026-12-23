@@ -130,6 +130,49 @@ cmd_validate_dummy() {
   node dummy-data/validate.js
 }
 
+# Menyalin kontrak API dan catatan perubahan ke paket-android/ dan ke proyek Android. Hanya dokumen, bukan kode.
+# Berkas tujuan yang pernah disunting tangan tidak ditimpa: isinya tidak dikenal git repo ini.
+cmd_android() {
+  local mode="${1:-}" src="afms-api/docs"
+  [[ -z "$mode" || "$mode" == "--check" ]] || die "pilihan tidak dikenal: $mode (hanya --check)"
+  local app="${AFMS_ANDROID_DIR:-../../AndroidStudioProjects/alfatihahfarm}"
+  local targets=("paket-android/$src") files=() stale=() edited=() t f
+  if [[ -d "$app/docs/paket-android" ]]; then targets+=("$app/docs/paket-android/$src")
+  else warn "proyek Android tidak ditemukan di $app; hanya paket-android/ yang diperiksa. Atur AFMS_ANDROID_DIR."; fi
+
+  for f in API-CONVENTIONS MOBILE-ALIGNMENT MOBILE-API-MAP OPEN-QUESTIONS PERMISSIONS; do files+=("$f.md"); done
+  for f in "$src"/endpoints/*.md "$src"/perubahan-android/*.md; do files+=("${f#"$src"/}"); done
+
+  for t in "${targets[@]}"; do
+    for f in "${files[@]}"; do
+      [[ -f "$src/$f" ]] || die "berkas sumber tidak ada: $src/$f"
+      if [[ -f "$t/$f" ]]; then
+        diff -q --strip-trailing-cr "$src/$f" "$t/$f" >/dev/null && continue
+        git cat-file -e "$(tr -d '\r' < "$t/$f" | git hash-object --stdin)" 2>/dev/null || edited+=("$t/$f")
+      fi
+      stale+=("$t|$f")
+    done
+  done
+
+  if (( ${#edited[@]} )); then
+    printf '    %s\n' "${edited[@]}" >&2
+    die "berkas di atas disunting langsung di tujuan; tidak ada yang disalin. Pindahkan suntingannya, hapus berkas itu, lalu ulangi."
+  fi
+  if (( ${#stale[@]} == 0 )); then info "Dokumen Android sudah sama dengan repo API."; return; fi
+  if [[ "$mode" == "--check" ]]; then
+    printf '    %s\n' "${stale[@]/|//}"
+    die "${#stale[@]} berkas belum disalin. Jalankan: ./afms.sh android"
+  fi
+  for f in "${stale[@]}"; do
+    t="${f%%|*}"; f="${f#*|}"
+    mkdir -p "$(dirname "$t/$f")"
+    cp "$src/$f" "$t/$f"
+    tr -d '\r' < "$src/$f" | git hash-object -w --stdin >/dev/null # dikenali pada penyalinan berikutnya walau belum di-commit
+    echo "    $t/$f"
+  done
+  info "${#stale[@]} berkas disalin."
+}
+
 cmd_clean() {
   need_docker
   read -r -p "Hapus kontainer, volume (termasuk DATABASE), dan image lokal AFMS? [y/N] " ans
@@ -154,6 +197,7 @@ ${C_BOLD}afms.sh${C_RESET} — lingkungan pengembangan AFMS (Docker)
   test               gofmt + go vet + go test (API) di kontainer
   web-check          svelte-check + vitest (web) di kontainer
   validate-dummy     periksa dummy-data/ (butuh node lokal)
+  android [--check]  salin kontrak API & catatan perubahan ke folder Android (--check: hanya periksa)
   clean              hapus kontainer + volume + image lokal
 EOF
 }
@@ -175,6 +219,7 @@ main() {
     test) cmd_test ;;
     web-check) cmd_web_check ;;
     validate-dummy) cmd_validate_dummy ;;
+    android) cmd_android "$@" ;;
     clean) cmd_clean ;;
     help|-h|--help) cmd_help ;;
     *) cmd_help; die "perintah tidak dikenal: $c" ;;

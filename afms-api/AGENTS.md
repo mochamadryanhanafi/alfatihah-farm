@@ -33,7 +33,14 @@ Berlaku untuk folder `afms-api/` saja. Aplikasi Android punya `AGENTS.md` sendir
 7. `gofmt -l . && go vet ./... && go test ./...` harus bersih.
 
 ## 4. Mengubah kontrak
-Ubah `docs/endpoints/*.md` → `go run ./tools/routegen` → `go test ./...`. `internal/app/routes_gen.go` dan `docs/ROUTES.md` tidak disunting tangan. Perubahan yang memengaruhi aplikasi Android dicatat di PR.
+Ubah `docs/endpoints/*.md` → `go run ./tools/routegen` → `go test ./...`. `internal/app/routes_gen.go` dan `docs/ROUTES.md` tidak disunting tangan.
+
+**Teruskan ke Android (wajib, dalam commit yang sama).** Berlaku bila yang berubah dipakai aplikasi Android: path, field, enum, kode galat, kalimat pesan, izin, lookup, atau aturan bisnis.
+1. Tambah satu catatan di `docs/perubahan-android/` dengan format di `README.md` folder itu.
+2. Dari root repo, jalankan `./afms.sh android`. Perintah ini menyalin kontrak dan catatan ke `paket-android/` dan ke proyek Android.
+3. Sebutkan nama catatannya di laporan akhir.
+
+Bila Android tidak terpengaruh, catatan tidak perlu, tetapi langkah 2 tetap dijalankan setiap kali dokumen kontrak berubah. Di proyek Android hanya dokumen yang disalin: jangan mengubah kodenya dan jangan commit di sana.
 
 ## 5. Konvensi kode
 - Nama paket = nama modul di kolom *Handler* (`salesorder`, `coldstorage`); satu paket per modul.

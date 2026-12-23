@@ -12,7 +12,7 @@
 | Butir (permintaan) | Halaman web (`DESIGN.md`) | Bagian | Jumlah endpoint |
 |---|---|---|---|
 | A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API | §12.1, 12.6–12.10 | §6.1 | 13 |
-| B. Master Data (21 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
+| B. Master Data (24 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
 | C. User, Role, Hak Akses, undangan/atur kata sandi, Audit Trail | §12.3–12.5, AFMS-ABK-Form | §6.3–§6.5 | 17 |
 | D. Tutup Periode, Buka Kembali, Adjustment (+ persetujuan) | §10.5 | §6.6 | 9 |
 | E. Dashboard web, Scan & Trace, ekspor, impor, pekerjaan latar, aksi massal ternak, label cetak | §4, §5.1, §8.2, §11, §13.1 | §6.7–§6.12 | 18 |
@@ -201,7 +201,7 @@ Nilai dikirim API (`snake_case`); label Indonesia hanya padanan untuk web.
 
 | Enum | Nilai | Label |
 |---|---|---|
-| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
+| `dataset_key` | `farms` · `pens` · `blocks` · `shifts` · `task-categories` ⚠ · `task-templates` · `stock-categories` · `kpi-definitions` · `diseases` · `treatment-types` · `mortality-causes` · `medicines` · `vaccines` · `breeds` · `weight-grades` · `animal-types` · `suppliers` · `products` · `sales-services` · `warehouses` · `storage-locations` · `expense-categories` · `revenue-categories` · `positions` ⚠ | lihat §6.2.1 |
 | `dataset_group` | `location` · `operations` · `health` · `livestock` · `relations` · `product_warehouse` · `finance` | Lokasi · Operasional · Kesehatan · Ternak · Relasi · Produk & Gudang · Keuangan |
 | `field_type` | `string` · `text` · `integer` · `decimal` · `boolean` · `date` · `time` · `enum` · `ref` · `money` 💰 · `gram` · `percent` | |
 | `numbering_style` | `simple` | Sederhana (`INV-2026-10-0001`) |
@@ -251,7 +251,7 @@ Rujukan ringkas: `Ref` = `{ "id", "name" }`; `DocRef` = `{ "id", "number" }`; `P
 - Body aksi `POST …/void|cancel`: `{ "reason": string, "version": int }`. `reason` **wajib**, di-trim, 5–500 karakter: `Alasan wajib diisi (minimal 5 karakter).` ⚠ (`required` / `too_small`) · `Alasan maksimal 500 karakter.` ⚠ (`too_long`). `version` = `version` dari respons detail dokumen (tidak cocok → `409 stale_version`); wajib bila detail dokumen punya `version`, selain itu diabaikan.
 - Respons `200` + objek detail dokumen terbaru (status baru, `allowed_actions` baru). `DELETE` → `204`; versi di query `?version=` (opsional ⚠, bila ada dan tidak cocok → `409 stale_version`).
 - Seluruh efek ganda (dokumen turunan, stok, ternak, kwitansi, pendapatan) berjalan **dalam satu transaksi**; gagal di tengah → tidak ada yang berubah.
-- Tanggal dokumen di periode `closed` → `422 period_closed`, pesan persis `Periode {Bulan YYYY} sudah ditutup (CLOSED). Data tidak dapat diubah langsung — buat Adjustment untuk koreksi.` (kalimat `06` §5.9). Koreksi hanya lewat Adjustment (§6.6).
+- Tanggal dokumen di periode `closed` → `422 period_closed`, pesan persis `Periode {Bulan YYYY} sudah ditutup. Data tidak dapat diubah langsung — ajukan koreksi.` (kalimat `06` §5.9). Koreksi hanya lewat Adjustment (§6.6).
 - Setiap aksi dicatat di Audit Trail dengan `reason` (§6.5). Dokumen yang dibatalkan **tidak pernah dihapus fisik**; nomornya tetap dan tidak dipakai ulang.
 - `allowed_actions` baru pada detail dokumen lama (diminta di §7): `cancel`, `void`, `delete`, `revise`, `edit_chiller`, `receive`, `complete` — hanya bila status memungkinkan **dan** pengguna punya izinnya.
 
@@ -404,9 +404,12 @@ Setiap kelompok pengaturan adalah **singleton per farm** dengan `version`. `PATC
 | `operations.near_expiry_days` | integer | — | 1–365; ambang `near_expiry` produk (`04`, bawaan 7) | `Hari hampir kedaluwarsa harus 1–365.` |
 | `operations.slaughter_ready_weight_g` ⚠ | integer \| null | — | ambang `Siap Potong` Dashboard (§6.7); `null` = hitungan disembunyikan | `Bobot siap potong tidak valid.` |
 | `operations.require_task_proof` ⚠ | boolean | — | `true` = `complete` tugas wajib berfoto (`06` §6 no. 11) | — |
+| `operations.mortality_default_price_per_kg_amount` 💰 ⚠ | integer \| null | — | ≥ 0; `null` = pakai bawaan modul (Rp 90.000/kg, `02` §4.9); **hanya boleh diisi/dilihat** oleh pemilik `finance.view`/`settings.manage` (tanpa izin → `422` `not_allowed` saat PATCH; field dihilangkan — bukan `null` — saat GET) | `Harga per kg tidak dapat diisi oleh akun ini.` · `Harga per kg tidak valid.` |
 | `updated_at` | datetime | respons | | |
 
 `company.logo` pada respons = `{ "url": "…signed…", "content_type", "size" } | null` (URL ≤ 5 menit). Field *Pajak Default Invoice* dan *Catatan Kaki Invoice* yang ikut muncul di tab Umum pada `DESIGN.md` **dimiliki** `document-templates` (§6.1.3, ⚠ WA-4) agar tidak ada dua sumber.
+
+`operations.mortality_default_price_per_kg_amount` adalah **sumber** nilai bawaan `GET /v1/mortalities/defaults` (`02` §5.26, "Terisi dari pengaturan") dan `price_per_kg_amount` pada `POST /v1/mortalities` bila pengguna tidak mengirim harga sendiri (`02` §5.27). Mengubahnya **tidak** mengubah `loss_amount` kematian yang sudah tercatat (dibekukan saat dibuat, sama seperti WA-4).
 
 Galat khusus: `409 stale_version` · `422 validation_failed`.
 
@@ -509,7 +512,7 @@ Aturan keamanan token API ⚠ (WA-7):
 
 ### 6.2 Master Data generik (Web §12.2)
 
-**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **21 set data referensi**, bukan 21 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
+**Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **24 set data referensi**, bukan 24 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
 
 #### 6.2.1 `GET /v1/master-data` — `masterdata.ListDatasets`
 
@@ -539,7 +542,7 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 
 | Dataset | Grup | Field khusus | Filter tambahan | Aturan |
 |---|---|---|---|---|
-| `farms` | `location` | `short_name:string!(≤20)` · `location:string(≤120)` · `address:text(≤300)` · `phone:string(≤30)` | — | `scope=organization`; izin tulis `farm.admin`; **tidak dapat dihapus** (nonaktifkan); farm baru belum dapat diakses siapa pun sampai user ditautkan (§6.3.1) |
+| `farms` | `location` | `short_name:string!(≤20)` · `location:string(≤120)` · `address:text(≤300)` · `phone:string(≤30)` | — | `scope=organization`; izin tulis `farm.admin`; **tidak dapat dihapus** (nonaktifkan); pembuat otomatis menjadi anggota farm baru dengan role yang sama seperti di farm aktif (`X-Farm-Id`) — pengguna lain ditautkan lewat §6.3.1 |
 | `pens` | `location` | `type_label:string(≤30)` ⚠ · `capacity:integer🔒` (jumlah kapasitas blok) · `block_count:integer🔒` | — | kode bawaan `K{n}`; nonaktifkan/hapus saat ada ternak aktif → `409 in_use` |
 | `blocks` | `location` | `pen_id:→pens!` · `capacity:integer!(1–1000)` · `is_quarantine:boolean` · `line_no:integer!(≥1)` · `row_no:integer!(≥1)` · `side:[left\|right]!` · `code:string🔒` (`K2-A1`) | `pen_id` | `code` = `K{no. kandang}-{name}`; `capacity` < populasi saat ini → `422 validation_failed` (`Kapasitas tidak boleh di bawah jumlah ternak saat ini ({n}).` ⚠); `is_quarantine` tak dapat diubah bila ada ternak |
 | `shifts` | `operations` | `shift_key:[morning\|afternoon\|night]🔒` · `start_time:time!` · `end_time:time!` | — | `can_create=false`, `can_delete=false` (kunci enum `shift` dipakai Tim Kandang); hanya nama dan jam yang dapat diubah |
@@ -547,7 +550,9 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 | `task-templates` | `operations` | `category_id:→task-categories!` · `description:text(≤500)` | `category_id` | `name` = JOBDESK (≤ 150 untuk dataset ini) |
 | `stock-categories` | `operations` | `kind:[feed\|medicine\|vitamin\|supplement\|other]!` | `kind` | `kind` tak dapat diubah bila ada item stok |
 | `kpi-definitions` | `operations` | `kpi_key:[task_completion\|punctuality\|shift_attendance]🔒` · `weight:integer!(0–100)` | — | `can_create=false`, `can_delete=false`; jumlah `weight` KPI aktif ≠ 100 → **peringatan** `kpi_weight_sum` (`Total bobot KPI aktif {n}; harus 100 agar skor dihitung tepat.`), bukan galat ⚠ WA-9 |
-| `diseases` | `health` | `notes:text(≤500)` | — | |
+| `diseases` | `health` | `notes:text(≤500)` | — | label `Master Penyakit`; sumber lookup `health-complaints` (`02` §5.30) — hanya butir aktif |
+| `treatment-types` | `health` | `sort_order:integer` · `notes:text(≤500)` | — | label `Jenis Kegiatan Kesehatan`; urutan di pilihan AFMS-110 = `sort_order` lalu nama; tabel `treatment_types` (wajib di tiap catatan kesehatan, `02` AFMS-110); sumber lookup `treatment-types`; kode bawaan `KKS-{nnn}`; tak dapat dihapus bila dipakai catatan kesehatan (nonaktifkan) |
+| `mortality-causes` | `health` | `notes:text(≤500)` | — | label `Penyebab Kematian`; sumber lookup `mortality-causes` (`02` §5.30); kode bawaan `PKM-{nnn}`. **Saran, bukan rujukan:** catatan kematian tetap menyimpan `cause` sebagai teks, sehingga mengubah/menghapus butir master tidak mengubah catatan lama; `usage_count` = jumlah catatan kematian dengan penyebab bernama sama (tanpa peka huruf) |
 | `medicines` | `health` | `unit:string(≤20)` · `stock_item_id:→stock-items` · `notes:text(≤500)` | — | `stock_item_id` merujuk item stok `03` (opsional) |
 | `vaccines` | `health` | `stock_item_id:→stock-items` · `notes:text(≤500)` | — | |
 | `breeds` | `livestock` | `notes:text(≤500)` | — | |
@@ -555,6 +560,7 @@ Izin `master.view`. Tanpa paging. Respons `{ "data": Dataset[] }` urut grup lalu
 | `animal-types` | `livestock` | `default_price_basis:[per_kg\|per_head]!` · `default_price_amount:money💰!(≥0)` | — | harga bawaan = sumber `price_source=default` di Sales Order (`05`) |
 | `suppliers` | `relations` | `contact_name:string(≤100)` · `phone:string(≤30)` · `address:text(≤300)` · `notes:text(≤500)` | — | |
 | `products` | `product_warehouse` | `unit:[kg\|pcs]!` · `shelf_life_days:integer(0–3650)` · `default_price_amount:money💰(≥0)` | — | `kg` = stok berbobot, `pcs` = satuan (`item_type` di `05`); `shelf_life_days` dipakai server menghitung tanggal kedaluwarsa (`04`) |
+| `sales-services` | `product_warehouse` | `kind:[aqiqah\|fertilizer]!` · `unit:string!(≤20)` · `default_price_amount:money💰!(≥1)` | `kind` | label `Jasa Aqiqah & Pupuk`; sumber `GET /v1/services/catalog` (`05` §5.2), hanya butir aktif; `unit` teks bebas (mis. `ekor`, `karung`, `plastik PE`) dan juga penyebut harga; kode bawaan `JSA-{nnn}`. Perubahan nama/satuan/harga **tidak** mengubah sales order dan invoice yang sudah tersimpan (dicuplik di barisnya). `kind` tak dapat diubah bila sudah dipakai baris sales order → `409 in_use` (`Jenis tidak dapat diubah karena jasa sudah dipakai di {n} baris sales order.` ⚠). Dinonaktifkan → hilang dari pilihan; draft yang masih memakainya ditolak saat itemnya disimpan ulang, diajukan, atau di-submit (`Jasa tidak ditemukan.`) sampai barisnya diganti; order yang sudah **diajukan** sebelum jasanya dinonaktifkan tetap dapat di-submit dengan nama, satuan, dan harga tersimpan karena barisnya tidak dapat diganti lagi. Tanpa lookup: pemilih jasa memakai `GET /v1/services/catalog` |
 | `warehouses` | `product_warehouse` | `type:[cold_storage\|chiller\|freezer]!` · `capacity_weight_g:gram!(>0)` · `location_note:string(≤200)` | `type` | kapasitas < stok saat ini → `422` |
 | `storage-locations` | `product_warehouse` | `warehouse_id:→warehouses!` · `zone:string!(≤20)` · `rack:string!(≤20)` · `bin:string(≤20)` · `capacity_weight_g:gram` · `code:string🔒` (`{zone}-{rack}-{bin}`) | `warehouse_id` | unik per gudang (`zone`+`rack`+`bin`) |
 | `expense-categories` | `finance` | `group:[purchase\|feed\|medical\|slaughter\|transport\|labor\|operational\|other]!` · `is_system:boolean🔒` | `group` | `is_system=true` (mis. `Gaji ABK / Karyawan`, kategori posting otomatis): tak dapat dihapus, `group` tak dapat diubah → `409 system_protected` |
@@ -870,7 +876,7 @@ Seluruh Adjustment adalah uang: endpoint ini menuntut `finance.view` **di dalam 
 
 | Field | Tipe | Wajib | Validasi | Pesan galat ⚠ |
 |---|---|---|---|---|
-| `kind` | `adjustment_kind` | ya | | `Jenis adjustment wajib dipilih.` |
+| `kind` | `adjustment_kind` | ya | | `Jenis koreksi wajib dipilih.` |
 | `source_id` | UUID | ya | `expense` untuk `expense_correction`, `revenue` untuk `revenue_correction`; **di periode `closed`** | `Dokumen sumber wajib dipilih.` · `404`/`not_found` · `Dokumen sumber tidak berada di periode yang ditutup. Ubah langsung.` (`not_allowed`) |
 | `effective_date` | date | tidak | bawaan hari ini; ≤ hari ini; di periode **tidak** `closed` | `Tanggal efektif harus di periode yang masih terbuka.` (`period_closed`) |
 | `amount_delta` | integer | ya | ≠ 0; \|nilai\| ≤ 100.000.000.000 | `Nominal koreksi tidak boleh 0.` (`invalid`) |
@@ -885,8 +891,8 @@ Respons `201` + `Adjustment` (`status=pending`). Mengajukan **tidak** mengubah a
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
-| 403 | `forbidden` | tanpa `finance.view`; pemanggil = pengaju (`Pengaju tidak dapat menyetujui atau menolak adjustment sendiri.` ⚠) |
-| 409 | `state_conflict` | status bukan `pending` (`Adjustment sudah diputuskan.`) |
+| 403 | `forbidden` | tanpa `finance.view`; pemanggil = pengaju (`Pengaju tidak dapat menyetujui atau menolak koreksi sendiri.` ⚠) |
+| 409 | `state_conflict` | status bukan `pending` (`Koreksi sudah diputuskan.`) |
 | 409 | `stale_version` | |
 | 422 | `period_closed` | `effective_date` sudah masuk periode `closed` saat disetujui |
 | 422 | `validation_failed` | tabel di atas |
@@ -917,7 +923,7 @@ Berbeda bentuk dari `GET /v1/home` (mobile). Setiap blok **dihilangkan** bila iz
 | `conditions` | `livestock.view` | `items` `[{ "condition": livestock_condition, "count" }]`, `quarantined_count` |
 | `operations` | per field | `pen_count`, `capacity`, `utilization_percent` (`farm.view`) · `block_count` (`farm.view`) · `empty_block_count` · `weighed_today_count` (`weighing.view`) · `transferred_today_count` (`transfer.view`) — posisi **hari ini** |
 | `finance` | `finance.view` | `revenue_amount` 💰, `expense_amount` 💰, `profit_amount` 💰, `margin_percent`, `receivable_amount` 💰 (posisi hari ini); periode mengikuti `period` |
-| `slaughter_storage` | per field | `slaughtered_count`, `yield_percent` (`slaughter.view`; dalam periode) · `carcass_count` (`carcass.view`) · `cold_storage_stock_weight_g`, `utilization_percent`, `near_expiry_count`, `expired_count` (`inventory.view`) |
+| `slaughter_storage` | per field | `slaughtered_count` = semua karkas yang pernah tercatat (status apa pun, **tanpa saringan periode**), `yield_percent` = rata-rata rendemen tertimbang Σ berat karkas ÷ Σ bobot hidup × 100, `null` bila belum ada karkas (`slaughter.view`; keputusan pemilik produk 17 Des 2026) · `carcass_count` (`carcass.view`) · `cold_storage_stock_weight_g`, `utilization_percent`, `near_expiry_count`, `expired_count` (`inventory.view`) |
 | `latest_alerts` | — | maks. 5 `Notification` (`01` §4.12; saring izin seperti `GET /v1/notifications`) |
 | `overdue_invoices` | `invoice.view` | `count`, `outstanding_amount` 💰, `items[]` maks. 10: `id`, `number`, `customer_name`, `due_date`, `days_overdue`, `outstanding_amount` 💰 |
 
@@ -1240,7 +1246,7 @@ Semua endpoint bagian ini mengikuti **§5.1** (body `reason` + `version`, galat 
 | `shipped`, `completed` | tidak | `409 state_conflict` — `Sales order yang sudah dikirim atau selesai tidak dapat dibatalkan.` |
 | `cancelled` | tidak | `409 state_conflict` — `Sales order sudah dibatalkan.` |
 
-Syarat `processing`: tidak ada pembayaran `posted` pada invoicenya (`409 state_conflict`, `Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu.`) dan pengiriman belum berangkat (`409 state_conflict`, `Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu.`). Semua tanggal dokumen turunan diperiksa: ada yang di periode `closed` → `422 period_closed` (tidak ada yang berubah).
+Syarat `processing`: tidak ada pembayaran `posted` pada invoicenya (`409 state_conflict`, `Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu.`) dan pengiriman belum berangkat (`409 state_conflict`, `Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu.`). Semua tanggal dokumen turunan diperiksa: ada yang di periode `closed` → `422 period_closed` (tidak ada yang berubah).
 
 `DELETE /v1/sales-orders/{id}` — `sales.void`; hanya `draft` (belum pernah diajukan dan tanpa dokumen turunan) → `204` (hapus lunak; nomor tidak dipakai ulang; kunci dilepas). Selain itu `409 state_conflict` — `Hanya sales order draft yang dapat dihapus. Batalkan sales order yang sudah diajukan.`.
 
@@ -1270,7 +1276,7 @@ Nota `draft` hanya ada pada data lama (SO baru langsung `completed`, `05`). Semu
 | `items` | `[{ id, unit_price }]` | tidak | `id` = baris invoice ini; `unit_price` 💰 integer ≥ 0 | `Harga satuan tidak boleh negatif.` · `Baris invoice tidak ditemukan.` (`not_found`, `items.{n}.id`) |
 | `extra_costs` | `[{ kind, amount, note }]` | tidak | **mengganti seluruhnya**; `kind` ∈ `extra_cost_kind`; `amount` ≥ 0; `note` ≤ 120 | `Biaya tambahan tidak valid.` |
 
-Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harga ÷ 1000`, bulat setengah ke atas per baris, `05` A-22), `total_amount`, `outstanding_amount`, `amount_in_words`, status (`unpaid`/`partially_paid`/`overdue`); nominal kwitansi dan baris Pendapatan sumber invoice menyesuaikan; `revision` +1 dan PDF `GET /v1/documents/invoice/{id}` memakai isi terbaru; audit `update` dengan alasan dan selisih. Respons `200` + `InvoiceDetail` (+ `revision`).
+Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harga ÷ 1000`, bulat setengah ke atas per baris, `05` A-22), `total_amount`, `outstanding_amount`, `amount_in_words`, status (`unpaid`/`partially_paid`/`overdue`); baris Pendapatan sumber invoice menyesuaikan; kwitansi **tidak** berubah (nominal kwitansi = uang yang sudah diterima per pembayaran, `05` §3; hanya kwitansi lama `auto_from_sales_order` yang masih mengikuti total); `revision` +1 dan PDF `GET /v1/documents/invoice/{id}` memakai isi terbaru; audit `update` dengan alasan dan selisih. Respons `200` + `InvoiceDetail` (+ `revision`); biaya di `extra_costs` yang di bawah Rp 1.000 tetap disimpan dengan `warnings[]` kode `extra_cost_low` (aturan & pesan sama dengan `05` §5.2).
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
@@ -1278,7 +1284,7 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 | 422 | `validation_failed` | total baru < pembayaran yang sudah masuk (`Total baru lebih kecil dari pembayaran yang sudah masuk.`, field `items`) · tabel di atas |
 | 422 | `period_closed` | `invoice_date` di periode `closed` |
 
-`POST /v1/invoices/{id}/void` 🔁 — `invoice.void`. Body §5.1. Syarat: tidak ada pembayaran `posted` — **termasuk invoice lunas** (`409 state_conflict`, `Invoice sudah menerima pembayaran. Void pembayaran terlebih dahulu.`); status bukan `cancelled` (`Invoice sudah dibatalkan.`). Efek: invoice `cancelled` + `cancellation { by, at, reason }`; kwitansi → `cancelled`; baris Pendapatan sumber invoice → `void`; piutang customer dihitung ulang; `completion_state` SO → `no_invoice`. **Tidak** membatalkan SO, nota timbang, surat jalan, atau pengiriman (batalkan SO bila seluruh transaksi dibatalkan, §6.13.1) ⚠ WA-18. Respons `200` + `InvoiceDetail`.
+`POST /v1/invoices/{id}/void` 🔁 — `invoice.void`. Body §5.1. Syarat: tidak ada pembayaran `posted` — **termasuk invoice lunas** (`409 state_conflict`, `Invoice sudah menerima pembayaran. Batalkan pembayaran terlebih dahulu.`); status bukan `cancelled` (`Invoice sudah dibatalkan.`). Efek: invoice `cancelled` + `cancellation { by, at, reason }`; kwitansi → `cancelled`; baris Pendapatan sumber invoice → `void`; piutang customer dihitung ulang; `completion_state` SO → `no_invoice`. **Tidak** membatalkan SO, nota timbang, surat jalan, atau pengiriman (batalkan SO bila seluruh transaksi dibatalkan, §6.13.1) ⚠ WA-18. Respons `200` + `InvoiceDetail`.
 
 `allowed_actions` baru: `revise` (status `unpaid`/`partially_paid`/`overdue` dan `invoice.manage`), `void` (`invoice.void`, tanpa pembayaran `posted`).
 
@@ -1302,7 +1308,7 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 
 `GET /v1/sales-orders/{id}/chiller-details` — `sales.view`. Respons `{ "data": ChillerDetails | null, "allowed_actions": ["edit_chiller"] }`; field 💰 hanya `finance.view`.
 
-`PUT /v1/sales-orders/{id}/chiller-details` — `sales.manage`. Body: `route`, `distance_km`, `depart_at`, `return_at`, `version` (versi SO), `reason` (**wajib bila SO sudah punya invoice**: `Alasan perubahan wajib diisi (minimal 5 karakter).`), atau `{ "clear": true, "version": n, … }` untuk menghapus lampiran. Efek: `extra_costs` SO bertipe `chiller` dan `driver_overtime` **diganti** oleh `chiller_amount`/`overtime_amount` (nol → baris dihapus; jenis biaya lain tidak disentuh); total dihitung ulang; bila invoice ada, berlaku **semua aturan & efek revisi invoice** §6.13.3 (kwitansi, Pendapatan, `revision`, tidak boleh membuat total < pembayaran, `period_closed`). Respons `200` `{ "data": ChillerDetails, "warnings": [] }`; tarif belum diatur → `warnings: [{ "code": "chiller_rate_missing", "message": "Tarif chiller belum diatur di Template Dokumen." }]` (jumlah 0).
+`PUT /v1/sales-orders/{id}/chiller-details` — `sales.manage`. Body: `route`, `distance_km`, `depart_at`, `return_at`, `version` (versi SO), `reason` (**wajib bila SO sudah punya invoice**: `Alasan perubahan wajib diisi (minimal 5 karakter).`), atau `{ "clear": true, "version": n, … }` untuk menghapus lampiran. Efek: `extra_costs` SO bertipe `chiller` dan `driver_overtime` **diganti** oleh `chiller_amount`/`overtime_amount` (nol → baris dihapus; jenis biaya lain tidak disentuh); total dihitung ulang; bila invoice ada, berlaku **semua aturan & efek revisi invoice** §6.13.3 (Pendapatan, `revision`, kwitansi pembayaran tidak berubah, tidak boleh membuat total < pembayaran, `period_closed`). Respons `200` `{ "data": ChillerDetails, "warnings": [] }`; tarif belum diatur → `warnings: [{ "code": "chiller_rate_missing", "message": "Tarif chiller belum diatur di Template Dokumen." }]` (jumlah 0). Hasil hitung di bawah Rp 1.000 (tetapi > 0) → `warnings[]` kode `extra_cost_low`, mis. `Biaya chiller di bawah Rp 1.000. Periksa lagi jarak, jam, dan tarif di Template Dokumen.` ⚠ — hanya bagi peminta ber-izin `finance.view`, karena nominalnya 💰.
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
@@ -1313,7 +1319,7 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 
 #### 6.13.5 Pembayaran — `payment.Void`
 
-`POST /v1/payments/{id}/void` 🔁 — `payment.void`. Body §5.1 (`version` diabaikan: detail pembayaran tidak punya `version`; `409 state_conflict` menjaga status). Status `posted` → `void` (`409 state_conflict`, `Pembayaran sudah dibatalkan.`). Efek: `void { reason, at, by }`; invoice `paid_amount`/`outstanding_amount`/`overpaid_amount`/`status` dihitung ulang (`paid` → `partially_paid`/`unpaid`/`overdue` menurut sisa dan jatuh tempo); kwitansi `paid_amount`/status (`paid` → `down_payment`/`unpaid`); pencatatan Pendapatan/kas dibalik; piutang customer naik; bukti bayar tetap tersimpan. `422 period_closed` bila `payment_date` di periode `closed`. Respons `200` + `PaymentDetail` (`allowed_actions` hanya `view_receipt_pdf`).
+`POST /v1/payments/{id}/void` 🔁 — `payment.void`. Body §5.1 (`version` diabaikan: detail pembayaran tidak punya `version`; `409 state_conflict` menjaga status). Status `posted` → `void` (`409 state_conflict`, `Pembayaran sudah dibatalkan.`). Efek: `void { reason, at, by }`; invoice `paid_amount`/`outstanding_amount`/`overpaid_amount`/`status` dihitung ulang (`paid` → `partially_paid`/`unpaid`/`overdue` menurut sisa dan jatuh tempo); kwitansi milik pembayaran ini → `cancelled` (di-void dengan alasan yang sama; kwitansi pembayaran lain tidak berubah — aturan kwitansi per pembayaran `05` §3); pencatatan Pendapatan/kas dibalik; piutang customer naik; bukti bayar tetap tersimpan. `422 period_closed` bila `payment_date` di periode `closed`. Respons `200` + `PaymentDetail` (`allowed_actions` hanya `view_receipt_pdf`).
 
 #### 6.13.6 Surat Jalan & Pengiriman — `deliverynote.Void`, `shipment.Cancel`
 
@@ -1553,7 +1559,7 @@ Semua butir di bawah adalah keputusan dokumen ini (⚠) sampai dijawab produk/ba
 1. **WA-1 ⚠ Matriks peran web belum resmi (W-3).** Tabel §3 adalah asumsi; `management`, `cold_storage`, `auditor` belum punya daftar izin resmi (OPEN-QUESTIONS A1). Sahkan nama 28 izin di §3 (26 benar-benar baru; `period.manage` sudah ada di `RBAC.md`, `audit.view` sudah ditandai BARU di `PERMISSIONS.md`) dan siapa memegangnya. Khususnya: apakah Finance boleh `settings.view`, dan `period.approve` hanya Super Admin (pemisahan tugas dengan `period.adjust`)?
 2. **WA-2 ⚠ Bentuk API.** Master data memakai pola generik (§6.2) alih-alih 21 × 5 endpoint — setujui? `DELETE`/`PUT` dipakai (belum ada di konvensi; semua dokumen lama memakai `POST …/delete`); apakah harus diseragamkan ke `POST …/delete`?
 3. **WA-3 ⚠ Role global atau per farm.** Diasumsikan satu definisi role per organisasi dengan penugasan per farm (`memberships`). Bila role harus per farm, `role.*` dan `user.*` berlingkup `X-Farm-Id` murni dan `farms` tak dapat dikelola dari satu sesi.
-4. **WA-8 ⚠ Rupiah di master data.** Harga bawaan (`animal-types`, `products`) dikirim bila `finance.view` **atau** `master.manage` — berarti Farm Manager (pemegang `master.manage`) melihat harga, bertentangan dengan A3 "konservatif". Alternatif: hanya `finance.view` (maka Farm Manager tidak dapat mengubah harga). Pilih satu.
+4. **WA-8 ⚠ Rupiah di master data.** Harga bawaan (`animal-types`, `products`, `sales-services`) dikirim bila `finance.view` **atau** `master.manage` — berarti Farm Manager (pemegang `master.manage`) melihat harga, bertentangan dengan A3 "konservatif". Alternatif: hanya `finance.view` (maka Farm Manager tidak dapat mengubah harga). Pilih satu.
 
 **Pengaturan & akun**
 

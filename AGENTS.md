@@ -1,6 +1,7 @@
 # AGENTS.md — Instruksi untuk agent coding (Android Studio)
 
 > Berkas ini berada di **root repo Android**; paket spesifikasinya di **`docs/spec/`**. Banyak agen (Gemini di Android Studio, Junie, Claude Code, dll.) membaca aturan proyek dari berkas ini; jika agen Anda memakai nama lain (`GEMINI.md`, `CLAUDE.md`, aturan IDE), salin isinya ke sana.
+> **Mengubah API di repo ini (`afms-api/`)?** Ikuti `afms-api/AGENTS.md` §4: tulis catatan di `afms-api/docs/perubahan-android/`, lalu jalankan `./afms.sh android`.
 > Paket ini adalah **gabungan tunggal** dari dua ekspor desain AFMS Mobile — tidak ada lagi dua versi DESIGN/AGENTS. Bila menemukan dua pernyataan yang bertentangan, pakai urutan prioritas di §3.
 
 ## 0. Misi
@@ -18,6 +19,7 @@ Bahasa antarmuka: **Indonesia**. Nilai produk: amanah, jelas, cepat dipakai di k
    - `docs/spec/prototype-src/<Komponen>.dc.html` → sumber asli (nilai style inline = token sumber);
    - `docs/spec/rinci/15-desain-pelengkap.md` → desain untuk hal yang **tidak digambar** di prototipe (kode `P-NN`).
 6. `docs/spec/TASK-PLAN.md` — urutan fase & Definition of Done.
+7. `docs/paket-android/afms-api/docs/perubahan-android/` — **perubahan API yang harus diikuti aplikasi**. Baca `README.md`-nya, lalu periksa catatan yang belum tercantum di `docs/perubahan-api-selesai.md`.
 
 ## 2. Aturan keras (jangan dilanggar)
 1. **Jangan mengarang copy.** Semua teks UI diambil dari `screens/*.md` / `rinci/*.md` / `prototype-src`, persis termasuk tanda baca, huruf besar, dan elipsis `…`. `{{nama}}`, `{…}`, dan angka contoh adalah nilai dinamis. Jangan menerjemahkan/menyunting kata (mis. “Posting Biaya”, “Tandai sembuh”).
@@ -37,6 +39,7 @@ Bahasa antarmuka: **Indonesia**. Nilai produk: amanah, jelas, cepat dipakai di k
 15. **Keamanan & privasi**: token di Keystore/EncryptedSharedPreferences; tidak ada rahasia di repo; `network_security_config` hanya HTTPS; jangan log PII (data customer, nomor telepon) atau nominal di release; bukti bayar/foto diunggah lewat HTTPS dan tidak disimpan di galeri publik; berkas unduhan dibagikan lewat `FileProvider`.
 16. **Konfirmasi dulu** sebelum mengubah desain (warna/jarak/komponen). Bila prototipe ambigu/bertentangan, tulis di PR bagian “Ambiguitas” dan pilih opsi paling konservatif.
 17. **Logo = aset jadi.** Pakai berkas di `docs/spec/assets/logo/` lewat `AfmsLogo`; jangan menggambar ulang, memberi tint, atau menaruhnya di luar Splash, Login, dan Tentang (`DESIGN.md` §13). Merah logo bukan token UI.
+18. **Kontrak API datang dari repo API.** Isi `docs/paket-android/afms-api/docs/` adalah salinan: jangan disunting, laporkan bila tampak salah. Untuk perilaku API dan istilah, catatan di `perubahan-android/` menang atas prototipe; teks barunya ditandai `TODO(design)`. Catatan yang selesai ditulis di `docs/perubahan-api-selesai.md`.
 
 ## 3. Urutan prioritas sumber (bila berbeda)
 1. `docs/spec/prototype-src/*.dc.html` — sumber asli, selalu menang.

@@ -23,3 +23,5 @@ Sebelum perubahan ini, salinan asli paket desain ada di `_arsip/`.
 **2 Des 2026:** dokumen mobile (`docs/spec/`, `dummy-data/`) **tidak diubah**. Hasil pemeriksaan kecocokan API nyata ↔ data contoh mobile, selisih, dan keputusan terbuka ada di `afms-api/docs/MOBILE-ALIGNMENT.md`.
 
 **2 Des 2026 (peta layar ↔ endpoint):** `afms-api/docs/MOBILE-API-MAP.md` dibuat otomatis dari `routes_gen.go` + tabel §7 `NAVIGATION.md` untuk agen di Android Studio. `docs/spec/` tidak diubah.
+
+**23 Des 2026 (perubahan API diteruskan ke Android):** folder baru `afms-api/docs/perubahan-android/` berisi satu catatan per perubahan API. `./afms.sh android` menyalin kontrak dan catatan itu ke `paket-android/` dan ke proyek Android. `AGENTS.md` (root dan proyek Android) bertambah §1 butir 7 dan §2 aturan 18. `docs/spec/` tidak diubah.
