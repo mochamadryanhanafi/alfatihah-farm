@@ -27,7 +27,9 @@
 
 	const loading = $derived(Boolean(navigating.to));
 	const n = (v: number) => v.toLocaleString('id-ID');
-	const PREVIEW = 5;
+	// Kartu dan judul tabel memakai angka yang sama; overdue_count memuat yang belum pernah ditimbang.
+	const neverCount = $derived(data.summary?.never_weighed_count ?? 0);
+	const lateCount = $derived((data.summary?.overdue_count ?? 0) - neverCount);
 
 	// ---- Modal Input Timbang (satu ekor) ----
 	let createOpen = $state(false);
@@ -154,24 +156,26 @@
 		<div class="grid4">
 			<StatCard label="Ditimbang pada {fmtDate(data.date)}" value={n(s.weighed_count)} sub="ekor" />
 			<StatCard label="Rata-rata Bobot" value={s.weighed_count > 0 ? weight(s.avg_weight_g) : '—'} />
-			<StatCard label="Belum Pernah Ditimbang" value={n(s.never_weighed_count)} tone={s.never_weighed_count > 0 ? 'warning' : 'neutral'} sub="ekor" />
-			<!-- TODO(design): "Sudah ≥ N Hari Tidak Ditimbang" — N adalah pengaturan farm yang tidak dikirim API; overdue_count juga memuat yang belum pernah ditimbang -->
-			<StatCard label="Belum Ditimbang (lewat jadwal)" value={n(s.overdue_count)} tone={s.overdue_count > 0 ? 'warning' : 'neutral'} sub="termasuk yang belum pernah" />
+			<StatCard label="Belum Pernah Ditimbang" value={n(neverCount)} tone={neverCount > 0 ? 'warning' : 'neutral'} sub="ekor" />
+			<!-- TODO(design): "Sudah ≥ N Hari Tidak Ditimbang" — N adalah pengaturan farm yang tidak dikirim API -->
+			<StatCard label="Lewat Jadwal Timbang" value={n(lateCount)} tone={lateCount > 0 ? 'warning' : 'neutral'} sub="ekor · pernah ditimbang" />
 		</div>
 	{/if}
 
 	{#if !data.loadError}
 		<div class="two">
-			{#each [{ key: 'never', title: 'Belum Pernah Ditimbang', rows: data.never, cols: neverCols }, { key: 'late', title: 'Lewat Jadwal Timbang', rows: data.late, cols: lateCols }] as c (c.key)}
+			{#each [{ key: 'never', title: 'Belum Pernah Ditimbang', count: neverCount, ...data.never, cols: neverCols }, { key: 'late', title: 'Lewat Jadwal Timbang', count: lateCount, ...data.late, cols: lateCols }] as c (c.key)}
 				<Card pad={false}>
 					<div class="card-head">
-						<h2>{c.title} <span class="cnt">{n(c.rows.length)}</span></h2>
+						<h2>{c.title} <span class="cnt">{n(c.count)}</span></h2>
 						{#if data.canManage}<Button variant="secondary" onclick={() => openCreate()}>Mulai Timbang</Button>{/if}
 					</div>
-					{#if c.rows.length === 0}
+					{#if c.error}
+						<EmptyState icon="circle-alert" title="Data penimbangan tidak dapat dimuat" description={c.error} />
+					{:else if c.rows.length === 0}
 						<EmptyState icon="scale" title="Tidak ada ternak" description="Semua ternak aktif sudah masuk jadwal timbang." />
 					{:else}
-						<DataTable columns={c.cols} rows={c.rows.slice(0, PREVIEW) as OverdueLivestock[]} rowKey={(r) => r.livestock.id}>
+						<DataTable columns={c.cols} rows={c.rows as OverdueLivestock[]} rowKey={(r) => r.livestock.id}>
 							{#snippet cell(r, col)}
 								{#if col.key === 'eartag'}<strong>{r.livestock.eartag}</strong>
 								{:else if col.key === 'pen'}{r.livestock.location?.pen_name ?? '—'}
@@ -183,7 +187,7 @@
 								{/if}
 							{/snippet}
 						</DataTable>
-						{#if c.rows.length > PREVIEW}<p class="more">Menampilkan {PREVIEW} dari {n(c.rows.length)} ternak</p>{/if}
+						{#if c.count > c.rows.length}<p class="more">Menampilkan {n(c.rows.length)} dari {n(c.count)} ternak</p>{/if}
 					{/if}
 				</Card>
 			{/each}

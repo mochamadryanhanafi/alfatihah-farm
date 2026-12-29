@@ -716,6 +716,37 @@ func TestTernakPenimbangan(t *testing.T) {
 	tkExpect(t, k.do("GET", "/v1/weighings/overdue?pen_id="+tkPen2+"&q=0500", k.abk, nil, nil), 200, "")
 }
 
+// Saringan group: baris lewat jadwal tetap terjangkau walau yang belum pernah ditimbang memenuhi halaman pertama,
+// dan jumlah tiap kelompok sama dengan angka summary.
+func TestTernakBelumDitimbangPerKelompok(t *testing.T) {
+	k := newTK(t)
+	for _, e := range []string{"DMB-0601", "DMB-0602", "DMB-0603"} {
+		tkExpect(t, k.post(k.mgr, "/v1/livestock-intakes", tkIntake(e, map[string]any{"pen_id": tkPen2, "block_id": tkK2A1})), 201, "")
+	}
+	total := func(r resp) int { return int(r.Body["page"].(map[string]any)["total"].(float64)) }
+	all := k.do("GET", "/v1/weighings/overdue?limit=1", k.abk, nil, nil)
+	never := k.do("GET", "/v1/weighings/overdue?group=never&limit=1", k.abk, nil, nil)
+	late := k.do("GET", "/v1/weighings/overdue?group=late&limit=1", k.abk, nil, nil)
+	for _, r := range []resp{all, never, late} {
+		tkExpect(t, r, 200, "")
+		if len(tkList(r)) != 1 {
+			t.Fatalf("baris: %v", r.Body)
+		}
+	}
+	if d := tkList(never)[0].(map[string]any)["last_weighed_on"]; d != nil {
+		t.Fatalf("never memuat yang pernah ditimbang: %v", d)
+	}
+	if d := tkList(late)[0].(map[string]any)["last_weighed_on"]; d == nil {
+		t.Fatal("late memuat yang belum pernah ditimbang")
+	}
+	sm := tkSummary(k.do("GET", "/v1/weighings", k.abk, nil, nil))
+	n, o := int(sm["never_weighed_count"].(float64)), int(sm["overdue_count"].(float64))
+	if total(never) != n || total(late) != o-n || total(all) != o || n < 3 || o == n {
+		t.Fatalf("never %d late %d semua %d; summary %v", total(never), total(late), total(all), sm)
+	}
+	tkExpect(t, k.do("GET", "/v1/weighings/overdue?group=lain", k.abk, nil, nil), 400, "bad_request")
+}
+
 func TestTernakKoreksiBobot(t *testing.T) {
 	k := newTK(t)
 	r := k.post(k.mgr, "/v1/weighings", map[string]any{"eartag": "DMB-0092", "weight_g": 37000})

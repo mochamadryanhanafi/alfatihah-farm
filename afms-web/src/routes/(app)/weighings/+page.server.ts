@@ -29,9 +29,12 @@ export const load: PageServerLoad = async (event) => {
 	if (query.include_superseded && query.include_superseded !== 'true') delete query.include_superseded;
 	const filtered = Boolean(query.q || query.include_superseded);
 
-	const [list, od] = await Promise.all([
+	// Dua kelompok dimuat terpisah: satu daftar gabungan (maks. 100 baris) habis terisi yang belum pernah ditimbang.
+	const overdue = (group: 'never' | 'late') => api<OverdueLivestock[]>(event, '/v1/weighings/overdue', { query: { group, limit: 5 } });
+	const [list, never, late] = await Promise.all([
 		api<Weighing[]>(event, '/v1/weighings', { query: { ...query, date: dateParam ?? undefined } }),
-		api<OverdueLivestock[]>(event, '/v1/weighings/overdue', { query: { limit: 100 } })
+		overdue('never'),
+		overdue('late')
 	]);
 
 	const sample = false;
@@ -47,8 +50,6 @@ export const load: PageServerLoad = async (event) => {
 		summary = (list.summary ?? null) as WeighingSummary | null;
 	} else loadError = list.error.message;
 
-	const overdue: OverdueLivestock[] = od.ok ? od.data : [];
-
 	// Aksi terlarang dihilangkan: koreksi hanya bila izin ada DAN server mengizinkan baris ini.
 	rows = rows.map((r) => ({ ...r, allowed_actions: canManage ? r.allowed_actions : [] }));
 
@@ -59,8 +60,8 @@ export const load: PageServerLoad = async (event) => {
 		rows,
 		page,
 		summary,
-		never: overdue.filter((o) => o.last_weighed_on === null),
-		late: overdue.filter((o) => o.last_weighed_on !== null),
+		never: { rows: never.ok ? never.data : [], error: never.ok ? null : never.error.message },
+		late: { rows: late.ok ? late.data : [], error: late.ok ? null : late.error.message },
 		sample,
 		loadError,
 		filtered,

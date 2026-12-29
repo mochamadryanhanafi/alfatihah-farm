@@ -586,7 +586,7 @@ Hanya `type=routine` (bobot awal tercatat di Ternak Masuk). `summary` — mengik
 | `weighed_count` | integer | `Ditimbang` (ekor unik; = angka tab `Hasil Timbang · 12`) |
 | `avg_weight_g` | integer | `Rata-rata Bobot` |
 | `never_weighed_count` | integer | `Belum Pernah` — ternak aktif tanpa timbang rutin sejak masuk (posisi sekarang) |
-| `overdue_count` | integer | angka tab `Belum Ditimbang · 15` (posisi sekarang) |
+| `overdue_count` | integer | angka tab `Belum Ditimbang · 15` (posisi sekarang); **termasuk** `never_weighed_count` |
 
 ```json
 { "data": [ { "id": "…", "date": "2026-11-13", "type": "routine", "weight_g": 39400, "previous_weight_g": 38500,
@@ -599,7 +599,7 @@ Hanya `type=routine` (bobot awal tercatat di Ternak Masuk). `summary` — mengik
 
 ### 5.12 `GET /v1/weighings/overdue` — tab Belum Ditimbang
 
-Ternak **aktif** yang melewati jadwal timbang (selang hari = pengaturan farm, Q-06) atau belum pernah ditimbang sejak masuk. Query: `q` ⚠, `pen_id` ⚠, `block_id` ⚠, `limit`, `cursor`. Urutan: belum pernah ditimbang dulu, lalu `days_since_last_weighing` terbesar. Data = `OverdueLivestock[]`; `page.total` = `Menampilkan 6 dari 15 ternak`. Tanpa `summary`.
+Ternak **aktif** yang melewati jadwal timbang (selang hari = pengaturan farm, Q-06) atau belum pernah ditimbang sejak masuk. Query: `q` ⚠, `pen_id` ⚠, `block_id` ⚠, `group`, `limit`, `cursor`. `group` memilih satu kelompok: `never` = belum pernah ditimbang sejak masuk, `late` = pernah ditimbang tetapi sudah lewat jadwal; kosong = keduanya; nilai lain → `400`. Tanpa saringan lain, `page.total` untuk `never` = `never_weighed_count` dan untuk `late` = `overdue_count` − `never_weighed_count` (§5.11). Urutan: belum pernah ditimbang dulu, lalu `days_since_last_weighing` terbesar. Data = `OverdueLivestock[]`; `page.total` = `Menampilkan 6 dari 15 ternak`. Tanpa `summary`.
 
 ```json
 { "data": [ { "livestock": { "id": "…", "eartag": "DMB-0121", "sex": "female", "breed_name": "Garut", "status": "active", "location": { "pen_id": "…", "pen_name": "Kandang 2", "block_id": "…", "block_code": "A2", "is_quarantine_block": false } },

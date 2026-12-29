@@ -166,12 +166,18 @@ func overdueWhere(farmID string, cutoff time.Time, f *OverdueFilter) *qb {
 		if f.BlockID != "" {
 			b.add(`l.block_id = $#`, f.BlockID)
 		}
+		switch f.Group {
+		case "never":
+			b.add(`lw.d IS NULL`)
+		case "late":
+			b.add(`lw.d IS NOT NULL`)
+		}
 	}
 	return b
 }
 
-// OverdueFilter adalah saringan tab Belum Ditimbang.
-type OverdueFilter struct{ Q, PenID, BlockID string }
+// OverdueFilter adalah saringan tab Belum Ditimbang. Group: "never" (belum pernah), "late" (pernah, lewat jadwal), "" (keduanya).
+type OverdueFilter struct{ Q, PenID, BlockID, Group string }
 
 func (s *Store) overdueCount(ctx context.Context, farmID string, cutoff time.Time, f *OverdueFilter) (int, error) {
 	b := overdueWhere(farmID, cutoff, f)

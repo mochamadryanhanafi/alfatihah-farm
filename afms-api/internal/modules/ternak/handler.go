@@ -379,6 +379,9 @@ func (h *Handler) ListOverdue(w http.ResponseWriter, r *http.Request) error {
 	if f.BlockID, err = qID(r, "block_id"); err != nil {
 		return err
 	}
+	if f.Group, err = qEnum(r, "group", map[string]bool{"never": true, "late": true}); err != nil {
+		return err
+	}
 	pg, err := parsePage(r, 20, 100)
 	if err != nil {
 		return err
