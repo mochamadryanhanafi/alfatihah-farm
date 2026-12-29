@@ -35,7 +35,7 @@ Metode: `node mobile-compare` (skrip sementara, tidak disimpan di repo) memetaka
 - **`X-App-Version`**: di bawah `min_version` (dari `GET /v1/meta`) → `426 upgrade_required`. `meta` dan `health` tidak pernah 426/503.
 - **Penanganan galat** (`error.code`): `401` refresh lalu ulang, `403 forbidden`, `404 not_found`, `409 state_conflict|stale_version|duplicate`, `422 validation_failed` (+`fields[]`), `429` (+`Retry-After`), `503 maintenance`. Aksi tombol mengikuti `allowed_actions` bila ada.
 - **`Cache-Control: no-store`** kini dikirim pada seluruh `/v1/*` (jangan mengandalkan cache HTTP untuk data).
-- **Unggahan** (`POST /v1/uploads`, multipart, field `purpose` + `file`): gambar JPEG/PNG/WebP ≤ 5 MB, PDF ≤ 10 MB (khusus tujuan yang mengizinkan PDF); metadata EXIF **dibuang server**. `purpose` mobile: `task_proof`, `payment_proof`, `livestock_document`, `employee_photo`, `delivery_proof`.
+- **Unggahan** (`POST /v1/uploads`, multipart, field `purpose` + `file`): gambar JPEG/PNG/WebP ≤ 5 MB, PDF ≤ 10 MB (khusus tujuan yang mengizinkan PDF); metadata EXIF **dibuang server**. `purpose` mobile: `task_proof`, `payment_proof`, `livestock_document`, `mortality_proof`, `employee_photo`, `delivery_proof`.
 - **URL berkas** (PDF dokumen, ekspor, foto) bertanda tangan dan berlaku **±5 menit**: jangan disimpan; minta ulang saat dibutuhkan.
 - **ABK tidak pernah menerima rupiah** pada respons mana pun (terverifikasi pada matriks 300 rute × 4 peran). Field uang hilang, bukan `0`/`null`.
 

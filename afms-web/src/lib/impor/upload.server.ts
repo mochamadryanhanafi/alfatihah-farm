@@ -17,6 +17,7 @@ export type UploadPurpose =
 	| 'employee_photo'
 	| 'payment_proof'
 	| 'livestock_document'
+	| 'mortality_proof'
 	| 'delivery_proof';
 export interface UploadedFile {
 	id: string;

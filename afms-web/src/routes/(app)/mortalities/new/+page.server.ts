@@ -39,7 +39,7 @@ export const actions: Actions = {
 		const errors = validateMortality(values, { today: jakartaToday(), showPrice });
 		if (Object.keys(errors).length) return invalid(values, errors);
 
-		const up = await uploadOptional(event, fd);
+		const up = await uploadOptional(event, fd, 'mortality_proof');
 		if (up.error) return invalid(values, { photo_upload_id: up.error });
 
 		const r = await api<{ id: string }>(event, '/v1/mortalities', { method: 'POST', body: mortalityBody(values, { showPrice }, up.id), idempotencyKey: idemOf(fd) });

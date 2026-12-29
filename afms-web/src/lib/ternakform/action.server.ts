@@ -41,14 +41,17 @@ export function apiInvalid(r: ApiFail, values: Record<string, string>, known: re
 }
 
 /**
- * Unggah foto opsional (`photo`) ke POST /v1/uploads. Kontrak 02 Q-10: belum ada `purpose` khusus foto ternak/bukti kematian,
- * sementara `livestock_document`.
+ * Unggah foto opsional (`photo`) ke POST /v1/uploads. Bukti kematian memakai `mortality_proof` (izin `mortality.manage`);
+ * foto ternak belum punya `purpose` sendiri, sementara `livestock_document` (kontrak 02 Q-10).
  */
-export async function uploadOptional(event: RequestEvent, fd: FormData, field = 'photo'): Promise<{ id?: string; error?: string }> {
-	const f = fd.get(field);
+export async function uploadOptional(
+	event: RequestEvent,
+	fd: FormData,
+	purpose: 'livestock_document' | 'mortality_proof' = 'livestock_document'
+): Promise<{ id?: string; error?: string }> {
+	const f = fd.get('photo');
 	if (!isChosenFile(f)) return {};
-	// `UploadPurpose` di lib/impor hanya memuat tiga nilai; `livestock_document` dipakai sesuai kontrak 01 §3.12.
-	const r = await uploadFile(event, f, 'livestock_document' as never);
+	const r = await uploadFile(event, f, purpose);
 	return r.ok ? { id: r.data.id } : { error: r.error.message };
 }
 

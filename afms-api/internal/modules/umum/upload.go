@@ -37,6 +37,7 @@ var uploadPurposes = map[string]struct {
 	"task_proof":         {"task.manage", false, false, 0},
 	"payment_proof":      {"payment.manage", true, false, 0},
 	"livestock_document": {"livestock.manage", true, false, 0},
+	"mortality_proof":    {"mortality.manage", false, false, 0},
 	"employee_photo":     {"employee.manage", false, false, 0},
 	"delivery_proof":     {"shipment.manage", false, false, 0},
 	"import_file":        {"import.manage", false, true, 0},          // 07 §7: .xlsx/.csv ≤ 5 MB

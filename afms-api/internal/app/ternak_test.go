@@ -1512,3 +1512,27 @@ func TestTernakLingkupFarm(t *testing.T) {
 }
 
 var _ = ternak.DefaultConfig
+
+// ABK mengunggah foto bukti lalu melapor; aplikasi lama yang memakai livestock_document tetap diterima.
+func TestTernakKematianFotoBukti(t *testing.T) {
+	k := newTK(t)
+	if r := k.umumUpload(k.fin, "mp-fin", "mortality_proof", umumPNG(t), "bukti.png"); r.Status != 403 {
+		t.Fatalf("finance mau 403: %d %v", r.Status, r.Body)
+	}
+	cases := []struct{ tok, purpose, eartag string }{
+		{k.abk, "mortality_proof", "DMB-0100"},
+		{k.mgr, "livestock_document", "DMB-0101"},
+	}
+	for _, c := range cases {
+		up := k.umumUpload(c.tok, "mp-"+c.purpose, c.purpose, umumPNG(t), "bukti.png")
+		tkExpect(t, up, 201, "")
+		photo := tkData(up)["id"].(string)
+		r := k.post(c.tok, "/v1/mortalities", map[string]any{"date": tkToday(), "eartag": c.eartag, "death_weight_g": 26400, "cause": "Kembung",
+			"officer_id": tkSid(5001), "photo_upload_id": photo})
+		tkExpect(t, r, 201, "")
+		d := tkData(k.do("GET", "/v1/mortalities/"+tkData(r)["id"].(string), c.tok, nil, nil))
+		if u, _ := d["photo_url"].(string); !strings.Contains(u, photo) {
+			t.Fatalf("%s: photo_url = %v", c.purpose, d["photo_url"])
+		}
+	}
+}

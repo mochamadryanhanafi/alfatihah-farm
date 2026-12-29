@@ -227,6 +227,7 @@ Bagian bertanda 💰 hanya dirender bila `finance.view`. Jenis notifikasi gaji/p
 | `task_proof` | foto bukti tugas (AFMS-705) | gambar | `task.manage` |
 | `payment_proof` | bukti bayar (AFMS-517) | gambar, PDF | `payment.manage` |
 | `livestock_document` | dokumen ternak (AFMS-102 tab Dokumen) | gambar, PDF | `livestock.manage` |
+| `mortality_proof` | foto bukti kematian (AFMS-118) | gambar | `mortality.manage` |
 | `employee_photo` | foto ABK (P-06) | gambar | `employee.manage` |
 | `delivery_proof` | bukti pengiriman (AFMS-520) | gambar | `shipment.manage` |
 

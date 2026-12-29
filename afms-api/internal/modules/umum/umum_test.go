@@ -400,3 +400,24 @@ func TestLookupRegistri(t *testing.T) {
 		t.Fatalf("Names: %v", n)
 	}
 }
+
+// Foto bukti kematian memakai izin pelapor (mortality.manage), bukan livestock.manage: ABK mencatat kematian tanpa izin
+// mengubah ternak. PDF dipakai sebagai masukan supaya permintaan yang lolos izin berhenti di validasi, sebelum database.
+func TestIzinUnggahBuktiKematian(t *testing.T) {
+	s := &Service{}
+	pdf := []byte("%PDF-1.4\nx")
+	status := func(purpose string, perms ...string) int {
+		t.Helper()
+		_, err := s.CreateUpload(context.Background(), principal("abk", perms...), UploadInput{Purpose: purpose, File: pdf, FileParts: 1})
+		return apperr.From(err).Status
+	}
+	if got := status("mortality_proof", "mortality.manage"); got != 422 {
+		t.Fatalf("mortality.manage: mau lolos izin lalu 422 untuk PDF, dapat %d", got)
+	}
+	if got := status("mortality_proof", "livestock.manage", "mortality.view"); got != 403 {
+		t.Fatalf("tanpa mortality.manage: mau 403, dapat %d", got)
+	}
+	if got := status("livestock_document", "mortality.manage"); got != 403 {
+		t.Fatalf("livestock_document tetap butuh livestock.manage: mau 403, dapat %d", got)
+	}
+}

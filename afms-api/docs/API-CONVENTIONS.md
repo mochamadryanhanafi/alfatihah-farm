@@ -157,7 +157,7 @@ Server **tidak pernah** membocorkan keberadaan data lintas farm: sumber daya mil
 
 ## 9. Berkas
 
-- **Unggah**: `POST /v1/uploads` (`multipart/form-data`: `file`, `purpose`) → `{ "data": { "id": "…", "content_type": "image/jpeg", "size": 183422 } }`. `purpose`: `task_proof` \| `payment_proof` \| `livestock_document` \| `employee_photo` \| `delivery_proof`. Batas: gambar JPEG/PNG/WebP ≤ 5 MB, PDF ≤ 10 MB. ID unggahan lalu dirujuk di body endpoint lain (`photo_upload_id`). Unggahan yang tidak dirujuk dihapus setelah 24 jam.
+- **Unggah**: `POST /v1/uploads` (`multipart/form-data`: `file`, `purpose`) → `{ "data": { "id": "…", "content_type": "image/jpeg", "size": 183422 } }`. `purpose`: `task_proof` \| `payment_proof` \| `livestock_document` \| `mortality_proof` \| `employee_photo` \| `delivery_proof`. Batas: gambar JPEG/PNG/WebP ≤ 5 MB, PDF ≤ 10 MB. ID unggahan lalu dirujuk di body endpoint lain (`photo_upload_id`). Unggahan yang tidak dirujuk dihapus setelah 24 jam.
 - **Dokumen PDF** (nota, invoice, kwitansi, surat jalan, slip gaji): `GET /v1/documents/{type}/{id}` → URL bertanda tangan + nama berkas (rinci di `endpoints/01-…`). PDF dibuat server.
 - **Ekspor laporan**: dibuat server, respons URL bertanda tangan.
 
