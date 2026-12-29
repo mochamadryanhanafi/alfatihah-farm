@@ -66,10 +66,13 @@ func ParseImportRealBlocksCSV(path string) ([]ImportRealBlockRow, error) {
 
 // blockGrid — posisi denah (line_no = "Baris", row_no = "Deret"; konvensi contoh master data web: A2 → 1, 2).
 // Huruf → baris (A=1, B=2, …), angka → deret. Kandang portable "P1…P21" satu baris: P7 → 1, 7.
-// Selain pola huruf+angka → 1, 1 (bawaan skema).
+// Satu huruf (Kandang Bondowoso "A…J") → baris huruf itu, deret 1. Pola lain → 1, 1 (bawaan skema).
 func blockGrid(name string) (line, row int) {
-	if len(name) < 2 {
+	if name == "" {
 		return 1, 1
+	}
+	if len(name) == 1 {
+		name += "1"
 	}
 	c := strings.ToUpper(name[:1])[0]
 	n, err := strconv.Atoi(name[1:])
@@ -83,7 +86,7 @@ func blockGrid(name string) (line, row int) {
 }
 
 // ImportRealBlocks membuat kandang/blok yang belum ada dan menyelaraskan kapasitas blok dengan dokumen
-// farm. Blok di luar CSV (mis. Kandang 3, Kandang Bondowoso) tidak disentuh. Kapasitas tidak diturunkan di
+// farm. Blok di luar CSV tidak disentuh. Kapasitas tidak diturunkan di
 // bawah populasi aktif (aturan sama dengan master data web). Satu transaksi; aman diulang.
 func ImportRealBlocks(ctx context.Context, d *db.DB, farmID string, rows []ImportRealBlockRow, commit bool) (*ImportRealBlocksReport, error) {
 	rep := &ImportRealBlocksReport{Total: len(rows), PenCapacity: map[string]int{}}

@@ -129,3 +129,37 @@ func TestImportRealBlocksDataNyata(t *testing.T) {
 		t.Fatalf("data nyata: total %d, blok %d, kandang %v", rep.Total, len(rep.BlocksCreated), rep.PensCreated)
 	}
 }
+
+// Kandang Bondowoso sudah ada (dari impor ternak, tanpa blok): blok A–J dibuat di kandang itu, tiap huruf satu baris denah,
+// dan ternaknya tidak dipindahkan.
+func TestImportRealBlocksBondowoso(t *testing.T) {
+	path := "../../../data-real/staging/blocks-bondowoso.csv"
+	if _, err := os.Stat(path); err != nil {
+		t.Skip("blocks-bondowoso.csv tidak ada")
+	}
+	rows, err := ParseImportRealBlocksCSV(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx, d, farmID := blocksTestFarm(t)
+	if _, err := ImportRealLivestockActive(ctx, d, farmID, []ImportRealLivestockRow{{Row: "1", EartagRaw: "T1", Eartag: "T1", EntryDate: "2026-06-30",
+		Sex: "female", Origin: "purchase", PenAwal: "Kandang Bondowoso", PenTerkini: "Kandang Bondowoso", Condition: "healthy",
+		InitialWeightG: 10000, LastWeightG: 12000}}, true); err != nil {
+		t.Fatal(err)
+	}
+	rep, err := ImportRealBlocks(ctx, d, farmID, rows, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rep.PensCreated) != 0 || len(rep.BlocksCreated) != 10 || len(rep.Conflicts) != 0 || rep.PenCapacity["Kandang Bondowoso"] != 108 {
+		t.Fatalf("laporan: %+v", rep)
+	}
+	var lines, unplaced int
+	if err := d.Pool().QueryRow(ctx, `SELECT count(DISTINCT (b.line_no, b.row_no)), (SELECT count(*) FROM livestock WHERE farm_id = $1 AND block_id IS NULL)
+		FROM blocks b JOIN pens p ON p.id = b.pen_id WHERE p.farm_id = $1 AND p.name = 'Kandang Bondowoso'`, farmID).Scan(&lines, &unplaced); err != nil {
+		t.Fatal(err)
+	}
+	if lines != 10 || unplaced != 1 {
+		t.Fatalf("posisi denah berbeda %d (mau 10), ternak tanpa blok %d (mau 1)", lines, unplaced)
+	}
+}

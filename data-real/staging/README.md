@@ -250,7 +250,12 @@ Kandang Portable (P1–P21 @25, 525). Kapasitas pasangan "+" / rentang "–" dib
 
 `api import-real-blocks [--commit]`: membuat kandang/blok yang belum ada (kode `K1-A1`, `K2-F7`, `KP-P1`;
 Baris = huruf, Deret = angka) dan menyamakan kapasitas blok yang sudah ada. Kapasitas tidak diturunkan di bawah
-jumlah ternak aktif (dilaporkan sebagai konflik). Kandang/blok di luar CSV (Kandang 3, Kandang Bondowoso) tidak diubah.
+jumlah ternak aktif (dilaporkan sebagai konflik). Kandang/blok di luar CSV tidak diubah.
+
+**Kandang Bondowoso (`blocks-bondowoso.csv`)**: blok A–J, total 108. Sumber: tabel "Blok / Jumlah" dari pengguna, 29 Des 2026;
+kolom Jumlah dipakai sebagai kapasitas atas permintaan pengguna. Berkasnya terpisah supaya kapasitas kandang lain yang
+sudah diubah di web tidak tertimpa. Jalankan dengan `AFMS_IMPORT_BLOCKS_CSV=data-real/staging/blocks-bondowoso.csv`.
+Ternak di kandang ini belum punya blok; perintah ini tidak menempatkannya.
 
 ## Pemindahan Kandang 3 → Kandang Portable (`relocate.csv`)
 

@@ -70,6 +70,6 @@ func runImportRealBlocks(cfg config.Config) int {
 	list("Kapasitas diubah", rep.Updated)
 	list("Konflik (tidak diubah)", rep.Conflicts)
 	list("Blok nonaktif (kapasitas tetap diselaraskan)", rep.Inactive)
-	fmt.Println("Kandang/blok di luar CSV (mis. Kandang 3, Kandang Bondowoso) tidak diubah.")
+	fmt.Println("Kandang/blok di luar CSV tidak diubah.")
 	return 0
 }
