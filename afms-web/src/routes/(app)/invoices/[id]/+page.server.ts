@@ -21,7 +21,8 @@ export const load: PageServerLoad = async (event) => {
 		money: can(permissions, 'finance.view'),
 		// GET detail belum memuat `revise`/`void` di allowed_actions → digate izin + status dokumen (halaman); server tetap memvalidasi.
 		canRevise: can(permissions, 'invoice.manage') && can(permissions, 'finance.view'),
-		canVoid: can(permissions, 'invoice.void')
+		canVoid: can(permissions, 'invoice.void'),
+		canDeliver: can(permissions, 'sales.manage')
 	};
 };
 

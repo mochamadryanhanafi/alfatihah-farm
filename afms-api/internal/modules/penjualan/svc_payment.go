@@ -265,10 +265,11 @@ func (s *Service) ListPayments(ctx context.Context, p *auth.Principal, f Payment
 
 // --- lookup invoice terbuka ---------------------------------------------------------------------------------
 
-func (s *Service) LookupOpenInvoices(ctx context.Context, p *auth.Principal, q, customerID string, pg Page) (*Listed[OpenInvoice], error) {
+// LookupOpenInvoices: deliverable = invoice yang barangnya belum dibuatkan surat jalan (termasuk lunas); selain itu yang masih bersisa.
+func (s *Service) LookupOpenInvoices(ctx context.Context, p *auth.Principal, q, customerID string, deliverable bool, pg Page) (*Listed[OpenInvoice], error) {
 	var out Listed[OpenInvoice]
 	err := s.read(ctx, func(ctx context.Context) error {
-		rows, total, err := s.st.lookupOpenInvoices(ctx, p.FarmID, q, customerID, s.today(), pg)
+		rows, total, err := s.st.lookupOpenInvoices(ctx, p.FarmID, q, customerID, deliverable, s.today(), pg)
 		if err != nil {
 			return err
 		}

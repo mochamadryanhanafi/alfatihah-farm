@@ -25,6 +25,8 @@
 	// Ubah: izin + status draft; bila server mengirim allowed_actions, harus memuat edit (kontrak §5.2).
 	const canEdit = $derived(data.canManage && !data.sample && o.status === 'draft' && (o.allowed_actions.length === 0 || o.allowed_actions.includes('edit')));
 	const allowed = (a: string) => data.canManage && o.allowed_actions.includes(a);
+	const invoiceId = $derived(o.document_flow.invoice?.id);
+	const createDeliveryHref = $derived(!data.sample && invoiceId && allowed('create_delivery_note') ? `/delivery-notes/new?invoice_id=${encodeURIComponent(invoiceId)}` : undefined);
 	// Batal/Hapus draft belum ada di allowed_actions GET detail → digate izin sales.void + status dokumen; server tetap memvalidasi.
 	const canCancel = $derived(data.canVoid && !data.sample && ['draft', 'proposed', 'processing'].includes(o.status));
 	const canDelete = $derived(data.canVoid && !data.sample && o.status === 'draft' && !o.has_documents);
@@ -65,6 +67,7 @@
 		{#if canEdit}
 			<Button variant="secondary" href="/sales-orders/{o.id}/edit">Ubah</Button>
 		{/if}
+		{#if createDeliveryHref}<Button href={createDeliveryHref}>Buat Surat Jalan</Button>{/if}
 		{#if allowed('propose')}
 			<ActionDialog
 				name="propose"
@@ -160,7 +163,7 @@
 		</Card>
 		<Card>
 			<h2 class="h">Alur Dokumen</h2>
-			<DocumentFlow order={o} flow={o.document_flow} />
+			<DocumentFlow order={o} flow={o.document_flow} {createDeliveryHref} />
 		</Card>
 		{#if !data.sample}
 			<ChillerCard chiller={data.chiller} loadError={data.chillerError} canEdit={data.canEditChiller} version={o.version} hasInvoice={Boolean(o.document_flow.invoice)} />

@@ -7,7 +7,16 @@
 
 	// Alur Dokumen: SO → Nota Timbang → Invoice → Kwitansi → Surat Jalan → Pengiriman → Selesai (DESIGN.md §9.2).
 	// Semua dari `document_flow` + `can_open`; tidak ada status/angka yang dihitung di klien.
-	let { order, flow }: { order: Pick<SalesOrderDetail, 'id' | 'number' | 'status'>; flow: DocumentFlow } = $props();
+	let {
+		order,
+		flow,
+		createDeliveryHref
+	}: {
+		order: Pick<SalesOrderDetail, 'id' | 'number' | 'status'>;
+		flow: DocumentFlow;
+		/** Terisi bila server mengizinkan `create_delivery_note`. */
+		createDeliveryHref?: string;
+	} = $props();
 
 	interface Step {
 		key: string;
@@ -60,6 +69,7 @@
 					{#if s.meta.length}<span class="m">{s.meta.join(' · ')}</span>{/if}
 				{:else}
 					<span class="none">Belum dibuat</span>
+					{#if s.key === 'dn' && createDeliveryHref}<span class="n"><a href={createDeliveryHref}>Buat Surat Jalan</a></span>{/if}
 				{/if}
 			</div>
 		</li>

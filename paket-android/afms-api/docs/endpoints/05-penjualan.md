@@ -933,6 +933,7 @@ Tanpa `summary`. FAB `Buat Surat Jalan` dari izin `sales.manage`.
 ```
 - `type`: semua item ternak → `live_animal`, selain itu `meat_product`. Baris `service`/`custom` **tidak** ikut (bukan barang kirim) ⚠ A-8.
 - `409 state_conflict` bila invoice batal (⚠ `Invoice dibatalkan, surat jalan tidak dapat dibuat.`) atau sudah punya surat jalan `issued` (⚠ `Invoice ini sudah memiliki surat jalan.`).
+- Surat jalan mandiri **tidak terhubung** ke Sales Order: ternak/stok tidak keluar dan Alur Dokumen tetap `Belum dibuat`. Untuk penjualan yang punya invoice, selalu buat dari invoice (tombol `Buat Surat Jalan` di Detail SO, aksi `create_delivery_note`).
 - Mode mandiri tidak memanggil endpoint ini; bawaan `origin_unit` = nama farm aktif, `purpose` = `Pembelian Domba` / `Pembelian Daging Domba` diisi aplikasi dari spesifikasi.
 
 #### `POST /v1/delivery-notes` 🔁 — AFMS-514
@@ -1213,6 +1214,8 @@ Query: `q` (nama, perusahaan, telepon), `include_inactive` (bawaan `false`; `tru
 #### `GET /v1/lookups/open-invoices` — sheet `Pilih Invoice`
 
 Hanya invoice dengan sisa > 0 dan tidak batal (`unpaid`, `partially_paid`, `overdue`). Query: `q` (nomor, nama customer), `customer_id`, `limit`, `cursor`. Urutan **jatuh tempo terdekat di atas** (`due_date` menaik).
+
+`scope` (opsional): `outstanding` (bawaan, aturan di atas) · `deliverable` = pemilih invoice di Buat Surat Jalan (AFMS-514). `deliverable` memuat invoice yang **barangnya belum dibuatkan surat jalan**, termasuk yang sudah `paid`: tidak batal, punya minimal satu baris barang (ternak, produk, karkas), belum punya surat jalan `issued`, dan Sales Order-nya belum `completed`/`cancelled`. Urutannya `invoice_date` terbaru di atas. Nilai lain → `400 bad_request`. Bentuk butir sama.
 
 ```json
 { "data": [ { "id": "0193…", "label": "INV-2026-10-0019", "sublabel": "Aqiqah Berkah", "disabled": false,

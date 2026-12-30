@@ -32,6 +32,10 @@
 	const canRevise = $derived(data.canRevise && !data.sample && ['unpaid', 'partially_paid', 'overdue'].includes(inv.status));
 	// Biaya di bawah Rp 1.000 hanya diingatkan bila masih bisa diperbaiki lewat Revisi Invoice.
 	const lowFees = $derived(canRevise ? lowFeeMessages(inv.extra_costs) : []);
+	// Barang belum punya surat jalan terbit (yang batal boleh diganti); server tetap memvalidasi.
+	const canDeliver = $derived(
+		data.canDeliver && !data.sample && inv.status !== 'cancelled' && (!inv.delivery_note || inv.delivery_note.status === 'void') && !['aqiqah_service', 'fertilizer'].includes(inv.sale_type)
+	);
 	const canVoid = $derived(data.canVoid && !data.sample && inv.status !== 'cancelled' && inv.payments.length === 0);
 	// Harga satuan baris hanya dapat direvisi bila API mengirim id baris (belum di kontrak 05 §4.6).
 	const reviseKey = $derived(JSON.stringify([inv.due_date, inv.customer_po, inv.ship_date, inv.ship_address, inv.extra_costs, inv.items.map((i) => [i.id, i.unit_price]), inv.version]));
@@ -86,6 +90,7 @@
 	{#snippet actions()}
 		<Badge tone={docStatusTone(inv.status)}>{label(INVOICE_STATUS_LABEL, inv.status)}</Badge>
 		{#if acts.includes('record_payment')}<Button href="/payments/new?invoice_id={inv.id}">Catat Pembayaran</Button>{/if}
+		{#if canDeliver}<Button variant="secondary" href="/delivery-notes/new?invoice_id={inv.id}">Buat Surat Jalan</Button>{/if}
 		{#if acts.includes('view_pdf')}<Button variant="secondary" file href="/invoices/{inv.id}/pdf">Cetak / PDF</Button>{/if}
 		{#if canRevise}
 			{#key reviseKey}<ReviseDialog {inv} canEditPrices={data.money} />{/key}

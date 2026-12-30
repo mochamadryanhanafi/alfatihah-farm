@@ -563,3 +563,61 @@ func TestAteStatusSekarangTernak(t *testing.T) {
 	e.must(e.post(sup, "/v1/slaughter-batches", map[string]any{"slaughter_date": ateToday(), "reason": "sale", "livestock_ids": []string{l2}}), 201, "batch potong")
 	want(sup, l2, "slaughter_batch:scheduled", "batch potong")
 }
+
+// Invoice yang sudah lunas tetap bisa dipilih di Buat Surat Jalan (scope=deliverable), dan surat jalan dari invoice
+// menggerakkan Sales Order sampai selesai. Surat jalan mandiri tidak (sebab Sales Order "macet" 30 Des 2026).
+func TestAteSuratJalanInvoiceLunas(t *testing.T) {
+	e := newAteEnv(t)
+	sup, fin := e.h.login("superadmin@afms.test"), e.h.login("finance@afms.test")
+	l1 := e.intake(sup, "ATE-0501", devUUID(101), devUUID(201), 31000)
+	cust := e.customer(fin, "Toko Uji Lunas")
+	r := e.must(e.post(fin, "/v1/sales-orders", map[string]any{"intent": "submit", "customer_id": cust, "order_date": ateToday(), "items": []any{
+		map[string]any{"type": "livestock", "livestock_id": l1, "unit_price": 50000}}}), 201, "SO submit")
+	so, inv, total := ateS(r.Body, "data", "id"), ateS(r.Body, "data", "document_flow", "invoice", "id"), ateF(r.Body, "data", "total_amount")
+	// Invoice jasa saja: tidak ada barang yang dikirim.
+	r = e.must(e.post(fin, "/v1/sales-orders", map[string]any{"intent": "submit", "customer_id": cust, "order_date": ateToday(), "items": []any{custItem("Jasa uji", 100000)}}), 201, "SO jasa")
+	invJasa := ateS(r.Body, "data", "document_flow", "invoice", "id")
+	has := func(scope, id string) bool {
+		t.Helper()
+		r := e.must(e.get(fin, "/v1/lookups/open-invoices?limit=100&customer_id="+cust+scope), 200, "open-invoices"+scope)
+		for _, x := range ateJ(r.Body, "data").([]any) {
+			if ateS(x, "id") == id {
+				return true
+			}
+		}
+		return false
+	}
+	e.must(e.post(fin, "/v1/payments", map[string]any{"invoice_id": inv, "amount": total, "method": "cash", "payment_date": ateToday()}), 201, "lunas")
+	if has("", inv) || has("&scope=outstanding", inv) || !has("&scope=deliverable", inv) || has("&scope=deliverable", invJasa) || !has("", invJasa) {
+		t.Fatal("invoice lunas hanya muncul di scope=deliverable; invoice jasa hanya di outstanding")
+	}
+	if r = e.get(fin, "/v1/lookups/open-invoices?scope=aneh"); r.Status != 400 {
+		t.Fatalf("scope tak dikenal: %d", r.Status)
+	}
+	state := func() string {
+		t.Helper()
+		return ateS(e.must(e.get(fin, "/v1/sales-orders/"+so), 200, "SO").Body, "data", "document_flow", "completion_state")
+	}
+	deliver := func(ship string) {
+		t.Helper()
+		e.must(e.post(fin, "/v1/shipments/"+ship+"/depart", map[string]any{}), 200, "berangkat")
+		e.must(e.post(fin, "/v1/shipments/"+ship+"/receive", map[string]any{"recipient_name": "Penerima Uji", "mode": "total_only", "total_received_qty": "1", "total_received_weight_g": 31000}), 200, "diterima")
+		e.must(e.post(fin, "/v1/shipments/"+ship+"/complete", map[string]any{}), 200, "selesai")
+	}
+	// Mandiri: Sales Order, ternak, dan daftar invoice tidak berubah.
+	r = e.must(e.post(fin, "/v1/delivery-notes", map[string]any{"type": "live_animal", "customer_id": cust, "destination": "Jl. Uji 1", "items": []any{map[string]any{"qty": "1", "weight_g": 31000}}}), 201, "surat jalan mandiri")
+	deliver(ateS(r.Body, "data", "shipment", "id"))
+	if state() != "not_delivered" || !has("&scope=deliverable", inv) || e.str(`SELECT status FROM livestock WHERE id = $1`, l1) != "active" {
+		t.Fatal("surat jalan mandiri tidak boleh mengubah Sales Order atau ternak")
+	}
+	// Dari invoice: jalan sampai selesai walau yang mandiri sudah ada.
+	ship := e.deliveryNote(fin, inv, cust)
+	if has("&scope=deliverable", inv) {
+		t.Fatal("invoice yang sudah punya surat jalan harus hilang dari pilihan")
+	}
+	deliver(ship)
+	if state() != "ready" || e.str(`SELECT status FROM livestock WHERE id = $1`, l1) != "sold_alive" {
+		t.Fatalf("setelah surat jalan dari invoice: %s", state())
+	}
+	e.must(e.post(fin, "/v1/sales-orders/"+so+"/complete", map[string]any{}), 200, "SO selesai")
+}

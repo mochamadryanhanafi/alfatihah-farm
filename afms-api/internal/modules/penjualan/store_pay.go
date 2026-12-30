@@ -217,12 +217,21 @@ type OpenInvoice struct {
 	Total, Paid, Outstanding         int64
 }
 
-func (s *store) lookupOpenInvoices(ctx context.Context, farmID, q, customerID string, today time.Time, pg Page) ([]OpenInvoice, int, error) {
+func (s *store) lookupOpenInvoices(ctx context.Context, farmID, q, customerID string, deliverable bool, today time.Time, pg Page) ([]OpenInvoice, int, error) {
 	b := &qb{}
 	t := b.arg(civil(today))
 	b.conds = append(b.conds, t+"::date IS NOT NULL")
 	b.add("i.farm_id = ?", farmID)
-	b.conds = append(b.conds, "i.status IN ('unpaid', 'partially_paid') AND i.total_amount > i.paid_amount")
+	order := "i.due_date, i.number"
+	if deliverable {
+		order = "i.invoice_date DESC, i.number DESC"
+		b.conds = append(b.conds, `i.status <> 'cancelled'
+			AND EXISTS (SELECT 1 FROM invoice_items it WHERE it.invoice_id = i.id AND it.item_type IN ('livestock', 'product_weight', 'product_unit', 'carcass'))
+			AND NOT EXISTS (SELECT 1 FROM delivery_notes d WHERE d.invoice_id = i.id AND d.status = 'issued')
+			AND NOT EXISTS (SELECT 1 FROM sales_orders so WHERE so.id = i.sales_order_id AND so.status IN ('completed', 'cancelled'))`)
+	} else {
+		b.conds = append(b.conds, "i.status IN ('unpaid', 'partially_paid') AND i.total_amount > i.paid_amount")
+	}
 	if q != "" {
 		x := b.arg(like(q))
 		b.conds = append(b.conds, "(i.number ILIKE "+x+" OR c.name ILIKE "+x+")")
@@ -235,7 +244,7 @@ func (s *store) lookupOpenInvoices(ctx context.Context, farmID, q, customerID st
 		return nil, 0, err
 	}
 	rows, err := s.q(ctx).Query(ctx, fmt.Sprintf(`SELECT i.id, i.number, c.name, `+invoiceEffStatusSQL("i", t)+`, i.due_date, i.total_amount, i.paid_amount
-		FROM invoices i JOIN customers c ON c.id = i.customer_id WHERE %s ORDER BY i.due_date, i.number LIMIT %s OFFSET %s`, b.where(), b.arg(pg.Limit+1), b.arg(pg.Offset)), b.args...)
+		FROM invoices i JOIN customers c ON c.id = i.customer_id WHERE %s ORDER BY %s LIMIT %s OFFSET %s`, b.where(), order, b.arg(pg.Limit+1), b.arg(pg.Offset)), b.args...)
 	if err != nil {
 		return nil, 0, err
 	}

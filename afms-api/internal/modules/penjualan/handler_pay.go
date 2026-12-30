@@ -3,6 +3,7 @@ package penjualan
 import (
 	"net/http"
 
+	"afms-api/internal/platform/apperr"
 	"afms-api/internal/platform/auth"
 	"afms-api/internal/platform/httpx"
 )
@@ -267,7 +268,15 @@ func (h *Handler) lookupOpenInvoices(w http.ResponseWriter, r *http.Request) err
 	if err != nil {
 		return err
 	}
-	res, err := h.svc.LookupOpenInvoices(r.Context(), p, lp.lq.Q, cust, lp.pg)
+	deliverable := false
+	switch r.URL.Query().Get("scope") {
+	case "", "outstanding":
+	case "deliverable":
+		deliverable = true
+	default:
+		return apperr.BadRequest("Parameter scope tidak dikenal.")
+	}
+	res, err := h.svc.LookupOpenInvoices(r.Context(), p, lp.lq.Q, cust, deliverable, lp.pg)
 	if err != nil {
 		return err
 	}

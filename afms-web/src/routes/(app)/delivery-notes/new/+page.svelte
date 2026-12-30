@@ -6,6 +6,7 @@
 	import { MAX_ITEMS } from '#lib/dokumen/delivery';
 	import Field from '#lib/penjualan/Field.svelte';
 	import { DELIVERY_NOTE_TYPE } from '#lib/penjualan/labels';
+	import { INVOICE_STATUS_LABEL, label } from '#lib/sales-docs/labels';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -68,17 +69,22 @@
 	<form class="src" method="GET" action="/delivery-notes/new">
 		{#if data.invoices.length > 0 || fromInvoice}
 			<Field label="Dari invoice (opsional)" id="f-invoice_pick" hint={fromInvoice ? 'Item dan data customer diambil dari invoice ini.' : 'Kosongkan untuk surat jalan mandiri.'}>
-				<select id="f-invoice_pick" name="invoice_id" bind:value={invoicePick}>
+				<!-- Langsung dimuat saat dipilih: pilihan yang belum diterapkan dulu tersimpan diam-diam sebagai surat jalan mandiri. -->
+				<select id="f-invoice_pick" name="invoice_id" bind:value={invoicePick} onchange={(e) => e.currentTarget.form?.requestSubmit()}>
 					<option value="">Surat jalan mandiri</option>
 					{#if fromInvoice && pre && !data.invoices.some((i) => i.id === data.invoiceParam)}<option value={data.invoiceParam}>{pre.invoice.number}</option>{/if}
-					{#each data.invoices as i (i.id)}<option value={i.id}>{i.label} · {i.customer_name}</option>{/each}
+					{#each data.invoices as i (i.id)}<option value={i.id}>{i.label} · {i.customer_name} · {label(INVOICE_STATUS_LABEL, i.status)}</option>{/each}
 				</select>
 			</Field>
 			<div class="go"><Button type="submit" variant="secondary">{invoicePick ? 'Gunakan Invoice' : 'Mode Mandiri'}</Button></div>
 		{:else}
-			<p class="hint">Surat jalan mandiri. Untuk membuat dari invoice, buka dari halaman invoice atau gunakan tautan dengan <code>?invoice_id=</code>.</p>
+			<p class="hint">Surat jalan mandiri. Tidak ada invoice yang menunggu surat jalan.</p>
 		{/if}
 	</form>
+	{#if !fromInvoice}
+		<!-- TODO(design): peringatan surat jalan mandiri belum ada di DESIGN.md. -->
+		<p class="banner info standalone"><Icon name="circle-alert" size={20} /><span><strong>Surat jalan mandiri tidak terhubung ke Sales Order.</strong> Ternak dan stok tidak keluar, dan Sales Order tidak bisa diselesaikan. Kalau barang ini dari penjualan, pilih invoicenya di atas.</span></p>
+	{/if}
 </Card>
 
 <form class="main" method="POST" novalidate use:enhance={onSubmit} oninput={rotateKey}>
@@ -287,6 +293,9 @@
 		color: var(--color-text-secondary);
 	}
 	.muted,
+	.standalone {
+		margin: 12px 0 0;
+	}
 	.hint,
 	.empty {
 		font: 400 13px/18px var(--font-sans);

@@ -50,7 +50,8 @@ export const load: PageServerLoad = async (event) => {
 	const [customers, invoices] = await Promise.all([
 		loadCustomerOptions(event, permissions),
 		can(permissions, 'invoice.view')
-			? api<OpenInvoiceOption[]>(event, '/v1/lookups/open-invoices', { query: { limit: 100 } }).then((r) => (r.ok ? r.data : []))
+			? // `deliverable`: belum punya surat jalan, termasuk yang sudah lunas (05 §5.8).
+				api<OpenInvoiceOption[]>(event, '/v1/lookups/open-invoices', { query: { scope: 'deliverable', limit: 100 } }).then((r) => (r.ok ? r.data : []))
 			: Promise.resolve([] as OpenInvoiceOption[])
 	]);
 
