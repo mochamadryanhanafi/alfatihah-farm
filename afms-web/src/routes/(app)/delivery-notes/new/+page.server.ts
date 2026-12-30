@@ -70,6 +70,8 @@ export const load: PageServerLoad = async (event) => {
 		invoiceParam: prefill ? invoiceParam : '',
 		prefill,
 		prefillError,
+		// Tanpa invoice hanya bila diminta: surat jalan mandiri tidak menggerakkan Sales Order maupun ternak.
+		standalone: !prefill && event.url.searchParams.get('mode') === 'mandiri',
 		customers,
 		invoices,
 		rows,

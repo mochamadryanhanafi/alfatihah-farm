@@ -30,6 +30,18 @@
 	// svelte-ignore state_referenced_locally
 	let invoicePick = $state(data.invoiceParam);
 
+	// Memilih invoice hanya mengganti query, komponennya tetap: isi ulang item & kunci dari data yang baru dimuat.
+	// svelte-ignore state_referenced_locally
+	let loaded = data.idem;
+	$effect.pre(() => {
+		if (data.idem === loaded) return;
+		loaded = data.idem;
+		rows = data.rows;
+		nextK = data.rows.length;
+		key = data.idem;
+		invoicePick = data.invoiceParam;
+	});
+
 	const rotateKey = () => (key = crypto.randomUUID());
 	function addManual() {
 		if (rows.length >= MAX_ITEMS) return;
@@ -68,25 +80,30 @@
 	<!-- TODO(design): bentuk pemilih sumber (mandiri / dari invoice) belum ada di DESIGN.md §9.7; dua mode mengikuti kontrak 05 §5.6. -->
 	<form class="src" method="GET" action="/delivery-notes/new">
 		{#if data.invoices.length > 0 || fromInvoice}
-			<Field label="Dari invoice (opsional)" id="f-invoice_pick" hint={fromInvoice ? 'Item dan data customer diambil dari invoice ini.' : 'Kosongkan untuk surat jalan mandiri.'}>
+			<Field label="Invoice" id="f-invoice_pick" hint={fromInvoice ? 'Item dan data customer diambil dari invoice ini.' : 'Pilih invoice: ternak dan barangnya langsung terisi.'}>
 				<!-- Langsung dimuat saat dipilih: pilihan yang belum diterapkan dulu tersimpan diam-diam sebagai surat jalan mandiri. -->
 				<select id="f-invoice_pick" name="invoice_id" bind:value={invoicePick} onchange={(e) => e.currentTarget.form?.requestSubmit()}>
-					<option value="">Surat jalan mandiri</option>
+					<option value="">Pilih invoice</option>
 					{#if fromInvoice && pre && !data.invoices.some((i) => i.id === data.invoiceParam)}<option value={data.invoiceParam}>{pre.invoice.number}</option>{/if}
 					{#each data.invoices as i (i.id)}<option value={i.id}>{i.label} · {i.customer_name} · {label(INVOICE_STATUS_LABEL, i.status)}</option>{/each}
 				</select>
 			</Field>
-			<div class="go"><Button type="submit" variant="secondary">{invoicePick ? 'Gunakan Invoice' : 'Mode Mandiri'}</Button></div>
+			<noscript><Button type="submit" variant="secondary">Gunakan Invoice</Button></noscript>
 		{:else}
-			<p class="hint">Surat jalan mandiri. Tidak ada invoice yang menunggu surat jalan.</p>
+			<p class="hint">Tidak ada invoice yang menunggu surat jalan.</p>
 		{/if}
 	</form>
-	{#if !fromInvoice}
+	{#if !fromInvoice && !data.standalone}
+		<div class="alt"><Button variant="ghost" href="/delivery-notes/new?mode=mandiri">Buat tanpa invoice (mandiri)</Button></div>
+	{/if}
+	{#if data.standalone}
 		<!-- TODO(design): peringatan surat jalan mandiri belum ada di DESIGN.md. -->
 		<p class="banner info standalone"><Icon name="circle-alert" size={20} /><span><strong>Surat jalan mandiri tidak terhubung ke Sales Order.</strong> Ternak dan stok tidak keluar, dan Sales Order tidak bisa diselesaikan. Kalau barang ini dari penjualan, pilih invoicenya di atas.</span></p>
 	{/if}
 </Card>
 
+{#if fromInvoice || data.standalone}
+{#key data.idem}
 <form class="main" method="POST" novalidate use:enhance={onSubmit} oninput={rotateKey}>
 	<input type="hidden" name="idem" value={key} />
 	<input type="hidden" name="invoice_id" value={data.invoiceParam} />
@@ -206,6 +223,8 @@
 	</div>
 	{#if pre}<p class="hint">Dibuat dari invoice {pre.invoice.number}.</p>{/if}
 </form>
+{/key}
+{/if}
 
 <style>
 	.main {
@@ -229,9 +248,6 @@
 	}
 	.src :global(.pf) {
 		flex: 1 1 320px;
-	}
-	.go {
-		min-height: var(--size-control);
 	}
 	.grid {
 		display: grid;
@@ -293,6 +309,9 @@
 		color: var(--color-text-secondary);
 	}
 	.muted,
+	.alt {
+		margin-top: 8px;
+	}
 	.standalone {
 		margin: 12px 0 0;
 	}

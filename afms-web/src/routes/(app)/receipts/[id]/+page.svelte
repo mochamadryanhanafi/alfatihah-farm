@@ -45,6 +45,7 @@
 	{#snippet actions()}
 		<Badge tone={docStatusTone(kw.status)}>{label(RECEIPT_STATUS_LABEL, kw.status)}</Badge>
 		{#if acts.includes('record_payment') && kw.invoice.id}<Button href="/payments/new?invoice_id={kw.invoice.id}">Catat Pembayaran</Button>{/if}
+		{#if data.canDeliver}<Button href="/delivery-notes/new?invoice_id={kw.invoice.id}">Buat Surat Jalan</Button>{/if}
 		{#if acts.includes('view_pdf')}<Button variant="secondary" file href="/receipts/{kw.id}/pdf">Cetak / PDF</Button>{/if}
 		<Button variant="ghost" href="/receipts">Kembali</Button>
 	{/snippet}
