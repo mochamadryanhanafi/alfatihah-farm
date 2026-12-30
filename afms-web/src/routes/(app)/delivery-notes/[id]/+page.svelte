@@ -53,6 +53,7 @@
 		<StatusBadge map={DELIVERY_NOTE_STATUS} value={d.status} />
 		{#if d.shipment_status}<StatusBadge map={SHIPMENT_STATUS} value={d.shipment_status} />{/if}
 		{#if !data.sample && d.allowed_actions.includes('view_pdf')}<Button variant="secondary" file href="/delivery-notes/{d.id}/pdf">Cetak / PDF</Button>{/if}
+		{#if !data.sample && d.allowed_actions.includes('edit')}<Button variant="secondary" href="/delivery-notes/{d.id}/edit">Ubah</Button>{/if}
 		{#if canDepart}
 			<ActionDialog
 				name="depart"
@@ -83,6 +84,10 @@
 {#if page.url.searchParams.get('dibuat') === '1'}
 	<!-- TODO(design): kalimat sukses belum ada di DESIGN.md §9.7. -->
 	<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>Surat jalan {d.number} dibuat. Pengiriman berstatus Belum Berangkat.</span></p>
+{/if}
+{#if page.url.searchParams.get('diubah') === '1'}
+	<!-- TODO(design): kalimat sukses belum ada di DESIGN.md §9.7. -->
+	<p class="banner info" role="status"><Icon name="circle-alert" size={20} /><span>Surat jalan {d.number} diperbarui. Cetak ulang bila sudah pernah dicetak.</span></p>
 {/if}
 {#if form?.message}
 	<p class="banner {form.ok ? 'info' : 'danger'}" role={form.ok ? 'status' : 'alert'}><Icon name="circle-alert" size={20} /><span>{form.message}</span></p>

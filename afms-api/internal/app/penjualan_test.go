@@ -266,9 +266,9 @@ func testRuteTerdaftar(p *ptest) {
 		}
 	}
 	_ = have
-	// 43 milik modul penjualan + 14 rute void/batal/hapus-draft/revisi milik opspenjualan (awalan handler sama).
-	if n != 57 {
-		p.t.Fatalf("endpoint penjualan terimplementasi %d, mau 57", n)
+	// 44 milik modul penjualan (termasuk PATCH surat jalan) + 14 rute void/batal/hapus-draft/revisi milik opspenjualan (awalan handler sama).
+	if n != 58 {
+		p.t.Fatalf("endpoint penjualan terimplementasi %d, mau 58", n)
 	}
 }
 

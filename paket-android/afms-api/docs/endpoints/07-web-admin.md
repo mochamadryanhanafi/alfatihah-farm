@@ -124,6 +124,7 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | PATCH | `/v1/invoices/{id}` | `invoice.manage` | Web §9.5 (Ubah / Revisi Invoice) | `invoice.Revise` | |
 | POST | `/v1/invoices/{id}/void` | `invoice.void` | Web §9.5 (Void Invoice) | `invoice.Void` | 🔁 |
 | POST | `/v1/payments/{id}/void` | `payment.void` | Web §9.8 (modal Void) | `payment.Void` | 🔁 |
+| PATCH | `/v1/delivery-notes/{id}` | `sales.manage` | Web §9.7 (Ubah Surat Jalan) | `deliverynote.Update` | |
 | POST | `/v1/delivery-notes/{id}/void` | `sales.void` | Web §9.7 (Void Surat Jalan) | `deliverynote.Void` | 🔁 |
 | POST | `/v1/shipments/{id}/cancel` | `shipment.void` | Web §9.9 (modal Batalkan Pengiriman) | `shipment.Cancel` | 🔁 |
 | DELETE | `/v1/customers/{id}` | `customer.manage` | Web §9.1 (Hapus Customer) | `customer.Delete` | |
@@ -1321,13 +1322,34 @@ Efek (satu transaksi): server menghitung ulang subtotal baris (`weight_g × harg
 
 `POST /v1/payments/{id}/void` 🔁 — `payment.void`. Body §5.1 (`version` diabaikan: detail pembayaran tidak punya `version`; `409 state_conflict` menjaga status). Status `posted` → `void` (`409 state_conflict`, `Pembayaran sudah dibatalkan.`). Efek: `void { reason, at, by }`; invoice `paid_amount`/`outstanding_amount`/`overpaid_amount`/`status` dihitung ulang (`paid` → `partially_paid`/`unpaid`/`overdue` menurut sisa dan jatuh tempo); kwitansi milik pembayaran ini → `cancelled` (di-void dengan alasan yang sama; kwitansi pembayaran lain tidak berubah — aturan kwitansi per pembayaran `05` §3); pencatatan Pendapatan/kas dibalik; piutang customer naik; bukti bayar tetap tersimpan. `422 period_closed` bila `payment_date` di periode `closed`. Respons `200` + `PaymentDetail` (`allowed_actions` hanya `view_receipt_pdf`).
 
-#### 6.13.6 Surat Jalan & Pengiriman — `deliverynote.Void`, `shipment.Cancel`
+#### 6.13.6 Surat Jalan & Pengiriman — `deliverynote.Update`, `deliverynote.Void`, `shipment.Cancel`
+
+`PATCH /v1/delivery-notes/{id}` — `sales.manage`. Mengubah surat jalan yang **belum selesai**. Parsial: field yang tidak dikirim tidak berubah, `null` mengosongkan field opsional. `version` wajib. Nomor `SJ-…` tidak berubah.
+
+| Status pengiriman | Yang boleh diubah |
+|---|---|
+| `not_departed` | `date`, `type`, `customer_id` (hanya surat jalan mandiri), `items`, dan semua field di baris berikut |
+| `in_transit`, `received` | `destination`, `purpose`, `origin_unit`, `destination_unit`, `vehicle`, `plate_number`, `driver_name`, `note` |
+| `completed`, `cancelled`, atau surat jalan `void` | tidak ada |
+
+Validasi dan pesan tiap field sama dengan `POST /v1/delivery-notes` (`05` §5.6). `items` bila dikirim **mengganti seluruh baris**; baris dari invoice memakai `invoice_item_id` milik invoice surat jalan ini. Invoice sumber tidak dapat diganti (batalkan surat jalan, lalu buat yang baru).
+
+| HTTP | `code` | Kapan |
+|---|---|---|
+| 404 | `not_found` | bukan milik farm aktif |
+| 409 | `state_conflict` | SJ `void` (`Surat jalan sudah dibatalkan.`) · pengiriman `completed`/`cancelled` (`Pengiriman sudah selesai, surat jalan tidak dapat diubah.`) · sudah berangkat tetapi `date`/`type`/`customer_id`/`items` dikirim (`Pengiriman sudah berangkat. Tanggal, jenis, customer, dan item tidak dapat diubah.`) |
+| 409 | `stale_version` | `version` tidak cocok |
+| 422 | `validation_failed` | per field; `version` tidak dikirim; `customer_id` diganti pada surat jalan dari invoice (`Customer tidak sesuai dengan invoice.`) |
+| 422 | `reference_not_found` | `customer_id` tidak ditemukan |
+| 422 | `period_closed` | `date` diganti dari atau ke periode `closed` |
+
+Belum ada efek stok: ternak dan stok baru keluar saat berangkat, memakai item terakhir. Audit `delivery_note.update` hanya mencatat nama field yang berubah. Respons `200` + `DeliveryNoteDetail`.
 
 `POST /v1/delivery-notes/{id}/void` 🔁 — `sales.void`. Status `issued` → `void` (`void_reason` terisi). Pengiriman harus `not_departed` (selain itu `409 state_conflict`, `Pengiriman sudah berangkat. Batalkan pengiriman terlebih dahulu.`); efek: pengiriman → `cancelled`, barang dilepas (dapat dimasukkan ke surat jalan baru), `completion_state` SO → `not_delivered`. `422 period_closed` bila tanggal surat jalan di periode `closed`. Respons `200` + `DeliveryNoteDetail`.
 
 `POST /v1/shipments/{id}/cancel` 🔁 — `shipment.void`. Status `not_departed` atau `in_transit` → `cancelled`; `received`/`completed`/`cancelled` → `409 state_conflict` (`Pengiriman yang sudah diterima tidak dapat dibatalkan.` · `Pengiriman sudah dibatalkan.`). Efek: surat jalan → `void`; bila `in_transit` (barang sudah dianggap keluar saat berangkat, OPEN-QUESTIONS B1) ternak dikembalikan `status=active` di lokasi terakhirnya, karkas/stok produk dikembalikan (pergerakan `shipment` dibalik), `completion_state` SO → `not_delivered`. `422 period_closed` bila tanggal berangkat di periode `closed`. Respons `200` + `ShipmentDetail`.
 
-`allowed_actions` baru: surat jalan `void`; pengiriman `cancel`.
+`allowed_actions` baru: surat jalan `edit`, `void`; pengiriman `cancel`.
 
 #### 6.13.7 Customer — `customer.Delete`
 
@@ -1546,7 +1568,7 @@ Dokumen ini **tidak** menyunting berkas lain; berikut perubahan yang perlu dimas
 | `02-ternak.md` | `Livestock`: tambah `rfid_tag` ⚠, `animal_type` (`Ref`, Jenis Hewan), `partner` (`Ref`). `GET /v1/livestock`: filter web `sex`, `breed_id`, `animal_type_id`, `supplier_id`, `partner_id`, `condition`, `is_quarantined`, `health_clearance`. |
 | `03-kandang-stok.md` | `transfer.status` += `received`, `completed`; `transfer_item.result` += `received`, `missing`; `Transfer` += `received_count`, `remaining_count`, `received_at`; `allowed_actions` `receive`/`complete` berlaku untuk web. Penulisan kandang/blok/shift/supplier/kategori: via `master-data` (§6.2). |
 | `04-pemotongan-gudang.md` | Detail Karkas: `label_print_count`; Detail LOT: tombol *Trace* (`allowed_actions` `trace`) dan *Label QR* (`print_label`). |
-| `05-penjualan.md` | `allowed_actions` baru: SO `cancel`, `delete`, `edit_chiller`; Nota Timbang `edit_lines`, `complete`, `void`, `delete`; Invoice `revise`, `void`; Pembayaran `void`; Surat Jalan `void`; Pengiriman `cancel`; Customer `delete`. `InvoiceDetail` += `revision`. Cakupan "web-only" (§1) menunjuk dokumen ini. |
+| `05-penjualan.md` | `allowed_actions` baru: SO `cancel`, `delete`, `edit_chiller`; Nota Timbang `edit_lines`, `complete`, `void`, `delete`; Invoice `revise`, `void`; Pembayaran `void`; Surat Jalan `edit`, `void`; Pengiriman `cancel`; Customer `delete`. `InvoiceDetail` += `revision`. `DeliveryNoteDetail` += `version`, `items[].invoice_item_id`. Cakupan "web-only" (§1) menunjuk dokumen ini. |
 | `06-keuangan-tim-laporan.md` | `Payroll` += `number`, `period_from`, `period_to`, `note`, `cancelled_at`, `cancel_reason`; `payroll_status` += `cancelled`. `Partner` += `code`, `email`, `address`, `notes`, `bank_account` (hanya `partner.manage`); `PartnerContract` += `note`, `version`. `GET /v1/expenses` += `partner_id` (tab *Biaya* mitra). `Expense`/`Revenue` `allowed_actions` += `void`, `adjust`; `Revenue` += `void_reason`. `Employee.allowed_actions` += `invite`, `edit_salary`. `GET /v1/partners/{id}/ledger`: entri dari klaim/settlement memuat `source` `{ type, id, number }`. |
 | `PERMISSIONS.md`, `ROUTES.md` | dihasilkan ulang (izin baru §3). |
 

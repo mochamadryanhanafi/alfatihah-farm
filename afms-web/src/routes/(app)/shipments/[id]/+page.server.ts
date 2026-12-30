@@ -21,6 +21,8 @@ export const load: PageServerLoad = async (event) => {
 		canManage: can(d.permissions, 'shipment.manage'),
 		// GET detail belum memuat `cancel` di allowed_actions → digate izin shipment.void + status dokumen (halaman).
 		canCancel: can(d.permissions, 'shipment.void'),
+		// Header dan item milik surat jalan; diubah dari halaman surat jalannya (07 §6.13.6).
+		canEditNote: can(d.permissions, 'sales.manage') && can(d.permissions, 'sales.view') && ['not_departed', 'in_transit', 'received'].includes(d.data.status),
 		openReceive: event.url.searchParams.get('terima') === '1'
 	};
 };

@@ -62,15 +62,16 @@ func (h *Handler) listDeliveryNotes(w http.ResponseWriter, r *http.Request) erro
 }
 
 type dnItemDTO struct {
-	ID         string  `json:"id"`
-	Seq        int     `json:"seq"`
-	SourceType string  `json:"source_type"`
-	Title      string  `json:"title"`
-	Subtitle   *string `json:"subtitle"`
-	Qty        string  `json:"qty"`
-	Unit       string  `json:"unit"`
-	WeightG    int64   `json:"weight_g"`
-	Note       *string `json:"note"`
+	ID            string  `json:"id"`
+	Seq           int     `json:"seq"`
+	SourceType    string  `json:"source_type"`
+	Title         string  `json:"title"`
+	Subtitle      *string `json:"subtitle"`
+	Qty           string  `json:"qty"`
+	Unit          string  `json:"unit"`
+	WeightG       int64   `json:"weight_g"`
+	Note          *string `json:"note"`
+	InvoiceItemID *string `json:"invoice_item_id"`
 }
 
 type dnShipmentDTO struct {
@@ -92,6 +93,7 @@ type dnDetailDTO struct {
 	Note            *string        `json:"note"`
 	VoidReason      *string        `json:"void_reason"`
 	Void            *voidDTO       `json:"void"`
+	Version         int            `json:"version"`
 	AllowedActions  []string       `json:"allowed_actions"`
 }
 
@@ -99,11 +101,11 @@ func toDNDetail(p *auth.Principal, d *DeliveryNote) dnDetailDTO {
 	items := make([]dnItemDTO, 0, len(d.Items))
 	for _, it := range d.Items {
 		items = append(items, dnItemDTO{ID: it.ID, Seq: it.Seq, SourceType: it.SourceType, Title: it.Title, Subtitle: strPtr(it.Subtitle), Qty: qtyStr(it.QtyMilli),
-			Unit: it.Unit, WeightG: it.WeightG, Note: strPtr(it.Note)})
+			Unit: it.Unit, WeightG: it.WeightG, Note: strPtr(it.Note), InvoiceItemID: strPtr(it.InvoiceItemID)})
 	}
 	out := dnDetailDTO{dnDTO: toDNDTO(p, d), Items: items, Purpose: strPtr(d.Purpose), OriginUnit: strPtr(d.OriginUnit), DestinationUnit: strPtr(d.DestinationUnit),
 		Invoice: docRef(p, "invoice", d.InvoiceID, d.InvoiceNumber, d.InvoiceStatus), SalesOrder: docRef(p, "sales_order", d.SalesOrderID, d.SalesOrderNumber, d.SalesOrderStatus),
-		CreatedBy: userRef(d.CreatedByID, d.CreatedByName), Note: strPtr(d.Note), VoidReason: strPtr(d.VoidReason), AllowedActions: DNAllowedActions(p, d)}
+		CreatedBy: userRef(d.CreatedByID, d.CreatedByName), Note: strPtr(d.Note), VoidReason: strPtr(d.VoidReason), Version: d.Version, AllowedActions: DNAllowedActions(p, d)}
 	if d.Status != DNVoid && d.ShipmentID != "" {
 		num := d.ShipmentNumber
 		ref := docRef(p, "shipment", d.ShipmentID, num, d.ShipmentStatus)
@@ -161,7 +163,11 @@ func (h *Handler) prefillDeliveryNote(w http.ResponseWriter, r *http.Request) er
 	if err != nil {
 		return err
 	}
-	pf, err := h.svc.PrefillDeliveryNote(r.Context(), p, invID)
+	dnID, err := queryUUID(r, "delivery_note_id")
+	if err != nil {
+		return err
+	}
+	pf, err := h.svc.PrefillDeliveryNote(r.Context(), p, invID, dnID)
 	if err != nil {
 		return err
 	}
@@ -214,14 +220,62 @@ func (h *Handler) createDeliveryNote(w http.ResponseWriter, r *http.Request) err
 	}
 	in := DNInput{InvoiceID: req.InvoiceID, Date: req.Date, Type: req.Type, CustomerID: req.CustomerID, Destination: req.Destination, Purpose: req.Purpose,
 		OriginUnit: req.OriginUnit, DestinationUnit: req.DestinationUnit, Vehicle: req.Vehicle, PlateNumber: req.PlateNumber, DriverName: req.DriverName, Note: req.Note}
-	for _, it := range req.Items {
-		in.Items = append(in.Items, DNItemInput{InvoiceItemID: it.InvoiceItemID, WeightG: it.WeightG, Qty: string(it.Qty), Note: it.Note})
-	}
+	in.Items = dnItemInputs(req.Items)
 	d, err := h.svc.CreateDeliveryNote(r.Context(), p, in)
 	if err != nil {
 		return err
 	}
 	return httpx.JSON(w, http.StatusCreated, toDNDetail(p, d))
+}
+
+func dnItemInputs(req []dnItemReq) []DNItemInput {
+	out := make([]DNItemInput, 0, len(req))
+	for _, it := range req {
+		out = append(out, DNItemInput{InvoiceItemID: it.InvoiceItemID, WeightG: it.WeightG, Qty: string(it.Qty), Note: it.Note})
+	}
+	return out
+}
+
+type dnPatchReq struct {
+	Version         *int         `json:"version"`
+	Date            opt[string]  `json:"date"`
+	Type            opt[string]  `json:"type"`
+	CustomerID      opt[string]  `json:"customer_id"`
+	Destination     opt[string]  `json:"destination"`
+	Purpose         opt[string]  `json:"purpose"`
+	OriginUnit      opt[string]  `json:"origin_unit"`
+	DestinationUnit opt[string]  `json:"destination_unit"`
+	Vehicle         opt[string]  `json:"vehicle"`
+	PlateNumber     opt[string]  `json:"plate_number"`
+	DriverName      opt[string]  `json:"driver_name"`
+	Note            opt[string]  `json:"note"`
+	Items           *[]dnItemReq `json:"items"`
+}
+
+func (h *Handler) updateDeliveryNote(w http.ResponseWriter, r *http.Request) error {
+	p := auth.From(r.Context())
+	var req dnPatchReq
+	if err := decodeJSON(r, &req); err != nil {
+		return err
+	}
+	v, err := requireVersion(req.Version)
+	if err != nil {
+		return err
+	}
+	in := DNPatch{Date: req.Date.Opt, Type: req.Type.Opt, CustomerID: req.CustomerID.Opt, Destination: req.Destination.Opt, Purpose: req.Purpose.Opt,
+		OriginUnit: req.OriginUnit.Opt, DestinationUnit: req.DestinationUnit.Opt, Vehicle: req.Vehicle.Opt, PlateNumber: req.PlateNumber.Opt,
+		DriverName: req.DriverName.Opt, Note: req.Note.Opt}
+	if req.Items != nil {
+		items := dnItemInputs(*req.Items)
+		in.Items = &items
+	}
+	d, err := h.svc.UpdateDeliveryNote(r.Context(), p, r.PathValue("id"), v, in)
+	if err != nil {
+		return err
+	}
+	dto := toDNDetail(p, d)
+	dto.AllowedActions = DNExtraActions(p, d, dto.AllowedActions)
+	return httpx.JSON(w, http.StatusOK, dto)
 }
 
 func (h *Handler) departDeliveryNote(w http.ResponseWriter, r *http.Request) error {

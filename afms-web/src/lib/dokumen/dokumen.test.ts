@@ -3,6 +3,8 @@ import { successMessage } from './actions.server';
 import {
 	DELIVERY_MSG,
 	deliveryBody,
+	deliveryPatchBody,
+	rowsFromItems,
 	gramsToKg,
 	hasDeliveryErrors,
 	kgToGrams,
@@ -85,6 +87,36 @@ describe('surat jalan: validasi saat simpan', () => {
 	});
 	it('tanggal kosong tidak dikirim (bawaan server)', () => {
 		expect('date' in deliveryBody(header(), [row()])).toBe(false);
+	});
+});
+
+describe('ubah surat jalan', () => {
+	const v = header({ invoice_id: 'inv', date: '2026-11-13', driver_name: 'Uji' });
+	it('belum berangkat: item ikut dikirim; customer hanya untuk surat jalan mandiri', () => {
+		const b = deliveryPatchBody(v, [row({ invoice_item_id: 'i1', weight_kg: '38,5' })], 3, false) as { items: unknown[] } & Record<string, unknown>;
+		expect(b.version).toBe(3);
+		expect(b.items).toEqual([{ invoice_item_id: 'i1', weight_g: 38500, qty: '1', note: null }]);
+		expect(b).not.toHaveProperty('customer_id');
+		expect(b).not.toHaveProperty('invoice_id');
+		expect(deliveryPatchBody(header({ customer_id: 'c2' }), [row()], 1, false)).toHaveProperty('customer_id', 'c2');
+	});
+	it('sudah berangkat: hanya header pengantaran, tanpa memeriksa yang terkunci', () => {
+		const b = deliveryPatchBody(v, [], 3, true);
+		for (const k of ['date', 'type', 'customer_id', 'items']) expect(b).not.toHaveProperty(k);
+		expect(b.driver_name).toBe('Uji');
+		expect(hasDeliveryErrors(validateDelivery(header({ type: '', customer_id: '' }), [], { itemsLocked: true }))).toBe(false);
+		expect(validateDelivery(header({ destination: '' }), [], { itemsLocked: true }).fields.destination).toBe('Tujuan / alamat kirim wajib diisi.');
+	});
+	it('tanggal wajib saat mengubah', () => {
+		expect(validateDelivery(header({ date: '' }), [row()], { dateRequired: true }).fields.date).toBe('Tanggal tidak valid.');
+	});
+	it('item API menjadi baris form', () => {
+		const [a, m] = rowsFromItems([
+			{ invoice_item_id: 'i1', title: 'DMB-1', subtitle: null, unit: 'ekor', qty: '1', weight_g: 38500, note: null },
+			{ invoice_item_id: null, title: 'Baris 2', subtitle: null, unit: 'pcs', qty: '2', weight_g: 0, note: 'Tali' }
+		]);
+		expect(a).toMatchObject({ k: 0, invoice_item_id: 'i1', title: 'DMB-1', weight_kg: '38,5', note: '' });
+		expect(m).toMatchObject({ k: 1, invoice_item_id: '', title: '', weight_kg: '', note: 'Tali' });
 	});
 });
 

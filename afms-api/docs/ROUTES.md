@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh `go run ./tools/routegen` dari `docs/endpoints/*.md`. Jangan disunting tangan.
 
-Jumlah endpoint: **301**. 🔁 = wajib `Idempotency-Key`.
+Jumlah endpoint: **302**. 🔁 = wajib `Idempotency-Key`.
 
 ## [01-inti-umum.md](endpoints/01-inti-umum.md)
 
@@ -257,6 +257,7 @@ Jumlah endpoint: **301**. 🔁 = wajib `Idempotency-Key`.
 | DELETE | `/v1/customers/{id}` | `customer.manage` | Web §9.1 (Hapus Customer) | `customer.Delete` |  |
 | GET | `/v1/dashboard` | `dashboard.view` | Web §4 Dashboard | `dashboard.Get` |  |
 | GET | `/v1/dashboard/trends` | `dashboard.view` | Web §4 Dashboard (Tren) | `dashboard.GetTrends` |  |
+| PATCH | `/v1/delivery-notes/{id}` | `sales.manage` | Web §9.7 (Ubah Surat Jalan) | `deliverynote.Update` |  |
 | POST | `/v1/delivery-notes/{id}/void` | `sales.void` | Web §9.7 (Void Surat Jalan) | `deliverynote.Void` | 🔁 |
 | POST | `/v1/employees/{id}/invitation` | `user.manage` | AFMS-ABK-Form, Web §7.1 (Akun login) | `employee.Invite` | 🔁 |
 | PUT | `/v1/employees/{id}/salary` | `payroll.manage` | Web §7.1 (seksi Gaji) | `employee.UpdateSalary` |  |

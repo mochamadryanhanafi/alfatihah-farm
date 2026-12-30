@@ -344,6 +344,7 @@ type DeliveryNote struct {
 	CreatedByID, CreatedByName                 string
 	LineCount                                  int
 	TotalQtyMilli, TotalWeightG                int64
+	Version                                    int
 	Items                                      []DeliveryItem
 }
 

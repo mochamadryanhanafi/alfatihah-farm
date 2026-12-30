@@ -25,7 +25,7 @@ type Binding struct {
 	Fn           httpx.HandlerFunc
 }
 
-// Bindings = 43 endpoint modul ini (docs/endpoints/05-penjualan.md §2). Path statis didaftarkan di desain
+// Bindings = 44 endpoint modul ini (docs/endpoints/05-penjualan.md §2 dan PATCH surat jalan di 07 §6.13.6). Path statis didaftarkan di desain
 // sebelum pola {id}; ServeMux Go memilih pola paling spesifik sehingga urutan di sini tidak berpengaruh.
 func (h *Handler) Bindings() []Binding {
 	return []Binding{
@@ -58,6 +58,7 @@ func (h *Handler) Bindings() []Binding {
 		{"POST", "/v1/delivery-notes", h.createDeliveryNote},
 		{"GET", "/v1/delivery-notes/prefill", h.prefillDeliveryNote},
 		{"GET", "/v1/delivery-notes/{id}", h.getDeliveryNote},
+		{"PATCH", "/v1/delivery-notes/{id}", h.updateDeliveryNote},
 		{"POST", "/v1/delivery-notes/{id}/depart", h.departDeliveryNote},
 		{"GET", "/v1/payments", h.listPayments},
 		{"POST", "/v1/payments", h.createPayment},

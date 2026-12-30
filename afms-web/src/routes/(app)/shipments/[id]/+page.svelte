@@ -10,6 +10,7 @@
 	import ShipmentStepper from '#lib/penjualan/ShipmentStepper.svelte';
 	import StatusBadge from '#lib/penjualan/StatusBadge.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import DataTable, { type Column } from '#lib/ui/DataTable.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -53,6 +54,7 @@
 <PageHeader title={s.number ?? s.delivery_note.number} subtitle={s.number ? `Pengiriman · Surat Jalan ${s.delivery_note.number}` : 'Pengiriman · belum berangkat'}>
 	{#snippet actions()}
 		<StatusBadge map={SHIPMENT_STATUS} value={s.status} />
+		{#if data.canEditNote && s.delivery_note.id}<Button variant="secondary" href="/delivery-notes/{s.delivery_note.id}/edit">Ubah Surat Jalan</Button>{/if}
 		{#if allowed('depart')}
 			<ActionDialog
 				name="depart"

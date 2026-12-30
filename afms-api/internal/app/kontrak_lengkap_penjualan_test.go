@@ -101,8 +101,8 @@ func TestKlPenjualanAksiBaru(t *testing.T) {
 
 	// surat jalan + pengiriman
 	dn, ship := e.dn(inv)
-	klWant(t, "SJ", e.klActs(e.fin, "/v1/delivery-notes/"+dn), []string{"view_pdf", "depart", "void"}, nil)
-	klWant(t, "SJ viewer", e.klActs(viewer, "/v1/delivery-notes/"+dn), nil, []string{"void"})
+	klWant(t, "SJ", e.klActs(e.fin, "/v1/delivery-notes/"+dn), []string{"view_pdf", "edit", "depart", "void"}, nil)
+	klWant(t, "SJ viewer", e.klActs(viewer, "/v1/delivery-notes/"+dn), nil, []string{"edit", "void"})
 	klWant(t, "pengiriman belum berangkat", e.klActs(e.fin, "/v1/shipments/"+ship), []string{"depart", "cancel"}, nil)
 	klWant(t, "pengiriman voider", e.klActs(voider, "/v1/shipments/"+ship), []string{"cancel"}, []string{"depart"})
 	klWant(t, "pengiriman viewer", e.klActs(viewer, "/v1/shipments/"+ship), nil, []string{"cancel", "depart"})
@@ -111,7 +111,7 @@ func TestKlPenjualanAksiBaru(t *testing.T) {
 	if opsS(dd, "data", "void", "reason") != "alamat berubah" || opsS(dd, "data", "void", "by", "name") == "" || opsS(dd, "data", "void_reason") != "alamat berubah" {
 		t.Fatalf("blok void SJ: %v", dd)
 	}
-	klWant(t, "SJ void", e.klActs(e.fin, "/v1/delivery-notes/"+dn), nil, []string{"void", "depart"})
+	klWant(t, "SJ void", e.klActs(e.fin, "/v1/delivery-notes/"+dn), nil, []string{"edit", "void", "depart"})
 	sd := e.want(e.get(e.fin, "/v1/shipments/"+ship), 200, "", "pengiriman batal").Body
 	if opsS(sd, "data", "status") != "cancelled" || opsS(sd, "data", "cancellation", "reason") == "" {
 		t.Fatalf("blok cancellation pengiriman: %v", sd)

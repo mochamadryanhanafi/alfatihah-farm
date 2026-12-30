@@ -18,7 +18,7 @@ const dnCols = `d.id, d.number, d.status, d.type, d.customer_id, c.name, d.date,
 	coalesce(d.created_by::text, ''), coalesce(u.name, ''),
 	(SELECT count(*) FROM delivery_note_items x WHERE x.delivery_note_id = d.id),
 	(SELECT coalesce(sum(x.qty), 0)::text FROM delivery_note_items x WHERE x.delivery_note_id = d.id),
-	(SELECT coalesce(sum(x.weight_g), 0)::bigint FROM delivery_note_items x WHERE x.delivery_note_id = d.id)`
+	(SELECT coalesce(sum(x.weight_g), 0)::bigint FROM delivery_note_items x WHERE x.delivery_note_id = d.id), d.version`
 
 const dnFrom = ` FROM delivery_notes d JOIN customers c ON c.id = d.customer_id LEFT JOIN invoices i ON i.id = d.invoice_id
 	LEFT JOIN sales_orders so ON so.id = d.sales_order_id LEFT JOIN shipments sh ON sh.delivery_note_id = d.id LEFT JOIN users u ON u.id = d.created_by`
@@ -32,7 +32,7 @@ func scanDN(r rowScanner, today time.Time) (*DeliveryNote, error) {
 		&d.Purpose, &d.OriginUnit, &d.DestinationUnit, &d.Vehicle, &d.PlateNumber, &d.DriverName, &d.Note, &d.VoidReason,
 		&d.InvoiceID, &d.InvoiceNumber, &invBase, &due, &d.SalesOrderID, &d.SalesOrderNumber, &d.SalesOrderStatus,
 		&d.ShipmentID, &d.ShipmentNumber, &d.ShipmentStatus, &d.DepartedAt, &d.ReceivedAt, &d.CreatedByID, &d.CreatedByName,
-		&d.LineCount, &qty, &d.TotalWeightG); err != nil {
+		&d.LineCount, &qty, &d.TotalWeightG, &d.Version); err != nil {
 		return nil, err
 	}
 	d.Date = civil(d.Date)
@@ -133,6 +133,15 @@ func (s *store) insertDeliveryNote(ctx context.Context, d *DeliveryNote, farmID 
 		nilIfEmpty(d.Note), nilIfEmpty(d.CreatedByID)); err != nil {
 		return err
 	}
+	if err := s.insertDNItems(ctx, d, farmID); err != nil {
+		return err
+	}
+	d.ShipmentID = id.New()
+	_, err = s.q(ctx).Exec(ctx, `INSERT INTO shipments (id, farm_id, delivery_note_id, status) VALUES ($1,$2,$3,'not_departed')`, d.ShipmentID, farmID, d.ID)
+	return err
+}
+
+func (s *store) insertDNItems(ctx context.Context, d *DeliveryNote, farmID string) error {
 	for i := range d.Items {
 		it := &d.Items[i]
 		it.ID = id.New()
@@ -144,9 +153,41 @@ func (s *store) insertDeliveryNote(ctx context.Context, d *DeliveryNote, farmID 
 			return err
 		}
 	}
-	d.ShipmentID = id.New()
-	_, err = s.q(ctx).Exec(ctx, `INSERT INTO shipments (id, farm_id, delivery_note_id, status) VALUES ($1,$2,$3,'not_departed')`, d.ShipmentID, farmID, d.ID)
-	return err
+	return nil
+}
+
+// lockDeliveryNote mengunci surat jalan lalu pengirimannya (urutan sama dengan void/batal) dan memuat isi terkininya.
+func (s *store) lockDeliveryNote(ctx context.Context, farmID, dnID string, today time.Time) (*DeliveryNote, error) {
+	var x string
+	if err := s.q(ctx).QueryRow(ctx, `SELECT id FROM delivery_notes WHERE farm_id = $1 AND id = $2 FOR UPDATE`, farmID, dnID).Scan(&x); err != nil {
+		if db.IsNoRows(err) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	if _, err := s.q(ctx).Exec(ctx, `SELECT id FROM shipments WHERE farm_id = $1 AND delivery_note_id = $2 FOR UPDATE`, farmID, dnID); err != nil {
+		return nil, err
+	}
+	return s.getDeliveryNote(ctx, farmID, dnID, today)
+}
+
+// updateDeliveryNote menyimpan header; replaceItems mengganti seluruh baris (hanya sebelum berangkat). false = versi basi.
+func (s *store) updateDeliveryNote(ctx context.Context, d *DeliveryNote, farmID string, version int, replaceItems bool) (bool, error) {
+	tag, err := s.q(ctx).Exec(ctx, `UPDATE delivery_notes SET type = $4, customer_id = $5, date = $6, destination = $7, destination_city = $8, purpose = $9,
+			origin_unit = $10, destination_unit = $11, vehicle = $12, plate_number = $13, driver_name = $14, note = $15, version = version + 1, updated_at = now()
+		WHERE farm_id = $1 AND id = $2 AND version = $3`, farmID, d.ID, version, d.Type, d.CustomerID, d.Date, d.Destination, nilIfEmpty(d.DestinationCity),
+		nilIfEmpty(d.Purpose), nilIfEmpty(d.OriginUnit), nilIfEmpty(d.DestinationUnit), nilIfEmpty(d.Vehicle), nilIfEmpty(d.PlateNumber), nilIfEmpty(d.DriverName),
+		nilIfEmpty(d.Note))
+	if err != nil || tag.RowsAffected() == 0 {
+		return false, err
+	}
+	if !replaceItems {
+		return true, nil
+	}
+	if _, err := s.q(ctx).Exec(ctx, `DELETE FROM delivery_note_items WHERE farm_id = $1 AND delivery_note_id = $2`, farmID, d.ID); err != nil {
+		return false, err
+	}
+	return true, s.insertDNItems(ctx, d, farmID)
 }
 
 // invoiceForDN memuat bahan prefill / validasi surat jalan dari invoice (terkunci bila forUpdate).
@@ -172,9 +213,10 @@ func (s *store) invoiceItemsForDN(ctx context.Context, invID string) ([]InvoiceI
 	return out, rows.Err()
 }
 
-func (s *store) hasIssuedDN(ctx context.Context, invID string) (bool, error) {
+// hasIssuedDN: invoice sudah punya surat jalan terbit selain exceptDN (kosong = tanpa pengecualian).
+func (s *store) hasIssuedDN(ctx context.Context, invID, exceptDN string) (bool, error) {
 	var ok bool
-	err := s.q(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM delivery_notes WHERE invoice_id = $1 AND status = 'issued')`, invID).Scan(&ok)
+	err := s.q(ctx).QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM delivery_notes WHERE invoice_id = $1 AND status = 'issued' AND id::text <> $2)`, invID, exceptDN).Scan(&ok)
 	return ok, err
 }
 

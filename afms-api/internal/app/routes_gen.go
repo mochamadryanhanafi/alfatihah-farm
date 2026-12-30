@@ -225,6 +225,7 @@ var designedRoutes = []httpx.Route{
 	{Method: "DELETE", Path: "/v1/customers/{id}", Permission: "customer.manage", Screen: "Web §9.1 (Hapus Customer)", Handler: "customer.Delete", Idempotent: false},
 	{Method: "GET", Path: "/v1/dashboard", Permission: "dashboard.view", Screen: "Web §4 Dashboard", Handler: "dashboard.Get", Idempotent: false},
 	{Method: "GET", Path: "/v1/dashboard/trends", Permission: "dashboard.view", Screen: "Web §4 Dashboard (Tren)", Handler: "dashboard.GetTrends", Idempotent: false},
+	{Method: "PATCH", Path: "/v1/delivery-notes/{id}", Permission: "sales.manage", Screen: "Web §9.7 (Ubah Surat Jalan)", Handler: "deliverynote.Update", Idempotent: false},
 	{Method: "POST", Path: "/v1/delivery-notes/{id}/void", Permission: "sales.void", Screen: "Web §9.7 (Void Surat Jalan)", Handler: "deliverynote.Void", Idempotent: true},
 	{Method: "POST", Path: "/v1/employees/{id}/invitation", Permission: "user.manage", Screen: "AFMS-ABK-Form, Web §7.1 (Akun login)", Handler: "employee.Invite", Idempotent: true},
 	{Method: "PUT", Path: "/v1/employees/{id}/salary", Permission: "payroll.manage", Screen: "Web §7.1 (seksi Gaji)", Handler: "employee.UpdateSalary", Idempotent: false},

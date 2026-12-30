@@ -227,6 +227,8 @@ export interface DeliveryNoteItem {
 	unit: string;
 	weight_g: number | null;
 	note: string | null;
+	/** `null` = baris manual. */
+	invoice_item_id?: string | null;
 }
 
 export interface DeliveryNoteDetail extends DeliveryNote {
@@ -241,7 +243,21 @@ export interface DeliveryNoteDetail extends DeliveryNote {
 	created_by: UserRef | null;
 	note: string | null;
 	void_reason: string | null;
+	/** Untuk `PATCH` (Ubah Surat Jalan). */
+	version?: number;
 	allowed_actions: string[];
+}
+
+/** `GET /v1/delivery-notes/prefill` (05 §5.6). */
+export interface DeliveryPrefill {
+	invoice: DocRef;
+	type: string;
+	customer: { id: string; name: string; can_open: boolean };
+	destination: string | null;
+	purpose: string | null;
+	origin_unit: string | null;
+	destination_unit: string | null;
+	items: { invoice_item_id: string; source_type: string; title: string; subtitle: string | null; qty: string; unit: string; weight_g: number | null }[];
 }
 
 // ---------- Pengiriman (tanpa field uang) ----------

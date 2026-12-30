@@ -21,7 +21,7 @@ Mengikuti `../API-CONVENTIONS.md` (amplop, galat, idempotensi, izin, lookup). Do
 | AFMS-521 | Jasa Aqiqah & Pupuk | `GET /v1/services` |
 | P-02 | Pemilih customer, pemilih invoice, metode bayar | `GET /v1/lookups/customers`, `…/open-invoices`, `…/payment-methods` |
 
-**Di luar cakupan (web-only, tidak didesain):** batal/void SO, invoice, nota timbang, kwitansi, pembayaran, surat jalan, pengiriman; hapus draft; ubah/revisi invoice; hapus customer; lampiran rincian biaya mobil chiller; input bobot nota timbang draft lama; tindak lanjut `SELISIH-…`. Status hasil aksi web (`cancelled`, `void`) tetap **dibaca** oleh endpoint di sini.
+**Di luar cakupan (web-only, tidak didesain):** batal/void SO, invoice, nota timbang, kwitansi, pembayaran, surat jalan, pengiriman; hapus draft; ubah surat jalan; ubah/revisi invoice; hapus customer; lampiran rincian biaya mobil chiller; input bobot nota timbang draft lama; tindak lanjut `SELISIH-…`. Status hasil aksi web (`cancelled`, `void`) tetap **dibaca** oleh endpoint di sini.
 
 PDF (`Lihat PDF`, `Lihat Kwitansi (PDF)`) memakai `GET /v1/documents/{type}/{id}` (dok. `01`), dengan `type` ∈ `weigh_note` \| `invoice` \| `receipt` \| `delivery_note`. Unggah bukti bayar memakai `POST /v1/uploads` (`purpose=payment_proof`).
 
@@ -380,7 +380,7 @@ Detail menambah: `amount_in_words` 💰 (terbilang nominal kwitansi), `purpose` 
 | `total_qty` | qty | |
 | `total_weight_g` | gram | |
 
-Detail menambah: `purpose`, `origin_unit`, `destination_unit`, `note`, `void_reason`, `items[]` = `{ id, seq, source_type (livestock|product|carcass|manual), title, subtitle, qty, unit, weight_g, note }`, `shipment: (DocRef + departed_at, received_at) | null`, `invoice`, `sales_order: DocRef | null`, `created_by`, `allowed_actions` (`view_pdf`, `depart`). Surat jalan **tidak memuat field uang**.
+Detail menambah: `purpose`, `origin_unit`, `destination_unit`, `note`, `void_reason`, `items[]` = `{ id, seq, source_type (livestock|product|carcass|manual), title, subtitle, qty, unit, weight_g, note, invoice_item_id }` (`invoice_item_id` `null` = baris manual), `version` (int, untuk `PATCH`), `shipment: (DocRef + departed_at, received_at) | null`, `invoice`, `sales_order: DocRef | null`, `created_by`, `allowed_actions` (`view_pdf`, `edit`, `depart`). Surat jalan **tidak memuat field uang**.
 
 ### 4.9 `Payment` / `PaymentDetail`
 
@@ -922,6 +922,7 @@ Tanpa `summary`. FAB `Buat Surat Jalan` dari izin `sales.manage`.
 | Query | Wajib | Arti |
 |---|---|---|
 | `invoice_id` | ya | invoice sumber (rute `buat_surat_jalan?invoiceId=`; tombol di Detail SO memakai invoice SO itu) |
+| `delivery_note_id` | tidak | surat jalan yang sedang diubah; syarat "belum punya surat jalan" tidak berlaku untuk surat jalan itu. Dipakai form ubah untuk menawarkan item yang pernah dihapus |
 
 ```json
 { "data": { "invoice": { "id": "0193…", "number": "INV-2026-11-0012", "status": "unpaid", "can_open": true },
@@ -976,14 +977,15 @@ Aturan & efek:
   "line_count": 1, "total_qty": "1", "total_weight_g": 20000, "shipment_status": "not_departed",
   "shipment": { "id": "0193…", "number": null, "status": "not_departed", "can_open": true, "departed_at": null, "received_at": null },
   "items": [ { "id": "0193…", "seq": 1, "source_type": "product", "title": "Daging Paha",
-               "subtitle": "No. 00012 · Freezer 1 · F1-A", "qty": "1", "unit": "pcs", "weight_g": 20000, "note": null } ],
+               "subtitle": "No. 00012 · Freezer 1 · F1-A", "qty": "1", "unit": "pcs", "weight_g": 20000, "note": null,
+               "invoice_item_id": "0193…" } ],
   "purpose": "Pembelian Daging Domba", "origin_unit": "Alfatihah Farm", "destination_unit": null,
   "invoice": { "id": "0193…", "number": "INV-2026-11-0009", "status": "unpaid", "can_open": true },
   "sales_order": { "id": "0193…", "number": "SO-2026-11-0009", "status": "processing", "can_open": true },
   "created_by": { "id": "0193…", "name": "Sarah Wulandari" }, "note": null, "void_reason": null,
-  "allowed_actions": ["view_pdf", "depart"] } }
+  "version": 1, "allowed_actions": ["view_pdf", "edit", "depart"] } }
 ```
-`depart`: izin `shipment.manage`, status SJ `issued`, pengiriman `not_departed`. SJ `void` → `shipment: null`, `shipment_status: null`.
+`depart`: izin `shipment.manage`, status SJ `issued`, pengiriman `not_departed`. SJ `void` → `shipment: null`, `shipment_status: null`. `edit`: izin `sales.manage`, status SJ `issued`, pengiriman belum `completed`; yang boleh diubah bergantung pada `shipment_status` (`07` §6.13.6).
 
 #### `POST /v1/delivery-notes/{id}/depart` 🔁 — dialog `Tandai berangkat?`
 

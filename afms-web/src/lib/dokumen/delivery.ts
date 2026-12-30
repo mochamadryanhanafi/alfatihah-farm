@@ -1,4 +1,4 @@
-// Form "Buat Surat Jalan" (POST /v1/delivery-notes, kontrak 05 §5.6). Validasi saat simpan menampilkan SEMUA galat
+// Form Buat & Ubah Surat Jalan (POST /v1/delivery-notes, kontrak 05 §5.6; PATCH …/{id}, kontrak 07 §6.13.6). Validasi saat simpan menampilkan SEMUA galat
 // sekaligus dengan pesan persis kontrak; nomor (SJ-…), status, dan pengiriman dibuat server. Murni (dapat diuji).
 
 export const DELIVERY_HEADER_FIELDS = [
@@ -124,12 +124,15 @@ export interface DeliveryErrors {
 	items?: string;
 }
 
-export function validateDelivery(v: DeliveryValues, rows: DeliveryRow[]): DeliveryErrors {
+/** `itemsLocked` = sudah berangkat: tanggal, jenis, customer, dan item tidak ada di formulir sehingga tidak diperiksa. */
+export function validateDelivery(v: DeliveryValues, rows: DeliveryRow[], { itemsLocked = false, dateRequired = false } = {}): DeliveryErrors {
 	const fields: DeliveryErrors['fields'] = {};
 	const rowErrors: Record<number, RowErrors> = {};
-	if (v.type !== 'live_animal' && v.type !== 'meat_product') fields.type = DELIVERY_MSG.type;
-	if (v.date && !isIsoDate(v.date)) fields.date = DELIVERY_MSG.date;
-	if (!v.customer_id) fields.customer_id = DELIVERY_MSG.customer;
+	if (!itemsLocked) {
+		if (v.type !== 'live_animal' && v.type !== 'meat_product') fields.type = DELIVERY_MSG.type;
+		if (v.date ? !isIsoDate(v.date) : dateRequired) fields.date = DELIVERY_MSG.date;
+		if (!v.customer_id) fields.customer_id = DELIVERY_MSG.customer;
+	}
 	if (!v.destination || len(v.destination) > 300) fields.destination = DELIVERY_MSG.destination;
 	if (len(v.purpose) > 120) fields.purpose = DELIVERY_MSG.purpose;
 	if (len(v.origin_unit) > 80) fields.origin_unit = DELIVERY_MSG.unit;
@@ -140,6 +143,7 @@ export function validateDelivery(v: DeliveryValues, rows: DeliveryRow[]): Delive
 	if (len(v.note) > 500) fields.note = DELIVERY_MSG.note;
 
 	let items: string | undefined;
+	if (itemsLocked) return { fields, rows: rowErrors, items };
 	if (rows.length < 1 || rows.length > MAX_ITEMS) items = DELIVERY_MSG.items;
 	rows.forEach((r, i) => {
 		const e: RowErrors = {};
@@ -156,6 +160,17 @@ export const hasDeliveryErrors = (e: DeliveryErrors) => Object.keys(e.fields).le
 
 const nul = (s: string) => (s === '' ? null : s);
 
+const itemsBody = (rows: DeliveryRow[]) =>
+	rows.map((r) => {
+		const g = kgToGrams(r.weight_kg);
+		return {
+			invoice_item_id: nul(r.invoice_item_id),
+			weight_g: g === null || Number.isNaN(g) ? null : g,
+			qty: parseQtyPositive(r.qty === '' ? '1' : r.qty) ?? '1',
+			note: nul(r.note)
+		};
+	});
+
 /** Badan POST: opsional kosong = `null`; `date` kosong dihilangkan (bawaan server: hari ini). */
 export function deliveryBody(v: DeliveryValues, rows: DeliveryRow[]): Record<string, unknown> {
 	const body: Record<string, unknown> = {
@@ -170,18 +185,55 @@ export function deliveryBody(v: DeliveryValues, rows: DeliveryRow[]): Record<str
 		plate_number: nul(v.plate_number),
 		driver_name: nul(v.driver_name),
 		note: nul(v.note),
-		items: rows.map((r) => {
-			const g = kgToGrams(r.weight_kg);
-			return {
-				invoice_item_id: nul(r.invoice_item_id),
-				weight_g: g === null || Number.isNaN(g) ? null : g,
-				qty: parseQtyPositive(r.qty === '' ? '1' : r.qty) ?? '1',
-				note: nul(r.note)
-			};
-		})
+		items: itemsBody(rows)
 	};
 	if (v.date) body.date = v.date;
 	return body;
+}
+
+/** Badan PATCH. Setelah berangkat hanya header pengantaran yang dikirim (field lain ditolak server); customer hanya untuk surat jalan mandiri. */
+export function deliveryPatchBody(v: DeliveryValues, rows: DeliveryRow[], version: number | undefined, itemsLocked: boolean): Record<string, unknown> {
+	const body: Record<string, unknown> = {
+		version,
+		destination: v.destination,
+		purpose: nul(v.purpose),
+		origin_unit: nul(v.origin_unit),
+		destination_unit: nul(v.destination_unit),
+		vehicle: nul(v.vehicle),
+		plate_number: nul(v.plate_number),
+		driver_name: nul(v.driver_name),
+		note: nul(v.note)
+	};
+	if (itemsLocked) return body;
+	return { ...body, date: v.date, type: v.type, ...(v.invoice_id ? {} : { customer_id: v.customer_id }), items: itemsBody(rows) };
+}
+
+interface SourceItem {
+	invoice_item_id?: string | null;
+	title: string;
+	subtitle: string | null;
+	unit: string;
+	qty: string;
+	weight_g: number | null;
+	note?: string | null;
+}
+
+/** Item API (prefill invoice / detail surat jalan) → baris form. */
+export function rowsFromItems(items: readonly SourceItem[]): DeliveryRow[] {
+	return items.map((it, k) => {
+		const manual = !it.invoice_item_id;
+		return {
+			k,
+			invoice_item_id: it.invoice_item_id ?? '',
+			title: manual ? '' : it.title,
+			subtitle: it.subtitle ?? '',
+			unit: manual ? '' : it.unit,
+			qty: it.qty,
+			// Baris manual tanpa bobot tersimpan 0; tampilkan kosong seperti saat diisi.
+			weight_kg: manual && !it.weight_g ? '' : gramsToKg(it.weight_g),
+			note: it.note ?? ''
+		};
+	});
 }
 
 /** Galat per baris dari API: `items[2].qty` / `items.2.qty` → { 2: { qty } }; sisanya (bukan baris) dikembalikan terpisah. */

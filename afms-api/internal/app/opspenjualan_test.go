@@ -221,7 +221,7 @@ func (e *opsEnv) user(code string, perms ...string) string {
 func TestOpsSemuaRuteNyata(t *testing.T) {
 	h := newHarness(t)
 	want := []string{
-		"DELETE /v1/customers/{id}", "POST /v1/delivery-notes/{id}/void", "POST /v1/expenses/{id}/void", "PATCH /v1/invoices/{id}", "POST /v1/invoices/{id}/void",
+		"DELETE /v1/customers/{id}", "PATCH /v1/delivery-notes/{id}", "POST /v1/delivery-notes/{id}/void", "POST /v1/expenses/{id}/void", "PATCH /v1/invoices/{id}", "POST /v1/invoices/{id}/void",
 		"GET /v1/legacy-service-notes", "POST /v1/payments/{id}/void", "POST /v1/revenues/{id}/void", "DELETE /v1/sales-orders/{id}", "POST /v1/sales-orders/{id}/cancel",
 		"GET /v1/sales-orders/{id}/chiller-details", "PUT /v1/sales-orders/{id}/chiller-details", "POST /v1/shipments/{id}/cancel", "DELETE /v1/weigh-notes/{id}",
 		"POST /v1/weigh-notes/{id}/complete", "PUT /v1/weigh-notes/{id}/lines", "POST /v1/weigh-notes/{id}/void",
@@ -564,6 +564,140 @@ func TestOpsBatalPengirimanBelumBerangkatDanSuratJalan(t *testing.T) {
 	} else {
 		t.Logf("terima pengiriman tidak 200 (%d) — lewati cek status diterima: %v", rcv.Status, rcv.Body)
 	}
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Ubah Surat Jalan (07 §6.13.6): penuh sebelum berangkat, header pengantaran sesudahnya, terkunci setelah selesai
+
+func TestOpsUbahSuratJalan(t *testing.T) {
+	e := newOpsEnv(t)
+	ls := e.freeLivestock(3)
+	inv := opsS(e.so("submit", opsLive(ls[0], 50000), opsLive(ls[1], 50000)).Body, "data", "document_flow", "invoice", "id")
+	invB := opsS(e.so("submit", opsLive(ls[2], 50000)).Body, "data", "document_flow", "invoice", "id")
+	dn, ship := e.dn(inv)
+	url := "/v1/delivery-notes/" + dn
+	patch := func(tok string, body map[string]any) resp { return e.call("PATCH", tok, url, body) }
+	get := func() map[string]any { t.Helper(); return e.want(e.get(e.fin, url), 200, "", "detail").Body }
+	hasEdit := func(tok string) bool {
+		for _, a := range e.klActs(tok, url) {
+			if a == "edit" {
+				return true
+			}
+		}
+		return false
+	}
+	d := get()
+	number, itemA, itemB := opsS(d, "data", "number"), opsS(d, "data", "items", 0, "invoice_item_id"), opsS(d, "data", "items", 1, "invoice_item_id")
+	if opsF(d, "data", "version") != 1 || itemA == "" || itemB == "" || !hasEdit(e.fin) {
+		t.Fatalf("detail: %v", d)
+	}
+	row := func(item string, w int) map[string]any {
+		return map[string]any{"invoice_item_id": item, "qty": "1", "weight_g": w}
+	}
+
+	// izin, versi, field asing
+	viewer := e.user("sjviewer", "sales.view")
+	e.want(patch(viewer, map[string]any{"version": 1, "note": "X"}), 403, "forbidden", "tanpa izin")
+	if hasEdit(viewer) {
+		t.Fatal("edit tidak boleh ditawarkan tanpa sales.manage")
+	}
+	if opsFields(e.want(patch(e.fin, map[string]any{"note": "X"}), 422, "validation_failed", "tanpa version"))["version"] == "" {
+		t.Fatal("version wajib")
+	}
+	e.want(patch(e.fin, map[string]any{"version": 9, "note": "X"}), 409, "stale_version", "versi basi")
+	e.want(patch(e.fin, map[string]any{"version": 1, "invoice_id": invB}), 400, "", "invoice tidak dapat diganti")
+
+	// semua galat sekaligus, tidak ada yang tersimpan
+	f := opsFields(e.want(patch(e.fin, map[string]any{"version": 1, "date": "2026-13-01", "type": "x", "destination": " ", "plate_number": strings.Repeat("A", 16),
+		"items": []any{}}), 422, "validation_failed", "validasi"))
+	if f["date"] != "Tanggal tidak valid." || f["type"] != "Jenis surat jalan wajib dipilih." || f["destination"] != "Tujuan / alamat kirim wajib diisi." ||
+		f["plate_number"] != "Nomor polisi terlalu panjang." || f["items"] != "Tambahkan minimal satu item barang." {
+		t.Fatalf("galat: %v", f)
+	}
+	itemInvB := opsS(e.want(e.get(e.fin, "/v1/delivery-notes/prefill?invoice_id="+invB), 200, "", "prefill B").Body, "data", "items", 0, "invoice_item_id")
+	if opsFields(e.want(patch(e.fin, map[string]any{"version": 1, "items": []any{row(itemInvB, 1000)}}), 422, "validation_failed", "item invoice lain"))["items.0.invoice_item_id"] != "Item tidak ada di invoice ini." {
+		t.Fatal("item invoice lain harus ditolak")
+	}
+	if opsFields(e.want(patch(e.fin, map[string]any{"version": 1, "customer_id": e.customer("Customer Lain")}), 422, "validation_failed", "customer lain"))["customer_id"] != "Customer tidak sesuai dengan invoice." {
+		t.Fatal("customer surat jalan invoice terkunci")
+	}
+	if opsF(get(), "data", "version") != 1 {
+		t.Fatal("galat tidak boleh menyimpan apa pun")
+	}
+
+	// belum berangkat: header + item; nomor, invoice, dan pengiriman tetap
+	r := e.want(patch(e.fin, map[string]any{"version": 1, "destination": "Jl. Baru 2", "driver_name": "Driver Uji", "vehicle": "Pikap", "items": []any{row(itemA, 30500)}}), 200, "", "ubah")
+	if opsS(r.Body, "data", "destination") != "Jl. Baru 2" || opsS(r.Body, "data", "driver_name") != "Driver Uji" || opsF(r.Body, "data", "line_count") != 1 ||
+		opsF(r.Body, "data", "total_weight_g") != 30500 || opsF(r.Body, "data", "version") != 2 || opsS(r.Body, "data", "number") != number ||
+		opsS(r.Body, "data", "shipment", "id") != ship || opsS(r.Body, "data", "invoice", "id") != inv {
+		t.Fatalf("hasil ubah: %v", r.Body)
+	}
+	// field yang tidak dikirim tetap; null mengosongkan; tanpa perubahan = versi tetap
+	r = e.want(patch(e.fin, map[string]any{"version": 2, "vehicle": nil}), 200, "", "kosongkan")
+	if opsJ(r.Body, "data", "vehicle") != nil || opsS(r.Body, "data", "driver_name") != "Driver Uji" || opsF(r.Body, "data", "line_count") != 1 {
+		t.Fatalf("parsial: %v", r.Body)
+	}
+	r = e.want(patch(e.fin, map[string]any{"version": 3, "driver_name": "Driver Uji", "items": []any{row(itemA, 30500)}}), 200, "", "tanpa perubahan")
+	if opsF(r.Body, "data", "version") != 3 {
+		t.Fatal("tanpa perubahan tidak menaikkan versi")
+	}
+	// item yang dihapus bisa ditawarkan lagi lewat prefill
+	e.want(e.get(e.fin, "/v1/delivery-notes/prefill?invoice_id="+inv), 409, "state_conflict", "prefill biasa")
+	e.want(e.get(e.fin, "/v1/delivery-notes/prefill?delivery_note_id="+id.New()+"&invoice_id="+inv), 409, "state_conflict", "prefill SJ lain")
+	pf := e.want(e.get(e.fin, "/v1/delivery-notes/prefill?delivery_note_id="+dn+"&invoice_id="+inv), 200, "", "prefill ubah")
+	if len(opsJ(pf.Body, "data", "items").([]any)) != 2 {
+		t.Fatalf("prefill ubah: %v", pf.Body)
+	}
+	// audit: nama field saja
+	if a := e.s(`SELECT string_agg(changes::text, ' ') FROM audit_log WHERE entity_id = $1 AND action = 'delivery_note.update'`, dn); !strings.Contains(a, "driver_name") || !strings.Contains(a, "items") || strings.Contains(a, "Driver Uji") || strings.Contains(a, "Jl. Baru") {
+		t.Fatalf("audit: %s", a)
+	}
+
+	// berangkat memakai item terakhir: ternak yang dihapus tetap di farm
+	e.want(e.post(e.fin, "/v1/shipments/"+ship+"/depart", map[string]any{}), 200, "", "berangkat")
+	if n := e.n(`SELECT count(*) FROM livestock WHERE id = ANY($1::uuid[]) AND status = 'active'`, []string{ls[0], ls[1]}); n != 1 {
+		t.Fatalf("hanya ternak di surat jalan yang keluar, aktif=%d", n)
+	}
+	const locked = "Pengiriman sudah berangkat. Tanggal, jenis, customer, dan item tidak dapat diubah."
+	for _, b := range []map[string]any{{"items": []any{row(itemA, 1), row(itemB, 1)}}, {"date": opsToday()}, {"type": "live_animal"}, {"customer_id": e.cust}} {
+		b["version"] = 3
+		if rr := e.want(patch(e.fin, b), 409, "state_conflict", "terkunci"); opsMsg(rr) != locked {
+			t.Fatalf("pesan: %s", opsMsg(rr))
+		}
+	}
+	e.want(patch(e.fin, map[string]any{"version": 3, "driver_name": "Driver Dua"}), 200, "", "ubah driver di jalan")
+	if opsS(e.get(e.fin, "/v1/shipments/"+ship).Body, "data", "driver_name") != "Driver Dua" {
+		t.Fatal("pengiriman memakai driver baru")
+	}
+	e.want(e.post(e.fin, "/v1/shipments/"+ship+"/receive", map[string]any{"recipient_name": "Pak Uji", "mode": "total_only", "total_received_qty": "1", "total_received_weight_g": 30500}), 200, "", "diterima")
+	e.want(patch(e.fin, map[string]any{"version": 4, "note": "Diterima satpam"}), 200, "", "ubah catatan setelah diterima")
+	if !hasEdit(e.fin) {
+		t.Fatal("belum selesai = masih bisa diubah")
+	}
+	e.want(e.post(e.fin, "/v1/shipments/"+ship+"/complete", map[string]any{}), 200, "", "selesai")
+	if rr := e.want(patch(e.fin, map[string]any{"version": 5, "note": "X"}), 409, "state_conflict", "selesai terkunci"); opsMsg(rr) != "Pengiriman sudah selesai, surat jalan tidak dapat diubah." || hasEdit(e.fin) {
+		t.Fatalf("setelah selesai: %s", opsMsg(rr))
+	}
+
+	// surat jalan batal
+	dnB, _ := e.dn(invB)
+	e.want(e.post(e.fin, "/v1/delivery-notes/"+dnB+"/void", map[string]any{"reason": "salah alamat"}), 200, "", "void")
+	if rr := e.want(e.call("PATCH", e.fin, "/v1/delivery-notes/"+dnB, map[string]any{"version": 1, "note": "X"}), 409, "state_conflict", "void terkunci"); opsMsg(rr) != "Surat jalan sudah dibatalkan." {
+		t.Fatalf("pesan: %s", opsMsg(rr))
+	}
+
+	// mandiri: customer dan baris manual boleh diganti; tanggal ke periode tertutup ditolak
+	r = e.want(e.post(e.fin, "/v1/delivery-notes", map[string]any{"type": "meat_product", "customer_id": e.cust, "destination": "X", "items": []any{map[string]any{"note": "Tali"}}}), 201, "", "mandiri")
+	man := "/v1/delivery-notes/" + opsS(r.Body, "data", "id")
+	cust2 := e.customer("Customer Dua")
+	r = e.want(e.call("PATCH", e.fin, man, map[string]any{"version": 1, "customer_id": cust2, "items": []any{map[string]any{"qty": "3", "note": "Tali"}}}), 200, "", "ubah mandiri")
+	if opsS(r.Body, "data", "customer", "id") != cust2 || opsS(r.Body, "data", "total_qty") != "3" || opsJ(r.Body, "data", "items", 0, "invoice_item_id") != nil {
+		t.Fatalf("mandiri: %v", r.Body)
+	}
+	e.want(e.call("PATCH", e.fin, man, map[string]any{"version": 2, "customer_id": id.New()}), 422, "reference_not_found", "customer fiktif")
+	last := time.Now().In(httpx.Jakarta).AddDate(0, 0, -time.Now().In(httpx.Jakarta).Day())
+	e.want(e.h.closePeriod(e.sup, last.Format("2006-01")), 201, "", "tutup periode")
+	e.want(e.call("PATCH", e.fin, man, map[string]any{"version": 2, "date": last.Format("2006-01-02")}), 422, "period_closed", "periode tertutup")
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -1124,7 +1258,7 @@ func TestOpsLingkupFarm(t *testing.T) {
 		{"POST", "/v1/sales-orders/" + so2 + "/cancel", reason}, {"DELETE", "/v1/sales-orders/" + so2, nil}, {"DELETE", "/v1/customers/" + cust2, nil},
 		{"GET", "/v1/sales-orders/" + so2 + "/chiller-details", nil}, {"PUT", "/v1/sales-orders/" + so2 + "/chiller-details", chiller},
 		{"POST", "/v1/invoices/" + so2 + "/void", reason}, {"PATCH", "/v1/invoices/" + so2, map[string]any{"reason": "salah input", "customer_po": "X"}},
-		{"POST", "/v1/payments/" + so2 + "/void", reason}, {"POST", "/v1/delivery-notes/" + so2 + "/void", reason}, {"POST", "/v1/shipments/" + so2 + "/cancel", reason},
+		{"POST", "/v1/payments/" + so2 + "/void", reason}, {"POST", "/v1/delivery-notes/" + so2 + "/void", reason}, {"PATCH", "/v1/delivery-notes/" + so2, map[string]any{"version": 1, "note": "X"}}, {"POST", "/v1/shipments/" + so2 + "/cancel", reason},
 		{"POST", "/v1/weigh-notes/" + so2 + "/void", reason}, {"DELETE", "/v1/weigh-notes/" + so2, nil},
 		{"PUT", "/v1/weigh-notes/" + so2 + "/lines", map[string]any{"lines": []any{map[string]any{"eartag": "A", "weight_g": 1000}}}},
 		{"POST", "/v1/weigh-notes/" + so2 + "/complete", map[string]any{}},
