@@ -44,6 +44,15 @@ export interface LivestockExitInfo {
 }
 
 /** Detail ternak (§4.3). Semua field di luar `Livestock` opsional agar contoh turunan dari baris daftar tetap valid. */
+/** Dokumen yang sedang memakai ternak (02 §4.3); butir tanpa izin tidak dikirim server. */
+export interface CurrentActivity {
+	kind: 'sales_order' | 'shipment' | 'slaughter_batch' | 'transfer' | (string & {});
+	id: string;
+	number: string;
+	status: string;
+	date: string;
+}
+
 export interface LivestockDetail extends Livestock {
 	photo_url?: string | null;
 	breed?: { id: string; name: string } | null;
@@ -60,6 +69,8 @@ export interface LivestockDetail extends Livestock {
 	adg_g_per_day?: number | null;
 	located_since?: string | null;
 	active_quarantine_id?: string | null;
+	/** Kosong pada API yang belum diperbarui. */
+	current_activities?: CurrentActivity[];
 	notes?: string | null;
 	/** 💰 finance.view */
 	purchase_price_amount?: number | null;

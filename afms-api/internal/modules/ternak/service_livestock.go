@@ -142,7 +142,24 @@ func (s *Service) enrich(ctx context.Context, p *auth.Principal, l *Livestock) e
 		}
 		l.AccumulatedCost = &c
 	}
+	acts, err := s.ports.Activities.Current(ctx, p.FarmID, l.ID)
+	if err != nil {
+		return internal(err)
+	}
+	for _, a := range acts {
+		if perm, ok := activityPerm[a.Kind]; ok && p.Can(perm) {
+			l.Activities = append(l.Activities, a)
+		}
+	}
 	return nil
+}
+
+// activityPerm = izin untuk melihat dokumen tiap jenis; jenis tanpa entri tidak pernah dikirim.
+var activityPerm = map[string]string{
+	ActivitySalesOrder: PermSalesView,
+	ActivityShipment:   PermShipmentView,
+	ActivitySlaughter:  PermSlaughterView,
+	ActivityTransfer:   PermTransferView,
 }
 
 // GetLivestock — GET /v1/livestock/{id}.

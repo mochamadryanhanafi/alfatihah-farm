@@ -20,7 +20,10 @@ const (
 	PermMortalityView   = "mortality.view"
 	PermMortalityManage = "mortality.manage"
 	PermMortalityAppr   = "mortality.approve"
+	PermTransferView    = "transfer.view"
 	PermTransferManage  = "transfer.manage"
+	PermSalesView       = "sales.view"
+	PermShipmentView    = "shipment.view"
 	PermInvoiceView     = "invoice.view"
 	PermSlaughterView   = "slaughter.view"
 )
@@ -127,6 +130,7 @@ type Livestock struct {
 	InitialWeightG     int64
 	LocatedSince       *time.Time
 	ActiveQuarantineID string
+	Activities         []Activity // diisi service, sudah disaring izin
 	PurchasePrice      *int64
 	Notes              string
 	Version            int

@@ -33,6 +33,9 @@ func NewService(d *db.DB, ports Ports) *Service {
 	if ports.Commitments == nil {
 		ports.Commitments = noCommitments{}
 	}
+	if ports.Activities == nil {
+		ports.Activities = noActivities{}
+	}
 	if ports.Costs == nil {
 		ports.Costs = zeroCosts{}
 	}

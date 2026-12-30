@@ -121,6 +121,7 @@ func adaptMisc(w wireDeps) {
 		} else {
 			p.Commitments = miscCommitments{prev: p.Commitments, d: x}
 		}
+		p.Activities = ateActivities{d: x}
 		if n, ok := p.Notifier.(miscTernakNotifier); ok {
 			p.Notifier = miscTernakNotifier{prev: n.prev, d: x}
 		} else {

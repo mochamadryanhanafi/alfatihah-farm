@@ -2,6 +2,7 @@ import type { PageServerLoad } from './$types';
 import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { pickQuery } from '#lib/server/list';
+import { statusItems } from '#lib/ternak/activities';
 import { loadDetail, requirePermission } from '#lib/ternak/load.server';
 import { canAction } from '#lib/ternakform/forms';
 import type { HealthRecord, LivestockDetail, LivestockDocument, Movement, PageInfo, TabData, Weighing, WeighingsSummary } from '#lib/ternak/types';
@@ -72,6 +73,7 @@ export const load: PageServerLoad = async (event) => {
 
 	return {
 		animal: item,
+		statusNow: statusItems(item, { farm: can(permissions, 'farm.view'), health: can(permissions, 'health.view') }),
 		sample,
 		tab,
 		tabData,

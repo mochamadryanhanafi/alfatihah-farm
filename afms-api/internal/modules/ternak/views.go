@@ -131,12 +131,22 @@ type livestockDetailView struct {
 	ADG                 *float64       `json:"adg_g_per_day"`
 	LocatedSince        *string        `json:"located_since"`
 	ActiveQuarantineID  *string        `json:"active_quarantine_id"`
+	CurrentActivities   []activityView `json:"current_activities"`
 	Notes               *string        `json:"notes"`
 	PurchasePriceAmount *nullInt       `json:"purchase_price_amount,omitempty"`
 	AccumulatedCostAmt  *nullInt       `json:"accumulated_cost_amount,omitempty"`
 	Exit                *exitBriefView `json:"exit"`
 	Version             int            `json:"version"`
 	AllowedActions      []string       `json:"allowed_actions"`
+}
+
+// activityView adalah satu dokumen yang sedang memakai ternak.
+type activityView struct {
+	Kind   string `json:"kind"`
+	ID     string `json:"id"`
+	Number string `json:"number"`
+	Status string `json:"status"`
+	Date   string `json:"date"`
 }
 
 // adgOf = (bobot terakhir − awal) / hari sejak masuk sampai timbang terakhir; null bila belum ada timbang rutin.
@@ -166,6 +176,10 @@ func livestockDetail(p *auth.Principal, l *Livestock, actions []string) livestoc
 		EartagColor: nilStr(l.EartagColor), Origin: l.Origin, EntryDate: dateStrV(l.EntryDate), InitialWeightG: l.InitialWeightG,
 		LastWeighedOn: dateStr(l.LastWeighedOn), WeightGainG: gainOf(l), ADG: adgOf(l), LocatedSince: dateStr(l.LocatedSince),
 		ActiveQuarantineID: nilStr(l.ActiveQuarantineID), Notes: nilStr(l.Notes), Version: l.Version, AllowedActions: actions,
+	}
+	d.CurrentActivities = make([]activityView, 0, len(l.Activities))
+	for _, a := range l.Activities {
+		d.CurrentActivities = append(d.CurrentActivities, activityView{Kind: a.Kind, ID: a.ID, Number: a.Number, Status: a.Status, Date: dateStrV(a.Date)})
 	}
 	if l.SupplierID != "" {
 		d.Supplier = &refView{ID: l.SupplierID, Name: l.SupplierName}

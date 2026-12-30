@@ -21,6 +21,7 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import StatusNow from '#lib/ternak/StatusNow.svelte';
 	import FlashNotice from '#lib/ternakform/FlashNotice.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -89,6 +90,8 @@
 {/if}
 
 <div class="page" class:loading aria-busy={loading}>
+	<StatusNow items={data.statusNow} />
+
 	<div class="stats">
 		<StatCard label="Kandang" value={locationText(a.location)} sub={a.located_since ? `sejak ${date(a.located_since)}` : undefined} />
 		<StatCard label="Bobot Terakhir" value={a.last_weight_g === null ? '—' : weight(a.last_weight_g)} sub={a.last_weighed_on ? `ditimbang ${date(a.last_weighed_on)}` : undefined} />

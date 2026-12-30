@@ -22,6 +22,10 @@ type noCommitments struct{}
 
 func (noCommitments) InUse(context.Context, string, string) (bool, error) { return false, nil }
 
+type noActivities struct{}
+
+func (noActivities) Current(context.Context, string, string) ([]Activity, error) { return nil, nil }
+
 type zeroCosts struct{}
 
 func (zeroCosts) Accumulated(context.Context, string, string) (int64, error) { return 0, nil }

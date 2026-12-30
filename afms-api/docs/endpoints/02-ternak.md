@@ -168,12 +168,24 @@ Semua bobot integer gram (`_weight_g`). Field 💰 **dihilangkan dari JSON** bil
 | `adg_g_per_day` | number \| null | `151` g/hari |
 | `located_since` | tanggal \| null | `sejak 10 Sep 2026` |
 | `active_quarantine_id` | ID \| null | episode berjalan |
+| `current_activities` | objek[] | dokumen yang sedang memakai ternak ini, lihat di bawah; `[]` bila tidak ada |
 | `notes` | string \| null | |
 | `purchase_price_amount` 💰 | integer \| null | `finance.view` |
 | `accumulated_cost_amount` 💰 | integer | `finance.view`; termasuk harga beli |
 | `exit` | objek \| null | `{ exit_id, category, date, exit_weight_g, cause }` — banner `Sudah keluar: …` & baris Tanggal/Alasan/Bobot keluar |
 | `version` | integer | untuk `PATCH` |
 | `allowed_actions` | string[] | lihat §5.3 |
+
+**`current_activities[]`** — `{ kind, id, number, status, date }`. Dipakai web untuk tautan “Status Sekarang”. Tanpa nominal dan tanpa nama customer.
+
+| `kind` | Dokumen (`id`, `number`) | Kapan muncul | `status` | Izin |
+|---|---|---|---|---|
+| `sales_order` | Sales Order | ternak ada di Sales Order yang tidak dibatalkan (termasuk draft, dan sesudah terjual) | status Sales Order (`05`) | `sales.view` |
+| `shipment` | `id` pengiriman, `number` nomor Surat Jalan | ada di surat jalan terbit yang pengirimannya tidak dibatalkan | `shipment_status` (`05`) | `shipment.view` |
+| `slaughter_batch` | batch potong | batch masih mengunci ternak | status batch (`04`) | `slaughter.view` |
+| `transfer` | Mutasi | mutasi `sent` dan ternak ini belum diterima | `sent` | `transfer.view` |
+
+Urutan tetap seperti tabel. Butir yang izinnya tidak dimiliki pemanggil **dihilangkan**. Karantina dan ternak keluar tidak diulang di sini: pakai `active_quarantine_id` dan `exit`.
 
 ### 4.4 `Intake` (butir AFMS-104)
 
@@ -396,6 +408,7 @@ Bilah aksi tampil bila salah satu dari tiga aksi pertama ada; tombol ⋮ tampil 
   "weight_gain_g": 10300, "adg_g_per_day": 151,
   "location": { "pen_id": "…", "pen_name": "Kandang 2", "block_id": "…", "block_code": "A1", "is_quarantine_block": false },
   "located_since": "2026-09-10", "active_quarantine_id": null, "notes": null,
+  "current_activities": [{ "kind": "sales_order", "id": "…", "number": "SO-2026-11-0007", "status": "draft", "date": "2026-11-12" }],
   "purchase_price_amount": 1850000, "accumulated_cost_amount": 2310000,
   "exit": null, "version": 4,
   "allowed_actions": ["weigh", "record_health", "transfer", "edit", "record_mortality"]

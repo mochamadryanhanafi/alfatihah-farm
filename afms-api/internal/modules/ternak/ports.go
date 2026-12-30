@@ -88,6 +88,26 @@ type Commitments interface {
 	InUse(ctx context.Context, farmID, livestockID string) (bool, error)
 }
 
+// Jenis dokumen pada Activity (docs/endpoints/02-ternak.md §4.3 current_activities).
+const (
+	ActivitySalesOrder = "sales_order"
+	ActivityShipment   = "shipment"
+	ActivitySlaughter  = "slaughter_batch"
+	ActivityTransfer   = "transfer"
+)
+
+// Activity adalah satu dokumen modul lain yang sedang memakai ternak.
+type Activity struct {
+	Kind, ID, Number, Status string
+	Date                     time.Time
+}
+
+// Activities adalah port baca ke Penjualan, Pemotongan, dan Kandang: dokumen apa saja yang sedang memakai ternak.
+// Penyaringan izin dilakukan service, bukan adaptor.
+type Activities interface {
+	Current(ctx context.Context, farmID, livestockID string) ([]Activity, error)
+}
+
 // Costs adalah port ke modul Keuangan (biaya yang dialokasikan ke ternak).
 type Costs interface {
 	// Accumulated menjumlahkan biaya berstatus posted yang dialokasikan ke ternak, termasuk biaya sistem
@@ -127,6 +147,7 @@ type Ports struct {
 	Parties     Parties
 	Medicines   Medicines
 	Commitments Commitments
+	Activities  Activities
 	Costs       Costs
 	Settings    Settings
 	Notifier    Notifier

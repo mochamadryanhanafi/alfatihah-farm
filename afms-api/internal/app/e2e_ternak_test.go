@@ -497,3 +497,69 @@ func TestAteBatchTernakTerkunciSO(t *testing.T) {
 		t.Fatalf("batch potong ternak terkunci SO harus ditolak, dapat %d %v", r.Status, r.Body)
 	}
 }
+
+// Detail ternak menyebut dokumen yang sedang memakainya (current_activities), disaring izin pemanggil.
+func TestAteStatusSekarangTernak(t *testing.T) {
+	e := newAteEnv(t)
+	sup, fin, abk := e.h.login("superadmin@afms.test"), e.h.login("finance@afms.test"), e.h.login("abk@afms.test")
+	acts := func(tok, lid string) string {
+		t.Helper()
+		r := e.must(e.get(tok, "/v1/livestock/"+lid), 200, "detail ternak")
+		list, ok := ateJ(r.Body, "data", "current_activities").([]any)
+		if !ok {
+			t.Fatalf("current_activities harus selalu array: %v", r.Body)
+		}
+		var out []string
+		for _, a := range list {
+			if ateS(a, "id") == "" || ateS(a, "number") == "" || ateS(a, "date") == "" || len(a.(map[string]any)) != 5 {
+				t.Fatalf("butir: %v", a)
+			}
+			out = append(out, ateS(a, "kind")+":"+ateS(a, "status"))
+		}
+		return strings.Join(out, ",")
+	}
+	want := func(tok, lid, mau, saat string) {
+		t.Helper()
+		if got := acts(tok, lid); got != mau {
+			t.Fatalf("%s: dapat %q, mau %q", saat, got, mau)
+		}
+	}
+	l1 := e.intake(sup, "ATE-0401", devUUID(101), devUUID(201), 31000)
+	l2 := e.intake(sup, "ATE-0402", devUUID(101), devUUID(201), 32000)
+	want(sup, l1, "", "ternak bebas")
+
+	// Sales Order draft; ABK tanpa sales.view tidak menerima butirnya.
+	cust := e.customer(fin, "Toko Uji Status")
+	item := []any{map[string]any{"type": "livestock", "livestock_id": l1, "unit_price": 50000}}
+	r := e.must(e.post(fin, "/v1/sales-orders", map[string]any{"intent": "save_draft", "customer_id": cust, "order_date": ateToday(), "items": item}), 201, "SO draft")
+	so := ateS(r.Body, "data", "id")
+	want(sup, l1, "sales_order:draft", "SO draft")
+	want(abk, l1, "", "ABK tanpa sales.view")
+	want(sup, l2, "", "ternak lain tidak ikut")
+	r = e.must(e.get(sup, "/v1/livestock/"+l1), 200, "detail")
+	if got := ateS(ateJ(r.Body, "data", "current_activities").([]any)[0], "id"); got != so {
+		t.Fatalf("id SO: %s mau %s", got, so)
+	}
+	// Farm lain tidak melihat apa pun.
+	if x, err := (ateActivities{d: e.d}).Current(e.ctx, "01930000-0000-7000-8000-0000000fffff", l1); err != nil || len(x) != 0 {
+		t.Fatalf("lingkup farm: %v %v", x, err)
+	}
+	// SO batal melepas ternak.
+	if _, err := e.d.Pool().Exec(e.ctx, `UPDATE sales_orders SET status = 'cancelled' WHERE id = $1`, so); err != nil {
+		t.Fatal(err)
+	}
+	want(sup, l1, "", "SO dibatalkan")
+
+	// Submit → surat jalan → berangkat.
+	r = e.must(e.post(fin, "/v1/sales-orders", map[string]any{"intent": "submit", "customer_id": cust, "order_date": ateToday(), "items": item}), 201, "SO submit")
+	ship := e.deliveryNote(fin, ateS(r.Body, "data", "document_flow", "invoice", "id"), cust)
+	want(sup, l1, "sales_order:processing,shipment:not_departed", "surat jalan terbit")
+	e.must(e.post(fin, "/v1/shipments/"+ship+"/depart", map[string]any{}), 200, "berangkat")
+	if got := acts(sup, l1); !strings.HasSuffix(got, "shipment:in_transit") || !strings.HasPrefix(got, "sales_order:") {
+		t.Fatalf("setelah berangkat: %q", got)
+	}
+
+	// Batch potong.
+	e.must(e.post(sup, "/v1/slaughter-batches", map[string]any{"slaughter_date": ateToday(), "reason": "sale", "livestock_ids": []string{l2}}), 201, "batch potong")
+	want(sup, l2, "slaughter_batch:scheduled", "batch potong")
+}

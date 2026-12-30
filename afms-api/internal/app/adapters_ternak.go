@@ -1206,6 +1206,48 @@ func ateTernakPorts(d *db.DB) ternak.Ports {
 	return p
 }
 
+// ateActivities = ternak.Activities: dokumen Penjualan, Pemotongan, dan Mutasi yang sedang memakai satu ternak.
+type ateActivities struct{ d *db.DB }
+
+func (a ateActivities) Current(ctx context.Context, farmID, livestockID string) ([]ternak.Activity, error) {
+	if !ateValid(livestockID) {
+		return nil, nil
+	}
+	rows, err := a.d.Q(ctx).Query(ctx, `
+		SELECT 1 AS ord, 'sales_order' AS kind, so.id::text, so.number, so.status, so.order_date AS date
+		FROM sales_orders so
+		WHERE so.farm_id = $1 AND so.status <> 'cancelled'
+		  AND EXISTS (SELECT 1 FROM sales_order_items i WHERE i.sales_order_id = so.id AND i.farm_id = $1 AND i.livestock_id = $2 AND i.is_active)
+		UNION ALL
+		SELECT 2, 'shipment', sh.id::text, dn.number, sh.status, dn.date
+		FROM delivery_notes dn JOIN shipments sh ON sh.delivery_note_id = dn.id
+		WHERE dn.farm_id = $1 AND dn.status = 'issued' AND sh.status <> 'cancelled'
+		  AND EXISTS (SELECT 1 FROM delivery_note_items di WHERE di.delivery_note_id = dn.id AND di.farm_id = $1 AND di.livestock_id = $2)
+		UNION ALL
+		SELECT 3, 'slaughter_batch', b.id::text, b.number, b.status, b.slaughter_date
+		FROM slaughter_batch_items bi JOIN slaughter_batches b ON b.id = bi.batch_id
+		WHERE bi.farm_id = $1 AND bi.livestock_id = $2 AND bi.active
+		UNION ALL
+		SELECT 4, 'transfer', t.id::text, t.number, t.status, t.date
+		FROM transfer_items ti JOIN transfers t ON t.id = ti.transfer_id
+		WHERE t.farm_id = $1 AND ti.livestock_id = $2 AND t.status = 'sent' AND ti.result = 'in_transit'
+		ORDER BY ord, date DESC, number DESC`, farmID, livestockID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []ternak.Activity
+	for rows.Next() {
+		var ord int
+		var x ternak.Activity
+		if err := rows.Scan(&ord, &x.Kind, &x.ID, &x.Number, &x.Status, &x.Date); err != nil {
+			return nil, err
+		}
+		out = append(out, x)
+	}
+	return out, rows.Err()
+}
+
 type ateCommitments struct{ c *ateCore }
 
 func ateNewCommitments(d *db.DB) ternak.Commitments { return ateCommitments{c: ateCoreOf(d)} }
