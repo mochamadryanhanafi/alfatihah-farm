@@ -267,3 +267,19 @@ lalu eartag; kelompok bisa tercampur → cek di lapangan).
 Lainnya ("Penataan ulang blok sesuai data blok kandang"), tanggal hari ini, catatan `[XLS-PINDAH] …`. Lewat layanan
 mutasi yang sama dengan aplikasi (riwayat lokasi, audit, cek kapasitas). Aman diulang.
 Simulasi data staging: semua ternak Kandang 3 pindah, 29 dokumen mutasi, 8 pecahan, 0 tersisa.
+
+## Master Obat dan Jenis Hewan & Harga (`medicines.csv`, `animal-types.csv`)
+
+Disetujui pengguna 31 Des 2026.
+
+- `medicines.csv` (`name,unit,aliases,notes`): 15 nama dari kolom "Obat / Tindakan" sheet RIWAYAT SAKIT
+  (`DATABASE HEWAN ALFATIHAH FARM 2026.xlsx`). `aliases` = ejaan lain di catatan yang dianggap obat yang sama (pisah `;`).
+  Ejaan belum dicocokkan dengan kemasan. **Satuan tidak ada di sumber**: `pcs` hanya isian sementara (kolomnya wajib).
+  "Obat Cacing" tanpa merek tidak dimasukkan.
+- `animal-types.csv` (`name,price_basis,price`): sheet tersembunyi HARGA (`PENJUALAN HEWAN ALFATIHAH FARM.xlsx`). Satuan harga tidak
+  tertulis di sumber; dianggap per kg. Baris "Eceran" (lebih Rp 2.000–3.000) bukan jenis hewan, jadi tidak dimasukkan.
+
+`api import-real-masters [--commit]`: tiap obat dibuat sebagai item Stok & Persediaan berkategori Obat (stok 0; inilah yang dibaca
+pilihan obat di Kesehatan) dan sebagai Master Obat yang tertaut ke item itu. Hanya menambah: nama atau ejaan lain yang sudah ada
+dilewati, dan harga yang sudah ada tidak diubah. Aman diulang. Wajib `AFMS_IMPORT_FARM_ID` dan `AFMS_IMPORT_ACTOR_EMAIL`.
+Item baru berstok 0 tampil Habis di Beranda dan Stok & Persediaan sampai stoknya diisi lewat Pembelian atau Penyesuaian.
