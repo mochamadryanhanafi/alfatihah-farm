@@ -285,3 +285,18 @@ Disetujui pengguna 31 Des 2026.
 pilihan obat di Kesehatan) dan sebagai Master Obat yang tertaut ke item itu. Hanya menambah: nama atau ejaan lain yang sudah ada
 dilewati, dan harga yang sudah ada tidak diubah. Aman diulang. Wajib `AFMS_IMPORT_FARM_ID` dan `AFMS_IMPORT_ACTOR_EMAIL`.
 Item baru berstok 0 tampil Habis di Beranda dan Stok & Persediaan sampai stoknya diisi lewat Pembelian atau Penyesuaian.
+
+## Pembagian ternak tanpa blok ke blok (`placements-bondowoso.csv`)
+
+Kolom `pen,block,count` = jumlah ternak yang seharusnya ada di blok (tabel "Blok / Jumlah" Kandang Bondowoso, total 108).
+Keputusan pengguna 31 Des 2026: dibagi menurut jumlah saja, **tanpa daftar eartag**. Eartag di tiap blok karena itu belum tentu sama
+dengan kondisi kandang; koreksi lewat Mutasi Hewan setelah dicek.
+
+`api import-real-place [--commit]` (jalankan setelah `import-real-blocks`): mengambil ternak aktif kandang itu yang belum punya blok, urut
+jenis kelamin lalu eartag, dan mengisi blok sampai jumlah di CSV. Dicatat sebagai Mutasi Hewan bertanggal hari ini dengan alasan
+"Pembagian sementara; eartag belum dicocokkan". Ternak yang terkunci Sales Order atau pemotongan, sedang dimutasi, atau dikarantina tidak disentuh.
+Ternak yang sudah punya blok tidak dipindah. Aman diulang. Wajib `AFMS_IMPORT_FARM_ID` dan `AFMS_IMPORT_ACTOR_EMAIL`.
+
+Selisih jumlah: sumber memuat 109 baris Bondowoso, tetapi baris 1274 (S2780) dan 1304 (S2760/S2780) bertabrakan eartag sehingga dilewati
+`import-real-livestock`. Yang masuk 107 ekor, jadi blok J terisi 1 dari 2 sampai kedua ternak itu dicek di kandang dan ditambahkan lewat aplikasi;
+sesudahnya jalankan ulang perintah ini.
