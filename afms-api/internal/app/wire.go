@@ -52,6 +52,7 @@ func registerAll(w wireDeps) {
 	registerOpsPenjualan(w)
 	registerMitra(w)
 	registerGajiMutasi(w)
+	registerBackup(w)
 }
 
 // seedAll mengisi data contoh dev tiap modul (idempoten; dipanggil di dalam transaksi SeedDev, urut dependensi:

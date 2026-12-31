@@ -20,6 +20,10 @@ x-api-env: &api-env
   AFMS_PUBLIC_BASE_URL: ${AFMS_PUBLIC_BASE_URL:?AFMS_PUBLIC_BASE_URL kosong (https://api.domainanda.id)}
   AFMS_WEB_URL: ${AFMS_WEB_URL:-}
   AFMS_UPLOAD_DIR: /data/uploads
+  # Menu Backup: salinan di volume `backups`, lalu ke Google Drive bila keduanya diisi (DEPLOY-VPS.md §6).
+  AFMS_BACKUP_DIR: /data/backups
+  AFMS_BACKUP_DRIVE_URL: ${BACKUP_DRIVE_URL:-}
+  AFMS_BACKUP_DRIVE_SECRET: ${BACKUP_DRIVE_SECRET:-}
   AFMS_EDGE_SECRET: ${AFMS_EDGE_SECRET:?AFMS_EDGE_SECRET kosong}
   AFMS_TRUSTED_PROXIES: ${AFMS_TRUSTED_PROXIES:-172.28.0.0/24}
   AFMS_MIN_APP_VERSION: ${AFMS_MIN_APP_VERSION:-}
@@ -66,6 +70,7 @@ services:
     environment: *api-env
     volumes:
       - uploads:/data/uploads
+      - backups:/data/backups
     depends_on:
       db:
         condition: service_healthy
@@ -197,5 +202,6 @@ networks:
 volumes:
   pgdata:
   uploads:
+  backups:
   caddy_data:
   caddy_config:

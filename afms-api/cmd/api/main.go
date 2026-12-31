@@ -127,6 +127,9 @@ func main() {
 	// Pekerja latar belakang admintools (ekspor/job besar, pembersihan berkas kedaluwarsa).
 	stopWorker := app.StartAdminToolsWorker(ctx)
 	defer stopWorker()
+	// Backup harian + tombol Backup Sekarang (aktif bila AFMS_BACKUP_DIR diisi).
+	stopBackup := app.StartBackupWorker(ctx, a.DB)
+	defer stopBackup()
 
 	go func() {
 		slog.Info("AFMS API berjalan", "addr", cfg.Addr, "env", cfg.Env,

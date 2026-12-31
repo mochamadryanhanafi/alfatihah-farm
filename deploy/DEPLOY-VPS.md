@@ -99,37 +99,42 @@ Pastikan juga: `nc -zv IP_VPS 5432` dari luar **gagal** (basis data tidak terbuk
 3. Login di web dengan akun admin langkah 3. Isi `AFMS_WEB_URL` di `.env.prod` dengan alamat web, lalu `up -d` ulang.
 
 ## 6. Backup (jangan dilewati)
-```bash
-./deploy/backup.sh                       # dump basis data + arsip unggahan ke ./backups, hapus > 14 hari
-```
-Jadwalkan harian: `15 2 * * * cd /opt/afms && ./deploy/backup.sh >> backups/backup.log 2>&1`
-**Salin `backups/` ke tempat lain** (rclone/rsync). Backup di VPS yang sama tidak melindungi bila VPS hilang.
-**Uji pulih** minimal sekali di VPS uji: `./deploy/restore.sh backups/afms-db-….dump`. Backup yang belum pernah dipulihkan belum terbukti.
+Dijalankan API sendiri setiap hari mulai **02.00 WIB**, atau lewat tombol di web **Pengaturan → Backup** (izin `system.backup`; bawaan hanya Super Admin). Halaman itu menampilkan riwayat dan sebab bila gagal. Isinya mencakup semua farm:
 
-### 6b. Dump SQL harian ke Google Drive
-`deploy/backup-drive.sh` mengirim `afms-db-TANGGAL-JAM.sql.gz` ke folder Drive lewat Google Apps Script (`deploy/drive-penerima.gs`). VPS hanya bisa menambah berkas ke folder itu, tidak bisa membaca atau menghapus isi Drive. Foto/bukti unggahan **tidak** ikut. Berkas lama di Drive tidak dihapus otomatis. Batas: 50 MB per kiriman.
+| | Di VPS (volume `backups`) | Di Google Drive |
+|---|---|---|
+| Basis data | `database/afms-db-….sql.gz`, 14 hari terakhir | satu berkas per backup, tidak dihapus |
+| Foto/bukti unggahan | `foto/`, satu salinan, hanya ditambah | `afms-foto-….tar.gz` berisi foto yang **baru** sejak kiriman sebelumnya |
 
-1. **Tutup folder Drive**: Bagikan → Akses umum → **Dibatasi**. Dump berisi data customer, transaksi, dan akun; penerima menolak folder yang terbuka lewat tautan.
+Salinan di VPS tidak melindungi bila VPS hilang, jadi pasang juga Google Drive.
+
+### 6a. Memasang Google Drive (sekali)
+VPS mengirim lewat Google Apps Script (`deploy/drive-penerima.gs`), sehingga hanya bisa menambah berkas ke satu folder, tidak bisa membaca atau menghapus isi Drive.
+
+1. **Tutup folder Drive**: Bagikan → Akses umum → **Dibatasi**. Backup berisi data customer, transaksi, akun, dan foto; penerima menolak folder yang terbuka lewat tautan.
 2. Buat kunci: `openssl rand -hex 32`.
 3. Dengan akun pemilik folder, buka script.google.com → New project → tempel isi `deploy/drive-penerima.gs`.
 4. Project Settings → Script properties → tambah `SECRET` = kunci tadi.
 5. Di editor pilih fungsi `cekFolder` → Run → izinkan akses. Log harus menampilkan "Folder siap dipakai".
 6. Deploy → New deployment → Web app → *Execute as*: **Me**, *Who has access*: **Anyone** → salin URL yang berakhiran `/exec`. (Siapa pun boleh memanggil, tetapi tanpa kunci ditolak.)
-7. Di `.env.prod` isi `BACKUP_DRIVE_URL` (URL tadi) dan `BACKUP_DRIVE_SECRET` (kunci tadi).
-8. Uji: `./deploy/backup-drive.sh`, lalu jadwalkan harian (jam memakai zona waktu server; cek dengan `date`):
-   ```bash
-   (crontab -l 2>/dev/null; echo "15 2 * * * cd $(pwd) && ./deploy/backup-drive.sh >> $HOME/afms-backup.log 2>&1") | crontab -
-   ```
+7. Di `.env.prod` isi `BACKUP_DRIVE_URL` dan `BACKUP_DRIVE_SECRET`, lalu `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d api`.
+8. Web → Pengaturan → Backup → **Backup Sekarang**; kolom Google Drive harus "Terkirim".
 
-Kegagalan hanya tercatat di `~/afms-backup.log`; belum ada pemberitahuan otomatis. Bila isi `drive-penerima.gs` berubah, buat versi baru lewat Deploy → Manage deployments.
+Bila isi `drive-penerima.gs` berubah, buat versi baru lewat Deploy → Manage deployments (URL tetap). URL baru = semua foto dikirim ulang.
 
-**Uji pulih** ke basis data terpisah (bukan yang dipakai aplikasi):
+### 6b. Memulihkan
+Uji minimal sekali, ke basis data terpisah (bukan yang dipakai aplikasi):
 ```bash
 C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
+$C cp api:/data/backups ./backups                       # ambil salinan dari VPS (atau unduh dari Drive)
 $C exec -T db sh -c 'createdb -U "$POSTGRES_USER" afms_uji'
 gunzip -c afms-db-….sql.gz | $C exec -T db sh -c 'psql -q -U "$POSTGRES_USER" -d afms_uji -v ON_ERROR_STOP=1'
 $C exec -T db sh -c 'dropdb -U "$POSTGRES_USER" afms_uji'
 ```
+- Foto dari Drive: ekstrak **semua** `afms-foto-*.tar.gz` ke satu folder; susunannya sama dengan volume `uploads`.
+- Berkas `.part01`, `.part02`, … disatukan dulu: `cat NAMA.part* > NAMA`.
+
+`deploy/backup.sh` dan `restore.sh` tetap ada untuk backup manual ke folder `backups/` (dipakai `redeploy.sh` sebelum rilis).
 
 ## 7. Rilis berikutnya
 ```bash
@@ -146,7 +151,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy u
 ## 8. Yang masih perlu Anda putuskan / pantau
 | Hal | Keadaan |
 |---|---|
-| Backup di luar VPS | Basis data: ke Google Drive (§6b), setelah dipasang. Foto/bukti unggahan belum |
+| Backup di luar VPS | Google Drive lewat menu Backup (§6a), setelah dipasang |
 | Pemantauan uptime/alarm | Belum ada; pasang pemantau eksternal ke `/v1/health` |
 | Log | JSON ke stdout (`docker compose logs`); rotasi pakai pengaturan Docker (`max-size`) |
 | Penyimpanan unggahan | Volume Docker lokal; ikut backup. Cloudflare R2 belum dibuat |

@@ -66,7 +66,7 @@ var catalog = []permModule{
 	{"payroll", "Gaji", []permAction{aView, aManage, aVoid}},
 	{"audit", "Audit Trail", []permAction{aView}},
 	{"settings", "Pengaturan", []permAction{aView, aManage}},
-	{"system", "Sistem", []permAction{aView}},
+	{"system", "Sistem", []permAction{aView, {"backup", "Backup"}}},
 	{"user", "User", []permAction{aView, aManage}},
 	{"role", "Role & Hak Akses", []permAction{aView, aManage}},
 	{"api_token", "Token API", []permAction{{"manage", "Kelola"}}},

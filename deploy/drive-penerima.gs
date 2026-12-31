@@ -1,4 +1,4 @@
-// Penerima backup AFMS di Google Drive (Google Apps Script). Pasangan deploy/backup-drive.sh.
+// Penerima backup AFMS di Google Drive (Google Apps Script). Pasangan menu Backup di web (API modul backup).
 // Dipasang di script.google.com memakai akun PEMILIK folder; langkahnya di DEPLOY-VPS.md §6b.
 // Kunci TIDAK ditulis di sini: simpan di Project Settings → Script properties, nama `SECRET`.
 // VPS hanya bisa MENAMBAH berkas backup ke folder ini; tidak bisa membaca atau menghapus isi Drive.
@@ -23,7 +23,7 @@ function simpan_(p) {
   const secret = PropertiesService.getScriptProperties().getProperty('SECRET');
   if (!secret || secret.length < 32) throw new Error('Script property SECRET belum diisi (minimal 32 karakter).');
   if (p.secret !== secret) throw new Error('Kunci salah.');
-  if (!/^afms-db-\d{8}-\d{6}\.sql\.gz$/.test(p.name)) throw new Error('Nama berkas tidak dikenal.');
+  if (!/^afms-(db-\d{8}-\d{6}\.sql|foto-\d{8}-\d{6}-\d{3}\.tar)\.gz(\.part\d{2})?$/.test(p.name)) throw new Error('Nama berkas tidak dikenal.');
   const folder = folderTertutup_();
   const bytes = Utilities.base64Decode(p.data);
   const md5 = Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, bytes)
@@ -33,7 +33,7 @@ function simpan_(p) {
   return { ok: true, md5: md5 };
 }
 
-// Isi backup = data customer, transaksi, dan akun. Folder yang bisa dibuka lewat tautan ditolak.
+// Isi backup = data customer, transaksi, akun, dan foto. Folder yang bisa dibuka lewat tautan ditolak.
 function folderTertutup_() {
   const folder = DriveApp.getFolderById(FOLDER_ID);
   if (folder.getSharingAccess() !== DriveApp.Access.PRIVATE) {

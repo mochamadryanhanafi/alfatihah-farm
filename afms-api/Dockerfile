@@ -7,8 +7,9 @@ COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/api ./cmd/api
 
 FROM alpine:3.20
-RUN adduser -D -u 10001 afms && apk add --no-cache tzdata \
- && mkdir -p /data/uploads && chown afms /data/uploads
+# postgresql16-client: pg_dump untuk menu Backup; versinya harus >= server (postgres:16 di compose).
+RUN adduser -D -u 10001 afms && apk add --no-cache tzdata postgresql16-client \
+ && mkdir -p /data/uploads /data/backups && chown afms /data/uploads /data/backups
 USER afms
 # Unggahan (foto/bukti) pada dev; produksi memakai Storage lain atau volume persisten.
 VOLUME ["/data/uploads"]

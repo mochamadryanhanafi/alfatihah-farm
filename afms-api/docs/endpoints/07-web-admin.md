@@ -11,13 +11,13 @@
 
 | Butir (permintaan) | Halaman web (`DESIGN.md`) | Bagian | Jumlah endpoint |
 |---|---|---|---|
-| A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API | §12.1, 12.6–12.10 | §6.1 | 13 |
+| A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API, Backup | §12.1, 12.6–12.11 | §6.1 | 15 |
 | B. Master Data (24 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
 | C. User, Role, Hak Akses, undangan/atur kata sandi, Audit Trail | §12.3–12.5, AFMS-ABK-Form | §6.3–§6.5 | 17 |
 | D. Tutup Periode, Buka Kembali, Adjustment (+ persetujuan) | §10.5 | §6.6 | 9 |
 | E. Dashboard web, Scan & Trace, ekspor, impor, pekerjaan latar, aksi massal ternak, label cetak | §4, §5.1, §8.2, §11, §13.1 | §6.7–§6.12 | 18 |
 | F. Void/batal/hapus draft/revisi (penjualan, keuangan, mutasi), Mitra (tulis), Gaji (buat/ubah/batal, gaji pokok), lampiran chiller, catatan jasa lama | §6.2, §9, §10.1–10.3, §7.5 | §6.13–§6.17 | 38 |
-| **Total** | | | **101** |
+| **Total** | | | **103** |
 
 ### 1.2 Sudah ada di dokumen `01`–`06` (tidak ditulis ulang)
 
@@ -44,7 +44,7 @@
 
 ### 1.3 Tidak didesain (tanpa dasar di dokumen sumber) — lihat §8
 
-Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot performa, simpan/ubah catatan kesehatan, ubah ternak massal selain empat aksi di §6.10, pengiriman push, backup/restore dari UI.
+Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot performa, simpan/ubah catatan kesehatan, ubah ternak massal selain empat aksi di §6.10, pengiriman push, **pemulihan** (restore) dan pengunduhan backup dari UI.
 
 ## 2. Indeks endpoint
 
@@ -60,6 +60,8 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | GET | `/v1/settings/language` | `settings.view` | Web §12.6 Bahasa | `settings.GetLanguage` | |
 | PATCH | `/v1/settings/language` | `settings.manage` | Web §12.6 Bahasa | `settings.UpdateLanguage` | |
 | GET | `/v1/settings/system` | `system.view` | Web §12.10 Sistem | `settings.GetSystem` | |
+| GET | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup | `backup.List` | |
+| POST | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup (Backup Sekarang) | `backup.Create` | 🔁 |
 | GET | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.List` | |
 | POST | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Create` | 🔁 |
 | DELETE | `/v1/api-tokens/{id}` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Revoke` | |
@@ -153,7 +155,7 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | POST | `/v1/payrolls/{id}/cancel` | `payroll.void` | Web §7.5 (Batalkan) | `payroll.Cancel` | 🔁 |
 | PUT | `/v1/employees/{id}/salary` | `payroll.manage` | Web §7.1 (seksi Gaji) | `employee.UpdateSalary` | |
 
-Jumlah: **101 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
+Jumlah: **103 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
 
 Pola path: tidak ada dua pola yang berbeda hanya pada nama parameter; literal (`preview`, `bulk-actions`, `identify`, `trends`) hanya berdampingan dengan `{param}` pada kedalaman yang **lebih tangguh** (literal selalu lebih spesifik daripada `{param}` di segmen yang sama pada ServeMux Go 1.22+; tidak ada pasangan `/a/{x}/b` vs `/a/b/{y}`). Pemeriksaan terhadap `ROUTES.md`: tidak ada `method + path` yang sama dengan 199 rute lama.
 
@@ -166,6 +168,7 @@ Pola `domain.aksi`, algoritma `can()` sama dengan `RBAC.md` §2 (`domain.*` dan 
 | `settings.view` | lihat Umum, Nomor Dokumen, Template, Bahasa default | ✔ | — | ✔ | ✔ | — | — |
 | `settings.manage` | ubah pengaturan di atas | ✔ | — | — | — | — | — |
 | `system.view` | Informasi Sistem & Pemeliharaan (versi, jumlah data) | ✔ | — | — | — | — | — |
+| `system.backup` | lihat riwayat & menjalankan backup seluruh sistem (semua farm) | ✔ | — | — | — | — | — |
 | `api_token.manage` | lihat semua / buat / cabut token API | ✔ | — | — | — | — | — |
 | `user.view` | lihat daftar & detail user | ✔ | — | — | ✔ | — | — |
 | `user.manage` | buat/ubah user, reset password, undangan | ✔ | — | — | — | — | — |
@@ -510,6 +513,25 @@ Aturan keamanan token API ⚠ (WA-7):
 - Disimpan sebagai hash (SHA-256) di server; 120 permintaan/menit per token; menonaktifkan pemilik atau menghapus keanggotaan farmnya mencabut seluruh tokennya; pembuatan/pencabutan/penggunaan pertama dicatat di Audit Trail tanpa `secret`.
 
 ---
+
+#### 6.1.7 `GET /v1/settings/backups` · `POST /v1/settings/backups` — `backup.List` / `backup.Create`
+
+Izin `system.backup`. Backup mencakup **seluruh sistem (semua farm)**, bukan hanya farm aktif: basis data dan berkas unggahan (foto/bukti). Karena itu tabelnya tidak ber-`farm_id`, dan isinya **tidak dapat diunduh** lewat API.
+
+```json
+{ "data": {
+  "enabled": true, "drive_enabled": true, "schedule_time": "02:00", "keep_days": 14,
+  "is_running": false, "last_success_at": "2026-12-31T02:01:10+07:00",
+  "items": [ { "id": "…", "trigger": "scheduled", "status": "succeeded", "requested_by": null,
+    "created_at": "2026-12-31T02:00:05+07:00", "finished_at": "2026-12-31T02:01:10+07:00",
+    "database_size": 482133, "photo_count": 214, "photo_size": 88210332, "new_photo_count": 6,
+    "local_available": true, "drive_status": "sent", "message": null } ]
+} }
+```
+- `trigger`: `scheduled` \| `manual`. `status`: `queued` \| `running` \| `succeeded` \| `partial` (tersimpan di server, tetapi gagal terkirim ke Drive) \| `failed`. `drive_status`: `sent` \| `failed` \| `off` (Drive belum dipasang) \| `null` (belum selesai).
+- `items` = 30 terakhir, terbaru dulu. `requested_by` = `{ "id", "name" }` untuk `manual`. `photo_count`/`photo_size` = seluruh foto yang tersimpan di backup; `new_photo_count` = yang baru pada backup itu. `local_available` = salinan basis datanya masih ada di server (dihapus setelah `keep_days` hari). `message` = sebab gagal, aman ditampilkan. `last_success_at` = terakhir kali `succeeded`.
+- Terjadwal sekali sehari mulai `schedule_time` WIB; bila server mati saat itu, dijalankan begitu hidup lagi pada hari yang sama. Foto di Drive hanya dikirim sekali (yang gagal terkirim ikut di backup berikutnya). Berkas di Drive tidak pernah dihapus oleh sistem.
+- `POST` tanpa body → `202` satu item `queued`. Galat: `409 state_conflict` `Backup masih berjalan. Tunggu sampai selesai.` ⚠ · `422 out_of_range` `Backup belum diaktifkan di server.` ⚠ (saat `enabled=false`). Tercatat di audit (`backup.create`).
 
 ### 6.2 Master Data generik (Web §12.2)
 
@@ -1619,4 +1641,4 @@ Semua butir di bawah adalah keputusan dokumen ini (⚠) sampai dijawab produk/ba
 27. **WA-27 ⚠ Kalimat galat bertanda ⚠** di dokumen ini adalah teks baru bergaya spesifikasi; label dataset/field/izin dikirim server menurut `Accept-Language` (pengecualian konvensi §1 yang sama dengan `06` §5.10 untuk penampil generik). Perlu tinjauan produk.
 28. **WA-28 ⚠ Audit Trail**: `module` = kunci domain; ekspor lewat `exports`; retensi dan lama simpan belum ditetapkan (diasumsikan selamanya, tidak dapat diubah); nilai 💰 dan rahasia disamarkan (§5.6); bawaan rentang 7 hari dan maks. 1 tahun per permintaan.
 29. **WA-29 ⚠ Migrasi data lama (W-18).** `legacy-service-notes` hanya baca dan bergantung pada migrasi dari aplikasi Laravel; bila catatan lama tidak dimigrasikan, endpoint ini dan kartu *Riwayat Sebelum Digabung* dihapus.
-30. **WA-30 ⚠ Pembersihan cache**, backup/restore, dan baris queue/session pada *Sistem* tidak didesain (`DESIGN.md` §12.10 `TODO(design)`).
+30. **WA-30 ⚠ Pembersihan cache**, pemulihan backup, dan baris queue/session pada *Sistem* tidak didesain (`DESIGN.md` §12.10 `TODO(design)`).
