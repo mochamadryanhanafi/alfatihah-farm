@@ -151,8 +151,15 @@ func TestImportRealBlocksBondowoso(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rep.PensCreated) != 0 || len(rep.BlocksCreated) != 10 || len(rep.Conflicts) != 0 || rep.PenCapacity["Kandang Bondowoso"] != 108 {
+	if len(rep.PensCreated) != 0 || len(rep.BlocksCreated) != 10 || len(rep.Conflicts) != 0 || rep.PenCapacity["Kandang Bondowoso"] != 300 {
 		t.Fatalf("laporan: %+v", rep)
+	}
+	// Farm yang sudah memakai kapasitas lama (17, 10, …) dikoreksi, bukan dibuat ganda.
+	if _, err := d.Pool().Exec(ctx, `UPDATE blocks SET capacity = 17 WHERE farm_id = $1 AND name = 'A'`, farmID); err != nil {
+		t.Fatal(err)
+	}
+	if again, err := ImportRealBlocks(ctx, d, farmID, rows, true); err != nil || len(again.BlocksCreated) != 0 || len(again.Updated) != 1 || again.Unchanged != 9 {
+		t.Fatalf("ulang: %+v %v", again, err)
 	}
 	var lines, unplaced int
 	if err := d.Pool().QueryRow(ctx, `SELECT count(DISTINCT (b.line_no, b.row_no)), (SELECT count(*) FROM livestock WHERE farm_id = $1 AND block_id IS NULL)

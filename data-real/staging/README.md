@@ -252,10 +252,12 @@ Kandang Portable (P1–P21 @25, 525). Kapasitas pasangan "+" / rentang "–" dib
 Baris = huruf, Deret = angka) dan menyamakan kapasitas blok yang sudah ada. Kapasitas tidak diturunkan di bawah
 jumlah ternak aktif (dilaporkan sebagai konflik). Kandang/blok di luar CSV tidak diubah.
 
-**Kandang Bondowoso (`blocks-bondowoso.csv`)**: blok A–J, total 108. Sumber: tabel "Blok / Jumlah" dari pengguna, 29 Des 2026;
-kolom Jumlah dipakai sebagai kapasitas atas permintaan pengguna. Berkasnya terpisah supaya kapasitas kandang lain yang
-sudah diubah di web tidak tertimpa. Jalankan dengan `AFMS_IMPORT_BLOCKS_CSV=data-real/staging/blocks-bondowoso.csv`.
-Ternak di kandang ini belum punya blok; perintah ini tidak menempatkannya.
+**Kandang Bondowoso (`blocks-bondowoso.csv`)**: blok A–J, kapasitas 30 ekor per blok (total 300), menurut pengguna 31 Des 2026.
+Tabel "Blok / Jumlah" dari pengguna adalah **jumlah ternak** per blok, bukan kapasitas: A 17, B 10, C 14, D 16, E 10, F 17, G 9, H 10, I 3,
+J 2 (total 108). Versi 29 Des memakai angka itu sebagai kapasitas; menjalankan ulang perintah ini mengoreksinya.
+Berkasnya terpisah supaya kapasitas kandang lain yang sudah diubah di web tidak tertimpa. Jalankan dengan
+`AFMS_IMPORT_BLOCKS_CSV=data-real/staging/blocks-bondowoso.csv`. Ternak di kandang ini belum punya blok; perintah ini tidak
+menempatkannya karena daftar eartag per blok tidak ada di sumber.
 
 ## Pemindahan Kandang 3 → Kandang Portable (`relocate.csv`)
 
