@@ -5,3 +5,4 @@
 !.env.demo.example
 docker/web.dev.vars
 node_modules/
+backups/

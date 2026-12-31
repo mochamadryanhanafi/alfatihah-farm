@@ -106,6 +106,31 @@ Jadwalkan harian: `15 2 * * * cd /opt/afms && ./deploy/backup.sh >> backups/back
 **Salin `backups/` ke tempat lain** (rclone/rsync). Backup di VPS yang sama tidak melindungi bila VPS hilang.
 **Uji pulih** minimal sekali di VPS uji: `./deploy/restore.sh backups/afms-db-….dump`. Backup yang belum pernah dipulihkan belum terbukti.
 
+### 6b. Dump SQL harian ke Google Drive
+`deploy/backup-drive.sh` mengirim `afms-db-TANGGAL-JAM.sql.gz` ke folder Drive lewat Google Apps Script (`deploy/drive-penerima.gs`). VPS hanya bisa menambah berkas ke folder itu, tidak bisa membaca atau menghapus isi Drive. Foto/bukti unggahan **tidak** ikut. Berkas lama di Drive tidak dihapus otomatis. Batas: 50 MB per kiriman.
+
+1. **Tutup folder Drive**: Bagikan → Akses umum → **Dibatasi**. Dump berisi data customer, transaksi, dan akun; penerima menolak folder yang terbuka lewat tautan.
+2. Buat kunci: `openssl rand -hex 32`.
+3. Dengan akun pemilik folder, buka script.google.com → New project → tempel isi `deploy/drive-penerima.gs`.
+4. Project Settings → Script properties → tambah `SECRET` = kunci tadi.
+5. Di editor pilih fungsi `cekFolder` → Run → izinkan akses. Log harus menampilkan "Folder siap dipakai".
+6. Deploy → New deployment → Web app → *Execute as*: **Me**, *Who has access*: **Anyone** → salin URL yang berakhiran `/exec`. (Siapa pun boleh memanggil, tetapi tanpa kunci ditolak.)
+7. Di `.env.prod` isi `BACKUP_DRIVE_URL` (URL tadi) dan `BACKUP_DRIVE_SECRET` (kunci tadi).
+8. Uji: `./deploy/backup-drive.sh`, lalu jadwalkan harian (jam memakai zona waktu server; cek dengan `date`):
+   ```bash
+   (crontab -l 2>/dev/null; echo "15 2 * * * cd $(pwd) && ./deploy/backup-drive.sh >> $HOME/afms-backup.log 2>&1") | crontab -
+   ```
+
+Kegagalan hanya tercatat di `~/afms-backup.log`; belum ada pemberitahuan otomatis. Bila isi `drive-penerima.gs` berubah, buat versi baru lewat Deploy → Manage deployments.
+
+**Uji pulih** ke basis data terpisah (bukan yang dipakai aplikasi):
+```bash
+C="docker compose -f docker-compose.prod.yml --env-file .env.prod"
+$C exec -T db sh -c 'createdb -U "$POSTGRES_USER" afms_uji'
+gunzip -c afms-db-….sql.gz | $C exec -T db sh -c 'psql -q -U "$POSTGRES_USER" -d afms_uji -v ON_ERROR_STOP=1'
+$C exec -T db sh -c 'dropdb -U "$POSTGRES_USER" afms_uji'
+```
+
 ## 7. Rilis berikutnya
 ```bash
 ./deploy/redeploy.sh
@@ -121,7 +146,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod --profile caddy u
 ## 8. Yang masih perlu Anda putuskan / pantau
 | Hal | Keadaan |
 |---|---|
-| Backup di luar VPS | Perlu Anda atur (skrip hanya membuat berkas lokal) |
+| Backup di luar VPS | Basis data: ke Google Drive (§6b), setelah dipasang. Foto/bukti unggahan belum |
 | Pemantauan uptime/alarm | Belum ada; pasang pemantau eksternal ke `/v1/health` |
 | Log | JSON ke stdout (`docker compose logs`); rotasi pakai pengaturan Docker (`max-size`) |
 | Penyimpanan unggahan | Volume Docker lokal; ikut backup. Cloudflare R2 belum dibuat |
