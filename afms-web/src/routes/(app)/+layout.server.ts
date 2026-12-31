@@ -21,6 +21,8 @@ export const load: LayoutServerLoad = async (event) => {
 		error(me.error.status || 503, me.error.message, { code: me.error.code });
 	}
 
+	if (me.data.must_change_password) redirect(303, '/verifikasi-akun');
+
 	const farms = me.data.farms;
 	const farm = farms.find((f) => f.id === locals.farmId) ?? farms[0];
 	if (!farm) error(403, 'Akun Anda belum terdaftar di farm mana pun. Hubungi admin farm.', { code: 'account_inactive' });

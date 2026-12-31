@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"os"
 
 	"afms-api/internal/modules/identity"
 	"afms-api/internal/modules/umum"
@@ -16,7 +17,8 @@ import (
 // AFMS_MAINTENANCE_ENDS_AT.
 func registerUmum(w wireDeps) {
 	idSvc := identity.NewService(identity.NewPostgres(w.DB))
-	svc, err := umum.NewService(umum.Deps{DB: w.DB, Settings: umum.SettingsFromEnv(), Auth: idSvc})
+	svc, err := umum.NewService(umum.Deps{DB: w.DB, Settings: umum.SettingsFromEnv(), Auth: idSvc,
+		Mailer: umumMailer, CodeKey: []byte(os.Getenv("AFMS_FILE_SIGNING_KEY"))})
 	if err != nil {
 		panic(fmt.Sprintf("app: modul umum: %v", err))
 	}

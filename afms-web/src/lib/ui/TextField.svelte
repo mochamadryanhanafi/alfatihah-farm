@@ -8,6 +8,7 @@
 		value = $bindable(''),
 		error,
 		autocomplete,
+		inputmode,
 		required = false,
 		reveal = false
 	}: {
@@ -18,6 +19,7 @@
 		/** Pesan galat persis dari API/dokumen; tampil di bawah field dengan ikon (bukan hanya warna). */
 		error?: string;
 		autocomplete?: AutoFill;
+		inputmode?: 'numeric' | 'email' | 'tel';
 		required?: boolean;
 		/** Tombol lihat/sembunyikan (untuk password). */
 		reveal?: boolean;
@@ -31,7 +33,7 @@
 <div class="field">
 	<label for={uid}>{label}</label>
 	<div class="control" class:invalid={!!error}>
-		<input id={uid} {name} type={actualType} bind:value {autocomplete} {required} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${uid}-err` : undefined} />
+		<input id={uid} {name} type={actualType} bind:value {autocomplete} {inputmode} {required} aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${uid}-err` : undefined} />
 		{#if reveal}
 			<button type="button" class="reveal" onclick={() => (shown = !shown)} aria-label={shown ? 'Sembunyikan password' : 'Tampilkan password'} aria-pressed={shown}>
 				<Icon name={shown ? 'eye-off' : 'eye'} />

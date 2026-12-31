@@ -5,7 +5,7 @@ import { api } from '#lib/server/api';
 import type { FormResult } from './forms';
 import { mapError } from './forms';
 
-export type WriteOutcome<T> = { ok: true; data: T; status: number } | { ok: false; failure: ReturnType<typeof fail<FormResult>> };
+export type WriteOutcome<T> = { ok: true; data: T; status: number; extra?: Record<string, unknown> } | { ok: false; failure: ReturnType<typeof fail<FormResult>> };
 
 export async function write<T>(
 	event: RequestEvent,
@@ -20,7 +20,7 @@ export async function write<T>(
 	}
 ): Promise<WriteOutcome<T>> {
 	const r = await api<T>(event, o.path, { method: o.method, body: o.body, idempotencyKey: o.idem || undefined });
-	if (r.ok) return { ok: true, data: r.data, status: r.status };
+	if (r.ok) return { ok: true, data: r.data, status: r.status, extra: r.extra };
 	const m = mapError(r.error, o.known);
 	const status = r.error.status === 0 ? 503 : r.error.status || 500;
 	return { ok: false, failure: fail(status, { values: o.values, errors: m.errors, banner: m.banner, code: m.code, extra: m.extra, action: o.action }) };

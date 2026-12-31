@@ -55,6 +55,11 @@ func (rt Route) FarmScoped() bool {
 	return true
 }
 
+// firstLoginRoutes: satu-satunya rute yang terbuka selama password sementara belum diganti (01 §5.24).
+var firstLoginRoutes = map[string]bool{
+	"GET /v1/me": true, "POST /v1/auth/logout": true, "POST /v1/me/email-code": true, "POST /v1/me/first-login": true,
+}
+
 // Authenticator memvalidasi token akses dan memuat izin pengguna pada farm tertentu.
 // farmID kosong berarti endpoint tidak berlingkup farm.
 type Authenticator interface {
@@ -193,6 +198,9 @@ func (rt *Router) serve(route Route, h HandlerFunc, w http.ResponseWriter, r *ht
 		p, err := rt.opts.Auth.Authenticate(r.Context(), token, farmID)
 		if err != nil {
 			return err
+		}
+		if p.MustChangePassword && !firstLoginRoutes[route.Key()] {
+			return apperr.PasswordChangeRequired()
 		}
 		if route.Permission != PermAuthOnly && !p.Can(route.Permission) {
 			return apperr.Forbidden()

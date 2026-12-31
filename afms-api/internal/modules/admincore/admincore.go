@@ -96,10 +96,13 @@ type Invitation struct {
 	ExpiresAt time.Time
 }
 
-// InvitationSender mengirim undangan lewat saluran otomatis (email/WhatsApp). nil = saluran belum
-// dikonfigurasi → `delivery=manual` dan `setup_url` ditampilkan sekali (Asumsi WA-10).
-type InvitationSender interface {
-	Send(ctx context.Context, inv Invitation) error
+// AccountMailer mengirim email akun. nil atau Ready=false → `delivery=manual` dan `setup_url` ditampilkan sekali (WA-10).
+type AccountMailer interface {
+	Ready(ctx context.Context) (bool, error)
+	Send(ctx context.Context, inv Invitation) error  // sekarang juga; galat = tidak terkirim
+	Queue(ctx context.Context, inv Invitation) error // lewat antrean, dalam transaksi pemanggil
+	PasswordChanged(ctx context.Context, toEmail, toName string) error
+	FirstLoginRequired(ctx context.Context) (bool, error) // sakelar verifikasi login pertama berlaku
 }
 
 // UnavailableEmployees dipakai selama adaptor Data ABK belum dirakit: operasi yang butuh ABK membalas 501.
@@ -127,7 +130,7 @@ type Options struct {
 	Stats             DomainStats       // nil → hanya tabel inti
 	Registry          NumberRegistry    // nil → tanpa pemeriksaan tabrakan nomor
 	Signer            URLSigner         // nil → url berkas = null
-	Mailer            InvitationSender  // nil → undangan manual
+	Mailer            AccountMailer     // nil → undangan manual
 	Now               func() time.Time  // nil → time.Now
 	ClientIP          func(*http.Request) string
 	SetupBaseURL      string // mis. "https://web.example.id"; kosong → setup_url relatif
@@ -165,7 +168,7 @@ type Service struct {
 	stats     DomainStats
 	registry  NumberRegistry
 	signer    URLSigner
-	mailer    InvitationSender
+	mailer    AccountMailer
 	opts      Options
 	limiter   *ratelimit.Limiter
 }

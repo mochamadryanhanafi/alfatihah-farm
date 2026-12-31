@@ -8,7 +8,7 @@ Jumlah endpoint: **312**. 🔁 = wajib `Idempotency-Key`.
 
 | Method | Path | Izin | Layar | Handler | 🔁 |
 |---|---|---|---|---|---|
-| POST | `/v1/auth/forgot-password` | `publik` | Web halaman Lupa Password | `account.ForgotPassword` |  |
+| POST | `/v1/auth/forgot-password` | `publik` | Web halaman Lupa Password | `identity.ForgotPassword` |  |
 | POST | `/v1/auth/login` | `publik` | AFMS-002 | `identity.Login` |  |
 | POST | `/v1/auth/logout` | `—` | AFMS-901 | `identity.Logout` |  |
 | POST | `/v1/auth/refresh` | `publik` | AFMS-001, AFMS-014 | `identity.Refresh` |  |

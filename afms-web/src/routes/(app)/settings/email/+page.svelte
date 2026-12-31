@@ -87,7 +87,7 @@
 		{#if e.configured && !open}
 			<Card>
 				<h2>Email Percobaan</h2>
-				<p class="note">Email baru dipakai setelah satu percobaan berhasil.{#if e.tested_at} Terakhir berhasil {dateTime(e.tested_at)}.{/if}</p>
+				<p class="note">Email baru dipakai setelah satu percobaan berhasil.{#if e.tested_at}{' '}Terakhir berhasil {dateTime(e.tested_at)}.{/if}</p>
 				<form class="narrow" method="POST" action="?/test" novalidate use:enhance={submitWith(lock('test'))}>
 					<PgField label="Kirim ke" name="to" kind="email" autocomplete="off" error={form?.errors?.to} hint="Kosongkan untuk mengirim ke email akun Anda." />
 					<div class="acts"><Button type="submit" busy={busy === 'test'} disabled={busy !== null}>Kirim Email Percobaan</Button></div>

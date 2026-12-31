@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"afms-api/internal/platform/apperr"
 	"afms-api/internal/platform/auth"
 	"afms-api/internal/platform/httpx"
 )
@@ -63,14 +64,16 @@ type farmAccessDTO struct {
 }
 
 type meDTO struct {
-	ID          string          `json:"id"`
-	Name        string          `json:"name"`
-	DisplayName string          `json:"display_name"`
-	Email       string          `json:"email"`
-	Phone       *string         `json:"phone"`
-	Language    string          `json:"language"`
-	Version     int             `json:"version"`
-	Farms       []farmAccessDTO `json:"farms"`
+	ID                   string          `json:"id"`
+	Name                 string          `json:"name"`
+	DisplayName          string          `json:"display_name"`
+	Email                string          `json:"email"`
+	Phone                *string         `json:"phone"`
+	Language             string          `json:"language"`
+	Version              int             `json:"version"`
+	MustChangePassword   bool            `json:"must_change_password"`
+	PasswordCodeRequired bool            `json:"password_code_required"`
+	Farms                []farmAccessDTO `json:"farms"`
 }
 
 type loginResponse struct {
@@ -110,6 +113,7 @@ func toMe(u *User) meDTO {
 	d := meDTO{
 		ID: u.ID, Name: u.Name, DisplayName: u.DisplayName, Email: u.Email, Phone: nullable(u.Phone),
 		Language: u.Language, Version: u.Version, Farms: []farmAccessDTO{},
+		MustChangePassword: u.MustChangePassword, PasswordCodeRequired: u.PasswordCodeRequired,
 	}
 	if d.DisplayName == "" {
 		d.DisplayName = u.Name
@@ -144,6 +148,10 @@ func (h *Handler) Login(w http.ResponseWriter, r *http.Request) error {
 	u, tok, err := h.svc.Login(r.Context(), req.Email, req.Password, h.clientIP(r))
 	if err != nil {
 		return err
+	}
+	// Halaman verifikasi hanya ada di web. Galat ini membatalkan transaksi permintaan, termasuk sesi yang baru dibuat.
+	if u.MustChangePassword && r.Header.Get("X-App-Platform") == "android" {
+		return apperr.PasswordChangeRequired()
 	}
 	return httpx.JSON(w, http.StatusOK, loginResponse{tokenPairDTO: toTokens(tok), User: toMe(u)})
 }

@@ -133,8 +133,8 @@ func TestUmumRuteTerdaftar(t *testing.T) {
 			}
 		}
 	}
-	if implemented != 10 {
-		t.Fatalf("endpoint umum yang diimplementasikan mau 10, dapat %d", implemented)
+	if implemented != 12 {
+		t.Fatalf("endpoint umum yang diimplementasikan mau 12, dapat %d", implemented)
 	}
 	tok := h.login("manager@afms.test")
 	if r := h.do("GET", "/v1/search?q=ab", tok, nil, nil); r.Status == 501 {

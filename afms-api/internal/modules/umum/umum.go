@@ -89,6 +89,8 @@ type Service struct {
 	settings Settings
 	storage  Storage
 	auth     httpx.Authenticator // opsional; hanya untuk admin_contact pada /v1/meta
+	mailer   AccountMailer
+	codeKey  []byte
 }
 
 // Deps adalah ketergantungan Service.
@@ -98,6 +100,8 @@ type Deps struct {
 	Storage  Storage             // nil = LocalStorage di Settings.UploadDir
 	Auth     httpx.Authenticator // nil = /v1/meta tidak pernah menyertakan admin_contact
 	Now      func() time.Time    // nil = time.Now
+	Mailer   AccountMailer       // nil = tanpa kode email
+	CodeKey  []byte              // kunci sidik kode email (AFMS_FILE_SIGNING_KEY)
 }
 
 // NewService membuat Service. Gagal bila direktori unggahan tidak dapat disiapkan.
@@ -118,7 +122,7 @@ func NewService(deps Deps) (*Service, error) {
 		}
 		st = ls
 	}
-	return &Service{db: deps.DB, now: now, settings: deps.Settings, storage: st, auth: deps.Auth}, nil
+	return &Service{db: deps.DB, now: now, settings: deps.Settings, storage: st, auth: deps.Auth, mailer: deps.Mailer, codeKey: deps.CodeKey}, nil
 }
 
 // Target adalah tujuan navigasi notifikasi (docs/endpoints/01-inti-umum.md §4.2).

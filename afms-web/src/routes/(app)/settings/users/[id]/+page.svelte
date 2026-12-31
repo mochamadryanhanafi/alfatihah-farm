@@ -5,6 +5,7 @@
 	import FormSection from '#lib/pengaturan/FormSection.svelte';
 	import { label, LANGUAGE_LABEL, USER_STATUS_LABEL, USER_STATUS_TONE } from '#lib/pengaturan/labels';
 	import Notices from '#lib/pengaturan/Notices.svelte';
+	import SetupLink from '#lib/pengaturan/SetupLink.svelte';
 	import PgField from '#lib/pengaturan/PgField.svelte';
 	import UserForm from '#lib/pengaturan/UserForm.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -16,6 +17,7 @@
 	let { data, form } = $props();
 	let busyReset = $state(false);
 	let busyInvite = $state(false);
+	let busyRequire = $state(false);
 	let mode = $state('send_invitation');
 
 	const u = $derived(data.user);
@@ -32,14 +34,11 @@
 	sample={data.sample}
 	loadError={data.loadError}
 	formError={form?.formError}
-	success={form && 'resetDone' in form ? 'Atur ulang kata sandi diproses.' : form && 'inviteSent' in form ? 'Undangan dikirim ulang.' : null}
+	success={setupUrl ? null : form && 'resetDone' in form ? 'Atur ulang kata sandi diproses.' : form && 'inviteSent' in form ? 'Undangan dikirim ulang.' : form && 'changeRequired' in form ? 'Pengguna harus verifikasi email dan ganti password saat login berikutnya.' : null}
 	sampleText="Data asli user belum ada, jadi akun tidak dapat disimpan."
 />
 
-{#if setupUrl}
-	<!-- Tautan sekali pakai (saluran email belum dikonfigurasi): tampil sekali, tidak disimpan/di-log. -->
-	<p class="banner info" role="status"><span>Saluran email belum aktif. Sampaikan tautan atur kata sandi ini ke pengguna secara aman (hanya ditampilkan sekali): <code data-sensitive>{setupUrl}</code></span></p>
-{/if}
+{#if setupUrl}<SetupLink url={setupUrl} failed={form && 'setupFailed' in form ? form.setupFailed : false} />{/if}
 
 {#if !u}
 	<EmptyState icon="circle-alert" title="User tidak dapat dimuat" description={data.loadError ?? undefined}>
@@ -50,6 +49,7 @@
 		<dl class="ro">
 			<div><dt>Nama</dt><dd>{u.name}</dd></div>
 			<div><dt>Email</dt><dd>{u.email}</dd></div>
+			<div><dt>Verifikasi Email</dt><dd>{u.email_verified_at ? `Terverifikasi ${dateTime(u.email_verified_at)}` : 'Belum terverifikasi'}</dd></div>
 			<div><dt>No. HP</dt><dd>{u.phone ?? '—'}</dd></div>
 			<div><dt>Bahasa</dt><dd>{label(LANGUAGE_LABEL, u.language)}</dd></div>
 			<div><dt>Role</dt><dd>{u.memberships.map((m) => `${m.role.name} (${m.farm.name})`).join(', ') || '—'}</dd></div>
@@ -65,6 +65,10 @@
 
 		{#if u.allowed_actions.includes('reset_password') || u.allowed_actions.includes('resend_invitation')}
 			<FormSection title="Password" cols={1}>
+				<p class="note">
+					{u.email_verified_at ? `Email terverifikasi ${dateTime(u.email_verified_at)}.` : 'Email belum terverifikasi.'}
+					{#if u.must_change_password}Menunggu pemilik akun mengganti password.{/if}
+				</p>
 				{#if u.status === 'invited' && u.invitation}
 					<p class="note">Undangan dikirim {dateTime(u.invitation.sent_at)}; berlaku sampai {dateTime(u.invitation.expires_at)}.</p>
 				{/if}
@@ -92,6 +96,12 @@
 						{/if}
 						<div><Button type="submit" busy={busyReset}>Proses</Button></div>
 						<p class="note">Mengatur ulang password mencabut semua sesi user.</p>
+					</form>
+				{/if}
+				{#if u.allowed_actions.includes('require_password_change')}
+					<form method="POST" action="?/requireChange" use:enhance={submitWith((b) => (busyRequire = b))} class="reset">
+						<div><Button type="submit" variant="secondary" busy={busyRequire}>Wajibkan Ganti Password</Button></div>
+						<p class="note">Password tidak berubah, tetapi user keluar dari semua perangkat dan harus verifikasi email serta membuat password baru saat login berikutnya.</p>
 					</form>
 				{/if}
 			</FormSection>
@@ -132,8 +142,5 @@
 	}
 	dd {
 		margin: 2px 0 0;
-	}
-	code {
-		overflow-wrap: anywhere;
 	}
 </style>

@@ -25,6 +25,10 @@ export interface Me {
 	phone: string | null;
 	language: 'id' | 'en';
 	version: number;
+	/** Password buatan admin belum diganti: hanya /verifikasi-akun yang bisa dipakai. */
+	must_change_password: boolean;
+	/** Ubah password memerlukan kode email. */
+	password_code_required: boolean;
 	farms: FarmAccess[];
 }
 

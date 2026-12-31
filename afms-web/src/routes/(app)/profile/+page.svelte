@@ -6,6 +6,8 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
+	import type { CodeResult } from '#lib/umum/emailCode';
+	import EmailCodeField from '#lib/umum/EmailCodeField.svelte';
 
 	let { data, form } = $props();
 
@@ -29,6 +31,12 @@
 	let current = $state('');
 	let next = $state('');
 	let confirm = $state('');
+	let code = $state('');
+	let sent = $state<CodeResult | null>(null);
+	let sendingCode = $state(false);
+	$effect(() => {
+		if (form?.action === 'code') sent = form.code;
+	});
 	let savingProfile = $state(false);
 	let savingPassword = $state(false);
 
@@ -46,6 +54,22 @@
 </script>
 
 <PageHeader title="Profil & Password" subtitle="{me.name} · {me.email}" />
+
+{#if me.password_code_required}
+	<form
+		id="kirim-kode"
+		class="hidden"
+		method="POST"
+		action="?/code"
+		use:enhance={() => {
+			sendingCode = true;
+			return async ({ update }) => {
+				await update({ reset: false, invalidateAll: false });
+				sendingCode = false;
+			};
+		}}
+	></form>
+{/if}
 
 <div class="cols">
 	<Card>
@@ -106,6 +130,8 @@
 						current = '';
 						next = '';
 						confirm = '';
+						code = '';
+						sent = null;
 					} else if (result.type === 'failure') await focusFirstError(formElement);
 				};
 			}}
@@ -119,6 +145,9 @@
 			<TextField label="Password Saat Ini" name="current_password" type="password" reveal bind:value={current} autocomplete="current-password" error={wErr.current_password} />
 			<TextField label="Password Baru" name="new_password" type="password" reveal bind:value={next} autocomplete="new-password" error={wErr.new_password} />
 			<TextField label="Ulangi Password Baru" name="confirm" type="password" reveal bind:value={confirm} autocomplete="new-password" error={wErr.confirm} />
+			{#if me.password_code_required}
+				<EmailCodeField formId="kirim-kode" email={me.email} result={sent} error={wErr.email_code} busy={sendingCode} bind:value={code} />
+			{/if}
 			<div class="actions"><Button type="submit" busy={savingPassword}>Simpan</Button></div>
 		</form>
 	</Card>
@@ -140,6 +169,9 @@
 	form {
 		display: grid;
 		gap: 16px;
+	}
+	form.hidden {
+		display: none;
 	}
 	h2 {
 		margin: 0;

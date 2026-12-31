@@ -32,7 +32,7 @@ Di luar cakupan: push/FCM, pencarian menu (lokal di aplikasi), isi PDF.
 | POST | `/v1/auth/login` | publik | AFMS-002 | `identity.Login` | |
 | POST | `/v1/auth/refresh` | publik | AFMS-001, AFMS-014 | `identity.Refresh` | |
 | POST | `/v1/auth/logout` | — | AFMS-901 | `identity.Logout` | |
-| POST | `/v1/auth/forgot-password` | publik | Web halaman Lupa Password | `account.ForgotPassword` | |
+| POST | `/v1/auth/forgot-password` | publik | Web halaman Lupa Password | `identity.ForgotPassword` | |
 | GET | `/v1/me` | — | AFMS-001, AFMS-002, AFMS-901 | `identity.GetMe` | |
 | GET | `/v1/farms` | — | AFMS-013 | `identity.ListFarms` | |
 | PATCH | `/v1/me` | — | AFMS-902, AFMS-904 | `account.UpdateProfile` | |
@@ -830,7 +830,7 @@ Aturan kerangka:
 
 Publik, tanpa header wajib, tidak terkena 426/pemeliharaan/pembatas laju pengguna. Respons `200`: `{ "data": { "status": "ok" } }`; basis data/penyimpanan tak terjangkau → `503` dengan `{ "data": { "status": "unavailable" } }` ⚠ (bukan amplop galat; untuk pemantau/penyeimbang beban). Tidak memuat versi maupun detail infrastruktur (versi ada di `/v1/meta`).
 
-### 5.22 `POST /v1/auth/forgot-password` — `account.ForgotPassword`
+### 5.22 `POST /v1/auth/forgot-password` — `identity.ForgotPassword`
 
 Publik, tanpa `Idempotency-Key` (sama dengan login). Body: `email` (string, wajib; pesan sama dengan §5.1).
 
@@ -859,7 +859,7 @@ Kode salah dijawab `422 validation_failed` pada field `email_code`: `Kode salah.
 
 Menyelesaikan login pertama akun yang passwordnya dibuatkan admin. Berlaku bila sakelar *login pertama* di Pengaturan → Email menyala (`07` §6.1.8) dan `Me.must_change_password=true`.
 
-Selama belum selesai, semua endpoint menjawab `403 password_change_required`, kecuali `GET /v1/me`, `POST /v1/auth/logout`, §5.23, dan endpoint ini.
+Selama belum selesai, semua endpoint menjawab `403 password_change_required`, kecuali `GET /v1/me`, `POST /v1/auth/logout`, §5.23, dan endpoint ini. Token API (`07` §6.1.6) tidak terpengaruh dan tidak bisa memakai §5.23–§5.24.
 
 | Field | Tipe | Wajib | Validasi | Pesan galat |
 |---|---|---|---|---|

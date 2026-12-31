@@ -358,17 +358,20 @@ type userRow struct {
 	Version                          int
 	EmployeeID                       string
 	InvSentAt, InvExpiresAt          *time.Time
+	EmailVerifiedAt                  *time.Time
+	MustChange                       bool
 }
 
 type newUser struct {
 	ID, Name, Email, Phone, Language, PasswordHash string
-	IsActive, Pending                              bool
+	IsActive, Pending, MustChange                  bool
 }
 
 const statusExpr = `CASE WHEN NOT u.is_active THEN 'inactive' WHEN u.password_pending THEN 'invited' ELSE 'active' END`
 
 const userSelect = `SELECT u.id, u.name, u.email, coalesce(u.phone, ''), u.language, u.is_active, ` + statusExpr + `,
-	(SELECT max(s.created_at) FROM sessions s WHERE s.user_id = u.id), u.version, coalesce(fm.employee_id::text, ''), inv.created_at, inv.expires_at
+	(SELECT max(s.created_at) FROM sessions s WHERE s.user_id = u.id), u.version, coalesce(fm.employee_id::text, ''), inv.created_at, inv.expires_at,
+	u.email_verified_at, u.must_change_password
 	FROM users u`
 
 const invLateral = ` LEFT JOIN LATERAL (SELECT i.created_at, i.expires_at FROM user_invitations i
@@ -376,7 +379,8 @@ const invLateral = ` LEFT JOIN LATERAL (SELECT i.created_at, i.expires_at FROM u
 
 func scanUserRow(r scanner) (*userRow, error) {
 	var x userRow
-	if err := r.Scan(&x.ID, &x.Name, &x.Email, &x.Phone, &x.Language, &x.IsActive, &x.Status, &x.LastLogin, &x.Version, &x.EmployeeID, &x.InvSentAt, &x.InvExpiresAt); err != nil {
+	if err := r.Scan(&x.ID, &x.Name, &x.Email, &x.Phone, &x.Language, &x.IsActive, &x.Status, &x.LastLogin, &x.Version, &x.EmployeeID, &x.InvSentAt, &x.InvExpiresAt,
+		&x.EmailVerifiedAt, &x.MustChange); err != nil {
 		return nil, err
 	}
 	return &x, nil
@@ -561,8 +565,8 @@ func (st *store) deleteMembership(ctx context.Context, farmID, userID string) er
 }
 
 func (st *store) insertUser(ctx context.Context, u *newUser) error {
-	_, err := st.d.Q(ctx).Exec(ctx, `INSERT INTO users (id, name, display_name, email, phone, password_hash, language, is_active, password_pending)
-		VALUES ($1, $2, $2, $3, NULLIF($4, ''), $5, $6, $7, $8)`, u.ID, u.Name, u.Email, u.Phone, u.PasswordHash, u.Language, u.IsActive, u.Pending)
+	_, err := st.d.Q(ctx).Exec(ctx, `INSERT INTO users (id, name, display_name, email, phone, password_hash, language, is_active, password_pending, must_change_password)
+		VALUES ($1, $2, $2, $3, NULLIF($4, ''), $5, $6, $7, $8, $9)`, u.ID, u.Name, u.Email, u.Phone, u.PasswordHash, u.Language, u.IsActive, u.Pending, u.MustChange)
 	return err
 }
 
@@ -574,6 +578,7 @@ func (st *store) emailTaken(ctx context.Context, email, exceptID string) (bool, 
 
 func (st *store) updateUser(ctx context.Context, userID, name, email, phone, lang string, active bool, expect int) (bool, error) {
 	tag, err := st.d.Q(ctx).Exec(ctx, `UPDATE users SET name = $2, email = $3, phone = NULLIF($4, ''), language = $5, is_active = $6,
+		email_verified_at = CASE WHEN lower(email) = lower($3) THEN email_verified_at END,
 		version = version + 1, updated_at = now() WHERE id = $1 AND version = $7`, userID, name, email, phone, lang, active, expect)
 	if err != nil {
 		return false, err
@@ -581,9 +586,39 @@ func (st *store) updateUser(ctx context.Context, userID, name, email, phone, lan
 	return tag.RowsAffected() == 1, nil
 }
 
-func (st *store) setPassword(ctx context.Context, userID, hash string) error {
-	_, err := st.d.Q(ctx).Exec(ctx, `UPDATE users SET password_hash = $2, password_pending = false, updated_at = now() WHERE id = $1`, userID, hash)
+// setPassword menetapkan password; temporary = dibuatkan orang lain dan perlu diganti pemiliknya.
+func (st *store) setPassword(ctx context.Context, userID, hash string, temporary bool) error {
+	_, err := st.d.Q(ctx).Exec(ctx, `UPDATE users SET password_hash = $2, password_pending = false, must_change_password = $3, updated_at = now() WHERE id = $1`, userID, hash, temporary)
 	return err
+}
+
+func (st *store) requirePasswordChange(ctx context.Context, userID string) error {
+	_, err := st.d.Q(ctx).Exec(ctx, `UPDATE users SET must_change_password = true, updated_at = now() WHERE id = $1`, userID)
+	return err
+}
+
+func (st *store) markEmailVerified(ctx context.Context, userID string, at time.Time) error {
+	_, err := st.d.Q(ctx).Exec(ctx, `UPDATE users SET email_verified_at = $2 WHERE id = $1`, userID, at)
+	return err
+}
+
+// resetTarget adalah akun aktif untuk lupa password.
+type resetTarget struct {
+	ID, Name, Email, FarmID string
+	Recent                  int // tautan yang diminta sendiri sejak `since`
+}
+
+func (st *store) resetTarget(ctx context.Context, email string, since time.Time) (*resetTarget, error) {
+	var t resetTarget
+	err := st.d.Q(ctx).QueryRow(ctx, `SELECT u.id, u.name, u.email, fm.farm_id,
+			(SELECT count(*) FROM user_invitations i WHERE i.user_id = u.id AND i.created_by IS NULL AND i.created_at > $2)
+		FROM users u JOIN farm_members fm ON fm.user_id = u.id AND fm.is_active JOIN farms f ON f.id = fm.farm_id AND f.is_active
+		WHERE lower(u.email) = lower($1) AND u.is_active AND NOT u.password_pending ORDER BY fm.farm_id LIMIT 1`, email, since).
+		Scan(&t.ID, &t.Name, &t.Email, &t.FarmID, &t.Recent)
+	if db.IsNoRows(err) {
+		return nil, nil
+	}
+	return &t, err
 }
 
 func (st *store) revokeSessions(ctx context.Context, userID, exceptSessionID string) error {
@@ -623,6 +658,7 @@ type invitationLookup struct {
 	ConsumedAt, RevokedAt       *time.Time
 	UserName, UserEmail         string
 	UserActive, Pending         bool
+	Delivery                    string
 }
 
 func (i *invitationLookup) usable(now time.Time) bool {
@@ -641,20 +677,26 @@ func (st *store) revokeInvitations(ctx context.Context, userID string, at time.T
 	return err
 }
 
+// revokeEmailedLinks mencabut tautan yang sudah terkirim ke alamat email lama.
+func (st *store) revokeEmailedLinks(ctx context.Context, userID string, at time.Time) error {
+	_, err := st.d.Q(ctx).Exec(ctx, `UPDATE user_invitations SET revoked_at = $2 WHERE user_id = $1 AND delivery = 'email' AND consumed_at IS NULL AND revoked_at IS NULL`, userID, at)
+	return err
+}
+
 func (st *store) insertInvitation(ctx context.Context, i invitationRow) error {
 	_, err := st.d.Q(ctx).Exec(ctx, `INSERT INTO user_invitations (id, user_id, farm_id, purpose, token_hash, delivery, created_by, created_at, expires_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`, i.ID, i.UserID, i.FarmID, i.Purpose, i.TokenHash, i.Delivery, i.CreatedBy, i.CreatedAt, i.ExpiresAt)
+		VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, '')::uuid, $8, $9)`, i.ID, i.UserID, i.FarmID, i.Purpose, i.TokenHash, i.Delivery, i.CreatedBy, i.CreatedAt, i.ExpiresAt)
 	return err
 }
 
 func (st *store) invitationByHash(ctx context.Context, hash string, forUpdate bool) (*invitationLookup, error) {
-	sql := `SELECT i.id, i.user_id, i.farm_id, i.purpose, i.expires_at, i.consumed_at, i.revoked_at, u.name, u.email, u.is_active, u.password_pending
+	sql := `SELECT i.id, i.user_id, i.farm_id, i.purpose, i.expires_at, i.consumed_at, i.revoked_at, u.name, u.email, u.is_active, u.password_pending, i.delivery
 		FROM user_invitations i JOIN users u ON u.id = i.user_id WHERE i.token_hash = $1`
 	if forUpdate {
 		sql += ` FOR UPDATE OF i`
 	}
 	var x invitationLookup
-	err := st.d.Q(ctx).QueryRow(ctx, sql, hash).Scan(&x.ID, &x.UserID, &x.FarmID, &x.Purpose, &x.ExpiresAt, &x.ConsumedAt, &x.RevokedAt, &x.UserName, &x.UserEmail, &x.UserActive, &x.Pending)
+	err := st.d.Q(ctx).QueryRow(ctx, sql, hash).Scan(&x.ID, &x.UserID, &x.FarmID, &x.Purpose, &x.ExpiresAt, &x.ConsumedAt, &x.RevokedAt, &x.UserName, &x.UserEmail, &x.UserActive, &x.Pending, &x.Delivery)
 	if err != nil {
 		if db.IsNoRows(err) {
 			return nil, nil

@@ -58,6 +58,7 @@ func (h *handler) register(handle func(method, path string, h httpx.HandlerFunc)
 		{"POST", "/v1/users/{id}/reset-password", h.resetPassword},
 		{"POST", "/v1/users/{id}/invitation", h.resendInvitation},
 		{"POST", "/v1/employees/{id}/invitation", h.inviteEmployee},
+		{"POST", "/v1/auth/forgot-password", h.forgotPassword},
 		{"POST", "/v1/auth/validate-invitation", h.validateInvitation},
 		{"POST", "/v1/auth/accept-invitation", h.acceptInvitation},
 		{"GET", "/v1/roles", h.listRoles},
@@ -472,13 +473,15 @@ type userDTO struct {
 		SentAt    string `json:"sent_at"`
 		ExpiresAt string `json:"expires_at"`
 	} `json:"invitation"`
-	Version        *int     `json:"version,omitempty"` // hanya detail
-	AllowedActions []string `json:"allowed_actions"`
+	EmailVerifiedAt    *string  `json:"email_verified_at"`
+	MustChangePassword bool     `json:"must_change_password"`
+	Version            *int     `json:"version,omitempty"` // hanya detail
+	AllowedActions     []string `json:"allowed_actions"`
 }
 
 func toUserDTO(u UserView, detail bool) userDTO {
 	d := userDTO{ID: u.ID, Name: u.Name, Email: u.Email, Phone: u.Phone, Language: u.Language, Status: u.Status, IsActive: u.IsActive,
-		LastLoginAt: stampPtr(u.LastLoginAt), AllowedActions: u.AllowedActions}
+		LastLoginAt: stampPtr(u.LastLoginAt), EmailVerifiedAt: stampPtr(u.EmailVerifiedAt), MustChangePassword: u.MustChange, AllowedActions: u.AllowedActions}
 	d.Memberships = make([]struct {
 		Farm refDTO `json:"farm"`
 		Role struct {
@@ -511,13 +514,14 @@ type invitationDTO struct {
 	ExpiresAt string `json:"expires_at"`
 	Delivery  string `json:"delivery"`
 	SetupURL  string `json:"setup_url,omitempty"`
+	Failed    bool   `json:"delivery_failed"`
 }
 
 func toInvitation(i *InvitationResult) *invitationDTO {
 	if i == nil {
 		return nil
 	}
-	return &invitationDTO{ExpiresAt: stamp(i.ExpiresAt), Delivery: i.Delivery, SetupURL: i.SetupURL}
+	return &invitationDTO{ExpiresAt: stamp(i.ExpiresAt), Delivery: i.Delivery, SetupURL: i.SetupURL, Failed: i.Failed}
 }
 
 func (h *handler) listUsers(w http.ResponseWriter, r *http.Request) error {
@@ -624,6 +628,24 @@ func (h *handler) inviteEmployee(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	return writeEnvelope(w, http.StatusCreated, map[string]any{"data": toUserDTO(*u, true), "invitation": toInvitation(inv)})
+}
+
+// forgotMinTime menyamakan lama jawaban, supaya selisih waktu tidak membocorkan email mana yang terdaftar.
+const forgotMinTime = 300 * time.Millisecond
+
+func (h *handler) forgotPassword(w http.ResponseWriter, r *http.Request) error {
+	var in struct {
+		Email string `json:"email"`
+	}
+	if err := httpx.Decode(r, &in); err != nil {
+		return err
+	}
+	start := time.Now()
+	if err := h.svc.ForgotPassword(r.Context(), h.ip(r), in.Email); err != nil {
+		return err
+	}
+	time.Sleep(time.Until(start.Add(forgotMinTime)))
+	return httpx.NoContent(w)
 }
 
 func (h *handler) validateInvitation(w http.ResponseWriter, r *http.Request) error {

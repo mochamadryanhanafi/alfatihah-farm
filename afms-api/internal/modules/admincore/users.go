@@ -20,6 +20,9 @@ const (
 	PermUserManage   = "user.manage"
 	PermEmployeeMng  = "employee.manage"
 	invitationTTL    = 7 * 24 * time.Hour
+	resetTTL         = 30 * time.Minute // tautan yang diminta sendiri lewat Lupa Password
+	resetPerHour     = 3
+	forgotRateMax    = 5
 	pendingHash      = "!pending" // password_hash akun "Diundang": bukan format hash → login selalu gagal
 	setupPath        = "/atur-kata-sandi"
 	minPassword      = 8
@@ -74,19 +77,21 @@ type InvitationInfo struct {
 
 // UserView adalah User (§5.5).
 type UserView struct {
-	ID             string
-	Name           string
-	Email          string
-	Phone          *string
-	Language       string
-	Status         string
-	IsActive       bool
-	LastLoginAt    *time.Time
-	Memberships    []MembershipView
-	Employee       *Ref
-	Invitation     *InvitationInfo
-	Version        int
-	AllowedActions []string
+	ID              string
+	Name            string
+	Email           string
+	Phone           *string
+	Language        string
+	Status          string
+	IsActive        bool
+	LastLoginAt     *time.Time
+	EmailVerifiedAt *time.Time
+	MustChange      bool
+	Memberships     []MembershipView
+	Employee        *Ref
+	Invitation      *InvitationInfo
+	Version         int
+	AllowedActions  []string
 }
 
 // InvitationResult adalah hasil penerbitan undangan; SetupURL hanya untuk delivery=manual dan hanya sekali.
@@ -94,6 +99,7 @@ type InvitationResult struct {
 	ExpiresAt time.Time
 	Delivery  string
 	SetupURL  string
+	Failed    bool // email aktif, tetapi pengirimannya gagal
 }
 
 // UserFilter adalah saringan daftar user.
@@ -162,7 +168,7 @@ func farmsWith(m map[string]rbac.Set, perm string) []string {
 	return out
 }
 
-func userAllowedActions(p *auth.Principal, u *UserView) []string {
+func userAllowedActions(p *auth.Principal, u *UserView, firstLogin bool) []string {
 	acts := []string{}
 	if !p.Can(PermUserManage) {
 		return acts
@@ -173,6 +179,9 @@ func userAllowedActions(p *auth.Principal, u *UserView) []string {
 	}
 	if u.Status == StatusInvited {
 		acts = append(acts, "resend_invitation")
+	}
+	if firstLogin && u.Status == StatusActive && !u.MustChange && u.ID != p.UserID {
+		acts = append(acts, "require_password_change")
 	}
 	return acts
 }
@@ -202,11 +211,16 @@ func (s *Service) decorateUsers(ctx context.Context, p *auth.Principal, rows []u
 			return nil, err
 		}
 	}
+	firstLogin, err := s.firstLoginRequired(ctx)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]UserView, len(rows))
 	for i, r := range rows {
 		u := UserView{
 			ID: r.ID, Name: r.Name, Email: r.Email, Phone: strOrNil(r.Phone), Language: r.Language,
 			Status: r.Status, IsActive: r.IsActive, LastLoginAt: r.LastLogin, Version: r.Version,
+			EmailVerifiedAt: r.EmailVerifiedAt, MustChange: r.MustChange,
 			Memberships: ms[r.ID],
 		}
 		if u.Memberships == nil {
@@ -218,7 +232,7 @@ func (s *Service) decorateUsers(ctx context.Context, p *auth.Principal, rows []u
 		if r.Status == StatusInvited && r.InvSentAt != nil {
 			u.Invitation = &InvitationInfo{SentAt: *r.InvSentAt, ExpiresAt: *r.InvExpiresAt}
 		}
-		u.AllowedActions = userAllowedActions(p, &u)
+		u.AllowedActions = userAllowedActions(p, &u, firstLogin)
 		out[i] = u
 	}
 	return out, nil
@@ -471,6 +485,7 @@ func (s *Service) CreateUser(ctx context.Context, p *auth.Principal, in UserCrea
 	u := &newUser{
 		ID: id.New(), Name: name, Email: email, Phone: phone, Language: lang,
 		IsActive: !(in.IsActive.Set && !in.IsActive.Null && !in.IsActive.Value), Pending: invite,
+		MustChange: !invite, // password dari admin hanya sementara
 	}
 	if invite {
 		u.PasswordHash = pendingHash
@@ -767,6 +782,11 @@ func (s *Service) UpdateUser(ctx context.Context, p *auth.Principal, userID stri
 	if !ok {
 		return nil, apperr.StaleVersion()
 	}
+	if !strings.EqualFold(email, row.Email) {
+		if err := s.st.revokeEmailedLinks(ctx, userID, s.now()); err != nil {
+			return nil, internal(err)
+		}
+	}
 	// Terapkan keanggotaan (hanya farm yang boleh dikelola pemanggil).
 	for f := range current {
 		if manage[f] {
@@ -916,22 +936,90 @@ func (s *Service) issueInvitation(ctx context.Context, p *auth.Principal, userID
 	}
 	token := id.Token()
 	expires := now.Add(invitationTTL)
-	url := strings.TrimRight(s.opts.SetupBaseURL, "/") + setupPath + "?token=" + token
-	delivery := "manual"
-	if s.mailer != nil {
+	url := s.setupURL(token)
+	delivery, failed := "manual", false
+	ready, err := s.mailReady(ctx)
+	if err != nil {
+		return nil, internal(err)
+	}
+	if ready { // gagal terkirim → tautan manual, sehingga admin tetap bisa menyampaikannya
 		if err := s.mailer.Send(ctx, Invitation{ToEmail: email, ToName: name, SetupURL: url, Purpose: purpose, ExpiresAt: expires}); err == nil {
 			delivery = "email"
+		} else {
+			failed = true
 		}
 	}
 	inv := invitationRow{ID: id.New(), UserID: userID, FarmID: p.FarmID, Purpose: purpose, TokenHash: id.HashToken(token), Delivery: delivery, CreatedBy: p.UserID, CreatedAt: now, ExpiresAt: expires}
 	if err := s.st.insertInvitation(ctx, inv); err != nil {
 		return nil, internal(err)
 	}
-	res := &InvitationResult{ExpiresAt: expires, Delivery: delivery}
+	res := &InvitationResult{ExpiresAt: expires, Delivery: delivery, Failed: failed}
 	if delivery == "manual" {
 		res.SetupURL = url
 	}
 	return res, nil
+}
+
+func (s *Service) setupURL(token string) string {
+	return strings.TrimRight(s.opts.SetupBaseURL, "/") + setupPath + "?token=" + token
+}
+
+func (s *Service) mailReady(ctx context.Context) (bool, error) {
+	if s.mailer == nil {
+		return false, nil
+	}
+	return s.mailer.Ready(ctx)
+}
+
+func (s *Service) firstLoginRequired(ctx context.Context) (bool, error) {
+	if s.mailer == nil {
+		return false, nil
+	}
+	return s.mailer.FirstLoginRequired(ctx)
+}
+
+// notifyPasswordChanged memberi tahu pemilik akun lewat antrean email (tidak melakukan apa pun bila email belum aktif).
+func (s *Service) notifyPasswordChanged(ctx context.Context, email, name string) error {
+	if s.mailer == nil {
+		return nil
+	}
+	return internal(s.mailer.PasswordChanged(ctx, email, name))
+}
+
+// ForgotPassword — POST /v1/auth/forgot-password (publik; 5 permintaan/menit per IP). Hasilnya tidak membedakan email
+// terdaftar atau tidak.
+func (s *Service) ForgotPassword(ctx context.Context, ip, email string) error {
+	if err := s.checkRate("forgot", ip, forgotRateMax); err != nil {
+		return err
+	}
+	email = strings.ToLower(strings.TrimSpace(email))
+	var v apperr.Validation
+	v.Check(email != "", "email", apperr.FieldRequired, "Email wajib diisi.")
+	if err := v.Err(); err != nil {
+		return err
+	}
+	ready, err := s.mailReady(ctx)
+	if err != nil {
+		return internal(err)
+	}
+	if !ready {
+		return apperr.StateConflict("Lupa password lewat email belum aktif. Hubungi admin farm.") // ⚠ copy usulan
+	}
+	now := s.now()
+	t, err := s.st.resetTarget(ctx, email, now.Add(-time.Hour))
+	if err != nil {
+		return internal(err)
+	}
+	if t == nil || t.Recent >= resetPerHour {
+		return nil
+	}
+	token, expires := id.Token(), now.Add(resetTTL)
+	// CreatedBy kosong = diminta sendiri. Undangan lain tidak dicabut: siapa pun bisa mengirim permintaan ini.
+	if err := s.st.insertInvitation(ctx, invitationRow{ID: id.New(), UserID: t.ID, FarmID: t.FarmID, Purpose: "reset", TokenHash: id.HashToken(token),
+		Delivery: "email", CreatedAt: now, ExpiresAt: expires}); err != nil {
+		return internal(err)
+	}
+	return internal(s.mailer.Queue(ctx, Invitation{ToEmail: t.Email, ToName: t.Name, SetupURL: s.setupURL(token), Purpose: "reset", ExpiresAt: expires}))
 }
 
 // ResendInvitation — POST /v1/users/{id}/invitation.
@@ -972,7 +1060,7 @@ func (s *Service) ResetPassword(ctx context.Context, p *auth.Principal, userID s
 	}
 	var v apperr.Validation
 	mode := in.Mode.Value
-	if in.Mode.Null || (mode != "send_invitation" && mode != "set_password") {
+	if in.Mode.Null || (mode != "send_invitation" && mode != "set_password" && mode != "require_change") {
 		v.Add("mode", apperr.FieldRequired, "Pilih cara atur ulang kata sandi.")
 	} else if mode == "set_password" {
 		passwordCheck(&v, "password", in.Password.Value)
@@ -997,14 +1085,20 @@ func (s *Service) ResetPassword(ctx context.Context, p *auth.Principal, userID s
 	if userID == p.UserID {
 		keep = p.SessionID
 	}
+	if mode == "require_change" {
+		return nil, s.requireChange(ctx, p, row)
+	}
 	var res *InvitationResult
 	if mode == "set_password" {
 		hash, err := auth.HashPassword(in.Password.Value)
 		if err != nil {
 			return nil, internal(err)
 		}
-		if err := s.st.setPassword(ctx, userID, hash); err != nil {
+		if err := s.st.setPassword(ctx, userID, hash, userID != p.UserID); err != nil {
 			return nil, internal(err)
+		}
+		if err := s.notifyPasswordChanged(ctx, row.Email, row.Name); err != nil {
+			return nil, err
 		}
 		if err := s.st.revokeInvitations(ctx, userID, s.now()); err != nil {
 			return nil, internal(err)
@@ -1030,6 +1124,29 @@ func (s *Service) ResetPassword(ctx context.Context, p *auth.Principal, userID s
 		return nil, nil
 	}
 	return res, nil
+}
+
+// requireChange menandai password akun lain sebagai sementara tanpa menggantinya.
+func (s *Service) requireChange(ctx context.Context, p *auth.Principal, row *userRow) error {
+	on, err := s.firstLoginRequired(ctx)
+	if err != nil {
+		return internal(err)
+	}
+	switch { // ⚠ copy usulan
+	case !on:
+		return apperr.StateConflict("Nyalakan dulu verifikasi login pertama di Pengaturan → Email.")
+	case row.ID == p.UserID:
+		return apperr.StateConflict("Ganti password Anda sendiri lewat Profil & Password.")
+	case row.Status != StatusActive:
+		return apperr.StateConflict("Akun ini belum mengatur kata sandinya.")
+	}
+	if err := s.st.requirePasswordChange(ctx, row.ID); err != nil {
+		return internal(err)
+	}
+	if err := s.st.revokeSessions(ctx, row.ID, ""); err != nil {
+		return internal(err)
+	}
+	return internal(s.writeAudit(ctx, "user.update", "user", row.ID, row.Name, "", map[string]any{"must_change_password": map[string]any{"old": row.MustChange, "new": true}}))
 }
 
 // InviteEmployee — POST /v1/employees/{id}/invitation: membuat akun login untuk Data ABK dan mengundangnya.
@@ -1177,8 +1294,18 @@ func (s *Service) AcceptInvitation(ctx context.Context, ip, token, newPassword s
 	if err != nil {
 		return internal(err)
 	}
-	if err := s.st.setPassword(ctx, inv.UserID, hash); err != nil {
+	if err := s.st.setPassword(ctx, inv.UserID, hash, false); err != nil {
 		return internal(err)
+	}
+	if inv.Delivery == "email" { // tautannya hanya ada di kotak masuk alamat ini
+		if err := s.st.markEmailVerified(ctx, inv.UserID, now); err != nil {
+			return internal(err)
+		}
+	}
+	if !inv.Pending {
+		if err := s.notifyPasswordChanged(ctx, inv.UserEmail, inv.UserName); err != nil {
+			return err
+		}
 	}
 	if err := s.st.consumeInvitation(ctx, inv.ID, now); err != nil {
 		return internal(err)

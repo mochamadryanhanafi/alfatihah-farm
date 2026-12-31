@@ -3,6 +3,7 @@ import { can } from '#lib/auth/can';
 import { api } from '#lib/server/api';
 import { failApi, failForm, fromResult, requirePermission } from '#lib/pengaturan/guard.server';
 import { sampleUsers } from '#lib/pengaturan/sample';
+import { manualLink } from '#lib/pengaturan/invitation';
 import type { User } from '#lib/pengaturan/types';
 import { loadUserFormData } from '#lib/pengaturan/users.server';
 import { parsePasswordReset, parseUser, toValues } from '#lib/pengaturan/validate';
@@ -36,14 +37,17 @@ export const actions: Actions = {
 		if (Object.keys(errors).length) return failForm(422, { errors, formError: 'Periksa isian yang ditandai.' }, values); // TODO(design)
 		const r = await api(event, `/v1/users/${encodeURIComponent(event.params.id)}/reset-password`, { method: 'POST', body });
 		if (!r.ok) return failApi(r.error, values, ['password']);
-		// Bila saluran email belum dikonfigurasi (`delivery=manual`), server memberi `setup_url` sekali pakai. Tautan itu rahasia: tidak di-log.
-		const manual = (r.data as { invitation?: { delivery?: string; setup_url?: string } } | undefined)?.invitation;
-		return { resetDone: true, setupUrl: manual?.delivery === 'manual' ? (manual.setup_url ?? null) : null };
+		// `setup_url` adalah rahasia: tidak di-log.
+		return { resetDone: true, ...manualLink((r.data as { invitation?: unknown } | undefined)?.invitation) };
 	},
 	invite: async (event) => {
-		const r = await api<{ invitation?: { delivery?: string; setup_url?: string } }>(event, `/v1/users/${encodeURIComponent(event.params.id)}/invitation`, { method: 'POST' });
+		const r = await api<{ invitation?: unknown }>(event, `/v1/users/${encodeURIComponent(event.params.id)}/invitation`, { method: 'POST' });
 		if (!r.ok) return failApi(r.error, {}, []);
-		const inv = r.data?.invitation;
-		return { inviteSent: true, setupUrl: inv?.delivery === 'manual' ? (inv.setup_url ?? null) : null };
+		return { inviteSent: true, ...manualLink(r.data?.invitation) };
+	},
+	requireChange: async (event) => {
+		const r = await api(event, `/v1/users/${encodeURIComponent(event.params.id)}/reset-password`, { method: 'POST', body: { mode: 'require_change' } });
+		if (!r.ok) return failApi(r.error, {}, []);
+		return { changeRequired: true };
 	}
 };

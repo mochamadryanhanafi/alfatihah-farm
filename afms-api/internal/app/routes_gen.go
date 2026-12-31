@@ -6,7 +6,7 @@ import "afms-api/internal/platform/httpx"
 
 // designedRoutes adalah seluruh endpoint pada desain API.
 var designedRoutes = []httpx.Route{
-	{Method: "POST", Path: "/v1/auth/forgot-password", Permission: "publik", Screen: "Web halaman Lupa Password", Handler: "account.ForgotPassword", Idempotent: false},
+	{Method: "POST", Path: "/v1/auth/forgot-password", Permission: "publik", Screen: "Web halaman Lupa Password", Handler: "identity.ForgotPassword", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/login", Permission: "publik", Screen: "AFMS-002", Handler: "identity.Login", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/logout", Permission: "—", Screen: "AFMS-901", Handler: "identity.Logout", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/refresh", Permission: "publik", Screen: "AFMS-001, AFMS-014", Handler: "identity.Refresh", Idempotent: false},

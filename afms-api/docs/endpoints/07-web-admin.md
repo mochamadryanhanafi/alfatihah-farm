@@ -335,7 +335,7 @@ Tepat satu dari `ids` / `filter` (`Pilih ternak terlebih dahulu.` ⚠, `required
 | `email_verified_at` | datetime \| null | saat pemilik membuktikan email ini miliknya; kosong lagi bila email diubah |
 | `must_change_password` | boolean | password dibuat/direset admin dan belum diganti pemiliknya |
 | `version` | integer | hanya detail |
-| `allowed_actions` | string[] | `edit`, `reset_password`, `resend_invitation` (hanya `invited`) |
+| `allowed_actions` | string[] | `edit`, `reset_password`, `resend_invitation` (hanya `invited`), `require_password_change` (sakelar login pertama berlaku, akun aktif lain yang belum ditandai) |
 
 ### 5.6 `AuditLog`
 
@@ -730,7 +730,7 @@ Aturan: nonaktifkan = `PATCH is_active=false`; butir nonaktif tidak muncul di lo
 Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery": "email" | "manual", "setup_url": "…" } | null }`; `setup_url` **hanya** bila `delivery=manual` (email belum aktif, §6.1.8, atau gagal terkirim) dan hanya sekali. `delivery_failed=true` ⇔ email aktif tetapi pengirimannya gagal. Password yang diisi admin adalah password sementara (`must_change_password=true`). `status=invited` bila tanpa `password`, selain itu `active`.
 
 `GET /v1/users/{id}` → `User` detail (`version`). `PATCH /v1/users/{id}` — `version` + `name`, `email`, `phone`, `language`, `is_active`, `memberships` (**ganti seluruhnya**), `employee_id`; respons `200` + `User`. Aturan:
-- `email` boleh diubah admin (`01`: *Email hanya bisa diubah oleh admin*); email baru dipakai login berikutnya; sesi aktif tetap. `email_verified_at` dikosongkan, dan undangan serta kode yang terkirim ke alamat lama **dicabut** (akun `invited` perlu dikirimi undangan lagi).
+- `email` boleh diubah admin (`01`: *Email hanya bisa diubah oleh admin*); email baru dipakai login berikutnya; sesi aktif tetap. `email_verified_at` dikosongkan, dan tautan yang sudah terkirim lewat email ke alamat lama **dicabut** (akun `invited` perlu dikirimi undangan lagi; tautan manual tetap berlaku).
 - `is_active=false` → mencabut **semua sesi dan token API** user; login berikutnya mendapat `Akun Anda nonaktif…` (`01` §5.1).
 - Penjagaan: tidak boleh menonaktifkan/mencabut role `super_admin` dari **super admin terakhir** farm (`409 state_conflict`, `Tidak dapat menonaktifkan super admin terakhir.` ⚠); tidak boleh mencabut hak `user.manage` dari **diri sendiri** (`409 state_conflict`, `Anda tidak dapat mencabut hak akses kelola user dari diri sendiri.` ⚠).
 - Menghapus keanggotaan farm tertentu: tidak dengan `DELETE` — kirim `memberships` tanpa farm itu.
@@ -765,7 +765,7 @@ Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery", "setup
 | `mode` | `send_invitation` \| `set_password` \| `require_change` | ya | |
 | `password` | string | bila `set_password` | 8–128 (`Password minimal 8 karakter.`) |
 
-`send_invitation` → email berisi tautan atur ulang (berlaku 7 hari ⚠); kata sandi lama tetap berlaku sampai dipakai. `set_password` → admin menentukan kata sandi (disampaikan lewat jalur aman; **disarankan** `send_invitation`). Password yang ditentukan admin untuk akun lain menjadi password sementara (`must_change_password=true`). `require_change` → password tetap, tetapi pemiliknya harus verifikasi email dan menggantinya saat login berikutnya; hanya bila `require_first_login` berlaku (`409 state_conflict` `Nyalakan dulu verifikasi login pertama di Pengaturan → Email.` ⚠). Semuanya **mencabut semua sesi** user (kecuali sesi pemanggil bila mengubah dirinya). Respons `204`; bila `mode=send_invitation` dan `delivery=manual` → `200` + `{ "data": { "invitation": { "delivery": "manual", "setup_url": "…", "expires_at": "…" } } }` ⚠. Tidak boleh pada akun `inactive` (`409 state_conflict`).
+`send_invitation` → email berisi tautan atur ulang (berlaku 7 hari ⚠); kata sandi lama tetap berlaku sampai dipakai. `set_password` → admin menentukan kata sandi (disampaikan lewat jalur aman; **disarankan** `send_invitation`). Password yang ditentukan admin untuk akun lain menjadi password sementara (`must_change_password=true`). `require_change` → password tetap, tetapi pemiliknya harus verifikasi email dan menggantinya saat login berikutnya; hanya bila `require_first_login` berlaku (`409 state_conflict` `Nyalakan dulu verifikasi login pertama di Pengaturan → Email.` ⚠), untuk akun `active` selain diri sendiri. Semuanya **mencabut semua sesi** user (kecuali sesi pemanggil bila mengubah dirinya). Respons `204`; bila `mode=send_invitation` dan `delivery=manual` → `200` + `{ "data": { "invitation": { "delivery": "manual", "setup_url": "…", "expires_at": "…" } } }` ⚠. Tidak boleh pada akun `inactive` (`409 state_conflict`).
 
 `POST /v1/auth/validate-invitation` (publik) — body `{ "token": string }` → `200` `{ "data": { "name": "Budi Santoso", "email_masked": "b***@example.com", "expires_at": "…" } }`. Tidak memuat peran/farm/izin. Dibatasi 10 percobaan/menit per IP (`429`). Token tak sah → `422 invitation_invalid`.
 

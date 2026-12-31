@@ -34,6 +34,8 @@ func NewHandler(svc *Service, me MeRenderer) *Handler { return &Handler{svc: svc
 func (h *Handler) Register(handle func(method, path string, fn httpx.HandlerFunc)) {
 	handle("PATCH", "/v1/me", h.UpdateProfile)
 	handle("POST", "/v1/me/password", h.ChangePassword)
+	handle("POST", "/v1/me/email-code", h.SendEmailCode)
+	handle("POST", "/v1/me/first-login", h.CompleteFirstLogin)
 	handle("GET", "/v1/web-links", h.WebLinks)
 	handle("GET", "/v1/meta", h.Meta)
 	handle("GET", "/v1/menu", h.Menu)
@@ -91,11 +93,42 @@ func (h *Handler) ChangePassword(w http.ResponseWriter, r *http.Request) error {
 	var req struct {
 		CurrentPassword string `json:"current_password"`
 		NewPassword     string `json:"new_password"`
+		EmailCode       string `json:"email_code"`
 	}
 	if err := httpx.Decode(r, &req); err != nil {
 		return err
 	}
-	if err := h.svc.ChangePassword(r.Context(), auth.From(r.Context()), req.CurrentPassword, req.NewPassword); err != nil {
+	if err := h.svc.ChangePassword(r.Context(), auth.From(r.Context()), req.CurrentPassword, req.NewPassword, req.EmailCode); err != nil {
+		return err
+	}
+	return httpx.NoContent(w)
+}
+
+// SendEmailCode — POST /v1/me/email-code (🔁)
+func (h *Handler) SendEmailCode(w http.ResponseWriter, r *http.Request) error {
+	var req struct {
+		Purpose string `json:"purpose"`
+	}
+	if err := httpx.Decode(r, &req); err != nil {
+		return err
+	}
+	c, err := h.svc.SendEmailCode(r.Context(), auth.From(r.Context()), req.Purpose)
+	if err != nil {
+		return err
+	}
+	return httpx.JSON(w, http.StatusOK, map[string]any{"email_masked": c.EmailMasked, "expires_at": stamp(c.ExpiresAt), "resend_after": int(codeCooldown.Seconds())})
+}
+
+// CompleteFirstLogin — POST /v1/me/first-login (🔁). Isi body tidak pernah dicatat.
+func (h *Handler) CompleteFirstLogin(w http.ResponseWriter, r *http.Request) error {
+	var req struct {
+		EmailCode   string `json:"email_code"`
+		NewPassword string `json:"new_password"`
+	}
+	if err := httpx.Decode(r, &req); err != nil {
+		return err
+	}
+	if err := h.svc.CompleteFirstLogin(r.Context(), auth.From(r.Context()), req.EmailCode, req.NewPassword); err != nil {
 		return err
 	}
 	return httpx.NoContent(w)

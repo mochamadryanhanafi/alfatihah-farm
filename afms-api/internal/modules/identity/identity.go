@@ -38,6 +38,9 @@ type User struct {
 	EmployeeID   string // terisi bila terhubung ke Data ABK
 	Version      int
 	Memberships  []Membership
+
+	MustChangePassword   bool // password sementara belum diganti DAN sakelar login pertama berlaku
+	PasswordCodeRequired bool // ubah password memerlukan kode email
 }
 
 // Membership mencari keanggotaan pada farm tertentu.

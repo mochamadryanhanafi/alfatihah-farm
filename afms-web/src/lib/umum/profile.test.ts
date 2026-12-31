@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapApiFields, validatePassword, validateProfile } from './profile';
+import { mapApiFields, validateNewPassword, validatePassword, validateProfile } from './profile';
 import { describeItem } from './search';
 
 describe('validateProfile', () => {
@@ -35,6 +35,16 @@ describe('validatePassword', () => {
 	});
 	it('valid', () => {
 		expect(validatePassword({ current: 'lama-12345', next: 'baru-12345', confirm: 'baru-12345' })).toEqual({});
+	});
+	it('kode email hanya diminta bila diwajibkan', () => {
+		const input = { current: 'lama-12345', next: 'baru-12345', confirm: 'baru-12345' };
+		expect(validatePassword({ ...input, code: ' ', codeRequired: true })).toEqual({ email_code: 'Masukkan kode yang dikirim ke email Anda.' });
+		expect(validatePassword({ ...input, code: '123456', codeRequired: true })).toEqual({});
+		expect(validateNewPassword({ next: 'pendek', confirm: 'beda', code: '', codeRequired: true })).toEqual({
+			email_code: 'Masukkan kode yang dikirim ke email Anda.',
+			new_password: 'Password minimal 8 karakter.',
+			confirm: 'Ulangi password tidak sama.'
+		});
 	});
 });
 

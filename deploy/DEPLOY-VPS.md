@@ -138,6 +138,25 @@ $C exec -T db sh -c 'dropdb -U "$POSTGRES_USER" afms_uji'
 
 `deploy/backup.sh` dan `restore.sh` tetap ada untuk backup manual ke folder `backups/` (dipakai `redeploy.sh` sebelum rilis).
 
+### 6c. Email pengirim (undangan, kode, lupa password)
+Diatur di web **Pengaturan → Email** (izin `system.email`; bawaan hanya Super Admin). Tidak ada isian baru di `.env.prod`. Selama belum diatur, semuanya berjalan seperti sebelumnya: tautan undangan disampaikan manual.
+
+1. Siapkan akun email khusus sistem. Untuk Gmail/Google Workspace: nyalakan verifikasi 2 langkah, lalu buat **App Password** (sandi akun biasa ditolak Google). Server `smtp.gmail.com`, port `587` atau `465`.
+2. Isi halaman Email, masukkan password akun AFMS Anda, **Simpan**, lalu **Kirim Email Percobaan** dan pastikan emailnya benar-benar masuk (periksa juga spam).
+3. Nyalakan **Wajib verifikasi email dan ganti password saat login pertama**.
+4. Biarkan **Wajib kode email saat ubah password** mati sampai aplikasi Android versi baru terpasang di semua HP.
+
+Bila percobaan gagal karena "tidak dapat dihubungi", kemungkinan penyedia VPS memblokir port email keluar. Coba port lain (465, 587, 2525) atau minta penyedia membukanya.
+
+Password email tersimpan tersandi (turunan `AFMS_FILE_SIGNING_KEY`). Bila nilai itu berganti, email berhenti dipakai dan kedua kewajiban ikut mati sampai passwordnya diisi ulang, jadi tidak ada yang terkunci.
+
+**Darurat:** server email mati dan pengguna tidak bisa menerima kode, sementara halaman Email juga tidak bisa dibuka:
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.prod exec db psql -U afms -d afms \
+  -c "UPDATE email_settings SET require_first_login = false, require_change_code = false;"
+```
+Jangan membagikan password email, isi `.env.prod`, atau tangkapan layar basis data ke grup.
+
 ## 7. Rilis berikutnya
 ```bash
 ./deploy/redeploy.sh

@@ -1,4 +1,5 @@
 import { can } from '#lib/auth/can';
+import { manualLink } from '#lib/pengaturan/invitation';
 import { pickQuery } from '#lib/server/list';
 import { loadList, loadOne, requireView } from '#lib/tim/load';
 import { loadRoleOptions } from '#lib/tim/lookups.server';
@@ -85,7 +86,6 @@ export const actions: Actions = {
 		const values = pick(fd, INVITE_FIELDS);
 		const errors = validateInvite(values);
 		if (Object.keys(errors).length) return invalid(values, errors, 'invite');
-		// TODO(api): respons memuat `invitation` (delivery manual → setup_url) sejajar dengan `data`; api() hanya meneruskan `data`.
 		const r = await write<unknown>(event, {
 			path: `/v1/employees/${id}/invitation`,
 			method: 'POST',
@@ -96,7 +96,8 @@ export const actions: Actions = {
 			idem: String(fd.get('idem') ?? '')
 		});
 		if (!r.ok) return r.failure;
-		return { ok: true, action: 'invite', message: 'Undangan dikirim. ABK menerima tautan untuk mengatur kata sandi.' };
+		const link = manualLink(r.extra?.invitation);
+		return { ok: true, action: 'invite', message: link.setupUrl ? 'Akun dibuat.' : 'Undangan dikirim. ABK menerima tautan untuk mengatur kata sandi.', ...link };
 	},
 	status: async (event) => {
 		const id = event.params.id;

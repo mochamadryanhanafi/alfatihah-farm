@@ -12,7 +12,9 @@ type Postgres struct{ d *db.DB }
 
 func NewPostgres(d *db.DB) *Postgres { return &Postgres{d: d} }
 
-const userCols = `u.id, u.name, u.display_name, u.email, coalesce(u.phone, ''), u.password_hash, u.is_active, u.language, u.version`
+const userCols = `u.id, u.name, u.display_name, u.email, coalesce(u.phone, ''), u.password_hash, u.is_active, u.language, u.version,
+	u.must_change_password AND EXISTS (SELECT 1 FROM email_settings es WHERE es.tested_at IS NOT NULL AND es.require_first_login),
+	EXISTS (SELECT 1 FROM email_settings es WHERE es.tested_at IS NOT NULL AND es.require_change_code)`
 
 func (p *Postgres) UserByEmail(ctx context.Context, email string) (*User, error) {
 	return p.loadUser(ctx, `SELECT `+userCols+` FROM users u WHERE lower(u.email) = lower($1)`, email)
@@ -25,7 +27,8 @@ func (p *Postgres) UserByID(ctx context.Context, id string) (*User, error) {
 func (p *Postgres) loadUser(ctx context.Context, sql string, arg string) (*User, error) {
 	q := p.d.Q(ctx)
 	var u User
-	err := q.QueryRow(ctx, sql, arg).Scan(&u.ID, &u.Name, &u.DisplayName, &u.Email, &u.Phone, &u.PasswordHash, &u.Active, &u.Language, &u.Version)
+	err := q.QueryRow(ctx, sql, arg).Scan(&u.ID, &u.Name, &u.DisplayName, &u.Email, &u.Phone, &u.PasswordHash, &u.Active, &u.Language, &u.Version,
+		&u.MustChangePassword, &u.PasswordCodeRequired)
 	if err != nil {
 		if db.IsNoRows(err) {
 			return nil, nil

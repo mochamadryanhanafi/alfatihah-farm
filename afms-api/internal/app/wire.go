@@ -34,6 +34,7 @@ func registerAll(w wireDeps) {
 	adaptPlaces(w)
 	adaptMisc(w)
 	adaptExporters(w)
+	adaptEmail(w)
 	registerKandang(w)
 	registerTernak(w)
 	registerGudang(w)

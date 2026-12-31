@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import SetupLink from '#lib/pengaturan/SetupLink.svelte';
 	import { page } from '$app/state';
 	import { date, rupiah } from '#lib/format/index';
 	import { cursorHref as nextHref, firstPageHref as firstHref } from '#lib/tim/helpers';
@@ -103,6 +104,7 @@
 	<TimBanner result={form} action="salary" />
 	<TimBanner result={form} action="status" />
 	{#if form?.ok}<TimBanner result={form} action="invite" />{/if}
+	{#if form && 'setupUrl' in form && form.setupUrl}<SetupLink url={form.setupUrl} failed={form.setupFailed} />{/if}
 
 	{#if data.sample}<TimSampleBanner what="Endpoint Data ABK" />{/if}
 

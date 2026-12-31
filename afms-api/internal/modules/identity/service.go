@@ -187,7 +187,8 @@ func (s *Service) Authenticate(ctx context.Context, accessToken, farmID string) 
 	if u == nil || !u.Active {
 		return nil, apperr.Unauthenticated()
 	}
-	p := &auth.Principal{UserID: u.ID, SessionID: sess.ID, Name: u.Name, EmployeeID: u.EmployeeID, Permissions: rbac.NewSet()}
+	p := &auth.Principal{UserID: u.ID, SessionID: sess.ID, Name: u.Name, EmployeeID: u.EmployeeID, Permissions: rbac.NewSet(),
+		MustChangePassword: u.MustChangePassword}
 	if farmID != "" {
 		m, ok := u.Membership(farmID)
 		if !ok {

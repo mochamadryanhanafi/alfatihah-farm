@@ -9,6 +9,7 @@
 		file = false,
 		busy = false,
 		disabled = false,
+		form,
 		block = false,
 		icon,
 		onclick,
@@ -25,6 +26,8 @@
 		/** Proses berjalan: tombol dikunci dan menampilkan indikator (cegah ketukan ganda). */
 		busy?: boolean;
 		disabled?: boolean;
+		/** ID form lain yang dikirim tombol ini (atribut `form`). */
+		form?: string;
 		block?: boolean;
 		/** Opsional: nama ikon (lucide, lihat ui/icons.ts) ditampilkan di depan teks tombol. Dekoratif — teks tombol tetap wajib menjelaskan aksinya. */
 		icon?: string;
@@ -39,7 +42,7 @@
 		{@render children()}
 	</a>
 {:else}
-	<button class="btn {variant}" class:block {type} disabled={disabled || busy} aria-busy={busy} {onclick}>
+	<button class="btn {variant}" class:block {type} {form} disabled={disabled || busy} aria-busy={busy} {onclick}>
 		{#if busy}<span class="spin"><Icon name="loader-circle" size={18} /></span>{:else if icon}<Icon name={icon} size={18} />{/if}
 		{@render children()}
 	</button>

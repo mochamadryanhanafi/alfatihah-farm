@@ -42,6 +42,6 @@ export const actions: Actions = {
 		const previous = event.cookies.get('afms_farm');
 		const farms = r.data.user.farms;
 		setFarm(event.cookies, farms.find((f) => f.id === previous)?.id ?? farms[0]?.id ?? '');
-		redirect(303, next);
+		redirect(303, r.data.user.must_change_password ? '/verifikasi-akun' : next);
 	}
 };

@@ -24,19 +24,30 @@ export function validateProfile(input: ProfileInput): FieldErrors {
 	return errors;
 }
 
-export interface PasswordInput {
-	current: string;
+export interface NewPasswordInput {
 	next: string;
 	confirm: string;
+	code?: string;
+	codeRequired?: boolean;
+}
+
+export interface PasswordInput extends NewPasswordInput {
+	current: string;
+}
+
+export function validateNewPassword(input: NewPasswordInput): FieldErrors {
+	const errors: FieldErrors = {};
+	if (input.codeRequired && !input.code?.trim()) errors.email_code = 'Masukkan kode yang dikirim ke email Anda.';
+	if (input.next.length < 8) errors.new_password = 'Password minimal 8 karakter.';
+	else if ([...input.next].length > 128) errors.new_password = 'Password maksimal 128 karakter.'; // TODO(design): pesan batas atas belum ada di kontrak
+	if (input.confirm !== input.next) errors.confirm = 'Ulangi password tidak sama.';
+	return errors;
 }
 
 export function validatePassword(input: PasswordInput): FieldErrors {
-	const errors: FieldErrors = {};
+	const errors = validateNewPassword(input);
 	if (!input.current) errors.current_password = 'Password saat ini wajib diisi.';
-	if (input.next.length < 8) errors.new_password = 'Password minimal 8 karakter.';
-	else if ([...input.next].length > 128) errors.new_password = 'Password maksimal 128 karakter.'; // TODO(design): pesan batas atas belum ada di kontrak
-	else if (input.current && input.next === input.current) errors.new_password = 'Password baru harus berbeda dari password saat ini.';
-	if (input.confirm !== input.next) errors.confirm = 'Ulangi password tidak sama.';
+	else if (!errors.new_password && input.next === input.current) errors.new_password = 'Password baru harus berbeda dari password saat ini.';
 	return errors;
 }
 

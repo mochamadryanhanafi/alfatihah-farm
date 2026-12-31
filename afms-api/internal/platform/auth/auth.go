@@ -25,6 +25,8 @@ type Principal struct {
 	RoleCode    string   // hanya untuk label & pemilihan beranda; BUKAN untuk otorisasi
 	Permissions rbac.Set // izin pada FarmID
 	EmployeeID  string   // terisi bila akun terhubung ke Data ABK
+
+	MustChangePassword bool // hanya rute verifikasi login pertama yang boleh dipakai (httpx.Router)
 }
 
 // Can meneruskan ke rbac.Set.Can.

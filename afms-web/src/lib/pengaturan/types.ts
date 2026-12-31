@@ -165,6 +165,8 @@ export interface User {
 	memberships: { farm: Ref; role: { id: string; code: string; name: string } }[];
 	employee: Ref | null;
 	invitation: { sent_at: string; expires_at: string } | null;
+	email_verified_at?: string | null;
+	must_change_password?: boolean;
 	version?: number;
 	allowed_actions: string[];
 }

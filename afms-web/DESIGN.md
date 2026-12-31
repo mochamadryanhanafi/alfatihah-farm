@@ -906,7 +906,7 @@ Halaman yang dibuka dari topbar, bukan dari sidebar, ditambah halaman login.
 ### 13.4 Profil & Password — `profile.edit`
 
 - Seksi **Informasi Utama:** Nama, No. HP, Email (hanya baca), Bahasa
-- Seksi **Password:** Password Saat Ini, Password Baru, Ulangi Password Baru · tombol Simpan
+- Seksi **Password:** Password Saat Ini, Password Baru, Ulangi Password Baru · Kode dari Email + *Kirim Kode* (hanya bila sakelarnya menyala, §12.12) · tombol Simpan
 
 ### 13.5 Login — `login`
 
@@ -915,11 +915,19 @@ Halaman yang dibuka dari topbar, bukan dari sidebar, ditambah halaman login.
 Halaman berdiri sendiri (tanpa kerangka aplikasi). Dua kolom: panel identitas (≥ 50%) · kolom formulir 45% (melebar sampai 50%, maks. 524px, di layar 901–1165px). Bertumpuk di ≤ 900px.
 
 - **Kiri — identitas (gradasi mawar → marun + pola "Terasering"; tanpa foto, tanpa logo):** sapaan dua baris "Selamat datang di" / **"Alfatihah Farm"** · motto "Dikelola Amanah, Tumbuh Berkah". Pola teras = alur ladang di logo yang diperbanyak, menyapu dari kiri-bawah ke kanan-atas; sapaan berada di ruang tenang kiri-atas, di luar pola. Pola digambar sebagai SVG inline (`src/lib/login/terraces.ts`), warnanya hanya dari token `--login-*` (`src/lib/tokens.css`). Satu gerak saat halaman dibuka (terang merambat dari sudut kanan-bawah); mati bila pengguna meminta gerak dikurangi.
-- **Kanan — kartu login (maks. 460px) di atas latar krem hangat:** pilihan bahasa ID | EN · judul + subjudul · pesan flash · Email · Password (tombol lihat/sembunyi) · Ingat saya · Lupa password? (membuka kotak bantuan) · tombol **Masuk** selebar penuh · kaki: versi AFMS · nama perusahaan
+- **Kanan — kartu login (maks. 460px) di atas latar krem hangat:** pilihan bahasa ID | EN · judul + subjudul · pesan flash · Email · Password (tombol lihat/sembunyi) · Ingat saya · Lupa password? (membuka §13.6) · tombol **Masuk** selebar penuh · kaki: versi AFMS · nama perusahaan
 - **≤ 900px:** pita identitas di atas kartu, tingginya mengikuti tinggi layar (152px sampai 30% layar): sapaan di kiri-atas, teras naik dari dasar pita ke kanan. Di HP kartu menempel pita; di tablet potret kartu dipusatkan di sisa ruang. HP mendatar: pita dipadatkan (120px).
 
 > **Diubah 15 Des 2026** (keputusan pemilik produk): logo, tagline, 4 petak fitur, dan foto peternakan di panel kiri diganti gradasi + pola dan sapaan "Selamat datang di Alfatihah Farm". Ini satu-satunya latar bergradasi + berpola di web; halaman lain tetap flat (§1).
 > `TODO(design)`: Splash/Login Android memakai pola kisi bintang delapan di atas latar putih (`../docs/spec/rinci/01-umum-auth.md`). Motif login web (teras) berbeda dari itu — putuskan apakah keduanya perlu disamakan.
+
+### 13.6 Lupa Password — `password.request`
+
+Diminta pemilik 31 Des 2026, teksnya TODO(design). Kartu tunggal di tengah (maks. 460px, `ui/AuthCard.svelte`, sama dengan Atur Kata Sandi): Email + *Kirim Tautan*. Pesan setelah kirim selalu sama, terdaftar atau tidak.
+
+### 13.7 Verifikasi & Buat Password Baru — `account.verify`
+
+Diminta pemilik 31 Des 2026, teksnya TODO(design). Muncul setelah login bila password dibuatkan admin dan sakelar §12.12 menyala; halaman lain tertutup sampai selesai. Kartu yang sama: Kode dari Email + *Kirim Kode* (hitung mundur 60 detik), Password Baru, Ulangi Password Baru · *Simpan dan Masuk* · *Keluar*.
 
 ---
 

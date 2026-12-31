@@ -68,6 +68,8 @@ func NewService(d *db.DB, set Settings, password PasswordCheck) *Service {
 	return &Service{db: d, set: set, password: password, limiter: ratelimit.New(nil), now: time.Now}
 }
 
+func (s *Service) LinkReady() bool { return s.set.LinkReady() }
+
 // Overview adalah pengaturan tanpa password.
 type Overview struct {
 	Configured, Active, LinkReady        bool

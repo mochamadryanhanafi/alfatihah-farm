@@ -2,6 +2,7 @@ import { fail } from '@sveltejs/kit';
 import type { Actions } from './$types';
 import { api } from '#lib/server/api';
 import { isNotImplemented } from '#lib/server/list';
+import { sendCode } from '#lib/umum/emailCode.server';
 import { mapApiFields, validatePassword, validateProfile } from '#lib/umum/profile';
 import type { Me } from '#lib/types';
 
@@ -39,16 +40,18 @@ export const actions: Actions = {
 		return fail(r.error.status || 500, { action: 'profile' as const, errors: {}, banner: r.error.message });
 	},
 
+	code: (event) => sendCode(event, 'change_password'),
+
 	password: async (event) => {
 		const fd = await event.request.formData();
-		const input = { current: text(fd, 'current_password'), next: text(fd, 'new_password'), confirm: text(fd, 'confirm') };
+		const input = { current: text(fd, 'current_password'), next: text(fd, 'new_password'), confirm: text(fd, 'confirm'), code: text(fd, 'email_code'), codeRequired: fd.has('email_code') };
 		const errors = validatePassword(input);
 		if (Object.keys(errors).length) return fail(422, { action: 'password' as const, errors, banner: 'Ada isian yang belum benar.' });
 
 		// Konfirmasi hanya divalidasi di aplikasi; tidak dikirim (01 §5.7).
 		const r = await api<void>(event, '/v1/me/password', {
 			method: 'POST',
-			body: { current_password: input.current, new_password: input.next },
+			body: { current_password: input.current, new_password: input.next, ...(input.codeRequired ? { email_code: input.code } : {}) },
 			farm: false
 		});
 		if (r.ok) return { action: 'password' as const, ok: 'Password berhasil diganti.' };

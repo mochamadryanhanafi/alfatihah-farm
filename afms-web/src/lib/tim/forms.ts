@@ -14,6 +14,9 @@ export interface FormResult {
 	action?: string;
 	ok?: boolean;
 	message?: string;
+	/** Tautan atur kata sandi bila undangan tidak terkirim lewat email (hanya tampil sekali). */
+	setupUrl?: string | null;
+	setupFailed?: boolean;
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;

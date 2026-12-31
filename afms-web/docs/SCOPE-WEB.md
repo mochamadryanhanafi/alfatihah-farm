@@ -17,7 +17,7 @@ Sumber: [`../DESIGN.md`](../DESIGN.md) (desain web, 13 menu/halaman, ditulis dar
 | Mitra & Keuangan §10 | Mitra, Biaya, Pendapatan, Profitabilitas, Tutup Periode | `06-keuangan-tim-laporan` (Tutup Periode: **tidak ada**) | 601–606 |
 | Laporan §11 | Pusat Laporan (44 laporan), halaman laporan | `06` (laporan mobile: 801–802) | 801–802 |
 | Pengaturan §12 | 10 tab: Umum, Master Data, User & Roles, Hak Akses, Audit Trail, Bahasa, Nomor Dokumen, Template Dokumen, Integrasi, Sistem; ditambah Backup dan Email | **hampir semua tidak ada** | 901–906 (sebagian) |
-| Topbar & Akun §13 | Scan & Trace, Notifikasi, Pencarian, Profil & Password, Login | `01-inti-umum` (Scan hanya blok; Trace tidak ada) | 009–015, 901–905 |
+| Topbar & Akun §13 | Scan & Trace, Notifikasi, Pencarian, Profil & Password, Login, Lupa Password, Verifikasi Akun (dua terakhir hanya di web) | `01-inti-umum` (Scan hanya blok; Trace tidak ada) | 009–015, 901–905 |
 
 Aksi yang di HP ditulis "dilakukan lewat web" (void, batalkan, hapus draft, revisi invoice, penerimaan mutasi, tambah mitra/kontrak/settlement, pembuatan gaji bulanan, cetak label QR blok & karkas, lampiran chiller, Adjustment periode tutup, ubah/buat ABK) **harus ada** di halaman web terkait di atas. Daftar lengkapnya: `../../docs/spec/SCOPE-MOBILE-VS-WEB.md` §2.
 

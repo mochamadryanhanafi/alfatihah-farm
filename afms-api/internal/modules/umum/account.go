@@ -141,16 +141,16 @@ func validPhone(s string) bool {
 }
 
 // ChangePassword mengganti password pemanggil. Berhasil → semua sesi LAIN pengguna dicabut (sesi pemanggil
-// tetap). Pembatas laju: 5 percobaan/menit per pengguna → 429.
-func (s *Service) ChangePassword(ctx context.Context, p *auth.Principal, current, next string) error {
+// tetap). Pembatas laju: 5 percobaan/menit per pengguna → 429. code = kode email bila sakelarnya menyala.
+func (s *Service) ChangePassword(ctx context.Context, p *auth.Principal, current, next, code string) error {
+	u, err := s.codeUser(ctx, p.UserID)
+	if err != nil {
+		return err
+	}
 	var v apperr.Validation
 	v.Check(current != "", "current_password", apperr.FieldRequired, "Password saat ini wajib diisi.")
-	switch n := utf8.RuneCountInString(next); {
-	case n < minPasswordLen:
-		v.Add("new_password", apperr.FieldTooSmall, "Password minimal 8 karakter.")
-	case n > maxPasswordLen:
-		v.Add("new_password", apperr.FieldTooLong, "Password maksimal 128 karakter.") // ⚠ copy usulan (kontrak hanya menyebut 8–128)
-	}
+	checkNewPassword(&v, next)
+	v.Check(!u.codeRequired || strings.TrimSpace(code) != "", "email_code", apperr.FieldRequired, msgCodeRequired)
 	if err := v.Err(); err != nil {
 		return err
 	}
@@ -163,20 +163,47 @@ func (s *Service) ChangePassword(ctx context.Context, p *auth.Principal, current
 		v.Add("new_password", apperr.FieldInvalid, "Password baru harus berbeda dari password saat ini.")
 		return v.Err()
 	}
-
-	newHash, err := auth.HashPassword(next)
-	if err != nil {
-		return apperr.Internal(err)
+	if u.codeRequired {
+		if err := s.useCode(ctx, u, purposeChangePassword, code); err != nil {
+			return err
+		}
 	}
-	if _, err := q.Exec(ctx, `UPDATE users SET password_hash = $2, updated_at = now() WHERE id = $1`, p.UserID, newHash); err != nil {
-		return apperr.Internal(err)
-	}
-	if _, err := q.Exec(ctx, `UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND id <> $2 AND revoked_at IS NULL`,
-		p.UserID, p.SessionID); err != nil {
-		return apperr.Internal(err)
+	if err := s.storePassword(ctx, p, u, next, u.codeRequired); err != nil {
+		return err
 	}
 	if err := audit.Write(ctx, q, audit.Entry{Action: "account.change_password", EntityType: "user", EntityID: p.UserID}); err != nil {
 		return apperr.Internal(err)
+	}
+	return nil
+}
+
+func checkNewPassword(v *apperr.Validation, next string) {
+	switch n := utf8.RuneCountInString(next); {
+	case n < minPasswordLen:
+		v.Add("new_password", apperr.FieldTooSmall, "Password minimal 8 karakter.")
+	case n > maxPasswordLen:
+		v.Add("new_password", apperr.FieldTooLong, "Password maksimal 128 karakter.") // ⚠ copy usulan (kontrak hanya menyebut 8–128)
+	}
+}
+
+// storePassword menyimpan password pilihan pemilik akun, mencabut sesi lain, dan memberi tahu lewat email.
+func (s *Service) storePassword(ctx context.Context, p *auth.Principal, u *codeUser, next string, verified bool) error {
+	q := s.db.Q(ctx)
+	hash, err := auth.HashPassword(next)
+	if err != nil {
+		return apperr.Internal(err)
+	}
+	if _, err := q.Exec(ctx, `UPDATE users SET password_hash = $2, must_change_password = false,
+		email_verified_at = CASE WHEN $3 THEN $4 ELSE email_verified_at END, updated_at = now() WHERE id = $1`, u.id, hash, verified, s.now()); err != nil {
+		return apperr.Internal(err)
+	}
+	if _, err := q.Exec(ctx, `UPDATE sessions SET revoked_at = now() WHERE user_id = $1 AND id <> $2 AND revoked_at IS NULL`, u.id, p.SessionID); err != nil {
+		return apperr.Internal(err)
+	}
+	if s.mailer != nil {
+		if err := s.mailer.PasswordChanged(ctx, u.email, u.name); err != nil {
+			return apperr.Internal(err)
+		}
 	}
 	return nil
 }

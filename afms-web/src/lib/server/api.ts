@@ -1,4 +1,4 @@
-import type { RequestEvent } from '@sveltejs/kit';
+import { redirect, type RequestEvent } from '@sveltejs/kit';
 import type { ApiError, TokenPair } from '#lib/types';
 import { serverConfig } from './config';
 import { clearSession, COOKIE, rememberChosen, setTokens } from './session';
@@ -173,5 +173,7 @@ export async function api<T>(ev: Ev, path: string, opts: ApiOptions = {}): Promi
 		const fresh = await refreshAccessToken(ev);
 		if (fresh) r = await call<T>(ev, path, opts, fresh);
 	}
+	// Bisa terjadi di tengah sesi (admin mewajibkan ganti password), jadi ditangani di satu tempat ini.
+	if (!r.ok && r.error.code === 'password_change_required') redirect(303, '/verifikasi-akun');
 	return r;
 }

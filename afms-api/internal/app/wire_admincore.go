@@ -27,7 +27,7 @@ var (
 	adminCoreStats     admincore.DomainStats
 	adminCoreRegistry  admincore.NumberRegistry
 	adminCoreSigner    admincore.URLSigner
-	adminCoreMailer    admincore.InvitationSender
+	adminCoreMailer    admincore.AccountMailer
 )
 
 func registerAdminCore(w wireDeps) {

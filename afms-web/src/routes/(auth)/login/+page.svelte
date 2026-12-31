@@ -8,7 +8,6 @@
 	let { data, form } = $props();
 
 	let busy = $state(false);
-	let help = $state(false);
 	// svelte-ignore state_referenced_locally
 	let email = $state(form?.email ?? '');
 </script>
@@ -61,11 +60,8 @@
 
 				<div class="row">
 					<label class="check"><input type="checkbox" name="remember" /> Ingat saya</label>
-					<button type="button" class="link" aria-expanded={help} onclick={() => (help = !help)}>Lupa password?</button>
+					<a class="link" href="/lupa-password">Lupa password?</a>
 				</div>
-				{#if help}
-					<p class="banner info" role="status">Lupa password? Hubungi admin farm.</p>
-				{/if}
 
 				<Button type="submit" block {busy}>Masuk</Button>
 			</form>
@@ -262,21 +258,14 @@
 		font: 400 14px/20px var(--font-sans);
 	}
 	.link {
-		border: 0;
-		background: transparent;
 		padding: 4px;
 		font: 500 14px/20px var(--font-sans);
 		color: var(--color-brand-700);
-		cursor: pointer;
 		text-decoration: underline;
 		text-underline-offset: 3px;
 	}
 	.link:hover {
 		text-decoration-thickness: 2px;
-	}
-	/* Kotak bantuan ikut irama jarak formulir (16px), tanpa margin bawaan paragraf. */
-	p.banner {
-		margin: 0;
 	}
 	.foot {
 		margin: 0;

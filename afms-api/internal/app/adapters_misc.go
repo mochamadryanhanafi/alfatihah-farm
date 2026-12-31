@@ -1191,7 +1191,7 @@ const (
 )
 
 // miscPATDeniedDomains adalah domain izin administrasi yang tidak boleh dipakai token API (WA-7).
-var miscPATDeniedDomains = []string{"user", "role", "api_token", "settings"}
+var miscPATDeniedDomains = []string{"user", "role", "api_token", "settings", "system.email"}
 
 func (a *miscPATAuth) Authenticate(ctx context.Context, accessToken, farmID string) (*auth.Principal, error) {
 	if !strings.HasPrefix(accessToken, miscPATPrefix) {
