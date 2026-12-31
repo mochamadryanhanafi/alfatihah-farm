@@ -861,7 +861,7 @@ Form sempit, satu seksi **Bahasa Default**: select Bahasa Default · kotak info 
 
 *Salinan database dan foto seluruh farm, disimpan di server dan Google Drive.* Diminta pemilik 31 Des 2026; tidak ada di aplikasi Laravel lama, teksnya TODO(design). Izin `system.backup`.
 
-**Atas:** banner bila backup terakhir gagal / lebih dari 36 jam · kartu ringkasan (Terakhir berhasil, Jadwal otomatis, Google Drive, Foto tersimpan) + tombol *Backup Sekarang*. **Bawah:** tabel *Riwayat Backup* (Waktu, Dijalankan, Status, Database, Foto, Di Server, Google Drive). Tanpa tombol unduh atau pulihkan.
+**Atas:** banner bila backup terakhir gagal / lebih dari 36 jam · kartu ringkasan (Terakhir berhasil, Jadwal otomatis, Google Drive, Foto tersimpan) + tombol *Backup Sekarang* · kartu *Google Drive* (langkah pemasangan, Kunci + *Buat Kunci*, Alamat web app, Password akun; setelah terpasang hanya *Ganti Tujuan*). **Bawah:** tabel *Riwayat Backup* (Waktu, Dijalankan, Status, Database, Foto, Di Server, Google Drive). Tanpa tombol unduh atau pulihkan.
 
 ---
 

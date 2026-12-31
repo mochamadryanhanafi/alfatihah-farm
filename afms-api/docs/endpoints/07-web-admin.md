@@ -11,13 +11,13 @@
 
 | Butir (permintaan) | Halaman web (`DESIGN.md`) | Bagian | Jumlah endpoint |
 |---|---|---|---|
-| A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API, Backup | §12.1, 12.6–12.11 | §6.1 | 15 |
+| A. Pengaturan: Umum, Nomor Dokumen, Template Dokumen, Bahasa default, Informasi Sistem, Token API, Backup | §12.1, 12.6–12.11 | §6.1 | 16 |
 | B. Master Data (24 set) — pola generik `/v1/master-data/{dataset}` | §12.2 | §6.2 | 6 |
 | C. User, Role, Hak Akses, undangan/atur kata sandi, Audit Trail | §12.3–12.5, AFMS-ABK-Form | §6.3–§6.5 | 17 |
 | D. Tutup Periode, Buka Kembali, Adjustment (+ persetujuan) | §10.5 | §6.6 | 9 |
 | E. Dashboard web, Scan & Trace, ekspor, impor, pekerjaan latar, aksi massal ternak, label cetak | §4, §5.1, §8.2, §11, §13.1 | §6.7–§6.12 | 18 |
 | F. Void/batal/hapus draft/revisi (penjualan, keuangan, mutasi), Mitra (tulis), Gaji (buat/ubah/batal, gaji pokok), lampiran chiller, catatan jasa lama | §6.2, §9, §10.1–10.3, §7.5 | §6.13–§6.17 | 38 |
-| **Total** | | | **103** |
+| **Total** | | | **104** |
 
 ### 1.2 Sudah ada di dokumen `01`–`06` (tidak ditulis ulang)
 
@@ -62,6 +62,7 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | GET | `/v1/settings/system` | `system.view` | Web §12.10 Sistem | `settings.GetSystem` | |
 | GET | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup | `backup.List` | |
 | POST | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup (Backup Sekarang) | `backup.Create` | 🔁 |
+| PUT | `/v1/settings/backups/drive` | `system.backup` | Web §12.11 Backup (Pasang Google Drive) | `backup.SetDrive` | |
 | GET | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.List` | |
 | POST | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Create` | 🔁 |
 | DELETE | `/v1/api-tokens/{id}` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Revoke` | |
@@ -155,7 +156,7 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | POST | `/v1/payrolls/{id}/cancel` | `payroll.void` | Web §7.5 (Batalkan) | `payroll.Cancel` | 🔁 |
 | PUT | `/v1/employees/{id}/salary` | `payroll.manage` | Web §7.1 (seksi Gaji) | `employee.UpdateSalary` | |
 
-Jumlah: **103 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
+Jumlah: **104 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
 
 Pola path: tidak ada dua pola yang berbeda hanya pada nama parameter; literal (`preview`, `bulk-actions`, `identify`, `trends`) hanya berdampingan dengan `{param}` pada kedalaman yang **lebih tangguh** (literal selalu lebih spesifik daripada `{param}` di segmen yang sama pada ServeMux Go 1.22+; tidak ada pasangan `/a/{x}/b` vs `/a/b/{y}`). Pemeriksaan terhadap `ROUTES.md`: tidak ada `method + path` yang sama dengan 199 rute lama.
 
@@ -168,7 +169,7 @@ Pola `domain.aksi`, algoritma `can()` sama dengan `RBAC.md` §2 (`domain.*` dan 
 | `settings.view` | lihat Umum, Nomor Dokumen, Template, Bahasa default | ✔ | — | ✔ | ✔ | — | — |
 | `settings.manage` | ubah pengaturan di atas | ✔ | — | — | — | — | — |
 | `system.view` | Informasi Sistem & Pemeliharaan (versi, jumlah data) | ✔ | — | — | — | — | — |
-| `system.backup` | lihat riwayat & menjalankan backup seluruh sistem (semua farm) | ✔ | — | — | — | — | — |
+| `system.backup` | lihat riwayat, menjalankan backup seluruh sistem (semua farm), dan memasang tujuan Google Drive | ✔ | — | — | — | — | — |
 | `api_token.manage` | lihat semua / buat / cabut token API | ✔ | — | — | — | — | — |
 | `user.view` | lihat daftar & detail user | ✔ | — | — | ✔ | — | — |
 | `user.manage` | buat/ubah user, reset password, undangan | ✔ | — | — | — | — | — |
@@ -514,13 +515,13 @@ Aturan keamanan token API ⚠ (WA-7):
 
 ---
 
-#### 6.1.7 `GET /v1/settings/backups` · `POST /v1/settings/backups` — `backup.List` / `backup.Create`
+#### 6.1.7 `GET /v1/settings/backups` · `POST /v1/settings/backups` — `backup.List` / `backup.Create` · `PUT /v1/settings/backups/drive` — `backup.SetDrive`
 
 Izin `system.backup`. Backup mencakup **seluruh sistem (semua farm)**, bukan hanya farm aktif: basis data dan berkas unggahan (foto/bukti). Karena itu tabelnya tidak ber-`farm_id`, dan isinya **tidak dapat diunduh** lewat API.
 
 ```json
 { "data": {
-  "enabled": true, "drive_enabled": true, "schedule_time": "02:00", "keep_days": 14,
+  "enabled": true, "drive_enabled": true, "drive_source": "app", "schedule_time": "02:00", "keep_days": 14,
   "is_running": false, "last_success_at": "2026-12-31T02:01:10+07:00",
   "items": [ { "id": "…", "trigger": "scheduled", "status": "succeeded", "requested_by": null,
     "created_at": "2026-12-31T02:00:05+07:00", "finished_at": "2026-12-31T02:01:10+07:00",
@@ -532,6 +533,16 @@ Izin `system.backup`. Backup mencakup **seluruh sistem (semua farm)**, bukan han
 - `items` = 30 terakhir, terbaru dulu. `requested_by` = `{ "id", "name" }` untuk `manual`. `photo_count`/`photo_size` = seluruh foto yang tersimpan di backup; `new_photo_count` = yang baru pada backup itu. `local_available` = salinan basis datanya masih ada di server (dihapus setelah `keep_days` hari). `message` = sebab gagal, aman ditampilkan. `last_success_at` = terakhir kali `succeeded`.
 - Terjadwal sekali sehari mulai `schedule_time` WIB; bila server mati saat itu, dijalankan begitu hidup lagi pada hari yang sama. Foto di Drive hanya dikirim sekali (yang gagal terkirim ikut di backup berikutnya). Berkas di Drive tidak pernah dihapus oleh sistem.
 - `POST` tanpa body → `202` satu item `queued`. Galat: `409 state_conflict` `Backup masih berjalan. Tunggu sampai selesai.` ⚠ · `422 out_of_range` `Backup belum diaktifkan di server.` ⚠ (saat `enabled=false`). Tercatat di audit (`backup.create`).
+- `drive_source`: `server` (dari konfigurasi server; menang dan mengunci isian di web) \| `app` (diisi lewat `PUT`) \| `null`. Alamat dan kunci **tidak pernah** dikirim balik.
+- `PUT …/drive` mengganti tujuan pengiriman backup. Body: `url`, `secret`, `current_password` (semua wajib). Tujuan baru menerima seluruh basis data, karena itu password pemanggil diminta (batas percobaan sama dengan ganti password: 5/menit → `429`), alamat dibatasi ke Google Apps Script, dan dicatat di audit (`backup.set_drive`, tanpa alamat/kunci). `secret` disimpan terenkripsi. Berlaku mulai backup berikutnya; `200` = isi `GET`.
+
+| Field | Aturan | Pesan ⚠ |
+|---|---|---|
+| `url` | `https://script.google.com/macros/s/…/exec` (atau `/a/macros/{domain}/s/…/exec`) | `Alamat harus dari Google Apps Script dan berakhiran /exec.` |
+| `secret` | 32–128 huruf/angka | `Kunci harus 32–128 huruf atau angka.` |
+| `current_password` | password pemanggil | `Password saat ini wajib diisi.` · `Password saat ini salah.` |
+
+`409 state_conflict` `Google Drive sudah diatur di server.` ⚠ bila `drive_source=server` · `422 out_of_range` bila `enabled=false`.
 
 ### 6.2 Master Data generik (Web §12.2)
 

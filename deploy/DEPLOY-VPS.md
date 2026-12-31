@@ -112,13 +112,15 @@ Salinan di VPS tidak melindungi bila VPS hilang, jadi pasang juga Google Drive.
 VPS mengirim lewat Google Apps Script (`deploy/drive-penerima.gs`), sehingga hanya bisa menambah berkas ke satu folder, tidak bisa membaca atau menghapus isi Drive.
 
 1. **Tutup folder Drive**: Bagikan → Akses umum → **Dibatasi**. Backup berisi data customer, transaksi, akun, dan foto; penerima menolak folder yang terbuka lewat tautan.
-2. Buat kunci: `openssl rand -hex 32`.
+2. Web → Pengaturan → Backup → kartu Google Drive → **Buat Kunci**, lalu salin (jangan tutup halamannya).
 3. Dengan akun pemilik folder, buka script.google.com → New project → tempel isi `deploy/drive-penerima.gs`.
 4. Project Settings → Script properties → tambah `SECRET` = kunci tadi.
 5. Di editor pilih fungsi `cekFolder` → Run → izinkan akses. Log harus menampilkan "Folder siap dipakai".
 6. Deploy → New deployment → Web app → *Execute as*: **Me**, *Who has access*: **Anyone** → salin URL yang berakhiran `/exec`. (Siapa pun boleh memanggil, tetapi tanpa kunci ditolak.)
-7. Di `.env.prod` isi `BACKUP_DRIVE_URL` dan `BACKUP_DRIVE_SECRET`, lalu `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d api`.
-8. Web → Pengaturan → Backup → **Backup Sekarang**; kolom Google Drive harus "Terkirim".
+7. Kembali ke halaman Backup: tempel URL, isi password akun Anda, **Simpan**.
+8. Tekan **Backup Sekarang**; kolom Google Drive harus "Terkirim".
+
+Kunci tersimpan di basis data dalam bentuk tersandi (turunan `AFMS_FILE_SIGNING_KEY`); bila nilai itu berganti atau dipulihkan di server baru, isi ulang di halaman Backup. Alternatif tanpa web: `BACKUP_DRIVE_URL` dan `BACKUP_DRIVE_SECRET` di `.env.prod` (kunci dari `openssl rand -hex 32`), lalu `up -d api`. Nilai di `.env.prod` menang dan mengunci isian di web, sehingga tujuan backup hanya bisa diganti lewat server.
 
 Bila isi `drive-penerima.gs` berubah, buat versi baru lewat Deploy → Manage deployments (URL tetap). URL baru = semua foto dikirim ulang.
 

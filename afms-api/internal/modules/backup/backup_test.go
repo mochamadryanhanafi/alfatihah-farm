@@ -28,9 +28,10 @@ const dumpEnd = "\n--\n-- PostgreSQL database dump complete\n--\n"
 // receiver meniru web app Apps Script: menerima POST, membalas lewat pengalihan 302.
 type receiver struct {
 	*httptest.Server
-	files map[string][]byte
-	fail  func(name string) (status int, reply string)
-	calls int
+	files  map[string][]byte
+	fail   func(name string) (status int, reply string)
+	calls  int
+	secret string
 }
 
 func newReceiver(t *testing.T) *receiver {
@@ -51,6 +52,7 @@ func newReceiver(t *testing.T) *receiver {
 				return
 			}
 		}
+		r.secret = b.Secret
 		data, _ := base64.StdEncoding.DecodeString(b.Data)
 		sum := md5.Sum(data)
 		r.files[b.Name] = data
@@ -72,9 +74,7 @@ func newTestWorker(t *testing.T, r *receiver) (*Worker, string) {
 		_, err := io.WriteString(out, "CREATE TABLE x();"+dumpEnd)
 		return err
 	}
-	if w.drive != nil {
-		w.drive.retryDelay = time.Millisecond
-	}
+	w.retryDelay = time.Millisecond
 	at(w, "2026-12-31 01:59")
 	return w, set.UploadDir
 }
@@ -100,7 +100,7 @@ func tick(t *testing.T, w *Worker) []Backup {
 	if err := w.tick(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	o, err := NewService(w.db, w.set).List(context.Background())
+	o, err := NewService(w.db, w.set, nil).List(context.Background())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -237,7 +237,7 @@ func TestTanpaDriveDanTerhentiSaatServerMati(t *testing.T) {
 	stop := w.Start(ctx)
 	var items []Backup
 	for i := 0; i < 100; i++ {
-		o, err := NewService(w.db, w.set).List(ctx)
+		o, err := NewService(w.db, w.set, nil).List(ctx)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -260,12 +260,36 @@ func TestTanpaDriveDanTerhentiSaatServerMati(t *testing.T) {
 
 func TestKirimBerkasBesarDipecah(t *testing.T) {
 	r := newReceiver(t)
-	c := newDriveClient(r.URL, "x")
+	c := newDriveClient(r.URL, "x", 0)
 	data := bytes.Repeat([]byte("0123456789"), (maxPart+10)/10+1)
 	if err := c.send(context.Background(), "afms-db-1.sql.gz", data); err != nil {
 		t.Fatal(err)
 	}
 	if got := append(r.files["afms-db-1.sql.gz.part01"], r.files["afms-db-1.sql.gz.part02"]...); len(r.files) != 2 || !bytes.Equal(got, data) {
 		t.Fatalf("%d bagian, %d byte", len(r.files), len(got))
+	}
+}
+
+func TestTujuanDariBasisData(t *testing.T) {
+	r := newReceiver(t)
+	w, _ := newTestWorker(t, nil)
+	w.set.SealKey = []byte("kunci server")
+	ctx := context.Background()
+	sealed, err := seal(w.set.SealKey, "rahasia-drive")
+	if err != nil || bytes.Contains(sealed, []byte("rahasia")) {
+		t.Fatalf("kunci harus tersandi: %v", err)
+	}
+	if _, err := w.db.Q(ctx).Exec(ctx, `INSERT INTO backup_drive (url, sealed_secret) VALUES ($1, $2)`, r.URL, sealed); err != nil {
+		t.Fatal(err)
+	}
+	at(w, "2026-12-31 02:00")
+	if got := tick(t, w)[0]; got.Status != statusSucceeded || *got.DriveStatus != driveSent || r.secret != "rahasia-drive" {
+		t.Fatalf("%+v, kunci %q", got, r.secret)
+	}
+	// Kunci penyandi berganti: backup tetap tersimpan, dan halaman menyebut cara memperbaikinya.
+	w.set.SealKey = []byte("server baru")
+	at(w, "2027-01-01 02:00")
+	if got := tick(t, w)[0]; got.Status != statusPartial || !strings.Contains(*got.Message, "Isi ulang") {
+		t.Fatalf("%+v", got)
 	}
 }

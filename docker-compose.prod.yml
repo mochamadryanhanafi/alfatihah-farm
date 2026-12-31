@@ -20,7 +20,7 @@ x-api-env: &api-env
   AFMS_PUBLIC_BASE_URL: ${AFMS_PUBLIC_BASE_URL:?AFMS_PUBLIC_BASE_URL kosong (https://api.domainanda.id)}
   AFMS_WEB_URL: ${AFMS_WEB_URL:-}
   AFMS_UPLOAD_DIR: /data/uploads
-  # Menu Backup: salinan di volume `backups`, lalu ke Google Drive bila keduanya diisi (DEPLOY-VPS.md §6).
+  # Menu Backup: salinan di volume `backups`, lalu ke Google Drive. URL & kunci boleh kosong (diisi lewat web); bila diisi, menang.
   AFMS_BACKUP_DIR: /data/backups
   AFMS_BACKUP_DRIVE_URL: ${BACKUP_DRIVE_URL:-}
   AFMS_BACKUP_DRIVE_SECRET: ${BACKUP_DRIVE_SECRET:-}

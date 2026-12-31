@@ -12,6 +12,7 @@ import (
 func (s *Service) Register(handle func(method, path string, h httpx.HandlerFunc)) {
 	handle("GET", "/v1/settings/backups", s.handleList)
 	handle("POST", "/v1/settings/backups", s.handleCreate)
+	handle("PUT", "/v1/settings/backups/drive", s.handleSetDrive)
 }
 
 type userDTO struct {
@@ -38,6 +39,7 @@ type backupDTO struct {
 type overviewDTO struct {
 	Enabled       bool        `json:"enabled"`
 	DriveEnabled  bool        `json:"drive_enabled"`
+	DriveSource   *string     `json:"drive_source"`
 	ScheduleTime  string      `json:"schedule_time"`
 	KeepDays      int         `json:"keep_days"`
 	IsRunning     bool        `json:"is_running"`
@@ -50,7 +52,7 @@ func (s *Service) handleList(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
-	out := overviewDTO{Enabled: o.Enabled, DriveEnabled: o.DriveEnabled, ScheduleTime: scheduleTime, KeepDays: keepDays,
+	out := overviewDTO{Enabled: o.Enabled, DriveEnabled: o.DriveEnabled, DriveSource: o.DriveSource, ScheduleTime: scheduleTime, KeepDays: keepDays,
 		IsRunning: o.IsRunning, LastSuccessAt: timePtr(o.LastSuccessAt), Items: make([]backupDTO, 0, len(o.Items))}
 	for i := range o.Items {
 		out.Items = append(out.Items, toDTO(&o.Items[i]))
@@ -64,6 +66,21 @@ func (s *Service) handleCreate(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	return httpx.JSON(w, http.StatusAccepted, toDTO(b))
+}
+
+func (s *Service) handleSetDrive(w http.ResponseWriter, r *http.Request) error {
+	var in struct {
+		URL             string `json:"url"`
+		Secret          string `json:"secret"`
+		CurrentPassword string `json:"current_password"`
+	}
+	if err := httpx.Decode(r, &in); err != nil {
+		return err
+	}
+	if err := s.SetDrive(r.Context(), auth.From(r.Context()), in.URL, in.Secret, in.CurrentPassword); err != nil {
+		return err
+	}
+	return s.handleList(w, r)
 }
 
 func toDTO(b *Backup) backupDTO {

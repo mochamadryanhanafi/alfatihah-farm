@@ -33,16 +33,21 @@ const (
 	driveOff    = "off"
 )
 
-// Settings adalah konfigurasi dari lingkungan. Dir kosong = backup tidak aktif.
+// Settings adalah konfigurasi dari lingkungan. Dir kosong = backup tidak aktif. Tujuan Drive di sini mengalahkan yang
+// diisi lewat web (tabel backup_drive).
 type Settings struct {
 	Dir         string // AFMS_BACKUP_DIR
 	UploadDir   string // AFMS_UPLOAD_DIR (sumber foto/bukti)
 	DriveURL    string // AFMS_BACKUP_DRIVE_URL: web app deploy/drive-penerima.gs; kosong = tanpa Drive
 	DriveSecret string // AFMS_BACKUP_DRIVE_SECRET
+	SealKey     []byte // AFMS_FILE_SIGNING_KEY: penyandi kunci Drive di basis data; kosong = tidak bisa diisi lewat web
 }
 
 func (s Settings) enabled() bool { return s.Dir != "" }
 func (s Settings) drive() bool   { return s.DriveURL != "" && s.DriveSecret != "" }
+
+// PasswordCheck memastikan password pemanggil (modul umum).
+type PasswordCheck func(ctx context.Context, p *auth.Principal, current string) error
 
 // Backup adalah satu baris riwayat.
 type Backup struct {
@@ -60,18 +65,22 @@ type Backup struct {
 // Overview adalah isi halaman Backup.
 type Overview struct {
 	Enabled, DriveEnabled, IsRunning bool
+	DriveSource                      *string // "server" | "app"
 	LastSuccessAt                    *time.Time
 	Items                            []Backup
 }
 
 // Service melayani halaman Backup; pekerjaannya sendiri dijalankan Worker.
 type Service struct {
-	db  *db.DB
-	set Settings
+	db       *db.DB
+	set      Settings
+	password PasswordCheck
 }
 
 // NewService membuat layanan.
-func NewService(d *db.DB, set Settings) *Service { return &Service{db: d, set: set} }
+func NewService(d *db.DB, set Settings, password PasswordCheck) *Service {
+	return &Service{db: d, set: set, password: password}
+}
 
 const selectBackup = `SELECT b.id::text, b.trigger, b.status, b.requested_by::text, u.display_name, b.created_at, b.finished_at,
 	b.database_file, b.database_size, b.photo_size, b.photo_count, b.new_photo_count, b.drive_status, b.message
@@ -80,7 +89,14 @@ const selectBackup = `SELECT b.id::text, b.trigger, b.status, b.requested_by::te
 // List mengembalikan status dan riwayat terakhir.
 func (s *Service) List(ctx context.Context) (*Overview, error) {
 	q := s.db.Q(ctx)
-	o := &Overview{Enabled: s.set.enabled(), DriveEnabled: s.set.enabled() && s.set.drive()}
+	o := &Overview{Enabled: s.set.enabled()}
+	if o.Enabled {
+		source, err := driveSource(ctx, q, s.set)
+		if err != nil {
+			return nil, apperr.Internal(err)
+		}
+		o.DriveSource, o.DriveEnabled = source, source != nil
+	}
 	if err := q.QueryRow(ctx, `SELECT max(finished_at) FILTER (WHERE status = 'succeeded'), coalesce(bool_or(status IN ('queued', 'running')), false) FROM backups`).
 		Scan(&o.LastSuccessAt, &o.IsRunning); err != nil {
 		return nil, apperr.Internal(err)

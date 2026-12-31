@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { backupWarning, driveLabel, fileSize, statusLabel, type BackupItem, type BackupOverview } from './backup';
+import { backupWarning, driveLabel, fileSize, newSecret, statusLabel, type BackupItem, type BackupOverview } from './backup';
 
 const item = (p: Partial<BackupItem>): BackupItem => ({
 	id: '1', trigger: 'scheduled', status: 'succeeded', requested_by: null, created_at: '2026-12-31T02:00:00+07:00', finished_at: null,
 	database_size: 1, photo_count: 0, photo_size: 0, new_photo_count: 0, local_available: true, drive_status: 'sent', message: null, ...p
 });
 const view = (p: Partial<BackupOverview>): BackupOverview => ({
-	enabled: true, drive_enabled: true, schedule_time: '02:00', keep_days: 14, is_running: false, last_success_at: '2026-12-31T02:00:00+07:00', items: [], ...p
+	enabled: true, drive_enabled: true, drive_source: 'app', schedule_time: '02:00', keep_days: 14, is_running: false, last_success_at: '2026-12-31T02:00:00+07:00', items: [], ...p
 });
 const at = (s: string) => Date.parse(s);
 
@@ -21,6 +21,11 @@ describe('backupWarning', () => {
 	});
 	it('terlewat lebih dari 36 jam', () => expect(backupWarning(view({}), at('2027-01-01T15:00:00+07:00'))).toMatch('36 jam'));
 	it('belum aktif', () => expect(backupWarning(view({ enabled: false }), 0)).toBe('Backup belum diaktifkan di server.'));
+});
+
+it('kunci baru: 64 hex dan tidak berulang', () => {
+	expect(newSecret()).toMatch(/^[0-9a-f]{64}$/);
+	expect(newSecret()).not.toBe(newSecret());
 });
 
 it('label dan ukuran', () => {

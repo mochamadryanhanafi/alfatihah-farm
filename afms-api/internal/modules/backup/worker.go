@@ -39,20 +39,17 @@ func (e *userError) Error() string { return e.msg }
 
 // Worker menjadwalkan dan menjalankan backup. Satu instans API per basis data (topologi produksi AFMS).
 type Worker struct {
-	db    *db.DB
-	set   Settings
-	now   func() time.Time
-	dump  func(ctx context.Context, w io.Writer) error // bawaan: pg_dump
-	drive *driveClient                                 // nil = Drive belum dipasang
+	db         *db.DB
+	set        Settings
+	now        func() time.Time
+	retryDelay time.Duration                                // jeda ulang kirim ke Drive
+	dump       func(ctx context.Context, w io.Writer) error // bawaan: pg_dump
 }
 
 // NewWorker membuat pekerja.
 func NewWorker(d *db.DB, set Settings) *Worker {
-	w := &Worker{db: d, set: set, now: time.Now}
+	w := &Worker{db: d, set: set, now: time.Now, retryDelay: time.Minute}
 	w.dump = w.pgDump
-	if set.drive() {
-		w.drive = newDriveClient(set.DriveURL, set.DriveSecret)
-	}
 	return w
 }
 
@@ -163,13 +160,20 @@ func (w *Worker) run(ctx context.Context) result {
 	res.photos, res.newPhotos, res.photoSize = &count, &added, &total
 	w.prune()
 
+	failDrive := func(err error) result {
+		bad := driveFailed
+		res.status, res.driveStatus = statusPartial, &bad
+		return fail("Tersimpan di server, tetapi gagal dikirim ke Drive.", err)
+	}
+	url, secret, err := loadDrive(ctx, w.db.Q(ctx), w.set)
+	if err != nil {
+		return failDrive(err)
+	}
 	off := driveOff
 	res.status, res.driveStatus = statusSucceeded, &off
-	if w.drive != nil {
-		if err := w.sendToDrive(ctx, name, stamp); err != nil {
-			bad := driveFailed
-			res.status, res.driveStatus = statusPartial, &bad
-			return fail("Tersimpan di server, tetapi gagal dikirim ke Drive.", err)
+	if url != "" {
+		if err := w.sendToDrive(ctx, newDriveClient(url, secret, w.retryDelay), name, stamp); err != nil {
+			return failDrive(err)
 		}
 		ok := driveSent
 		res.driveStatus = &ok

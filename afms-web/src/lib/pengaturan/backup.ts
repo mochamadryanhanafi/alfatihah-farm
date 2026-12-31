@@ -19,6 +19,8 @@ export interface BackupItem {
 export interface BackupOverview {
 	enabled: boolean;
 	drive_enabled: boolean;
+	/** `server` = dari konfigurasi server (isian web terkunci), `app` = diisi di halaman ini. */
+	drive_source: string | null;
 	schedule_time: string;
 	keep_days: number;
 	is_running: boolean;
@@ -43,6 +45,11 @@ export const statusLabel = (s: string): Label => STATUS[s] ?? { text: s, tone: '
 
 const DRIVE: Record<string, string> = { sent: 'Terkirim', failed: 'Gagal', off: 'Belum dipasang' };
 export const driveLabel = (s: string | null): string => (s ? (DRIVE[s] ?? s) : '—');
+
+/** Kunci acak 64 karakter hex untuk dipasang di Apps Script dan di halaman ini. */
+export function newSecret(): string {
+	return Array.from(crypto.getRandomValues(new Uint8Array(32)), (b) => b.toString(16).padStart(2, '0')).join('');
+}
 
 export function fileSize(bytes: number | null): string {
 	if (bytes === null) return '—';

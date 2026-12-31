@@ -2,7 +2,7 @@
 
 > Dihasilkan oleh `go run ./tools/routegen` dari `docs/endpoints/*.md`. Jangan disunting tangan.
 
-Jumlah endpoint: **304**. 🔁 = wajib `Idempotency-Key`.
+Jumlah endpoint: **305**. 🔁 = wajib `Idempotency-Key`.
 
 ## [01-inti-umum.md](endpoints/01-inti-umum.md)
 
@@ -318,6 +318,7 @@ Jumlah endpoint: **304**. 🔁 = wajib `Idempotency-Key`.
 | GET | `/v1/scan/identify` | `scan.use` | Web §13.1 Scan & Trace | `scan.Identify` |  |
 | GET | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup | `backup.List` |  |
 | POST | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup (Backup Sekarang) | `backup.Create` | 🔁 |
+| PUT | `/v1/settings/backups/drive` | `system.backup` | Web §12.11 Backup (Pasang Google Drive) | `backup.SetDrive` |  |
 | GET | `/v1/settings/document-templates` | `settings.view` | Web §12.8 Template Dokumen | `settings.GetTemplates` |  |
 | PATCH | `/v1/settings/document-templates` | `settings.manage` | Web §12.8 Template Dokumen | `settings.UpdateTemplates` |  |
 | GET | `/v1/settings/general` | `settings.view` | Web §12.1 Umum | `settings.GetGeneral` |  |

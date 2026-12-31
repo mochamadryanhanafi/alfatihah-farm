@@ -286,6 +286,7 @@ var designedRoutes = []httpx.Route{
 	{Method: "GET", Path: "/v1/scan/identify", Permission: "scan.use", Screen: "Web §13.1 Scan & Trace", Handler: "scan.Identify", Idempotent: false},
 	{Method: "GET", Path: "/v1/settings/backups", Permission: "system.backup", Screen: "Web §12.11 Backup", Handler: "backup.List", Idempotent: false},
 	{Method: "POST", Path: "/v1/settings/backups", Permission: "system.backup", Screen: "Web §12.11 Backup (Backup Sekarang)", Handler: "backup.Create", Idempotent: true},
+	{Method: "PUT", Path: "/v1/settings/backups/drive", Permission: "system.backup", Screen: "Web §12.11 Backup (Pasang Google Drive)", Handler: "backup.SetDrive", Idempotent: false},
 	{Method: "GET", Path: "/v1/settings/document-templates", Permission: "settings.view", Screen: "Web §12.8 Template Dokumen", Handler: "settings.GetTemplates", Idempotent: false},
 	{Method: "PATCH", Path: "/v1/settings/document-templates", Permission: "settings.manage", Screen: "Web §12.8 Template Dokumen", Handler: "settings.UpdateTemplates", Idempotent: false},
 	{Method: "GET", Path: "/v1/settings/general", Permission: "settings.view", Screen: "Web §12.1 Umum", Handler: "settings.GetGeneral", Idempotent: false},

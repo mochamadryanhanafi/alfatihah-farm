@@ -35,23 +35,23 @@ type driveClient struct {
 	retryDelay  time.Duration
 }
 
-func newDriveClient(u, secret string) *driveClient {
+func newDriveClient(u, secret string, retryDelay time.Duration) *driveClient {
 	sum := sha256.Sum256([]byte(u))
-	return &driveClient{url: u, secret: secret, dest: hex.EncodeToString(sum[:8]), http: &http.Client{Timeout: 6 * time.Minute}, retryDelay: time.Minute}
+	return &driveClient{url: u, secret: secret, dest: hex.EncodeToString(sum[:8]), http: &http.Client{Timeout: 6 * time.Minute}, retryDelay: retryDelay}
 }
 
 // sendToDrive mengirim dump basis data, lalu foto yang belum pernah terkirim (dikemas per ±9 MB).
-func (w *Worker) sendToDrive(ctx context.Context, database, stamp string) error {
+func (w *Worker) sendToDrive(ctx context.Context, drive *driveClient, database, stamp string) error {
 	data, err := os.ReadFile(filepath.Join(w.set.Dir, dbDir, database))
 	if err != nil {
 		return err
 	}
-	if err := w.drive.send(ctx, database, data); err != nil {
+	if err := drive.send(ctx, database, data); err != nil {
 		return err
 	}
 
 	sent := map[string]bool{}
-	rows, err := w.db.Q(ctx).Query(ctx, `SELECT storage_key FROM backup_sent_files WHERE destination = $1`, w.drive.dest)
+	rows, err := w.db.Q(ctx).Query(ctx, `SELECT storage_key FROM backup_sent_files WHERE destination = $1`, drive.dest)
 	if err != nil {
 		return err
 	}
@@ -81,12 +81,12 @@ func (w *Worker) sendToDrive(ctx context.Context, database, stamp string) error 
 		if err != nil {
 			return err
 		}
-		if err := w.drive.send(ctx, name, data); err != nil {
+		if err := drive.send(ctx, name, data); err != nil {
 			return err
 		}
 		// Dicatat per arsip: bila arsip berikutnya gagal, yang sudah terkirim tidak dikirim ulang.
 		if _, err := w.db.Q(ctx).Exec(ctx, `INSERT INTO backup_sent_files (destination, storage_key, archive) SELECT $1, unnest($2::text[]), $3 ON CONFLICT DO NOTHING`,
-			w.drive.dest, keys, name); err != nil {
+			drive.dest, keys, name); err != nil {
 			return err
 		}
 		keys, pending = nil, 0

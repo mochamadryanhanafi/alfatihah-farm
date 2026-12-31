@@ -155,28 +155,10 @@ func (s *Service) ChangePassword(ctx context.Context, p *auth.Principal, current
 		return err
 	}
 
-	if wait, err := s.passwordThrottle(ctx, p.UserID); err != nil {
+	if err := s.confirmPassword(ctx, p, current); err != nil {
 		return err
-	} else if wait > 0 {
-		return apperr.RateLimited(wait)
 	}
-
 	q := s.db.Q(ctx)
-	var hash string
-	if err := q.QueryRow(ctx, `SELECT password_hash FROM users WHERE id = $1`, p.UserID).Scan(&hash); err != nil {
-		if db.IsNoRows(err) {
-			return apperr.Unauthenticated()
-		}
-		return apperr.Internal(err)
-	}
-	ok, err := auth.VerifyPassword(hash, current)
-	if err != nil {
-		return apperr.Internal(err)
-	}
-	if !ok {
-		v.Add("current_password", apperr.FieldInvalid, "Password saat ini salah.")
-		return v.Err()
-	}
 	if next == current {
 		v.Add("new_password", apperr.FieldInvalid, "Password baru harus berbeda dari password saat ini.")
 		return v.Err()
@@ -195,6 +177,37 @@ func (s *Service) ChangePassword(ctx context.Context, p *auth.Principal, current
 	}
 	if err := audit.Write(ctx, q, audit.Entry{Action: "account.change_password", EntityType: "user", EntityID: p.UserID}); err != nil {
 		return apperr.Internal(err)
+	}
+	return nil
+}
+
+// ConfirmPassword memastikan password pemanggil sebelum tindakan sensitif di modul lain. Galat dan batas laju sama
+// dengan ganti password (field current_password; 5 percobaan/menit → 429).
+func ConfirmPassword(ctx context.Context, d *db.DB, p *auth.Principal, current string) error {
+	return (&Service{db: d, now: time.Now}).confirmPassword(ctx, p, current)
+}
+
+func (s *Service) confirmPassword(ctx context.Context, p *auth.Principal, current string) error {
+	if wait, err := s.passwordThrottle(ctx, p.UserID); err != nil {
+		return err
+	} else if wait > 0 {
+		return apperr.RateLimited(wait)
+	}
+	var hash string
+	if err := s.db.Q(ctx).QueryRow(ctx, `SELECT password_hash FROM users WHERE id = $1`, p.UserID).Scan(&hash); err != nil {
+		if db.IsNoRows(err) {
+			return apperr.Unauthenticated()
+		}
+		return apperr.Internal(err)
+	}
+	ok, err := auth.VerifyPassword(hash, current)
+	if err != nil {
+		return apperr.Internal(err)
+	}
+	if !ok {
+		var v apperr.Validation
+		v.Add("current_password", apperr.FieldInvalid, "Password saat ini salah.")
+		return v.Err()
 	}
 	return nil
 }
