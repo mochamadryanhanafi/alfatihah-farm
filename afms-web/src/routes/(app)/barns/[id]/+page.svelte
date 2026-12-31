@@ -40,7 +40,7 @@
 			<!-- TODO(design): "Cetak QR" web-only (kontrak 03 §5.1.4) — tidak dirender. -->
 		</div>
 		{#if p.unassigned_count > 0}<p class="k-muted" style="margin:0 0 12px">{nf(p.unassigned_count)} ekor belum punya blok.</p>{/if}
-		<BlockMap blocks={p.blocks} emptyText="Kandang ini belum punya blok." />
+		<BlockMap blocks={p.blocks ?? []} emptyText="Kandang ini belum punya blok." />
 	</Card>
 
 	<div class="k-split eq">

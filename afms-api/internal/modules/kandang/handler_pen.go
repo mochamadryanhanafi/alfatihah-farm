@@ -69,22 +69,22 @@ type blockDetailDTO struct {
 }
 
 type penDTO struct {
-	ID               string     `json:"id"`
-	Name             string     `json:"name"`
-	Code             string     `json:"code"`
-	FarmName         *string    `json:"farm_name,omitempty"`
-	Capacity         int        `json:"capacity"`
-	Population       int        `json:"population"`
-	UtilizationPct   float64    `json:"utilization_pct"`
-	BlockCount       int        `json:"block_count"`
-	FilledBlockCount int        `json:"filled_block_count"`
-	AvgWeightG       *int64     `json:"avg_weight_g"`
-	TotalWeightG     *int64     `json:"total_weight_g,omitempty"`
-	SickCount        int        `json:"sick_count"`
-	QuarantinedCount *int       `json:"quarantined_count,omitempty"`
-	UnassignedCount  *int       `json:"unassigned_count,omitempty"`
-	Blocks           []blockDTO `json:"blocks,omitempty"`
-	AllowedActions   []string   `json:"allowed_actions"`
+	ID               string      `json:"id"`
+	Name             string      `json:"name"`
+	Code             string      `json:"code"`
+	FarmName         *string     `json:"farm_name,omitempty"`
+	Capacity         int         `json:"capacity"`
+	Population       int         `json:"population"`
+	UtilizationPct   float64     `json:"utilization_pct"`
+	BlockCount       int         `json:"block_count"`
+	FilledBlockCount int         `json:"filled_block_count"`
+	AvgWeightG       *int64      `json:"avg_weight_g"`
+	TotalWeightG     *int64      `json:"total_weight_g,omitempty"`
+	SickCount        int         `json:"sick_count"`
+	QuarantinedCount *int        `json:"quarantined_count,omitempty"`
+	UnassignedCount  *int        `json:"unassigned_count,omitempty"`
+	Blocks           *[]blockDTO `json:"blocks,omitempty"` // nil = daftar kandang; di detail selalu dikirim, walau kosong
+	AllowedActions   []string    `json:"allowed_actions"`
 }
 
 func penActions(p *auth.Principal) []string {
@@ -100,10 +100,11 @@ func toPenDTO(p *auth.Principal, v PenView, detail bool) penDTO {
 	if detail {
 		d.FarmName = &v.FarmName
 		d.TotalWeightG, d.QuarantinedCount, d.UnassignedCount = &v.TotalWeightG, &v.QuarantinedCount, &v.UnassignedCount
-		d.Blocks = make([]blockDTO, 0, len(v.Blocks))
+		blocks := make([]blockDTO, 0, len(v.Blocks))
 		for _, b := range v.Blocks {
-			d.Blocks = append(d.Blocks, toBlockDTO(b))
+			blocks = append(blocks, toBlockDTO(b))
 		}
+		d.Blocks = &blocks
 	}
 	return d
 }

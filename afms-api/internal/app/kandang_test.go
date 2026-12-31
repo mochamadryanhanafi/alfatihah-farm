@@ -232,6 +232,13 @@ func TestKandangPenBlokDanPeran(t *testing.T) {
 	if dig(k.get("manager", "/v1/pens/"+penK1).Body, "data", "unassigned_count").(float64) != 2 {
 		t.Fatal("unassigned_count mau 2")
 	}
+	// Kandang tanpa blok: `blocks` tetap dikirim sebagai daftar kosong (kontrak 03 §3), bukan dihilangkan.
+	k.exec(`INSERT INTO pens (id, farm_id, name, code) VALUES ($1, $2, 'Kandang Kosong', 'KZ')`, devUUID(5004), DevFarmID)
+	r = k.get("manager", "/v1/pens/"+devUUID(5004))
+	k.mustStatus(r, 200)
+	if bs, ok := dig(r.Body, "data", "blocks").([]any); !ok || len(bs) != 0 {
+		t.Fatalf("kandang tanpa blok: blocks = %v", dig(r.Body, "data", "blocks"))
+	}
 	k.mustErr(k.get("manager", "/v1/pens/"+devUUID(777)), 404, "not_found")
 	k.mustErr(k.get("manager", "/v1/pens/bukan-uuid"), 404, "not_found")
 
