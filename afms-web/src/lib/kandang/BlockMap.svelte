@@ -11,12 +11,14 @@
 	}: { blocks: readonly Block[]; emptyText?: string; /** Tampilkan legenda warna (cukup sekali per halaman). */ legend?: boolean } = $props();
 
 	const lines = $derived(groupBlocksIntoLines(blocks));
+	// Satu huruf = satu kolom. Bila hanya ada satu kelompok atau ada yang sangat panjang (Portable P1–P21), petak disusun menyamping.
+	const grid = $derived(lines.length === 1 || lines.some((l) => l.blocks.length > 10));
 </script>
 
 {#if blocks.length === 0}
 	<p class="empty">{emptyText}</p>
 {:else}
-	<div class="map">
+	<div class="map" class:grid>
 		{#each lines as line (line.key)}
 			<div class="line">
 				<h4>{line.title}</h4>
@@ -49,7 +51,7 @@
 {/if}
 
 <style>
-	.empty {
+	p.empty {
 		margin: 0;
 		padding: 16px 0;
 		font: 400 14px/20px var(--font-sans);
@@ -59,6 +61,17 @@
 		display: grid;
 		gap: 16px;
 		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	}
+	.map.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.map.grid ul {
+		grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+	}
+	.map.grid .petak {
+		box-sizing: border-box;
+		height: 100%;
+		align-content: start;
 	}
 	h4 {
 		margin: 0 0 8px;
