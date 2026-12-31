@@ -22,7 +22,7 @@ export function toValues(fd: FormData): Values {
 const trim = (v: string | undefined) => (v ?? '').trim();
 /** Teks opsional: kosong → null. */
 const opt = (v: string | undefined) => (trim(v) === '' ? null : trim(v));
-const isOn = (v: string | undefined) => v === 'on' || v === 'true';
+export const isOn = (v: string | undefined) => v === 'on' || v === 'true';
 /** "12,5" atau "12.5" → 12.5; salah → NaN. */
 export function parseDecimal(v: string | undefined): number {
 	const s = trim(v).replace(/\s/g, '').replace(',', '.');

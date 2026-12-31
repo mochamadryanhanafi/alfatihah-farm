@@ -63,6 +63,10 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | GET | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup | `backup.List` | |
 | POST | `/v1/settings/backups` | `system.backup` | Web §12.11 Backup (Backup Sekarang) | `backup.Create` | 🔁 |
 | PUT | `/v1/settings/backups/drive` | `system.backup` | Web §12.11 Backup (Pasang Google Drive) | `backup.SetDrive` | |
+| GET | `/v1/settings/email` | `system.email` | Web §12.12 Email | `email.Get` | |
+| PUT | `/v1/settings/email` | `system.email` | Web §12.12 Email (Pengirim) | `email.Update` | |
+| PATCH | `/v1/settings/email` | `system.email` | Web §12.12 Email (Keamanan Akun) | `email.UpdatePolicy` | |
+| POST | `/v1/settings/email/test` | `system.email` | Web §12.12 Email (Kirim Email Percobaan) | `email.SendTest` | 🔁 |
 | GET | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.List` | |
 | POST | `/v1/api-tokens` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Create` | 🔁 |
 | DELETE | `/v1/api-tokens/{id}` | `api_token.manage` | Web §12.9 Integrasi | `apitoken.Revoke` | |
@@ -156,7 +160,7 @@ Pembersihan cache sistem (`TODO(design)` di `DESIGN.md` §12.10), snapshot perfo
 | POST | `/v1/payrolls/{id}/cancel` | `payroll.void` | Web §7.5 (Batalkan) | `payroll.Cancel` | 🔁 |
 | PUT | `/v1/employees/{id}/salary` | `payroll.manage` | Web §7.1 (seksi Gaji) | `employee.UpdateSalary` | |
 
-Jumlah: **104 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
+Jumlah: **111 endpoint**. Catatan 🔁: semua `POST` yang membuat data/mengubah status bertanda 🔁. **Pengecualian** (alasan di §8 WA-6): tiga `POST` **tanpa efek tulis** — `settings/numbering/preview`, `partners/{id}/settlements/preview`, `auth/validate-invitation` — dan satu `POST` publik, `auth/accept-invitation` (tanpa identitas pengguna untuk kunci; token undangan sekali pakai menjamin keamanan ulang). `PUT`, `PATCH`, dan `DELETE` tidak memakai 🔁 (sudah idempoten atau dijaga `version`, KONV §7).
 
 Pola path: tidak ada dua pola yang berbeda hanya pada nama parameter; literal (`preview`, `bulk-actions`, `identify`, `trends`) hanya berdampingan dengan `{param}` pada kedalaman yang **lebih tangguh** (literal selalu lebih spesifik daripada `{param}` di segmen yang sama pada ServeMux Go 1.22+; tidak ada pasangan `/a/{x}/b` vs `/a/b/{y}`). Pemeriksaan terhadap `ROUTES.md`: tidak ada `method + path` yang sama dengan 199 rute lama.
 
@@ -170,6 +174,7 @@ Pola `domain.aksi`, algoritma `can()` sama dengan `RBAC.md` §2 (`domain.*` dan 
 | `settings.manage` | ubah pengaturan di atas | ✔ | — | — | — | — | — |
 | `system.view` | Informasi Sistem & Pemeliharaan (versi, jumlah data) | ✔ | — | — | — | — | — |
 | `system.backup` | lihat riwayat, menjalankan backup seluruh sistem (semua farm), dan memasang tujuan Google Drive | ✔ | — | — | — | — | — |
+| `system.email` | mengatur akun email pengirim seluruh sistem dan sakelar keamanan akun (§6.1.8) | ✔ | — | — | — | — | — |
 | `api_token.manage` | lihat semua / buat / cabut token API | ✔ | — | — | — | — | — |
 | `user.view` | lihat daftar & detail user | ✔ | — | — | ✔ | — | — |
 | `user.manage` | buat/ubah user, reset password, undangan | ✔ | — | — | — | — | — |
@@ -246,6 +251,7 @@ Nilai dikirim API (`snake_case`); label Indonesia hanya padanan untuk web.
 | 422 | `selection_changed` | jumlah butir terpilih (`select all matching`) berbeda dari `expected_count` |
 | 422 | `import_has_errors` | impor tidak dapat diproses karena masih ada baris `error` |
 | 422 | `invitation_invalid` | token undangan salah / kedaluwarsa / sudah dipakai |
+| 422 | `email_failed` | email tidak dapat dikirim (§6.1.8, `01` §5.23) |
 
 ## 5. Skema & pola bersama
 
@@ -326,6 +332,8 @@ Tepat satu dari `ids` / `filter` (`Pilih ternak terlebih dahulu.` ⚠, `required
 | `memberships` | `[{ "farm": Ref, "role": { "id","code","name" } }]` | hanya farm yang boleh dikelola pemanggil |
 | `employee` | `Ref` \| null | Data ABK terhubung |
 | `invitation` | `{ "sent_at", "expires_at" }` \| null | hanya `status=invited` |
+| `email_verified_at` | datetime \| null | saat pemilik membuktikan email ini miliknya; kosong lagi bila email diubah |
+| `must_change_password` | boolean | password dibuat/direset admin dan belum diganti pemiliknya |
 | `version` | integer | hanya detail |
 | `allowed_actions` | string[] | `edit`, `reset_password`, `resend_invitation` (hanya `invited`) |
 
@@ -544,6 +552,45 @@ Izin `system.backup`. Backup mencakup **seluruh sistem (semua farm)**, bukan han
 
 `409 state_conflict` `Google Drive sudah diatur di server.` ⚠ bila `drive_source=server` · `422 out_of_range` bila `enabled=false`.
 
+#### 6.1.8 `GET` · `PUT` · `PATCH /v1/settings/email` · `POST /v1/settings/email/test` — `email.Get` / `email.Update` / `email.UpdatePolicy` / `email.SendTest`
+
+Izin `system.email`. Satu akun email pengirim untuk **seluruh sistem (semua farm)**: undangan, atur ulang kata sandi, kode verifikasi, dan pemberitahuan. Siapa pun yang menguasai server email dapat membaca tautan itu, karena itu `PUT` dan `PATCH` meminta password pemanggil (5 percobaan/menit → `429`) dan tercatat di audit tanpa nilai (`email.update`, `email.update_policy`).
+
+```json
+{ "data": {
+  "configured": true, "active": true, "link_ready": true,
+  "host": "smtp.example.com", "port": 465, "username": "sistem@example.com", "password_set": true,
+  "sender_email": "sistem@example.com", "sender_name": "Alfatihah Farm",
+  "tested_at": "2026-12-31T14:02:10+07:00", "last_sent_at": "2026-12-31T14:02:10+07:00",
+  "last_error": null, "last_error_at": null,
+  "require_first_login": false, "require_change_code": false, "first_login_pending": 3
+} }
+```
+- `active` = tersimpan **dan** email percobaan pernah diterima server email dengan pengaturan sekarang. Selama `false`, undangan memakai tautan manual, lupa password tidak tersedia, dan kedua sakelar tidak berlaku, sehingga tidak ada akun yang terkunci karena email salah atur.
+- `link_ready` = alamat web (`AFMS_WEB_URL`) sudah diatur di server. Bila `false`, tautan tidak dikirim lewat email.
+- Password email disimpan terenkripsi dan **tidak pernah** dikirim balik. `last_error` adalah sebab yang aman ditampilkan.
+- `first_login_pending` = jumlah akun aktif yang akan diminta verifikasi saat `require_first_login` menyala.
+
+`PUT` (mengganti pengirim):
+
+| Field | Aturan | Pesan ⚠ |
+|---|---|---|
+| `host` | nama server, bukan alamat IP; tujuan di jaringan internal ditolak saat mengirim | `Nama server email tidak valid.` |
+| `port` | `465` (TLS) \| `587` \| `2525` (STARTTLS wajib) | `Port harus 465, 587, atau 2525.` |
+| `username` | 1–254 | `Username wajib diisi.` |
+| `password` | ≤ 256; boleh dikosongkan hanya bila `host`, `port`, dan `username` tidak berubah | `Password email wajib diisi.` |
+| `sender_email` | format email | `Format email tidak valid.` |
+| `sender_name` | 1–100 | `Nama pengirim wajib diisi.` |
+| `current_password` | password akun pemanggil | sama dengan §6.1.7 |
+
+Setiap `PUT` mengosongkan `tested_at`. Respons `200` = isi `GET`.
+
+`PATCH` (sakelar): `require_first_login`, `require_change_code` (boolean, opsional), `current_password` (wajib). Menyalakan saat `active=false` → `409 state_conflict` `Kirim email percobaan sampai berhasil sebelum menyalakan ini.` ⚠.
+
+`POST …/test`: body `to` (opsional; bawaan email pemanggil). Berhasil → `200` = isi `GET` dengan `tested_at` baru (server email **menerima** pesan; kotak masuk tetap perlu diperiksa). Gagal → `422 email_failed` dengan sebab. Belum tersimpan → `409 state_conflict` `Simpan pengaturan email dulu.` ⚠. Paling banyak 5 percobaan/menit → `429`.
+
+Pemberitahuan dan tautan lupa password diantrekan bersama transaksinya, lalu dikirim di latar belakang dan dicoba ulang (paling banyak 5 kali, selama isinya masih berlaku). Undangan dan kode dikirim langsung supaya kegagalannya segera terlihat.
+
 ### 6.2 Master Data generik (Web §12.2)
 
 **Keputusan desain:** satu kelompok endpoint `/v1/master-data/{dataset}` untuk **24 set data referensi**, bukan 24 × 5 endpoint terpisah. Alasan: `DESIGN.md` §12.2 menyatakan "satu pola untuk semua" (daftar bertabel dengan Cari/Semua status/Export, form satu seksi, Ubah/Hapus, kode boleh kosong = otomatis). Ketegasan tipe dijaga oleh **katalog** (`GET /v1/master-data`): tiap dataset punya daftar field bertipe (`field_type`, wajib, batas, enum, rujukan) yang divalidasi server; field tak dikenal → `400 bad_request`; tipe/batas salah → `422 validation_failed` dengan `fields[]` baku. Tabel skema tiap dataset ada di §6.2.1 dan identik dengan isi katalog. Data dengan aturan bisnis khusus **tetap punya endpoint sendiri** (`stock-items` `03`, customer `05`, mitra `06`/§6.14, ABK `06`) dan **tidak** ada di katalog ini.
@@ -680,10 +727,10 @@ Aturan: nonaktifkan = `PATCH is_active=false`; butir nonaktif tidak muncul di lo
 | `password` | string | tidak | 8–128; **atau** `send_invitation = true` | `Password minimal 8 karakter.` |
 | `send_invitation` | boolean | tidak | bawaan `true` bila `password` kosong; tepat satu dari (`password`, `send_invitation=true`) | `Isi password atau kirim undangan.` (`required`) |
 
-Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery": "email" | "manual", "setup_url": "…" } | null }`; `setup_url` **hanya** bila `delivery=manual` (saluran email belum dikonfigurasi, WA-10) dan hanya sekali. `status=invited` bila tanpa `password`, selain itu `active`.
+Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery": "email" | "manual", "setup_url": "…" } | null }`; `setup_url` **hanya** bila `delivery=manual` (email belum aktif, §6.1.8, atau gagal terkirim) dan hanya sekali. `delivery_failed=true` ⇔ email aktif tetapi pengirimannya gagal. Password yang diisi admin adalah password sementara (`must_change_password=true`). `status=invited` bila tanpa `password`, selain itu `active`.
 
 `GET /v1/users/{id}` → `User` detail (`version`). `PATCH /v1/users/{id}` — `version` + `name`, `email`, `phone`, `language`, `is_active`, `memberships` (**ganti seluruhnya**), `employee_id`; respons `200` + `User`. Aturan:
-- `email` boleh diubah admin (`01`: *Email hanya bisa diubah oleh admin*); email baru dipakai login berikutnya; sesi aktif tetap.
+- `email` boleh diubah admin (`01`: *Email hanya bisa diubah oleh admin*); email baru dipakai login berikutnya; sesi aktif tetap. `email_verified_at` dikosongkan, dan undangan serta kode yang terkirim ke alamat lama **dicabut** (akun `invited` perlu dikirimi undangan lagi).
 - `is_active=false` → mencabut **semua sesi dan token API** user; login berikutnya mendapat `Akun Anda nonaktif…` (`01` §5.1).
 - Penjagaan: tidak boleh menonaktifkan/mencabut role `super_admin` dari **super admin terakhir** farm (`409 state_conflict`, `Tidak dapat menonaktifkan super admin terakhir.` ⚠); tidak boleh mencabut hak `user.manage` dari **diri sendiri** (`409 state_conflict`, `Anda tidak dapat mencabut hak akses kelola user dari diri sendiri.` ⚠).
 - Menghapus keanggotaan farm tertentu: tidak dengan `DELETE` — kirim `memberships` tanpa farm itu.
@@ -715,10 +762,10 @@ Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery", "setup
 
 | Field | Tipe | Wajib | Validasi |
 |---|---|---|---|
-| `mode` | `send_invitation` \| `set_password` | ya | |
+| `mode` | `send_invitation` \| `set_password` \| `require_change` | ya | |
 | `password` | string | bila `set_password` | 8–128 (`Password minimal 8 karakter.`) |
 
-`send_invitation` → email berisi tautan atur ulang (berlaku 7 hari ⚠); kata sandi lama tetap berlaku sampai dipakai. `set_password` → admin menentukan kata sandi (disampaikan lewat jalur aman; **disarankan** `send_invitation`). Keduanya **mencabut semua sesi** user (kecuali sesi pemanggil bila mengubah dirinya). Respons `204`; bila `mode=send_invitation` dan `delivery=manual` → `200` + `{ "data": { "invitation": { "delivery": "manual", "setup_url": "…", "expires_at": "…" } } }` ⚠. Tidak boleh pada akun `inactive` (`409 state_conflict`).
+`send_invitation` → email berisi tautan atur ulang (berlaku 7 hari ⚠); kata sandi lama tetap berlaku sampai dipakai. `set_password` → admin menentukan kata sandi (disampaikan lewat jalur aman; **disarankan** `send_invitation`). Password yang ditentukan admin untuk akun lain menjadi password sementara (`must_change_password=true`). `require_change` → password tetap, tetapi pemiliknya harus verifikasi email dan menggantinya saat login berikutnya; hanya bila `require_first_login` berlaku (`409 state_conflict` `Nyalakan dulu verifikasi login pertama di Pengaturan → Email.` ⚠). Semuanya **mencabut semua sesi** user (kecuali sesi pemanggil bila mengubah dirinya). Respons `204`; bila `mode=send_invitation` dan `delivery=manual` → `200` + `{ "data": { "invitation": { "delivery": "manual", "setup_url": "…", "expires_at": "…" } } }` ⚠. Tidak boleh pada akun `inactive` (`409 state_conflict`).
 
 `POST /v1/auth/validate-invitation` (publik) — body `{ "token": string }` → `200` `{ "data": { "name": "Budi Santoso", "email_masked": "b***@example.com", "expires_at": "…" } }`. Tidak memuat peran/farm/izin. Dibatasi 10 percobaan/menit per IP (`429`). Token tak sah → `422 invitation_invalid`.
 
@@ -726,10 +773,10 @@ Respons `201`: `{ "data": User, "invitation": { "expires_at", "delivery", "setup
 
 | Field | Tipe | Wajib | Validasi | Pesan galat |
 |---|---|---|---|---|
-| `token` | string | ya | belum dipakai, belum kedaluwarsa (7 hari ⚠) | `422 invitation_invalid`: `Undangan tidak valid atau sudah kedaluwarsa. Hubungi admin farm.` |
+| `token` | string | ya | belum dipakai, belum kedaluwarsa (7 hari ⚠; tautan lupa password 30 menit) | `422 invitation_invalid`: `Undangan tidak valid atau sudah kedaluwarsa. Hubungi admin farm.` |
 | `new_password` | string | ya | 8–128 | `Password minimal 8 karakter.` |
 
-Respons `204`; **tidak** membuat sesi (pengguna login lewat `POST /v1/auth/login`). Efek: kata sandi diset, `status=active`, token undangan dihabiskan, sesi lama (jika ada) dicabut. Dibatasi 5 percobaan/menit per IP. Pemutaran ulang setelah berhasil → `422 invitation_invalid` (token sudah habis) — itulah jaminan "tanpa 🔁" (WA-6). Token undangan acak 256-bit, disimpan ter-hash, dikirim hanya di tautan; tidak masuk log.
+Respons `204`; **tidak** membuat sesi (pengguna login lewat `POST /v1/auth/login`). Efek: kata sandi diset, `status=active`, `must_change_password=false`, `email_verified_at` terisi bila tautannya dikirim lewat email, token undangan dihabiskan, sesi lama (jika ada) dicabut. Dibatasi 5 percobaan/menit per IP. Pemutaran ulang setelah berhasil → `422 invitation_invalid` (token sudah habis) — itulah jaminan "tanpa 🔁" (WA-6). Token undangan acak 256-bit, disimpan ter-hash, dikirim hanya di tautan; tidak masuk log.
 
 ---
 
@@ -1623,7 +1670,7 @@ Semua butir di bawah adalah keputusan dokumen ini (⚠) sampai dijawab produk/ba
 7. **WA-6 ⚠ Pengecualian 🔁** (permintaan: semua `POST` bermutasi 🔁): `auth/accept-invitation` dikecualikan (publik, tanpa identitas untuk kunci idempotensi; token sekali pakai menggantikan; sama dengan `login`/`refresh`, KONV §11); tiga `POST` tanpa efek tulis (`numbering/preview`, `settlements/preview`, `validate-invitation`) mengikuti preseden `POST /v1/sales-orders/preview`. Setujui atau beri 🔁 dengan kunci per (IP, hash token).
 8. **WA-7 ⚠ Token API.** Bertindak sebagai pemiliknya dengan izin saat itu, terikat satu farm, tanpa akses ke endpoint administrasi, batas 20 token, `expires_on` opsional. Apakah token perlu **scope** terpisah (mis. hanya baca)? Pemakaian oleh "aplikasi Android/iOS" (`DESIGN.md` §12.9) bertentangan dengan alur login 15 menit — apakah token API memang menggantikan login di klien tertentu?
 9. **WA-9 ⚠ KPI ABK.** Bobot KPI aktif ≠ 100 hanya memberi peringatan, bukan galat (mengedit satu per satu mustahil bila ditolak). Rumus skor saat total ≠ 100 (dinormalkan?) belum ada (B12).
-10. **WA-10 ⚠ Saluran undangan.** Arsitektur belum memuat layanan email/WhatsApp. Di sini: `delivery=email` bila dikonfigurasi, selain itu `manual` + `setup_url` sekali tampil. Tautan berlaku 7 hari. Pilih saluran (email SMTP, WhatsApp/CekatAI) dan umur token.
+10. **WA-10 Saluran undangan.** Diputuskan pemilik 31 Des 2026: email SMTP yang diatur di web (§6.1.8); selain itu `manual` + `setup_url` sekali tampil. Tautan berlaku 7 hari ⚠.
 
 **Impor/ekspor/aksi massal**
 

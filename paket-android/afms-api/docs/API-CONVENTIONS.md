@@ -116,6 +116,7 @@ Saringan lain (`pen_id`, `customer_id`, …) ditulis per endpoint. Urutan bawaan
 | 401 | `invalid_credentials` | login: email/password salah | galat login 401 |
 | 401 | `unauthenticated` | token tidak ada / kedaluwarsa / dicabut | coba refresh sekali → layar *Sesi berakhir* |
 | 403 | `account_inactive` | login: akun nonaktif | galat login 403 |
+| 403 | `password_change_required` | password sementara belum diganti (`01` §5.24); di Android juga dijawab saat login | akhiri sesi, tampilkan `message` di layar login |
 | 403 | `forbidden` | izin tidak cukup | layar *Tidak memiliki akses* |
 | 403 | `farm_forbidden` | pengguna bukan anggota farm di `X-Farm-Id` | sama |
 | 404 | `not_found` | sumber daya tidak ada **atau** di luar farm/hak pengguna | layar *Data tidak ditemukan* |

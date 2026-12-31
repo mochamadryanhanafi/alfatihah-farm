@@ -23,7 +23,7 @@ Mengikuti `../API-CONVENTIONS.md` (selanjutnya **KONV**). Dokumen ini hanya menu
 | P-02 Sheet pemilih generik | `GET /v1/lookups/{name}` (kerangka; isi per modul) |
 | Semua form berfoto/berkas | `POST /v1/uploads` |
 
-Di luar cakupan: reset password mandiri (tidak ada di spesifikasi: “Lupa password? Hubungi admin farm.”), push/FCM, pencarian menu (lokal di aplikasi), isi PDF.
+Di luar cakupan: push/FCM, pencarian menu (lokal di aplikasi), isi PDF.
 
 ## 2. Indeks endpoint
 
@@ -32,10 +32,13 @@ Di luar cakupan: reset password mandiri (tidak ada di spesifikasi: “Lupa passw
 | POST | `/v1/auth/login` | publik | AFMS-002 | `identity.Login` | |
 | POST | `/v1/auth/refresh` | publik | AFMS-001, AFMS-014 | `identity.Refresh` | |
 | POST | `/v1/auth/logout` | — | AFMS-901 | `identity.Logout` | |
+| POST | `/v1/auth/forgot-password` | publik | Web halaman Lupa Password | `account.ForgotPassword` | |
 | GET | `/v1/me` | — | AFMS-001, AFMS-002, AFMS-901 | `identity.GetMe` | |
 | GET | `/v1/farms` | — | AFMS-013 | `identity.ListFarms` | |
 | PATCH | `/v1/me` | — | AFMS-902, AFMS-904 | `account.UpdateProfile` | |
 | POST | `/v1/me/password` | — | AFMS-903 | `account.ChangePassword` | 🔁 |
+| POST | `/v1/me/email-code` | — | AFMS-903, Web halaman Verifikasi Akun | `account.SendEmailCode` | 🔁 |
+| POST | `/v1/me/first-login` | — | Web halaman Verifikasi Akun | `account.CompleteFirstLogin` | 🔁 |
 | GET | `/v1/web-links` | — | AFMS-906 | `account.ListWebLinks` | |
 | GET | `/v1/meta` | publik | AFMS-001, AFMS-014, AFMS-905 | `meta.Get` | |
 | GET | `/v1/home` | `dashboard.view` | AFMS-003, AFMS-004, AFMS-005, AFMS-006, P-12 | `home.GetDashboard` | |
@@ -253,13 +256,14 @@ Judul & keterangan kartu adalah copy tetap aplikasi.
 |---|---|---|
 | 401 `unauthenticated` | `Sesi Anda berakhir. Demi keamanan, silakan masuk kembali untuk melanjutkan.` | `sesi` |
 | 403 `forbidden` / `farm_forbidden` | `Anda tidak memiliki akses. Halaman ini tidak termasuk hak akses akun Anda. Hubungi admin farm bila Anda memerlukannya.` | `akses` |
+| 403 `password_change_required` | `Password sementara harus diganti dulu. Buka AFMS di browser untuk memverifikasi email dan membuat password baru.` ⚠ | kembali ke Login |
 | 404 `not_found` | `Data tidak ditemukan. Data yang Anda buka mungkin sudah dihapus atau dipindahkan.` | `tidak-ditemukan` |
 | 426 `upgrade_required` | `Aplikasi perlu diperbarui. Versi ini sudah tidak didukung. Perbarui aplikasi untuk melanjutkan.` | `perbarui` |
 | 500 `internal` | `Server tidak dapat dihubungi. Aplikasi belum bisa terhubung ke server. Coba lagi beberapa saat lagi.` | `server` |
 | 503 `maintenance` | `Sedang pemeliharaan. Sistem sedang diperbarui. Silakan coba lagi nanti.` | `pemeliharaan` |
 | 422 `validation_failed` (banner) | `Ada isian yang belum benar.` (KONV §6) | — |
 
-Urutan pemeriksaan tiap permintaan: `503 maintenance` → `426 upgrade_required` → `429` → `401` → `403 farm_forbidden` → `403 forbidden` → validasi. `GET /v1/meta` dan `GET /v1/health` **tidak pernah** menjawab 426/503-pemeliharaan (agar Splash bisa membaca statusnya).
+Urutan pemeriksaan tiap permintaan: `503 maintenance` → `426 upgrade_required` → `429` → `401` → `403 farm_forbidden` → `403 password_change_required` → `403 forbidden` → validasi. `GET /v1/meta` dan `GET /v1/health` **tidak pernah** menjawab 426/503-pemeliharaan (agar Splash bisa membaca statusnya).
 
 ### 4.2 `Target` — tujuan navigasi (beranda, notifikasi)
 
@@ -282,6 +286,8 @@ Server hanya mengirim `Target` yang boleh dibuka pengguna; bila tidak boleh, fie
 | `phone` | string \| null | |
 | `language` | enum §3.3 | preferensi tersimpan |
 | `version` | integer | untuk `PATCH /v1/me` |
+| `must_change_password` | boolean | `true` = password sementara belum diganti; hanya §5.24 yang bisa dipakai |
+| `password_code_required` | boolean | `true` = ubah password (§5.7) memerlukan `email_code` |
 | `farms` | `FarmAccess[]` | minimal 1; urut nama |
 
 ### 4.4 `FarmAccess` (izin dihitung **per farm**)
@@ -469,6 +475,7 @@ Respons `200`:
 |---|---|---|---|
 | 401 | `invalid_credentials` | email tidak dikenal **atau** password salah (tidak dibedakan) | `Email atau password salah. Periksa kembali, lalu coba lagi.` |
 | 403 | `account_inactive` | kredensial benar, akun nonaktif **atau** tidak terdaftar di farm mana pun ⚠ | `Akun Anda nonaktif. Hubungi admin farm untuk mengaktifkannya.` |
+| 403 | `password_change_required` | kredensial benar, password sementara belum diganti, **dan** `X-App-Platform: android` (halaman verifikasi hanya ada di web); sesi tidak dibuat | §4.1 |
 | 429 | `rate_limited` | > 5 percobaan/menit per (email, IP); `Retry-After: 60` | `Terlalu banyak percobaan. Tunggu 1 menit, lalu coba lagi.` |
 | 422 | `validation_failed` | field kosong/salah bentuk | `fields[]` di atas |
 
@@ -476,6 +483,7 @@ Aturan:
 - `account_inactive` hanya dijawab **setelah** password terverifikasi (tidak membocorkan keberadaan akun).
 - Percobaan gagal maupun berhasil dihitung pembatas laju; verifikasi password waktu-konstan.
 - Bahasa pesan mengikuti `Accept-Language` (sakelar `ID | EN` di layar login); login berhasil **tidak** mengubah `user.language`.
+- Web dengan `user.must_change_password=true` mendapat sesi, lalu diarahkan ke halaman Verifikasi Akun (§5.24).
 - `farms.length > 1` → aplikasi membuka Pilih Farm; `= 1` → langsung beranda.
 - Tidak memakai `Idempotency-Key` (belum ada identitas pengguna; tiap login = sesi baru).
 
@@ -527,15 +535,16 @@ Body (kirim hanya field yang berubah + `version`):
 |---|---|---|---|---|
 | `current_password` | string | ya | cocok dengan password tersimpan | kosong: `Password saat ini wajib diisi.` · tidak cocok (`code: invalid`): `Password saat ini salah.` |
 | `new_password` | string | ya | 8–128 karakter; berbeda dari `current_password` | `Password minimal 8 karakter.` · ⚠ `Password baru harus berbeda dari password saat ini.` |
+| `email_code` | string | bila `Me.password_code_required` | 6 digit dari §5.23 dengan `purpose=change_password` | kosong: `Masukkan kode yang dikirim ke email Anda.` ⚠ · salah/kedaluwarsa: §5.23 |
 
 Respons `204`. Toast `Password berhasil diganti.` adalah copy aplikasi.
 
 | HTTP | `error.code` | Kapan |
 |---|---|---|
-| 422 | `validation_failed` | lihat tabel (`fields[].field` = `current_password` / `new_password`) |
+| 422 | `validation_failed` | lihat tabel (`fields[].field` = `current_password` / `new_password` / `email_code`) |
 | 429 | `rate_limited` | > 5 percobaan/menit per pengguna ⚠ |
 
-Aturan: `Ulangi password baru` (`Ulangi password tidak sama.`) dan meter kekuatan hanya divalidasi di aplikasi — field konfirmasi **tidak dikirim**. Berhasil → semua sesi **lain** pengguna dicabut; sesi pemanggil tetap ⚠. Body tidak pernah masuk log; hash idempotensi dihitung dari body tetapi body tidak disimpan.
+Aturan: `Ulangi password baru` (`Ulangi password tidak sama.`) dan meter kekuatan hanya divalidasi di aplikasi — field konfirmasi **tidak dikirim**. Berhasil → semua sesi **lain** pengguna dicabut; sesi pemanggil tetap ⚠. Kode baru diperiksa setelah password saat ini benar. Bila email aktif (`07` §6.1.8), pemilik akun menerima pemberitahuan. Body tidak pernah masuk log; hash idempotensi dihitung dari body tetapi body tidak disimpan.
 
 ### 5.8 `GET /v1/web-links` — `account.ListWebLinks`
 
@@ -820,6 +829,44 @@ Aturan kerangka:
 ### 5.21 `GET /v1/health` — `system.Health`
 
 Publik, tanpa header wajib, tidak terkena 426/pemeliharaan/pembatas laju pengguna. Respons `200`: `{ "data": { "status": "ok" } }`; basis data/penyimpanan tak terjangkau → `503` dengan `{ "data": { "status": "unavailable" } }` ⚠ (bukan amplop galat; untuk pemantau/penyeimbang beban). Tidak memuat versi maupun detail infrastruktur (versi ada di `/v1/meta`).
+
+### 5.22 `POST /v1/auth/forgot-password` — `account.ForgotPassword`
+
+Publik, tanpa `Idempotency-Key` (sama dengan login). Body: `email` (string, wajib; pesan sama dengan §5.1).
+
+Respons `204` **selalu sama**, baik email terdaftar maupun tidak, supaya keberadaan akun tidak bocor. Bila akunnya aktif dan punya farm, server mengirim tautan sekali pakai ke halaman *Atur Kata Sandi* (`07` §6.3.2) yang berlaku **30 menit**. Password lama tetap berlaku sampai tautan dipakai. Paling banyak 3 tautan per akun per jam; selebihnya diabaikan diam-diam.
+
+| HTTP | `error.code` | Kapan | Pesan ⚠ |
+|---|---|---|---|
+| 409 | `state_conflict` | pengiriman email belum aktif di server | `Lupa password lewat email belum aktif. Hubungi admin farm.` |
+| 429 | `rate_limited` | > 5 permintaan/menit per IP | §5.1 |
+
+### 5.23 `POST /v1/me/email-code` — `account.SendEmailCode` 🔁
+
+Mengirim kode 6 digit ke email akun pemanggil. Body: `purpose` = `first_login` \| `change_password`.
+
+Respons `200`: `{ "data": { "email_masked": "b***@example.com", "expires_at": "…", "resend_after": 60 } }`. Kode berlaku **10 menit**, sekali pakai, dan hanya untuk `purpose` serta alamat email saat dikirim. Kode baru membatalkan kode sebelumnya.
+
+| HTTP | `error.code` | Kapan | Pesan ⚠ |
+|---|---|---|---|
+| 409 | `state_conflict` | `purpose` tidak diperlukan akun ini | `Kode email tidak diperlukan untuk akun ini.` |
+| 422 | `email_failed` | server email menolak atau tidak terjangkau; ulangi dengan `Idempotency-Key` baru | `Email gagal dikirim. Coba lagi beberapa saat lagi, atau hubungi admin farm.` |
+| 429 | `rate_limited` | < 60 detik sejak kode terakhir, atau > 5 kode/jam; `Retry-After` | `Kode baru saja dikirim. Tunggu sebentar sebelum meminta lagi.` · `Terlalu banyak permintaan kode. Coba lagi nanti.` |
+
+Kode salah dijawab `422 validation_failed` pada field `email_code`: `Kode salah. Periksa lagi email Anda.` ⚠. Setelah 5 kali salah, kedaluwarsa, atau sudah dipakai: `Kode sudah tidak berlaku. Minta kode baru.` ⚠. Hanya sidik kode yang disimpan; kode tidak masuk log.
+
+### 5.24 `POST /v1/me/first-login` — `account.CompleteFirstLogin` 🔁
+
+Menyelesaikan login pertama akun yang passwordnya dibuatkan admin. Berlaku bila sakelar *login pertama* di Pengaturan → Email menyala (`07` §6.1.8) dan `Me.must_change_password=true`.
+
+Selama belum selesai, semua endpoint menjawab `403 password_change_required`, kecuali `GET /v1/me`, `POST /v1/auth/logout`, §5.23, dan endpoint ini.
+
+| Field | Tipe | Wajib | Validasi | Pesan galat |
+|---|---|---|---|---|
+| `email_code` | string | ya | 6 digit, `purpose=first_login` | §5.7 / §5.23 |
+| `new_password` | string | ya | 8–128; berbeda dari password sementara | sama dengan §5.7 |
+
+Respons `204`: password diganti, email tercatat terverifikasi, sesi lain dan undangan yang tersisa dicabut; sesi pemanggil tetap. `409 state_conflict` `Akun ini tidak perlu verifikasi login pertama.` ⚠ bila tidak berlaku.
 
 ## 6. Asumsi & pertanyaan
 

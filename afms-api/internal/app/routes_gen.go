@@ -6,6 +6,7 @@ import "afms-api/internal/platform/httpx"
 
 // designedRoutes adalah seluruh endpoint pada desain API.
 var designedRoutes = []httpx.Route{
+	{Method: "POST", Path: "/v1/auth/forgot-password", Permission: "publik", Screen: "Web halaman Lupa Password", Handler: "account.ForgotPassword", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/login", Permission: "publik", Screen: "AFMS-002", Handler: "identity.Login", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/logout", Permission: "—", Screen: "AFMS-901", Handler: "identity.Logout", Idempotent: false},
 	{Method: "POST", Path: "/v1/auth/refresh", Permission: "publik", Screen: "AFMS-001, AFMS-014", Handler: "identity.Refresh", Idempotent: false},
@@ -16,6 +17,8 @@ var designedRoutes = []httpx.Route{
 	{Method: "GET", Path: "/v1/lookups/{name}", Permission: "—", Screen: "P-02", Handler: "lookup.List", Idempotent: false},
 	{Method: "GET", Path: "/v1/me", Permission: "—", Screen: "AFMS-001, AFMS-002, AFMS-901", Handler: "identity.GetMe", Idempotent: false},
 	{Method: "PATCH", Path: "/v1/me", Permission: "—", Screen: "AFMS-902, AFMS-904", Handler: "account.UpdateProfile", Idempotent: false},
+	{Method: "POST", Path: "/v1/me/email-code", Permission: "—", Screen: "AFMS-903, Web halaman Verifikasi Akun", Handler: "account.SendEmailCode", Idempotent: true},
+	{Method: "POST", Path: "/v1/me/first-login", Permission: "—", Screen: "Web halaman Verifikasi Akun", Handler: "account.CompleteFirstLogin", Idempotent: true},
 	{Method: "POST", Path: "/v1/me/password", Permission: "—", Screen: "AFMS-903", Handler: "account.ChangePassword", Idempotent: true},
 	{Method: "GET", Path: "/v1/menu", Permission: "—", Screen: "AFMS-007, AFMS-008", Handler: "menu.GetCatalog", Idempotent: false},
 	{Method: "GET", Path: "/v1/meta", Permission: "publik", Screen: "AFMS-001, AFMS-014, AFMS-905", Handler: "meta.Get", Idempotent: false},
@@ -289,6 +292,10 @@ var designedRoutes = []httpx.Route{
 	{Method: "PUT", Path: "/v1/settings/backups/drive", Permission: "system.backup", Screen: "Web §12.11 Backup (Pasang Google Drive)", Handler: "backup.SetDrive", Idempotent: false},
 	{Method: "GET", Path: "/v1/settings/document-templates", Permission: "settings.view", Screen: "Web §12.8 Template Dokumen", Handler: "settings.GetTemplates", Idempotent: false},
 	{Method: "PATCH", Path: "/v1/settings/document-templates", Permission: "settings.manage", Screen: "Web §12.8 Template Dokumen", Handler: "settings.UpdateTemplates", Idempotent: false},
+	{Method: "GET", Path: "/v1/settings/email", Permission: "system.email", Screen: "Web §12.12 Email", Handler: "email.Get", Idempotent: false},
+	{Method: "PATCH", Path: "/v1/settings/email", Permission: "system.email", Screen: "Web §12.12 Email (Keamanan Akun)", Handler: "email.UpdatePolicy", Idempotent: false},
+	{Method: "PUT", Path: "/v1/settings/email", Permission: "system.email", Screen: "Web §12.12 Email (Pengirim)", Handler: "email.Update", Idempotent: false},
+	{Method: "POST", Path: "/v1/settings/email/test", Permission: "system.email", Screen: "Web §12.12 Email (Kirim Email Percobaan)", Handler: "email.SendTest", Idempotent: true},
 	{Method: "GET", Path: "/v1/settings/general", Permission: "settings.view", Screen: "Web §12.1 Umum", Handler: "settings.GetGeneral", Idempotent: false},
 	{Method: "PATCH", Path: "/v1/settings/general", Permission: "settings.manage", Screen: "Web §12.1 Umum", Handler: "settings.UpdateGeneral", Idempotent: false},
 	{Method: "GET", Path: "/v1/settings/language", Permission: "settings.view", Screen: "Web §12.6 Bahasa", Handler: "settings.GetLanguage", Idempotent: false},

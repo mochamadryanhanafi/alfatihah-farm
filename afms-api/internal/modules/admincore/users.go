@@ -1122,7 +1122,7 @@ func (s *Service) checkRate(bucket, ip string, max int) error {
 	if s.opts.disableRateLimits {
 		return nil
 	}
-	if wait := s.limiter.hit(bucket+"|"+ip, max); wait > 0 {
+	if wait := s.limiter.Hit(bucket+"|"+ip, max); wait > 0 {
 		return apperr.RateLimited(wait)
 	}
 	return nil

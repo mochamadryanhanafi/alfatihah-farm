@@ -37,8 +37,8 @@ describe('label', () => {
 });
 
 describe('tab Pengaturan', () => {
-	it('super-admin melihat 12 tab (10 DESIGN.md + Farm + Backup); tanpa izin tidak ada', () => {
-		expect(settingsTabs(['*'])).toHaveLength(12);
+	it('super-admin melihat 13 tab (10 DESIGN.md + Farm + Backup + Email); tanpa izin tidak ada', () => {
+		expect(settingsTabs(['*'])).toHaveLength(13);
 		expect(settingsTabs([])).toHaveLength(0);
 		// Import Massal ada di menu samping, bukan tab Pengaturan.
 		expect(settingsTabs(['*']).some((t) => t.href === '/imports')).toBe(false);

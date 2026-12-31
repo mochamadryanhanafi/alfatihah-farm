@@ -27,6 +27,7 @@ import (
 	"afms-api/internal/platform/apperr"
 	"afms-api/internal/platform/db"
 	"afms-api/internal/platform/httpx"
+	"afms-api/internal/platform/ratelimit"
 )
 
 // APIVersion dan Build dilaporkan GET /v1/settings/system. Build dapat diisi lewat -ldflags.
@@ -166,7 +167,7 @@ type Service struct {
 	signer    URLSigner
 	mailer    InvitationSender
 	opts      Options
-	limiter   *rateLimiter
+	limiter   *ratelimit.Limiter
 }
 
 func newService(o Options) *Service {
@@ -181,7 +182,7 @@ func newService(o Options) *Service {
 	}
 	return &Service{
 		st: &store{d: o.DB}, d: o.DB, now: o.Now, employees: o.Employees, stats: o.Stats, registry: o.Registry,
-		signer: o.Signer, mailer: o.Mailer, opts: o, limiter: newRateLimiter(o.Now),
+		signer: o.Signer, mailer: o.Mailer, opts: o, limiter: ratelimit.New(o.Now),
 	}
 }
 

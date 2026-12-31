@@ -2,12 +2,13 @@
 
 > Dihasilkan oleh `go run ./tools/routegen` dari `docs/endpoints/*.md`. Jangan disunting tangan.
 
-Jumlah endpoint: **305**. 🔁 = wajib `Idempotency-Key`.
+Jumlah endpoint: **312**. 🔁 = wajib `Idempotency-Key`.
 
 ## [01-inti-umum.md](endpoints/01-inti-umum.md)
 
 | Method | Path | Izin | Layar | Handler | 🔁 |
 |---|---|---|---|---|---|
+| POST | `/v1/auth/forgot-password` | `publik` | Web halaman Lupa Password | `account.ForgotPassword` |  |
 | POST | `/v1/auth/login` | `publik` | AFMS-002 | `identity.Login` |  |
 | POST | `/v1/auth/logout` | `—` | AFMS-901 | `identity.Logout` |  |
 | POST | `/v1/auth/refresh` | `publik` | AFMS-001, AFMS-014 | `identity.Refresh` |  |
@@ -18,6 +19,8 @@ Jumlah endpoint: **305**. 🔁 = wajib `Idempotency-Key`.
 | GET | `/v1/lookups/{name}` | `—` | P-02 | `lookup.List` |  |
 | GET | `/v1/me` | `—` | AFMS-001, AFMS-002, AFMS-901 | `identity.GetMe` |  |
 | PATCH | `/v1/me` | `—` | AFMS-902, AFMS-904 | `account.UpdateProfile` |  |
+| POST | `/v1/me/email-code` | `—` | AFMS-903, Web halaman Verifikasi Akun | `account.SendEmailCode` | 🔁 |
+| POST | `/v1/me/first-login` | `—` | Web halaman Verifikasi Akun | `account.CompleteFirstLogin` | 🔁 |
 | POST | `/v1/me/password` | `—` | AFMS-903 | `account.ChangePassword` | 🔁 |
 | GET | `/v1/menu` | `—` | AFMS-007, AFMS-008 | `menu.GetCatalog` |  |
 | GET | `/v1/meta` | `publik` | AFMS-001, AFMS-014, AFMS-905 | `meta.Get` |  |
@@ -321,6 +324,10 @@ Jumlah endpoint: **305**. 🔁 = wajib `Idempotency-Key`.
 | PUT | `/v1/settings/backups/drive` | `system.backup` | Web §12.11 Backup (Pasang Google Drive) | `backup.SetDrive` |  |
 | GET | `/v1/settings/document-templates` | `settings.view` | Web §12.8 Template Dokumen | `settings.GetTemplates` |  |
 | PATCH | `/v1/settings/document-templates` | `settings.manage` | Web §12.8 Template Dokumen | `settings.UpdateTemplates` |  |
+| GET | `/v1/settings/email` | `system.email` | Web §12.12 Email | `email.Get` |  |
+| PATCH | `/v1/settings/email` | `system.email` | Web §12.12 Email (Keamanan Akun) | `email.UpdatePolicy` |  |
+| PUT | `/v1/settings/email` | `system.email` | Web §12.12 Email (Pengirim) | `email.Update` |  |
+| POST | `/v1/settings/email/test` | `system.email` | Web §12.12 Email (Kirim Email Percobaan) | `email.SendTest` | 🔁 |
 | GET | `/v1/settings/general` | `settings.view` | Web §12.1 Umum | `settings.GetGeneral` |  |
 | PATCH | `/v1/settings/general` | `settings.manage` | Web §12.1 Umum | `settings.UpdateGeneral` |  |
 | GET | `/v1/settings/language` | `settings.view` | Web §12.6 Bahasa | `settings.GetLanguage` |  |

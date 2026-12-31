@@ -2,11 +2,6 @@ package backup
 
 import (
 	"context"
-	"crypto/aes"
-	"crypto/cipher"
-	"crypto/hmac"
-	"crypto/rand"
-	"crypto/sha256"
 	"errors"
 	"regexp"
 	"strings"
@@ -15,6 +10,7 @@ import (
 	"afms-api/internal/platform/audit"
 	"afms-api/internal/platform/auth"
 	"afms-api/internal/platform/db"
+	"afms-api/internal/platform/secret"
 )
 
 // Tujuan backup menerima seluruh basis data semua farm. Alamat yang boleh diisi lewat web karena itu dibatasi ke Apps
@@ -92,40 +88,14 @@ func loadDrive(ctx context.Context, q db.Querier, set Settings) (url, secret str
 	return url, secret, nil
 }
 
-func sealer(key []byte) (cipher.AEAD, error) {
-	if len(key) == 0 {
-		return nil, errors.New("backup: AFMS_FILE_SIGNING_KEY kosong")
-	}
-	// Turunan tersendiri, agar kunci penanda tangan URL tidak dipakai langsung untuk dua tujuan.
-	mac := hmac.New(sha256.New, key)
-	mac.Write([]byte("afms-backup-drive-v1"))
-	block, err := aes.NewCipher(mac.Sum(nil))
-	if err != nil {
-		return nil, err
-	}
-	return cipher.NewGCM(block)
-}
+// Label lama dipertahankan agar kunci yang sudah tersimpan tetap terbaca.
+const driveLabel = "afms-backup-drive-v1"
 
 func seal(key []byte, plain string) ([]byte, error) {
-	g, err := sealer(key)
-	if err != nil {
-		return nil, err
-	}
-	nonce := make([]byte, g.NonceSize())
-	if _, err := rand.Read(nonce); err != nil {
-		return nil, err
-	}
-	return g.Seal(nonce, nonce, []byte(plain), nil), nil
+	return secret.Seal(key, driveLabel, []byte(plain))
 }
 
 func unseal(key, sealed []byte) (string, error) {
-	g, err := sealer(key)
-	if err != nil {
-		return "", err
-	}
-	if len(sealed) < g.NonceSize() {
-		return "", errors.New("backup: kunci tersimpan rusak")
-	}
-	plain, err := g.Open(nil, sealed[:g.NonceSize()], sealed[g.NonceSize():], nil)
-	return string(plain), err
+	b, err := secret.Open(key, driveLabel, sealed)
+	return string(b), err
 }

@@ -130,6 +130,9 @@ func main() {
 	// Backup harian + tombol Backup Sekarang (aktif bila AFMS_BACKUP_DIR diisi).
 	stopBackup := app.StartBackupWorker(ctx, a.DB)
 	defer stopBackup()
+	// Antrean email (tidak mengirim apa pun sebelum email diatur di web).
+	stopEmail := app.StartEmailWorker(ctx, a.DB)
+	defer stopEmail()
 
 	go func() {
 		slog.Info("AFMS API berjalan", "addr", cfg.Addr, "env", cfg.Env,

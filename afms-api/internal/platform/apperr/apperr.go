@@ -19,6 +19,7 @@ const (
 	CodeInvalidCredentials    Code = "invalid_credentials"
 	CodeUnauthenticated       Code = "unauthenticated"
 	CodeAccountInactive       Code = "account_inactive"
+	CodePasswordChange        Code = "password_change_required"
 	CodeForbidden             Code = "forbidden"
 	CodeFarmForbidden         Code = "farm_forbidden"
 	CodeNotFound              Code = "not_found"
@@ -31,6 +32,7 @@ const (
 	CodeInsufficientStock     Code = "insufficient_stock"
 	CodeOutOfRange            Code = "out_of_range"
 	CodeReferenceNotFound     Code = "reference_not_found"
+	CodeEmailFailed           Code = "email_failed"
 	CodeUpgradeRequired       Code = "upgrade_required"
 	CodeRateLimited           Code = "rate_limited"
 	CodeInternal              Code = "internal"
@@ -92,6 +94,14 @@ func Unauthenticated() *Error {
 }
 func AccountInactive() *Error {
 	return newErr(http.StatusForbidden, CodeAccountInactive, "Akun Anda nonaktif. Hubungi admin farm untuk mengaktifkannya.")
+}
+
+// PasswordChangeRequired: password sementara belum diganti pemiliknya (01 §5.24).
+func PasswordChangeRequired() *Error {
+	return newErr(http.StatusForbidden, CodePasswordChange, "Password sementara harus diganti dulu. Buka AFMS di browser untuk memverifikasi email dan membuat password baru.") // ⚠ copy usulan
+}
+func EmailFailed(msg string) *Error {
+	return newErr(http.StatusUnprocessableEntity, CodeEmailFailed, msg)
 }
 func Forbidden() *Error {
 	return newErr(http.StatusForbidden, CodeForbidden, msgForbidden)

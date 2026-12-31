@@ -7,11 +7,11 @@ const hrefs = () => [
 ];
 
 describe('struktur menu', () => {
-	it('10 menu utama (+ Beranda Denah), 35 submenu (+13 item Pengaturan: 10 dari DESIGN.md + Farm + Import Massal + Backup)', () => {
+	it('10 menu utama (+ Beranda Denah), 35 submenu (+14 item Pengaturan: 10 dari DESIGN.md + Farm + Import Massal + Backup + Email)', () => {
 		expect(NAV).toHaveLength(10);
 		const sub = NAV.filter((g) => g.id !== 'pengaturan').flatMap((g) => g.items ?? []);
 		expect(sub).toHaveLength(35);
-		expect(NAV.find((g) => g.id === 'pengaturan')?.items).toHaveLength(13);
+		expect(NAV.find((g) => g.id === 'pengaturan')?.items).toHaveLength(14);
 	});
 	it('href unik dan diawali /', () => {
 		const h = hrefs();

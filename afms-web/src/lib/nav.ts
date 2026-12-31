@@ -119,7 +119,8 @@ export const NAV: NavGroup[] = [
 			{ title: 'Template Dokumen', href: '/settings/templates', permission: 'settings.view' },
 			{ title: 'Integrasi', href: '/settings/integrations', permission: 'api_token.manage' },
 			{ title: 'Sistem', href: '/settings/system', permission: 'system.view' },
-			{ title: 'Backup', href: '/settings/backup', permission: 'system.backup' }
+			{ title: 'Backup', href: '/settings/backup', permission: 'system.backup' },
+			{ title: 'Email', href: '/settings/email', permission: 'system.email' }
 		]
 	}
 ];
