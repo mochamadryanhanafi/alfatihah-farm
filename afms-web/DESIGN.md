@@ -869,6 +869,8 @@ Form sempit, satu seksi **Bahasa Default**: select Bahasa Default · kotak info 
 
 **Atas:** banner bila pengiriman terakhir gagal. **Kartu:** *Pengirim* (badge Belum diatur / Belum dicoba / Aktif; form Server email, Port, Username, Password email, Email pengirim, Nama pengirim, Password akun, tombol *Pakai Gmail*; setelah tersimpan hanya ringkasan + *Ubah Pengirim*) · *Email Percobaan* (Kirim ke + *Kirim Email Percobaan*) · *Keamanan Akun* (dua sakelar + Password akun; terkunci sampai email percobaan berhasil). Password email tidak pernah ditampilkan.
 
+**Tampilan email yang dikirim** (diminta pemilik 1 Jan 2027; `afms-api/internal/modules/email/message.go`): kartu putih maks. 560px di latar merah muda pucat, garis merek di atas, logo farm di tengah, judul, isi rata tengah, tombol atau kode 6 angka di tengah, lalu catatan dan tautan cadangan.
+
 ---
 
 ## 13. Topbar & Akun

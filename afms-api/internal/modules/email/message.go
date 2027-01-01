@@ -2,6 +2,8 @@ package email
 
 import (
 	"bytes"
+	_ "embed"
+	"encoding/base64"
 	"fmt"
 	"html/template"
 	"mime"
@@ -91,18 +93,34 @@ func (m Message) text() string {
 	return b.String()
 }
 
-// Gaya sebaris karena klien email membuang <style>. Warna mengikuti merek web.
+//go:embed logo.png
+var logoPNG []byte // salinan kecil logo resmi (440 × 167, tampil 220); latarnya putih, jadi hanya ditaruh di atas putih
+
+const logoCID = "logo@afms"
+
+// Tata letak tabel dan gaya sebaris: Outlook tidak mengenal flex/max-width, dan banyak klien membuang <style>.
+// Logo disematkan (cid) supaya tampil tanpa memuat gambar dari luar. Warna mengikuti merek web.
 var htmlBody = template.Must(template.New("email").Parse(`<!doctype html>
-<html lang="id"><body style="margin:0;padding:24px;background:#f6f4f2;font-family:Arial,Helvetica,sans-serif;color:#2b2326">
-<div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e4dedb;border-radius:12px;padding:28px">
-<p style="margin:0 0 16px;font-size:16px;line-height:24px">Halo {{.ToName}},</p>
-{{range .Before}}<p style="margin:0 0 16px;font-size:16px;line-height:24px">{{.}}</p>
-{{end}}{{if .Code}}<p style="margin:0 0 16px;font-size:32px;line-height:40px;font-weight:bold;letter-spacing:6px">{{.Code}}</p>
-{{end}}{{if .URL}}<p style="margin:0 0 16px"><a href="{{.URL}}" style="display:inline-block;background:#b84a62;color:#ffffff;text-decoration:none;font-size:16px;line-height:24px;padding:12px 20px;border-radius:8px">{{.Button}}</a></p>
-<p style="margin:0 0 16px;font-size:13px;line-height:20px;color:#5d5256;word-break:break-all">Bila tombol tidak bisa ditekan, buka tautan ini: {{.URL}}</p>
-{{end}}{{range .After}}<p style="margin:0 0 16px;font-size:14px;line-height:22px">{{.}}</p>
-{{end}}<p style="margin:0;font-size:13px;line-height:20px;color:#5d5256">{{.Footer}}</p>
-</div></body></html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>{{.Subject}}</title></head>
+<body style="margin:0;padding:0;background:#f8f1f2;font-family:Arial,Helvetica,sans-serif;color:#2b2326">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">{{index .Before 0}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f8f1f2"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:560px;background:#ffffff;border:1px solid #ecdcdf;border-radius:16px;border-collapse:separate;overflow:hidden">
+<tr><td height="6" bgcolor="#b84a62" style="height:6px;line-height:6px;font-size:0">&nbsp;</td></tr>
+<tr><td align="center" style="padding:32px 24px 24px"><img src="cid:` + logoCID + `" width="220" alt="Alfatihah Farm" style="display:block;width:220px;max-width:100%;height:auto;border:0;font-size:22px;font-weight:bold;color:#b84a62"></td></tr>
+<tr><td align="center" style="padding:0 32px 8px"><h1 style="margin:0;font-size:24px;line-height:32px;font-weight:bold;color:#2b2326">{{.Subject}}</h1></td></tr>
+<tr><td align="center" style="padding:8px 32px {{if .After}}0{{else}}20px{{end}};font-size:16px;line-height:26px;color:#4a3f43">
+<p style="margin:0 0 12px">Halo {{.ToName}},</p>
+{{range .Before}}<p style="margin:0 0 12px">{{.}}</p>
+{{end}}</td></tr>
+{{if .Code}}<tr><td align="center" style="padding:12px 24px 20px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#fbeff1" style="background:#fbeff1;border:1px solid #ecc9d0;border-radius:12px;padding:18px 24px 18px 32px;font-size:34px;line-height:40px;font-weight:bold;letter-spacing:8px;color:#8f3449">{{.Code}}</td></tr></table></td></tr>
+{{end}}{{if .URL}}<tr><td align="center" style="padding:12px 24px 24px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#b84a62" style="background:#b84a62;border-radius:10px"><a href="{{.URL}}" style="display:inline-block;padding:15px 36px;font-size:16px;line-height:22px;font-weight:bold;color:#ffffff;text-decoration:none">{{.Button}}</a></td></tr></table></td></tr>
+{{end}}{{if .After}}<tr><td align="center" style="padding:0 32px 12px;font-size:14px;line-height:22px;color:#5d5256">
+{{range .After}}<p style="margin:0 0 8px">{{.}}</p>
+{{end}}</td></tr>
+{{end}}{{if .URL}}<tr><td align="center" style="padding:4px 32px 20px;font-size:12px;line-height:18px;color:#5d5256">Bila tombol tidak bisa ditekan, buka tautan ini:<br><a href="{{.URL}}" style="color:#9c3a51;word-break:break-all">{{.URL}}</a></td></tr>
+{{end}}<tr><td align="center" bgcolor="#fdf8f9" style="background:#fdf8f9;border-top:1px solid #ecdcdf;padding:18px 32px;font-size:12px;line-height:18px;color:#5d5256">{{.Footer}}</td></tr>
+</table></td></tr></table></body></html>
 `))
 
 // oneLine membuang karakter kendali: nama berasal dari isian pengguna.
@@ -133,7 +151,7 @@ func (m Message) render(fromEmail, fromName string, now time.Time) ([]byte, erro
 	header("Content-Type", `multipart/alternative; boundary="`+mw.Boundary()+`"`)
 	out.WriteString("\r\n")
 
-	part := func(kind string, body []byte) error {
+	part := func(mw *multipart.Writer, kind string, body []byte) error {
 		w, err := mw.CreatePart(textproto.MIMEHeader{"Content-Type": {kind + "; charset=utf-8"}, "Content-Transfer-Encoding": {"quoted-printable"}})
 		if err != nil {
 			return err
@@ -144,7 +162,7 @@ func (m Message) render(fromEmail, fromName string, now time.Time) ([]byte, erro
 		}
 		return qp.Close()
 	}
-	if err := part("text/plain", []byte(m.text())); err != nil {
+	if err := part(mw, "text/plain", []byte(m.text())); err != nil {
 		return nil, err
 	}
 	var html bytes.Buffer
@@ -154,7 +172,32 @@ func (m Message) render(fromEmail, fromName string, now time.Time) ([]byte, erro
 	}{m, noReply}); err != nil {
 		return nil, err
 	}
-	if err := part("text/html", html.Bytes()); err != nil {
+	// HTML dan logonya satu kelompok; klien tanpa HTML cukup memakai bagian teks.
+	var group bytes.Buffer
+	rel := multipart.NewWriter(&group)
+	if err := part(rel, "text/html", html.Bytes()); err != nil {
+		return nil, err
+	}
+	img, err := rel.CreatePart(textproto.MIMEHeader{"Content-Type": {`image/png; name="logo.png"`}, "Content-Transfer-Encoding": {"base64"},
+		"Content-Id": {"<" + logoCID + ">"}, "Content-Disposition": {`inline; filename="logo.png"`}})
+	if err != nil {
+		return nil, err
+	}
+	for b64 := base64.StdEncoding.EncodeToString(logoPNG); b64 != ""; {
+		n := min(76, len(b64)) // batas panjang baris MIME
+		if _, err := img.Write([]byte(b64[:n] + "\r\n")); err != nil {
+			return nil, err
+		}
+		b64 = b64[n:]
+	}
+	if err := rel.Close(); err != nil {
+		return nil, err
+	}
+	w, err := mw.CreatePart(textproto.MIMEHeader{"Content-Type": {`multipart/related; type="text/html"; boundary="` + rel.Boundary() + `"`}})
+	if err != nil {
+		return nil, err
+	}
+	if _, err := w.Write(group.Bytes()); err != nil {
 		return nil, err
 	}
 	if err := mw.Close(); err != nil {

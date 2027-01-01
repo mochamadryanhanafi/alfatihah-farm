@@ -33,6 +33,7 @@ const (
 // Mail adalah satu email yang diterima.
 type Mail struct {
 	To, Subject, From, Text, HTML, Raw string
+	Images                             []string // Content-ID gambar tersemat
 }
 
 type Server struct {
@@ -218,18 +219,29 @@ func parse(to, raw string) Mail {
 	}
 	m.Subject, _ = new(mime.WordDecoder).DecodeHeader(msg.Header.Get("Subject"))
 	m.From, _ = new(mime.WordDecoder).DecodeHeader(msg.Header.Get("From"))
-	_, params, _ := mime.ParseMediaType(msg.Header.Get("Content-Type"))
-	mr := multipart.NewReader(msg.Body, params["boundary"])
+	m.read(msg.Body, msg.Header.Get("Content-Type"))
+	return m
+}
+
+func (m *Mail) read(body io.Reader, contentType string) {
+	_, params, _ := mime.ParseMediaType(contentType)
+	mr := multipart.NewReader(body, params["boundary"])
 	for {
 		p, err := mr.NextRawPart()
 		if err != nil {
-			return m
+			return
 		}
-		b, _ := io.ReadAll(quotedprintable.NewReader(p))
-		if strings.HasPrefix(p.Header.Get("Content-Type"), "text/html") {
+		switch ct := p.Header.Get("Content-Type"); {
+		case strings.HasPrefix(ct, "multipart/"):
+			m.read(p, ct)
+		case strings.HasPrefix(ct, "text/html"):
+			b, _ := io.ReadAll(quotedprintable.NewReader(p))
 			m.HTML = string(b)
-		} else {
+		case strings.HasPrefix(ct, "text/plain"):
+			b, _ := io.ReadAll(quotedprintable.NewReader(p))
 			m.Text = string(b)
+		case strings.HasPrefix(ct, "image/"):
+			m.Images = append(m.Images, p.Header.Get("Content-Id"))
 		}
 	}
 }

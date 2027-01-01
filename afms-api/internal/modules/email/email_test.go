@@ -38,6 +38,14 @@ func TestKirimLewatTLS(t *testing.T) {
 		!strings.Contains(m.Text, "https://afms.uji.test/atur-kata-sandi?token=abc") || !strings.Contains(m.HTML, "Halo Budi") {
 		t.Fatalf("%+v", m)
 	}
+	if len(m.Images) != 1 || m.Images[0] != "<"+logoCID+">" || !strings.Contains(m.HTML, `src="cid:`+logoCID+`"`) {
+		t.Fatalf("logo harus tersemat satu kali dan dirujuk HTML: %v", m.Images)
+	}
+	for _, l := range strings.Split(m.Raw, "\r\n") {
+		if len(l) > 998 {
+			t.Fatalf("baris %d karakter melewati batas SMTP", len(l))
+		}
+	}
 }
 
 func TestKirimGagal(t *testing.T) {
