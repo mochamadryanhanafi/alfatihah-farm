@@ -39,6 +39,7 @@
 	});
 	let savingProfile = $state(false);
 	let savingPassword = $state(false);
+	let sendingLink = $state(false);
 
 	const errs = (f: unknown): Record<string, string | undefined> =>
 		f && typeof f === 'object' && 'errors' in f ? ((f as { errors?: Record<string, string> }).errors ?? {}) : {};
@@ -70,6 +71,20 @@
 		}}
 	></form>
 {/if}
+
+<form
+	id="lupa-password"
+	class="hidden"
+	method="POST"
+	action="?/forgot"
+	use:enhance={() => {
+		sendingLink = true;
+		return async ({ update }) => {
+			await update({ reset: false, invalidateAll: false });
+			sendingLink = false;
+		};
+	}}
+></form>
 
 <div class="cols">
 	<Card>
@@ -148,7 +163,10 @@
 			{#if me.password_code_required}
 				<EmailCodeField formId="kirim-kode" email={me.email} result={sent} error={wErr.email_code} busy={sendingCode} bind:value={code} />
 			{/if}
-			<div class="actions"><Button type="submit" busy={savingPassword}>Simpan</Button></div>
+			<div class="actions split">
+				<Button type="submit" variant="ghost" form="lupa-password" busy={sendingLink}>Lupa password?</Button>
+				<Button type="submit" busy={savingPassword}>Simpan</Button>
+			</div>
 		</form>
 	</Card>
 </div>
@@ -225,5 +243,10 @@
 	.actions {
 		display: flex;
 		justify-content: flex-end;
+	}
+	.actions.split {
+		flex-wrap: wrap;
+		gap: 8px;
+		justify-content: space-between;
 	}
 </style>

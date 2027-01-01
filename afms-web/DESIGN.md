@@ -906,7 +906,7 @@ Halaman yang dibuka dari topbar, bukan dari sidebar, ditambah halaman login.
 ### 13.4 Profil & Password — `profile.edit`
 
 - Seksi **Informasi Utama:** Nama, No. HP, Email (hanya baca), Bahasa
-- Seksi **Password:** Password Saat Ini, Password Baru, Ulangi Password Baru · Kode dari Email + *Kirim Kode* (hanya bila sakelarnya menyala, §12.12) · tombol Simpan
+- Seksi **Password:** Password Saat Ini, Password Baru, Ulangi Password Baru · Kode dari Email + *Kirim Kode* (hanya bila sakelarnya menyala, §12.12) · tombol *Lupa password?* (kirim tautan atur ulang ke email akun, tanpa mengetik email) · tombol Simpan
 
 ### 13.5 Login — `login`
 

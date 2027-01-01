@@ -42,6 +42,15 @@ export const actions: Actions = {
 
 	code: (event) => sendCode(event, 'change_password'),
 
+	// Email diambil dari akun yang sedang masuk, bukan dari form, supaya tautan tidak bisa diminta untuk akun lain dari sini.
+	forgot: async (event) => {
+		const me = await api<Me>(event, '/v1/me', { farm: false });
+		const r = me.ok ? await api(event, '/v1/auth/forgot-password', { method: 'POST', body: { email: me.data.email }, auth: false, farm: false }) : me;
+		if (!r.ok) return fail(r.error.status || 503, { action: 'password' as const, errors: {}, banner: r.error.message });
+		// TODO(design)
+		return { action: 'password' as const, ok: 'Tautan untuk mengatur ulang password dikirim ke email Anda. Berlaku 30 menit. Belum masuk? Periksa folder spam.' };
+	},
+
 	password: async (event) => {
 		const fd = await event.request.formData();
 		const input = { current: text(fd, 'current_password'), next: text(fd, 'new_password'), confirm: text(fd, 'confirm'), code: text(fd, 'email_code'), codeRequired: fd.has('email_code') };
